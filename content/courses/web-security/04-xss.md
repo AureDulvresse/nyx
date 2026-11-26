@@ -27,11 +27,11 @@ Un XSS survient quand une application insère une entrée utilisateur dans une p
 
 <CompareTable
   titleA="Type"
-  titleB="Mecanisme"
+  titleB="Mécanisme"
   rows={[
-    { a: "XSS Stocke (Persistent)", b: "L'entree malveillante est enregistree cote serveur (commentaire, profil) et renvoyee a chaque visiteur de la page" },
-    { a: "XSS Reflechi (Reflected)", b: "L'entree est renvoyee immediatement dans la reponse, sans stockage : il faut pieger la victime via un lien" },
-    { a: "XSS DOM-based", b: "L'entree n'atteint jamais le serveur : elle est traitee entierement cote client par du JavaScript qui manipule le DOM" },
+    { a: "XSS Stocké (Persistent)", b: "L'entrée malveillante est enregistrée côté serveur (commentaire, profil) et renvoyée à chaque visiteur de la page" },
+    { a: "XSS Réfléchi (Reflected)", b: "L'entrée est renvoyée immédiatement dans la réponse, sans stockage : il faut piéger la victime via un lien" },
+    { a: "XSS DOM-based", b: "L'entrée n'atteint jamais le serveur : elle est traitée entièrement côté client par du JavaScript qui manipule le DOM" },
   ]}
 />
 
@@ -40,8 +40,8 @@ sequenceDiagram
     participant A as "Attaquant"
     participant S as "Serveur"
     participant V as "Victime"
-    A->>S: "Soumet une entree contenant du script"
-    S->>S: "Stocke l'entree sans encodage"
+    A->>S: "Soumet une entrée contenant du script"
+    S->>S: "Stocke l'entrée sans encodage"
     V->>S: "Consulte la page concernee"
     S->>V: "Renvoie la page (script inclus)"
     V->>V: "Le navigateur execute le script injecte"
@@ -93,10 +93,10 @@ La Content Security Policy est une mesure de défense en profondeur particulièr
 </AuditCallout>
 
 <AttackDefenseTable rows={[
-  { phase: "Cause", attack: "Donnee inseree dans la page sans encodage contextuel", defense: "Encodage de sortie systematique selon le contexte HTML/attribut/JS/URL" },
+  { phase: "Cause", attack: "Donnée insérée dans la page sans encodage contextuel", defense: "Encodage de sortie systématique selon le contexte HTML/attribut/JS/URL" },
   { phase: "Limitation d'impact", attack: "Vol du cookie de session via JavaScript", defense: "Attribut HttpOnly sur les cookies sensibles" },
-  { phase: "Defense en profondeur", attack: "Contournement d'un filtre de sortie unique", defense: "Content Security Policy restreignant les sources de script" },
-  { phase: "Detection", attack: "Injection persistante dans un champ stocke", defense: "Journaliser et alerter sur les entrees contenant du balisage actif" },
+  { phase: "Défense en profondeur", attack: "Contournement d'un filtre de sortie unique", defense: "Content Security Policy restreignant les sources de script" },
+  { phase: "Détection", attack: "Injection persistante dans un champ stocké", defense: "Journaliser et alerter sur les entrées contenant du balisage actif" },
 ]} />
 
 ## Détecter un XSS
@@ -112,13 +112,13 @@ Le débutant croit souvent qu'il suffit de « bloquer la balise script », en ig
 **Environnement** : Kali Linux (terminal Nyx Shell) et navigateur de test (observation et correction)
 
 <Steps steps={[
-  { title: "Observer une reflexion d'entree", description: "Soumets une chaine de texte reconnaissable dans un champ de lab et observe si elle reapparait telle quelle dans la page renvoyee : symptome d'une sortie non encodee." },
-  { title: "Identifier le contexte", description: "Inspecte le code source HTML genere pour determiner ou atterrit l'entree : corps HTML, attribut, ou bloc JavaScript." },
-  { title: "Localiser la cause dans le code", description: "Repere l'endroit ou la donnee est inseree dans la page sans passer par l'encodage du framework ou du moteur de template." },
-  { title: "Corriger par l'encodage", description: "Remplace l'insertion brute par une insertion encodee adaptee au contexte, en t'appuyant sur les protections par defaut du framework." },
-  { title: "Durcir le cookie de session", description: "Ajoute l'attribut HttpOnly (et Secure) au cookie de session et verifie qu'il n'est plus lisible via document.cookie dans la console." },
-  { title: "Deployer une CSP", description: "Mets en place une politique script-src 'self' et observe, dans la console du navigateur, le blocage d'un eventuel script d'origine non autorisee." },
-  { title: "Verifier la correction", description: "Resoumets l'entree de l'etape 1 et confirme qu'elle est desormais affichee comme du texte inerte, sans execution." },
+  { title: "Observer une réflexion d'entrée", description: "Soumets une chaîne de texte reconnaissable dans un champ de lab et observe si elle réapparaît telle quelle dans la page renvoyée : symptôme d'une sortie non encodée." },
+  { title: "Identifier le contexte", description: "Inspecte le code source HTML généré pour déterminer où atterrit l'entrée : corps HTML, attribut, ou bloc JavaScript." },
+  { title: "Localiser la cause dans le code", description: "Repère l'endroit où la donnée est insérée dans la page sans passer par l'encodage du framework ou du moteur de template." },
+  { title: "Corriger par l'encodage", description: "Remplace l'insertion brute par une insertion encodée adaptée au contexte, en t'appuyant sur les protections par défaut du framework." },
+  { title: "Durcir le cookie de session", description: "Ajoute l'attribut HttpOnly (et Secure) au cookie de session et vérifie qu'il n'est plus lisible via document.cookie dans la console." },
+  { title: "Déployer une CSP", description: "Mets en place une politique script-src 'self' et observe, dans la console du navigateur, le blocage d'un éventuel script d'origine non autorisée." },
+  { title: "Vérifier la correction", description: "Resoumets l'entrée de l'étape 1 et confirme qu'elle est désormais affichée comme du texte inerte, sans exécution." },
 ]} />
 
 ## À retenir

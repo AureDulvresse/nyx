@@ -30,19 +30,19 @@ Parce que chaque endpoint correspond souvent à une action précise sur une ress
 ## Vue d'ensemble de l'OWASP API Security Top 10 (2023)
 
 <CompareTable
-  titleA="Categorie (edition 2023)"
+  titleA="Catégorie (édition 2023)"
   titleB="Principe"
   rows={[
-    { a: "API1 - Broken Object Level Authorization (BOLA)", b: "L'API ne verifie pas que l'utilisateur a le droit d'acceder a l'objet precis demande" },
-    { a: "API2 - Broken Authentication", b: "Mecanismes d'authentification faibles ou mal implementes sur les endpoints" },
-    { a: "API3 - Broken Object Property Level Authorization (BOPLA)", b: "L'utilisateur accede a l'objet mais peut lire ou modifier des proprietes qu'il ne devrait pas voir" },
-    { a: "API4 - Unrestricted Resource Consumption", b: "Absence de limites (debit, taille, cout), permettant abus de ressources ou deni de service" },
-    { a: "API5 - Broken Function Level Authorization (BFLA)", b: "Un utilisateur standard atteint des fonctions reservees a un role superieur" },
-    { a: "API6 - Unrestricted Access to Sensitive Business Flows", b: "Un flux metier sensible (achat, reservation, inscription) est automatisable a grande echelle" },
-    { a: "API7 - Server Side Request Forgery (SSRF)", b: "L'API recupere une ressource depuis une URL fournie par le client sans la valider" },
-    { a: "API8 - Security Misconfiguration", b: "Configuration non durcie : CORS permissif, messages d'erreur verbeux, en-tetes absents" },
-    { a: "API9 - Improper Inventory Management", b: "Versions anciennes, endpoints de test ou API non documentees restees exposees" },
-    { a: "API10 - Unsafe Consumption of APIs", b: "Confiance excessive dans les donnees renvoyees par des API tierces" },
+    { a: "API1 - Broken Object Level Authorization (BOLA)", b: "L'API ne vérifie pas que l'utilisateur a le droit d'accéder à l'objet précis demandé" },
+    { a: "API2 - Broken Authentication", b: "Mécanismes d'authentification faibles ou mal implémentés sur les endpoints" },
+    { a: "API3 - Broken Object Property Level Authorization (BOPLA)", b: "L'utilisateur accède à l'objet mais peut lire ou modifier des propriétés qu'il ne devrait pas voir" },
+    { a: "API4 - Unrestricted Resource Consumption", b: "Absence de limites (débit, taille, coût), permettant abus de ressources ou déni de service" },
+    { a: "API5 - Broken Function Level Authorization (BFLA)", b: "Un utilisateur standard atteint des fonctions réservées à un rôle supérieur" },
+    { a: "API6 - Unrestricted Access to Sensitive Business Flows", b: "Un flux métier sensible (achat, réservation, inscription) est automatisable à grande échelle" },
+    { a: "API7 - Server Side Request Forgery (SSRF)", b: "L'API récupère une ressource depuis une URL fournie par le client sans la valider" },
+    { a: "API8 - Security Misconfiguration", b: "Configuration non durcie : CORS permissif, messages d'erreur verbeux, en-têtes absents" },
+    { a: "API9 - Improper Inventory Management", b: "Versions anciennes, endpoints de test ou API non documentées restées exposées" },
+    { a: "API10 - Unsafe Consumption of APIs", b: "Confiance excessive dans les données renvoyées par des API tierces" },
   ]}
 />
 
@@ -115,11 +115,11 @@ Un inventaire à jour des API exposées, avec leurs versions, leur propriétaire
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "BOLA", attack: "Changer l'identifiant d'objet pour atteindre la ressource d'un autre client", defense: "Verifier la propriete de l'objet a chaque requete, cote serveur" },
-  { phase: "BOPLA", attack: "Lire des champs internes ou modifier une propriete comme le role", defense: "Liste explicite des champs renvoyes et des champs modifiables" },
-  { phase: "BFLA", attack: "Appeler une fonction d'administration avec un compte standard", defense: "Controle de role centralise, refus par defaut" },
-  { phase: "Ressources", attack: "Saturer l'API ou abuser d'un flux metier", defense: "Limitation de debit, quotas, pagination bornee, detection d'automatisation" },
-  { phase: "Inventaire", attack: "Cibler une ancienne version oubliee", defense: "Inventaire des API, decommissionnement des versions obsoletes" },
+  { phase: "BOLA", attack: "Changer l'identifiant d'objet pour atteindre la ressource d'un autre client", defense: "Vérifier la propriété de l'objet à chaque requête, côté serveur" },
+  { phase: "BOPLA", attack: "Lire des champs internes ou modifier une propriété comme le rôle", defense: "Liste explicite des champs renvoyés et des champs modifiables" },
+  { phase: "BFLA", attack: "Appeler une fonction d'administration avec un compte standard", defense: "Contrôle de rôle centralisé, refus par défaut" },
+  { phase: "Ressources", attack: "Saturer l'API ou abuser d'un flux métier", defense: "Limitation de débit, quotas, pagination bornée, détection d'automatisation" },
+  { phase: "Inventaire", attack: "Cibler une ancienne version oubliée", defense: "Inventaire des API, décommissionnement des versions obsolètes" },
 ]} />
 
 ## Erreurs fréquentes
@@ -131,13 +131,13 @@ L'erreur la plus courante est de vérifier l'authentification en pensant avoir v
 **Environnement** : Kali Linux (terminal Nyx Shell) et API de lab (observation et correction)
 
 <Steps steps={[
-  { title: "Inventorier l'API", description: "A partir de la documentation OpenAPI de l'API de lab, liste les endpoints, leur methode et le role cense y acceder." },
-  { title: "Observer une réponse brute", description: "Appelle un endpoint de profil avec ton propre jeton et examine la reponse JSON complete : contient-elle des champs que l'interface n'affiche pas ?", code: "curl -s -H \"Authorization: Bearer <ton_jeton>\" http://10.10.0.10/api/profil | python3 -m json.tool" },
-  { title: "Analyser le contrôle d'objet", description: "Dans le code du lab, repere la fonction qui charge une commande et verifie si la requete est restreinte au proprietaire authentifie." },
-  { title: "Corriger BOLA", description: "Ajoute la restriction au proprietaire dans la requete et renvoie un 404 si l'objet n'appartient pas a l'appelant." },
-  { title: "Corriger BOPLA", description: "Remplace la serialisation de l'objet complet par une liste explicite de champs, et filtre les champs acceptes en ecriture." },
-  { title: "Ajouter une limitation de débit", description: "Configure une limite de requetes par client sur les endpoints sensibles et observe la reponse 429 au-dela du seuil." },
-  { title: "Vérifier les corrections", description: "Avec deux comptes de test, confirme que chacun ne voit plus que ses propres objets et que les champs internes ont disparu des reponses." },
+  { title: "Inventorier l'API", description: "À partir de la documentation OpenAPI de l'API de lab, liste les endpoints, leur méthode et le rôle censé y accéder." },
+  { title: "Observer une réponse brute", description: "Appelle un endpoint de profil avec ton propre jeton et examine la réponse JSON complète : contient-elle des champs que l'interface n'affiche pas ?", code: "curl -s -H \"Authorization: Bearer <ton_jeton>\" http://10.10.0.10/api/profil | python3 -m json.tool" },
+  { title: "Analyser le contrôle d'objet", description: "Dans le code du lab, repère la fonction qui charge une commande et vérifie si la requête est restreinte au propriétaire authentifié." },
+  { title: "Corriger BOLA", description: "Ajoute la restriction au propriétaire dans la requête et renvoie un 404 si l'objet n'appartient pas à l'appelant." },
+  { title: "Corriger BOPLA", description: "Remplace la sérialisation de l'objet complet par une liste explicite de champs, et filtre les champs acceptés en écriture." },
+  { title: "Ajouter une limitation de débit", description: "Configure une limite de requêtes par client sur les endpoints sensibles et observe la réponse 429 au-delà du seuil." },
+  { title: "Vérifier les corrections", description: "Avec deux comptes de test, confirme que chacun ne voit plus que ses propres objets et que les champs internes ont disparu des réponses." },
 ]} />
 
 ## À retenir

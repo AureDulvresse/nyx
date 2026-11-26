@@ -39,19 +39,19 @@ flowchart LR
     B --> C["SAST + SCA + secrets"]
     C --> D["Build et SBOM"]
     D --> E["Scan d'image et signature"]
-    E --> F["Deploiement en test"]
+    E --> F["Déploiement en test"]
     F --> G["DAST"]
     G --> H["Production"]
     H --> I["Surveillance et veille CVE"]
 ```
 
 <Steps steps={[
-  { title: "Sur le poste du développeur", description: "Extensions SAST dans l'editeur et detection de secrets avant commit (pre-commit hook) : le retour le plus rapide possible." },
-  { title: "SAST au commit ou à la pull request", description: "Le code source est disponible des cette etape, sans besoin d'executer l'application ; les resultats s'affichent directement dans la revue de code." },
-  { title: "SCA dès la résolution des dépendances", description: "Des que le fichier de dependances est connu, le SCA verifie chaque composant contre les bases de CVE, bien avant qu'une application ne soit deployee." },
-  { title: "Build, SBOM et signature", description: "Le build genere le SBOM (chapitre 6), l'image est analysee puis signee pour que le deploiement puisse verifier sa provenance." },
-  { title: "DAST après déploiement en environnement de test", description: "Le DAST a besoin d'une application reellement en cours d'execution pour l'examiner de l'exterieur." },
-  { title: "En production", description: "Surveillance, journalisation, et veille continue : une nouvelle CVE peut toucher un composant deja deploye, d'ou l'interet des SBOM archives." },
+  { title: "Sur le poste du développeur", description: "Extensions SAST dans l'éditeur et détection de secrets avant commit (pre-commit hook) : le retour le plus rapide possible." },
+  { title: "SAST au commit ou à la pull request", description: "Le code source est disponible dès cette étape, sans besoin d'exécuter l'application ; les résultats s'affichent directement dans la revue de code." },
+  { title: "SCA dès la résolution des dépendances", description: "Dès que le fichier de dépendances est connu, le SCA vérifie chaque composant contre les bases de CVE, bien avant qu'une application ne soit déployée." },
+  { title: "Build, SBOM et signature", description: "Le build génère le SBOM (chapitre 6), l'image est analysée puis signée pour que le déploiement puisse vérifier sa provenance." },
+  { title: "DAST après déploiement en environnement de test", description: "Le DAST a besoin d'une application réellement en cours d'exécution pour l'examiner de l'extérieur." },
+  { title: "En production", description: "Surveillance, journalisation, et veille continue : une nouvelle CVE peut toucher un composant déjà déployé, d'où l'intérêt des SBOM archivés." },
 ]} />
 
 ### Exemple de pipeline
@@ -89,11 +89,11 @@ Un pipeline qui bloque systématiquement au moindre avertissement mineur finit p
 
 <CompareTable
   titleA="Niveau"
-  titleB="Reaction du pipeline"
+  titleB="Réaction du pipeline"
   rows={[
-    { a: "Critique, ou vulnerabilite au catalogue CISA KEV", b: "Blocage du deploiement ; correction ou exception formelle obligatoire" },
-    { a: "Elevee", b: "Blocage des nouvelles occurrences ; delai de correction defini pour l'existant" },
-    { a: "Moyenne", b: "Alerte et ticket automatique, traitement planifie" },
+    { a: "Critique, ou vulnérabilité au catalogue CISA KEV", b: "Blocage du déploiement ; correction ou exception formelle obligatoire" },
+    { a: "Élevée", b: "Blocage des nouvelles occurrences ; délai de correction défini pour l'existant" },
+    { a: "Moyenne", b: "Alerte et ticket automatique, traitement planifié" },
     { a: "Faible", b: "Suivi dans le tableau de bord, sans interruption" },
   ]}
 />
@@ -111,10 +111,10 @@ Ces indicateurs alimentent la fonction Govern introduite par le NIST CSF 2.0, qu
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Introduction de faille", attack: "Une vulnerabilite est fusionnee sans controle", defense: "SAST, SCA et detection de secrets a chaque pull request" },
-  { phase: "Pipeline", attack: "Compromettre une action tierce ou un jeton de CI", defense: "Actions epinglees par empreinte, permissions minimales, secrets de CI proteges" },
-  { phase: "Deploiement", attack: "Deployer une image modifiee ou non verifiee", defense: "Signature et verification de provenance avant deploiement" },
-  { phase: "Contournement", attack: "Les equipes desactivent les controles trop bloquants", defense: "Criticite graduee, blocage des nouvelles failles seulement, exceptions formelles" },
+  { phase: "Introduction de faille", attack: "Une vulnérabilité est fusionnée sans contrôle", defense: "SAST, SCA et détection de secrets à chaque pull request" },
+  { phase: "Pipeline", attack: "Compromettre une action tierce ou un jeton de CI", defense: "Actions épinglées par empreinte, permissions minimales, secrets de CI protégés" },
+  { phase: "Déploiement", attack: "Déployer une image modifiée ou non vérifiée", defense: "Signature et vérification de provenance avant déploiement" },
+  { phase: "Contournement", attack: "Les équipes désactivent les contrôles trop bloquants", defense: "Criticité graduée, blocage des nouvelles failles seulement, exceptions formelles" },
 ]} />
 
 ## Synthèse — panorama complet du cours
@@ -123,14 +123,14 @@ Ces indicateurs alimentent la fonction Govern introduite par le NIST CSF 2.0, qu
   titleA="Chapitre"
   titleB="Contribution au panorama"
   rows={[
-    { a: "1. SSDLC et threat modeling", b: "Integrer la securite des la conception, identifier les menaces avec STRIDE" },
-    { a: "2. OWASP API Security Top 10", b: "Les vulnerabilites specifiques aux API, en particulier BOLA" },
-    { a: "3. OAuth 2.0, JWT et cles API", b: "Authentifier et autoriser correctement les echanges avec une API" },
-    { a: "4. GraphQL", b: "Les risques d'une API a point d'entree unique et flexible" },
-    { a: "5. Microservices", b: "Securiser la communication inter-services avec mTLS et Zero Trust" },
-    { a: "6. Chaine d'approvisionnement", b: "Maitriser les risques des dependances tierces avec un SBOM" },
-    { a: "7. SAST, DAST, SCA", b: "Automatiser la detection de vulnerabilites a chaque niveau" },
-    { a: "8. DevSecOps", b: "Integrer l'ensemble dans un pipeline CI/CD operationnel" },
+    { a: "1. SSDLC et threat modeling", b: "Intégrer la sécurité dès la conception, identifier les menaces avec STRIDE" },
+    { a: "2. OWASP API Security Top 10", b: "Les vulnérabilités spécifiques aux API, en particulier BOLA" },
+    { a: "3. OAuth 2.0, JWT et clés API", b: "Authentifier et autoriser correctement les échanges avec une API" },
+    { a: "4. GraphQL", b: "Les risques d'une API à point d'entrée unique et flexible" },
+    { a: "5. Microservices", b: "Sécuriser la communication inter-services avec mTLS et Zero Trust" },
+    { a: "6. Chaîne d'approvisionnement", b: "Maîtriser les risques des dépendances tierces avec un SBOM" },
+    { a: "7. SAST, DAST, SCA", b: "Automatiser la détection de vulnérabilités à chaque niveau" },
+    { a: "8. DevSecOps", b: "Intégrer l'ensemble dans un pipeline CI/CD opérationnel" },
   ]}
 />
 
@@ -143,12 +143,12 @@ Les erreurs courantes sont : empiler les outils sans définir qui traite les ale
 **Environnement** : réflexion guidée et projet de lab
 
 <Steps steps={[
-  { title: "Positionner les contrôles", description: "Pour un pipeline simple (commit, build, test, deploiement), indique a quelle etape integrer SAST, SCA, detection de secrets et DAST, et justifie chaque choix par ce dont l'outil a besoin." },
-  { title: "Écrire la politique de blocage", description: "Redige une politique de criticite graduee en quatre niveaux, en precisant le traitement des vulnerabilites presentes au catalogue CISA KEV." },
-  { title: "Rédiger un processus d'exception", description: "Definis les informations obligatoires d'une exception : justification, approbateur, mesure compensatoire, date d'expiration." },
-  { title: "Construire le pipeline", description: "Sur le projet de lab, ajoute un controle SAST et un controle SCA a la pull request, en ne bloquant que le niveau critique." },
-  { title: "Vérifier le comportement", description: "Introduis volontairement une dependance vulnerable de faible severite puis une critique, et observe que seule la seconde bloque la fusion." },
-  { title: "Définir les indicateurs", description: "Choisis trois indicateurs pour suivre l'efficacite du programme et explique comment les mesurer." },
+  { title: "Positionner les contrôles", description: "Pour un pipeline simple (commit, build, test, déploiement), indique à quelle étape intégrer SAST, SCA, détection de secrets et DAST, et justifie chaque choix par ce dont l'outil a besoin." },
+  { title: "Écrire la politique de blocage", description: "Rédige une politique de criticité graduée en quatre niveaux, en précisant le traitement des vulnérabilités présentes au catalogue CISA KEV." },
+  { title: "Rédiger un processus d'exception", description: "Définis les informations obligatoires d'une exception : justification, approbateur, mesure compensatoire, date d'expiration." },
+  { title: "Construire le pipeline", description: "Sur le projet de lab, ajoute un contrôle SAST et un contrôle SCA à la pull request, en ne bloquant que le niveau critique." },
+  { title: "Vérifier le comportement", description: "Introduis volontairement une dépendance vulnérable de faible sévérité puis une critique, et observe que seule la seconde bloque la fusion." },
+  { title: "Définir les indicateurs", description: "Choisis trois indicateurs pour suivre l'efficacité du programme et explique comment les mesurer." },
 ]} />
 
 ## À retenir

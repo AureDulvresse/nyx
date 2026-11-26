@@ -96,7 +96,7 @@ Dans l'exemple nftables, `policy drop` appliqué à la chaîne `input` signifie 
 
 ```mermaid
 flowchart TD
-    A["Paquet entrant"] --> B{"Correspond a une regle accept ?"}
+    A["Paquet entrant"] --> B{"Correspond à une règle accept ?"}
     B -->|Oui| C["Accepte"]
     B -->|Non| D["Politique par defaut : DROP"]
     D --> E["Paquet rejete silencieusement"]

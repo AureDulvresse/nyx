@@ -26,9 +26,9 @@ Contrairement à un service interne qu'un administrateur peut cacher derrière u
 ```mermaid
 flowchart LR
     A["Application Web"] --> B["Toujours accessible - port 443 ouvert"]
-    A --> C["Code metier complexe et evolutif"]
+    A --> C["Code métier complexe et évolutif"]
     A --> D["Nombreuses dependances tierces"]
-    A --> E["Interface directe avec des donnees sensibles"]
+    A --> E["Interface directe avec des données sensibles"]
 ```
 
 Un pare-feu applicatif web, le **WAF** (Web Application Firewall), peut inspecter le contenu des requêtes HTTP et bloquer certains motifs d'attaque connus. C'est une mesure utile de défense en profondeur, mais jamais une protection suffisante à elle seule : un WAF filtre des signatures que l'on peut contourner, alors que la vulnérabilité, elle, reste dans le code. Tout au long de ce cours, nous verrons que la correction fiable d'une faille se trouve toujours dans l'application, pas dans un filtre placé devant.
@@ -69,19 +69,19 @@ L'**OWASP** (Open Web Application Security Project) est une fondation à but non
 L'édition 2021 reste la plus largement enseignée et celle à laquelle se réfèrent la plupart des certifications pratiques. En voici les dix catégories.
 
 <CompareTable
-  titleA="Categorie (edition 2021)"
+  titleA="Catégorie (édition 2021)"
   titleB="Ce qu'elle couvre"
   rows={[
-    { a: "A01 - Broken Access Control", b: "Contournement des restrictions d'acces : IDOR, elevation de privileges horizontale et verticale" },
-    { a: "A02 - Cryptographic Failures", b: "Chiffrement absent, faible ou mal implemente, protection insuffisante des donnees sensibles" },
-    { a: "A03 - Injection", b: "SQL, commande, template, LDAP : injecter du code interprete cote serveur. Le XSS y est integre" },
-    { a: "A04 - Insecure Design", b: "Defaut de conception : absence de modelisation des menaces, logique metier non securisee" },
-    { a: "A05 - Security Misconfiguration", b: "Configuration par defaut, services exposes inutilement, en-tetes de securite absents" },
-    { a: "A06 - Vulnerable and Outdated Components", b: "Bibliotheques, frameworks ou CMS obsoletes contenant des CVE connues" },
-    { a: "A07 - Identification and Authentication Failures", b: "Authentification faible, gestion de session defaillante, absence de MFA" },
-    { a: "A08 - Software and Data Integrity Failures", b: "Chaine d'approvisionnement non verifiee, deserialisation non securisee" },
-    { a: "A09 - Security Logging and Monitoring Failures", b: "Journalisation absente ou insuffisante, detection tardive des incidents" },
-    { a: "A10 - Server-Side Request Forgery (SSRF)", b: "Forcer le serveur a emettre une requete vers une destination choisie par l'attaquant" },
+    { a: "A01 - Broken Access Control", b: "Contournement des restrictions d'accès : IDOR, élévation de privilèges horizontale et verticale" },
+    { a: "A02 - Cryptographic Failures", b: "Chiffrement absent, faible ou mal implémenté, protection insuffisante des données sensibles" },
+    { a: "A03 - Injection", b: "SQL, commande, template, LDAP : injecter du code interprété côté serveur. Le XSS y est intégré" },
+    { a: "A04 - Insecure Design", b: "Défaut de conception : absence de modélisation des menaces, logique métier non sécurisée" },
+    { a: "A05 - Security Misconfiguration", b: "Configuration par défaut, services exposés inutilement, en-têtes de sécurité absents" },
+    { a: "A06 - Vulnerable and Outdated Components", b: "Bibliothèques, frameworks ou CMS obsolètes contenant des CVE connues" },
+    { a: "A07 - Identification and Authentication Failures", b: "Authentification faible, gestion de session défaillante, absence de MFA" },
+    { a: "A08 - Software and Data Integrity Failures", b: "Chaîne d'approvisionnement non vérifiée, désérialisation non sécurisée" },
+    { a: "A09 - Security Logging and Monitoring Failures", b: "Journalisation absente ou insuffisante, détection tardive des incidents" },
+    { a: "A10 - Server-Side Request Forgery (SSRF)", b: "Forcer le serveur à émettre une requête vers une destination choisie par l'attaquant" },
   ]}
 />
 
@@ -101,20 +101,20 @@ Le **proxy d'interception** est l'outil central de tout pentest web. **Burp Suit
 
 <CompareTable
   titleA="Outil"
-  titleB="Role dans le banc d'essai"
+  titleB="Rôle dans le banc d'essai"
   rows={[
-    { a: "Burp Suite Community / OWASP ZAP", b: "Proxy d'interception : voir, modifier et rejouer chaque requete HTTP" },
-    { a: "Navigateur avec profil de test (FoxyProxy)", b: "Rediriger tout le trafic vers 127.0.0.1:8080 sans gener la navigation quotidienne" },
-    { a: "DVWA, OWASP Juice Shop", b: "Cibles volontairement vulnerables, concues pour l'apprentissage legal" },
-    { a: "curl, httpie", b: "Forger des requetes depuis le terminal, scripter des tests reproductibles" },
+    { a: "Burp Suite Community / OWASP ZAP", b: "Proxy d'interception : voir, modifier et rejouer chaque requête HTTP" },
+    { a: "Navigateur avec profil de test (FoxyProxy)", b: "Rediriger tout le trafic vers 127.0.0.1:8080 sans gêner la navigation quotidienne" },
+    { a: "DVWA, OWASP Juice Shop", b: "Cibles volontairement vulnérables, conçues pour l'apprentissage légal" },
+    { a: "curl, httpie", b: "Forger des requêtes depuis le terminal, scripter des tests reproductibles" },
   ]}
 />
 
 <Steps steps={[
-  { title: "Installer et lancer le proxy", description: "Burp Suite Community est preinstalle sur Kali. Lance-le et verifie dans Proxy que l'ecoute se fait bien sur 127.0.0.1:8080.", code: "burpsuite &" },
-  { title: "Configurer le navigateur", description: "Avec l'extension FoxyProxy, cree un profil pointant vers 127.0.0.1:8080. Ainsi seul le trafic de test passe par Burp, ta navigation normale reste directe." },
-  { title: "Installer le certificat de Burp", description: "Pour intercepter le HTTPS, importe le certificat de l'autorite de Burp dans le navigateur, sinon chaque page HTTPS leve une alerte de securite." },
-  { title: "Choisir une cible legale", description: "DVWA (Damn Vulnerable Web Application), utilisee dans les labs Nyx, est concue specifiquement pour l'apprentissage. Ne teste jamais une cible reelle sans autorisation ecrite." },
+  { title: "Installer et lancer le proxy", description: "Burp Suite Community est préinstallé sur Kali. Lance-le et vérifie dans Proxy que l'écoute se fait bien sur 127.0.0.1:8080.", code: "burpsuite &" },
+  { title: "Configurer le navigateur", description: "Avec l'extension FoxyProxy, crée un profil pointant vers 127.0.0.1:8080. Ainsi seul le trafic de test passe par Burp, ta navigation normale reste directe." },
+  { title: "Installer le certificat de Burp", description: "Pour intercepter le HTTPS, importe le certificat de l'autorité de Burp dans le navigateur, sinon chaque page HTTPS lève une alerte de sécurité." },
+  { title: "Choisir une cible légale", description: "DVWA (Damn Vulnerable Web Application), utilisée dans les labs Nyx, est conçue spécifiquement pour l'apprentissage. Ne teste jamais une cible réelle sans autorisation écrite." },
 ]} />
 
 <WarningCallout>
@@ -130,9 +130,9 @@ En France, l'accès ou le maintien frauduleux dans un système de traitement aut
 Dès ce premier chapitre, prends l'habitude de penser aux deux faces de chaque sujet. L'attaquant cherche les points d'entrée exposés et les mauvaises configurations ; le défenseur réduit la surface d'attaque, applique des en-têtes de sécurité et journalise les accès pour détecter l'anomalie.
 
 <AttackDefenseTable rows={[
-  { phase: "Exposition", attack: "Decouvrir les services web publics et leurs technologies", defense: "Reduire la surface exposee, retirer les interfaces d'administration d'Internet" },
-  { phase: "Interception", attack: "Rejouer et modifier des requetes via un proxy", defense: "Valider cote serveur chaque entree, ne jamais faire confiance au client" },
-  { phase: "Detection", attack: "Agir discretement pour eviter l'alerte", defense: "Journaliser les acces anormaux (A09), alerter en temps reel" },
+  { phase: "Exposition", attack: "Découvrir les services web publics et leurs technologies", defense: "Réduire la surface exposée, retirer les interfaces d'administration d'Internet" },
+  { phase: "Interception", attack: "Rejouer et modifier des requêtes via un proxy", defense: "Valider côté serveur chaque entrée, ne jamais faire confiance au client" },
+  { phase: "Détection", attack: "Agir discrètement pour éviter l'alerte", defense: "Journaliser les accès anormaux (A09), alerter en temps réel" },
 ]} />
 
 ## Erreurs fréquentes
@@ -144,12 +144,12 @@ La première erreur du débutant est de croire qu'un site en HTTPS est « sécur
 **Environnement** : Kali Linux (terminal Nyx Shell) et proxy Burp Suite
 
 <Steps steps={[
-  { title: "Observer une requete brute", description: "Recupere les en-tetes HTTP de la cible et identifie serveur et technologies apparentes.", code: "curl -I http://10.10.0.10" },
-  { title: "Comparer GET et reponse", description: "Recupere le corps de la page d'accueil et repere commentaires et indices laisses dans le code source.", code: "curl -s http://10.10.0.10 | grep -i 'comment\\|todo\\|debug'" },
-  { title: "Intercepter via Burp", description: "Navigue sur la cible avec le navigateur configure sur le proxy, puis observe la requete capturee dans l'onglet Proxy avant de la transmettre." },
-  { title: "Rejouer dans Repeater", description: "Envoie la requete vers Repeater, modifie un en-tete (par exemple User-Agent) et observe si la reponse change." },
-  { title: "Lister les codes de statut", description: "Teste plusieurs chemins et note le code renvoye pour chacun ; distingue un 404 d'un 403, indice d'une ressource existante mais protegee.", code: "for p in / /admin /backup /api; do curl -s -o /dev/null -w \"%{http_code} $p\\n\" http://10.10.0.10$p; done" },
-  { title: "Documenter la cartographie initiale", description: "Consigne les technologies detectees et les chemins interessants : ce sera le point de depart de la reconnaissance du chapitre 2." },
+  { title: "Observer une requête brute", description: "Récupère les en-têtes HTTP de la cible et identifie serveur et technologies apparentes.", code: "curl -I http://10.10.0.10" },
+  { title: "Comparer GET et réponse", description: "Récupère le corps de la page d'accueil et repère commentaires et indices laissés dans le code source.", code: "curl -s http://10.10.0.10 | grep -i 'comment\\|todo\\|debug'" },
+  { title: "Intercepter via Burp", description: "Navigue sur la cible avec le navigateur configuré sur le proxy, puis observe la requête capturée dans l'onglet Proxy avant de la transmettre." },
+  { title: "Rejouer dans Repeater", description: "Envoie la requête vers Repeater, modifie un en-tête (par exemple User-Agent) et observe si la réponse change." },
+  { title: "Lister les codes de statut", description: "Teste plusieurs chemins et note le code renvoyé pour chacun ; distingue un 404 d'un 403, indice d'une ressource existante mais protégée.", code: "for p in / /admin /backup /api; do curl -s -o /dev/null -w \"%{http_code} $p\\n\" http://10.10.0.10$p; done" },
+  { title: "Documenter la cartographie initiale", description: "Consigne les technologies détectées et les chemins intéressants : ce sera le point de départ de la reconnaissance du chapitre 2." },
 ]} />
 
 ## À retenir

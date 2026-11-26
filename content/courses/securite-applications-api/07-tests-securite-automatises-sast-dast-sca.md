@@ -42,9 +42,9 @@ Parmi les outils répandus figurent Semgrep, CodeQL (intégré à GitHub) et Son
   titleA="Avantage du SAST"
   titleB="Limite du SAST"
   rows={[
-    { a: "Detecte les vulnerabilites tres tot, des l'ecriture du code", b: "Genere souvent de nombreux faux positifs, qui exigent un tri manuel" },
-    { a: "N'a besoin d'aucun environnement d'execution", b: "Ne detecte pas ce qui n'apparait qu'a l'execution (configuration serveur, en-tetes, comportement reel)" },
-    { a: "Indique la ligne exacte a corriger", b: "Comprend mal la logique metier (un defaut d'autorisation BOLA lui echappe souvent)" },
+    { a: "Détecte les vulnérabilités très tôt, dès l'écriture du code", b: "Génère souvent de nombreux faux positifs, qui exigent un tri manuel" },
+    { a: "N'a besoin d'aucun environnement d'exécution", b: "Ne détecte pas ce qui n'apparaît qu'à l'exécution (configuration serveur, en-têtes, comportement réel)" },
+    { a: "Indique la ligne exacte à corriger", b: "Comprend mal la logique métier (un défaut d'autorisation BOLA lui échappe souvent)" },
   ]}
 />
 
@@ -54,8 +54,8 @@ Le **DAST** teste une application **en cours d'exécution, de l'extérieur**, en
 
 ```mermaid
 flowchart LR
-    A["Outil DAST"] -->|"Requetes de test automatisees"| B["Application en cours d'execution"]
-    B -->|"Reponses observees"| A
+    A["Outil DAST"] -->|"Requêtes de test automatisées"| B["Application en cours d'execution"]
+    B -->|"Réponses observées"| A
     A --> C["Rapport des faiblesses detectees a l'execution"]
 ```
 
@@ -103,11 +103,11 @@ La **détection de secrets** (Gitleaks, TruffleHog, ou la fonction intégrée de
   titleA="Approche"
   titleB="Ce qu'elle analyse"
   rows={[
-    { a: "SAST", b: "Le code source propre de l'application, sans execution" },
-    { a: "DAST", b: "L'application en cours d'execution, testee de l'exterieur" },
-    { a: "SCA", b: "Les dependances tierces et leurs vulnerabilites connues (CVE)" },
-    { a: "IAST", b: "L'application de l'interieur, pendant son execution par des tests" },
-    { a: "Detection de secrets", b: "Les identifiants et cles publies dans le code et l'historique Git" },
+    { a: "SAST", b: "Le code source propre de l'application, sans exécution" },
+    { a: "DAST", b: "L'application en cours d'exécution, testée de l'extérieur" },
+    { a: "SCA", b: "Les dépendances tierces et leurs vulnérabilités connues (CVE)" },
+    { a: "IAST", b: "L'application de l'intérieur, pendant son exécution par des tests" },
+    { a: "Détection de secrets", b: "Les identifiants et clés publiés dans le code et l'historique Git" },
   ]}
 />
 
@@ -116,10 +116,10 @@ La **détection de secrets** (Gitleaks, TruffleHog, ou la fonction intégrée de
 Un **faux positif** est une alerte qui ne correspond à aucune vulnérabilité réelle : par exemple une concaténation SQL signalée alors que la variable est une constante. Un **faux négatif** est une vulnérabilité réelle que l'outil ne signale pas. Les deux coûtent cher : trop de faux positifs et les équipes cessent de lire les alertes ; trop de faux négatifs et l'outil donne un faux sentiment de sécurité.
 
 <Steps steps={[
-  { title: "Qualifier", description: "Pour chaque alerte, verifier si le chemin de donnees est reellement atteignable par une entree non fiable." },
-  { title: "Prioriser", description: "Classer selon la severite, l'exposition (endpoint public ou interne) et, pour le SCA, la presence au catalogue CISA KEV ou un EPSS eleve." },
-  { title: "Corriger ou justifier", description: "Corriger la cause, ou documenter pourquoi l'alerte est un faux positif plutot que de la masquer silencieusement." },
-  { title: "Ajuster l'outil", description: "Affiner les regles et les exclusions pour reduire durablement le bruit, sans desactiver des familles entieres de controles." },
+  { title: "Qualifier", description: "Pour chaque alerte, vérifier si le chemin de données est réellement atteignable par une entrée non fiable." },
+  { title: "Prioriser", description: "Classer selon la sévérité, l'exposition (endpoint public ou interne) et, pour le SCA, la présence au catalogue CISA KEV ou un EPSS élevé." },
+  { title: "Corriger ou justifier", description: "Corriger la cause, ou documenter pourquoi l'alerte est un faux positif plutôt que de la masquer silencieusement." },
+  { title: "Ajuster l'outil", description: "Affiner les règles et les exclusions pour réduire durablement le bruit, sans désactiver des familles entières de contrôles." },
 ]} />
 
 ## Pourquoi ces approches sont complémentaires
@@ -135,10 +135,10 @@ L'ISO/IEC 27001:2022 exige des tests de sécurité dans le développement et lor
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Code propre", attack: "Exploiter une injection introduite par un developpeur", defense: "SAST au plus tot, revue de code, regles de codage securise" },
-  { phase: "Execution", attack: "Exploiter un en-tete manquant ou une mauvaise configuration", defense: "DAST sur l'environnement de test, durcissement" },
-  { phase: "Dependances", attack: "Exploiter une CVE connue d'une bibliotheque", defense: "SCA continu, mises a jour automatisees, priorisation KEV/EPSS" },
-  { phase: "Secrets", attack: "Recuperer une cle publiee dans un depot", defense: "Detection de secrets avant commit et en CI, revocation immediate" },
+  { phase: "Code propre", attack: "Exploiter une injection introduite par un développeur", defense: "SAST au plus tôt, revue de code, règles de codage sécurisé" },
+  { phase: "Exécution", attack: "Exploiter un en-tête manquant ou une mauvaise configuration", defense: "DAST sur l'environnement de test, durcissement" },
+  { phase: "Dépendances", attack: "Exploiter une CVE connue d'une bibliothèque", defense: "SCA continu, mises à jour automatisées, priorisation KEV/EPSS" },
+  { phase: "Secrets", attack: "Récupérer une clé publiée dans un dépôt", defense: "Détection de secrets avant commit et en CI, révocation immédiate" },
 ]} />
 
 ## Erreurs fréquentes
@@ -150,13 +150,13 @@ Les erreurs courantes sont : activer tous les outils avec leurs réglages par d�
 **Environnement** : Kali Linux (terminal Nyx Shell), sur un projet de lab
 
 <Steps steps={[
-  { title: "Choisir l'outil adapté", description: "Pour chacun de ces besoins, indique l'approche la plus adaptee et justifie : une CVE publiee la semaine derniere dans une bibliotheque, un en-tete CSP absent, une requete SQL concatenee." },
+  { title: "Choisir l'outil adapté", description: "Pour chacun de ces besoins, indique l'approche la plus adaptée et justifie : une CVE publiée la semaine dernière dans une bibliothèque, un en-tête CSP absent, une requête SQL concaténée." },
   { title: "Lancer un SAST", description: "Analyse le code du projet de lab et liste les alertes obtenues.", code: "semgrep scan --config auto" },
-  { title: "Trier les résultats", description: "Pour chaque alerte, determine s'il s'agit d'un vrai positif ou d'un faux positif, en suivant le chemin de la donnee." },
-  { title: "Lancer un SCA", description: "Analyse les dependances du projet et note les CVE trouvees avec leur version corrigee.", code: "trivy fs --scanners vuln ." },
-  { title: "Corriger", description: "Corrige un vrai positif du SAST (par exemple en parametrant la requete) et mets a jour une dependance vulnerable." },
-  { title: "Vérifier", description: "Relance les deux analyses et confirme la disparition des alertes corrigees sans nouvelle alerte introduite." },
-  { title: "Analyser une limite du DAST", description: "Explique pourquoi un DAST ne detecterait pas une vulnerabilite situee dans une fonctionnalite d'administration rarement utilisee." },
+  { title: "Trier les résultats", description: "Pour chaque alerte, détermine s'il s'agit d'un vrai positif ou d'un faux positif, en suivant le chemin de la donnée." },
+  { title: "Lancer un SCA", description: "Analyse les dépendances du projet et note les CVE trouvées avec leur version corrigée.", code: "trivy fs --scanners vuln ." },
+  { title: "Corriger", description: "Corrige un vrai positif du SAST (par exemple en paramétrant la requête) et mets à jour une dépendance vulnérable." },
+  { title: "Vérifier", description: "Relance les deux analyses et confirme la disparition des alertes corrigées sans nouvelle alerte introduite." },
+  { title: "Analyser une limite du DAST", description: "Explique pourquoi un DAST ne détecterait pas une vulnérabilité située dans une fonctionnalité d'administration rarement utilisée." },
 ]} />
 
 ## À retenir

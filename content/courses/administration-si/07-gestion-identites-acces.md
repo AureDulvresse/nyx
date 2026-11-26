@@ -91,7 +91,7 @@ flowchart LR
     B --> C["Mobilite interne / changement de poste"]
     C --> D["Revision et ajustement des droits"]
     D --> E["Depart"]
-    E --> F["Revocation immediate de TOUS les acces"]
+    E --> F["Révocation immédiate de TOUS les accès"]
 ```
 
 <WarningCallout>

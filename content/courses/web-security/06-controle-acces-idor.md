@@ -41,10 +41,10 @@ L'IDOR est l'une des vulnérabilités les plus simples à comprendre : il suffit
 
 <CompareTable
   titleA="Type"
-  titleB="Definition"
+  titleB="Définition"
   rows={[
-    { a: "Horizontale", b: "Un utilisateur accede aux donnees d'un AUTRE utilisateur de meme niveau de privilege (ex : la facture d'un autre client)" },
-    { a: "Verticale", b: "Un utilisateur accede a des fonctionnalites reservees a un niveau de privilege SUPERIEUR (ex : un utilisateur standard atteint le panneau d'administration)" },
+    { a: "Horizontale", b: "Un utilisateur accède aux données d'un AUTRE utilisateur de même niveau de privilège (ex : la facture d'un autre client)" },
+    { a: "Verticale", b: "Un utilisateur accède à des fonctionnalités réservées à un niveau de privilège SUPÉRIEUR (ex : un utilisateur standard atteint le panneau d'administration)" },
   ]}
 />
 
@@ -81,11 +81,11 @@ De même, une route d'administration doit être protégée par une vérification
 ## Concevoir un contrôle d'accès robuste
 
 <Steps steps={[
-  { title: "Centraliser l'autorisation", description: "Appliquer la verification d'acces via un intergiciel ou une couche dediee, traversee par chaque requete, plutot que de la disperser dans le code." },
-  { title: "Vérifier la propriété de chaque objet", description: "Pour tout acces a une ressource identifiee par le client, confirmer cote serveur qu'elle appartient bien a l'utilisateur ou que son role l'autorise." },
-  { title: "Refuser par défaut", description: "Adopter une politique de refus par defaut : tout acces non explicitement autorise est interdit (fail-safe)." },
-  { title: "Préférer des références indirectes", description: "Utiliser des identifiants non predictibles ou une table de correspondance par session reduit la facilite d'enumeration, sans jamais remplacer la verification d'acces." },
-  { title: "Journaliser les refus", description: "Consigner les tentatives d'acces refusees pour detecter une enumeration en cours." },
+  { title: "Centraliser l'autorisation", description: "Appliquer la vérification d'accès via un intergiciel ou une couche dédiée, traversée par chaque requête, plutôt que de la disperser dans le code." },
+  { title: "Vérifier la propriété de chaque objet", description: "Pour tout accès à une ressource identifiée par le client, confirmer côté serveur qu'elle appartient bien à l'utilisateur ou que son rôle l'autorise." },
+  { title: "Refuser par défaut", description: "Adopter une politique de refus par défaut : tout accès non explicitement autorisé est interdit (fail-safe)." },
+  { title: "Préférer des références indirectes", description: "Utiliser des identifiants non prédictibles ou une table de correspondance par session réduit la facilité d'énumération, sans jamais remplacer la vérification d'accès." },
+  { title: "Journaliser les refus", description: "Consigner les tentatives d'accès refusées pour détecter une énumération en cours." },
 ]} />
 
 <AuditCallout>
@@ -93,9 +93,9 @@ Une méthodologie de test croisé (matrice rôles × endpoints) est directement 
 </AuditCallout>
 
 <AttackDefenseTable rows={[
-  { phase: "IDOR", attack: "Modifier un identifiant pour acceder a la ressource d'un autre utilisateur", defense: "Verifier cote serveur, a chaque acces, que la ressource appartient a l'utilisateur authentifie" },
-  { phase: "Elevation verticale", attack: "Appeler directement un endpoint d'administration non protege", defense: "Intergiciel d'autorisation centralise applique a chaque route, jamais delegue au frontend" },
-  { phase: "Principe general", attack: "Confiance implicite dans les donnees envoyees par le client", defense: "Ne jamais faire confiance a un identifiant, un role ou une permission fourni par le client sans le revalider" },
+  { phase: "IDOR", attack: "Modifier un identifiant pour accéder à la ressource d'un autre utilisateur", defense: "Vérifier côté serveur, à chaque accès, que la ressource appartient à l'utilisateur authentifié" },
+  { phase: "Élévation verticale", attack: "Appeler directement un endpoint d'administration non protégé", defense: "Intergiciel d'autorisation centralisé appliqué à chaque route, jamais délégué au frontend" },
+  { phase: "Principe général", attack: "Confiance implicite dans les données envoyées par le client", defense: "Ne jamais faire confiance à un identifiant, un rôle ou une permission fourni par le client sans le revalider" },
 ]} />
 
 ## Erreurs fréquentes
@@ -107,13 +107,13 @@ Le débutant protège l'interface mais pas les endpoints, croyant qu'un lien cac
 **Environnement** : Kali Linux (terminal Nyx Shell) et navigateur de test (observation et correction)
 
 <Steps steps={[
-  { title: "Cartographier les rôles", description: "Identifie les niveaux d'utilisateurs de l'application de lab (anonyme, standard, administrateur) et les endpoints associes." },
-  { title: "Observer une référence directe", description: "Repere une URL ou un parametre contenant un identifiant de ressource et, avec deux comptes de meme niveau, verifie si l'un peut acceder a la ressource de l'autre." },
-  { title: "Localiser la cause dans le code", description: "Trouve l'endroit ou la ressource est chargee par identifiant sans clause de propriete ni verification de role." },
-  { title: "Corriger l'accès à l'objet", description: "Modifie la requete pour qu'elle restreigne la ressource au proprietaire authentifie, et renvoie un 404 ou 403 sinon." },
-  { title: "Centraliser le contrôle de rôle", description: "Protege les routes d'administration par un intergiciel d'autorisation unique, applique par defaut." },
-  { title: "Vérifier avec la matrice rôles × endpoints", description: "Rejoue chaque endpoint avec un compte de chaque niveau et confirme que les acces non autorises sont desormais refuses." },
-  { title: "Activer la journalisation des refus", description: "Ajoute un journal des acces refuses pour detecter d'eventuelles tentatives d'enumeration." },
+  { title: "Cartographier les rôles", description: "Identifie les niveaux d'utilisateurs de l'application de lab (anonyme, standard, administrateur) et les endpoints associés." },
+  { title: "Observer une référence directe", description: "Repère une URL ou un paramètre contenant un identifiant de ressource et, avec deux comptes de même niveau, vérifie si l'un peut accéder à la ressource de l'autre." },
+  { title: "Localiser la cause dans le code", description: "Trouve l'endroit où la ressource est chargée par identifiant sans clause de propriété ni vérification de rôle." },
+  { title: "Corriger l'accès à l'objet", description: "Modifie la requête pour qu'elle restreigne la ressource au propriétaire authentifié, et renvoie un 404 ou 403 sinon." },
+  { title: "Centraliser le contrôle de rôle", description: "Protège les routes d'administration par un intergiciel d'autorisation unique, appliqué par défaut." },
+  { title: "Vérifier avec la matrice rôles × endpoints", description: "Rejoue chaque endpoint avec un compte de chaque niveau et confirme que les accès non autorisés sont désormais refusés." },
+  { title: "Activer la journalisation des refus", description: "Ajoute un journal des accès refusés pour détecter d'éventuelles tentatives d'énumération." },
 ]} />
 
 ## À retenir

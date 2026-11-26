@@ -49,10 +49,10 @@ La mauvaise configuration est l'une des découvertes d'audit les plus fréquente
   titleA="Erreur de configuration"
   titleB="Risque"
   rows={[
-    { a: "Panneau d'administration expose publiquement", b: "Acces direct si les identifiants par defaut n'ont pas ete changes" },
-    { a: "Listing de repertoire active", b: "Revele l'arborescence complete du site, y compris des fichiers sensibles non destines au public" },
-    { a: "En-tetes de securite absents", b: "Absence de Content-Security-Policy, X-Frame-Options, HSTS : facilite clickjacking et interception" },
-    { a: "Mode debug actif en production", b: "Une console de debogage interactive peut permettre l'execution de code arbitraire" },
+    { a: "Panneau d'administration exposé publiquement", b: "Accès direct si les identifiants par défaut n'ont pas été changés" },
+    { a: "Listing de répertoire activé", b: "Révèle l'arborescence complète du site, y compris des fichiers sensibles non destinés au public" },
+    { a: "En-têtes de sécurité absents", b: "Absence de Content-Security-Policy, X-Frame-Options, HSTS : facilite clickjacking et interception" },
+    { a: "Mode debug actif en production", b: "Une console de débogage interactive peut permettre l'exécution de code arbitraire" },
   ]}
 />
 
@@ -67,11 +67,11 @@ Le durcissement consiste à désactiver le debug, interdire le listing de réper
 Une application peut être parfaitement codée mais reposer sur une bibliothèque, un framework ou un CMS obsolète contenant une vulnérabilité publiquement connue, identifiée par un numéro **CVE**. L'enjeu défensif est double : savoir qu'un composant est concerné, et décider lesquels corriger en priorité.
 
 <Steps steps={[
-  { title: "Identifier le composant et sa version", description: "Determiner precisement la version deployee (inventaire, SBOM, en-tetes) : une CVE concerne des plages de versions precises." },
-  { title: "Rechercher les CVE associées", description: "Consulter la base NVD (nvd.nist.gov) pour les vulnerabilites publiees ; des outils comme searchsploit aident a savoir si une version donnee est connue comme vulnerable." },
-  { title: "Évaluer la gravité (CVSS 4.0)", description: "Le CVSS 4.0 (publie fin 2023) attribue un score de gravite selon des criteres objectifs : vecteur, complexite, privileges, impact." },
-  { title: "Prioriser avec EPSS et CISA KEV", description: "L'EPSS estime la probabilite d'exploitation a court terme ; le catalogue CISA KEV liste les vulnerabilites activement exploitees : les deux affinent la priorisation au-dela du seul CVSS." },
-  { title: "Appliquer le correctif", description: "Mettre a jour vers une version corrigee, ou appliquer une mesure d'attenuation temporaire si la mise a jour n'est pas immediate." },
+  { title: "Identifier le composant et sa version", description: "Déterminer précisément la version déployée (inventaire, SBOM, en-têtes) : une CVE concerne des plages de versions précises." },
+  { title: "Rechercher les CVE associées", description: "Consulter la base NVD (nvd.nist.gov) pour les vulnérabilités publiées ; des outils comme searchsploit aident à savoir si une version donnée est connue comme vulnérable." },
+  { title: "Évaluer la gravité (CVSS 4.0)", description: "Le CVSS 4.0 (publié fin 2023) attribue un score de gravité selon des critères objectifs : vecteur, complexité, privilèges, impact." },
+  { title: "Prioriser avec EPSS et CISA KEV", description: "L'EPSS estime la probabilité d'exploitation à court terme ; le catalogue CISA KEV liste les vulnérabilités activement exploitées : les deux affinent la priorisation au-delà du seul CVSS." },
+  { title: "Appliquer le correctif", description: "Mettre à jour vers une version corrigée, ou appliquer une mesure d'atténuation temporaire si la mise à jour n'est pas immédiate." },
 ]} />
 
 <AuditCallout>
@@ -81,9 +81,9 @@ La gestion des correctifs (patch management) est l'une des mesures les plus rent
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "SSRF", attack: "Manipuler une URL pour viser des ressources internes ou les metadonnees cloud", defense: "Valider les destinations (liste d'autorisation), bloquer les adresses internes, exiger un jeton de metadonnees" },
-  { phase: "Misconfiguration", attack: "Exploiter debug, listing ou identifiants par defaut", defense: "Durcir la configuration, desactiver le debug, deployer les en-tetes de securite" },
-  { phase: "Composants vulnerables", attack: "Exploiter une CVE connue sur une version obsolete", defense: "Inventaire (SBOM), veille CVE, priorisation CVSS/EPSS/KEV, correctifs rapides" },
+  { phase: "SSRF", attack: "Manipuler une URL pour viser des ressources internes ou les métadonnées cloud", defense: "Valider les destinations (liste d'autorisation), bloquer les adresses internes, exiger un jeton de métadonnées" },
+  { phase: "Misconfiguration", attack: "Exploiter debug, listing ou identifiants par défaut", defense: "Durcir la configuration, désactiver le debug, déployer les en-têtes de sécurité" },
+  { phase: "Composants vulnérables", attack: "Exploiter une CVE connue sur une version obsolète", defense: "Inventaire (SBOM), veille CVE, priorisation CVSS/EPSS/KEV, correctifs rapides" },
 ]} />
 
 ## Erreurs fréquentes
@@ -95,13 +95,13 @@ Le débutant côté défense traite toutes les CVE avec la même urgence, se noi
 **Environnement** : Kali Linux (terminal Nyx Shell) (observation, durcissement et vérification)
 
 <Steps steps={[
-  { title: "Auditer les en-têtes de sécurité", description: "Verifie la presence des en-tetes de securite HTTP standards sur la cible de lab.", code: "curl -I http://10.10.0.10" },
-  { title: "Repérer une fonctionnalité d'import d'URL", description: "Identifie une fonctionnalite qui recupere une ressource a partir d'une URL fournie, et analyse si la destination est validee." },
-  { title: "Identifier la version d'un composant", description: "Determine la version exacte d'un composant deploye en vue d'une recherche de CVE.", code: "whatweb -v http://10.10.0.10" },
-  { title: "Évaluer une CVE", description: "Pour la version identifiee, recherche une CVE associee et note son score CVSS, sa valeur EPSS et sa presence eventuelle au catalogue CISA KEV." },
-  { title: "Durcir la configuration", description: "Desactive le mode debug et le listing de repertoire, et ajoute les en-tetes de securite manquants (CSP, HSTS, frame-ancestors)." },
-  { title: "Restreindre les destinations de requête", description: "Mets en place une liste d'autorisation des hotes pour la fonctionnalite d'import et bloque les adresses internes et de metadonnees." },
-  { title: "Vérifier les corrections", description: "Reprends l'audit des en-tetes et confirme que debug, listing et destinations non autorisees sont desormais neutralises." },
+  { title: "Auditer les en-têtes de sécurité", description: "Vérifie la présence des en-têtes de sécurité HTTP standards sur la cible de lab.", code: "curl -I http://10.10.0.10" },
+  { title: "Repérer une fonctionnalité d'import d'URL", description: "Identifie une fonctionnalité qui récupère une ressource à partir d'une URL fournie, et analyse si la destination est validée." },
+  { title: "Identifier la version d'un composant", description: "Détermine la version exacte d'un composant déployé en vue d'une recherche de CVE.", code: "whatweb -v http://10.10.0.10" },
+  { title: "Évaluer une CVE", description: "Pour la version identifiée, recherche une CVE associée et note son score CVSS, sa valeur EPSS et sa présence éventuelle au catalogue CISA KEV." },
+  { title: "Durcir la configuration", description: "Désactive le mode debug et le listing de répertoire, et ajoute les en-têtes de sécurité manquants (CSP, HSTS, frame-ancestors)." },
+  { title: "Restreindre les destinations de requête", description: "Mets en place une liste d'autorisation des hôtes pour la fonctionnalité d'import et bloque les adresses internes et de métadonnées." },
+  { title: "Vérifier les corrections", description: "Reprends l'audit des en-têtes et confirme que debug, listing et destinations non autorisées sont désormais neutralisés." },
 ]} />
 
 ## À retenir

@@ -69,7 +69,7 @@ GraphQL propose nativement l'**introspection** : interroger l'API pour obtenir l
 
 ```mermaid
 flowchart LR
-    A["Requete d'introspection"] --> B["Schema complet de l'API"]
+    A["Requête d'introspection"] --> B["Schema complet de l'API"]
     B --> C["Types, champs, mutations, arguments"]
     C --> D["Reconnaissance instantanee pour un attaquant"]
 ```
@@ -89,12 +89,12 @@ Les **alias** permettent de demander plusieurs fois le même champ sous des noms
 Le **batching** consiste à regrouper de nombreuses opérations en un seul envoi HTTP. Il contourne une limitation de débit qui compterait les requêtes HTTP plutôt que les opérations, et a été utilisé pour accélérer des tentatives répétées sur des mutations sensibles comme la connexion ou la vérification d'un code.
 
 <Steps steps={[
-  { title: "Limiter la profondeur", description: "Imposer un nombre maximal de niveaux d'imbrication autorises dans une requete." },
-  { title: "Limiter la complexité calculée", description: "Attribuer un cout a chaque champ (plus eleve pour les listes) et refuser les requetes dont le cout total depasse un seuil." },
-  { title: "Limiter alias et batching", description: "Plafonner le nombre d'alias et d'operations par envoi, et compter chaque operation dans la limitation de debit." },
-  { title: "Limiter le débit", description: "Appliquer une limitation de debit sur le point d'entree unique, idealement ponderee par la complexite (rappel API4 du chapitre 2)." },
-  { title: "Paginer et borner", description: "Imposer une pagination avec une taille maximale sur tous les champs de type liste, et un delai d'execution maximal." },
-  { title: "Utiliser des requêtes persistées", description: "Pour une API consommee uniquement par vos propres clients, n'accepter que des requetes pre-enregistrees identifiees par leur empreinte." },
+  { title: "Limiter la profondeur", description: "Imposer un nombre maximal de niveaux d'imbrication autorisés dans une requête." },
+  { title: "Limiter la complexité calculée", description: "Attribuer un coût à chaque champ (plus élevé pour les listes) et refuser les requêtes dont le coût total dépasse un seuil." },
+  { title: "Limiter alias et batching", description: "Plafonner le nombre d'alias et d'opérations par envoi, et compter chaque opération dans la limitation de débit." },
+  { title: "Limiter le débit", description: "Appliquer une limitation de débit sur le point d'entrée unique, idéalement pondérée par la complexité (rappel API4 du chapitre 2)." },
+  { title: "Paginer et borner", description: "Imposer une pagination avec une taille maximale sur tous les champs de type liste, et un délai d'exécution maximal." },
+  { title: "Utiliser des requêtes persistées", description: "Pour une API consommée uniquement par vos propres clients, n'accepter que des requêtes pré-enregistrées identifiées par leur empreinte." },
 ]} />
 
 <AuditCallout>
@@ -114,10 +114,10 @@ Les **WebSockets** ouvrent un canal bidirectionnel persistant. Le serveur doit v
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Reconnaissance", attack: "Recuperer le schema complet par introspection", defense: "Desactiver l'introspection en production ; securite fondee sur l'autorisation" },
-  { phase: "Controle d'acces", attack: "Traverser des relations imbriquees vers des donnees d'autrui", defense: "Autorisation dans la couche metier appelee par chaque resolver" },
-  { phase: "Deni de service", attack: "Requetes profondes, alias multiples, batching", defense: "Limites de profondeur, de complexite, d'alias, pagination bornee, rate limiting pondere" },
-  { phase: "Injection", attack: "Argument concatene dans une requete de base", defense: "Requetes parametrees et validation des arguments dans les resolvers" },
+  { phase: "Reconnaissance", attack: "Récupérer le schéma complet par introspection", defense: "Désactiver l'introspection en production ; sécurité fondée sur l'autorisation" },
+  { phase: "Contrôle d'accès", attack: "Traverser des relations imbriquées vers des données d'autrui", defense: "Autorisation dans la couche métier appelée par chaque resolver" },
+  { phase: "Déni de service", attack: "Requêtes profondes, alias multiples, batching", defense: "Limites de profondeur, de complexité, d'alias, pagination bornée, rate limiting pondéré" },
+  { phase: "Injection", attack: "Argument concaténé dans une requête de base", defense: "Requêtes paramétrées et validation des arguments dans les resolvers" },
 ]} />
 
 ## Erreurs fréquentes
@@ -129,12 +129,12 @@ Les erreurs typiques sont : transposer la logique REST en protégeant seulement 
 **Environnement** : réflexion guidée et API GraphQL de lab (analyse et durcissement)
 
 <Steps steps={[
-  { title: "Cartographier le schéma", description: "Dans l'environnement de developpement du lab, consulte le schema documente et identifie les relations cycliques (par exemple utilisateur, commandes, client)." },
-  { title: "Évaluer le coût d'une requête", description: "Pour la requete d'exemple de ce chapitre, estime combien d'appels aux resolvers seraient necessaires si la relation commandes etait imbriquee sur quatre niveaux avec cent elements par liste." },
-  { title: "Vérifier l'introspection", description: "Verifie dans la configuration du serveur de lab si l'introspection est active pour l'environnement de production." },
-  { title: "Durcir la configuration", description: "Desactive l'introspection en production et ajoute une limite de profondeur et de complexite." },
-  { title: "Placer l'autorisation", description: "Deplace la verification d'acces aux commandes dans la couche metier appelee par le resolver, et non dans la seule requete racine." },
-  { title: "Vérifier", description: "Confirme qu'une requete depassant la profondeur autorisee est refusee et qu'un utilisateur ne peut plus atteindre les commandes d'un autre via une relation imbriquee." },
+  { title: "Cartographier le schéma", description: "Dans l'environnement de développement du lab, consulte le schéma documenté et identifie les relations cycliques (par exemple utilisateur, commandes, client)." },
+  { title: "Évaluer le coût d'une requête", description: "Pour la requête d'exemple de ce chapitre, estime combien d'appels aux resolvers seraient nécessaires si la relation commandes était imbriquée sur quatre niveaux avec cent éléments par liste." },
+  { title: "Vérifier l'introspection", description: "Vérifie dans la configuration du serveur de lab si l'introspection est active pour l'environnement de production." },
+  { title: "Durcir la configuration", description: "Désactive l'introspection en production et ajoute une limite de profondeur et de complexité." },
+  { title: "Placer l'autorisation", description: "Déplace la vérification d'accès aux commandes dans la couche métier appelée par le resolver, et non dans la seule requête racine." },
+  { title: "Vérifier", description: "Confirme qu'une requête dépassant la profondeur autorisée est refusée et qu'un utilisateur ne peut plus atteindre les commandes d'un autre via une relation imbriquée." },
 ]} />
 
 ## À retenir

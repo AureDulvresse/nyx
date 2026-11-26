@@ -26,10 +26,10 @@ Ce chapitre adopte l'angle du défenseur : comprendre comment ces failles naisse
   titleB="Impact"
   rows={[
     { a: "Absence de limitation de tentatives", b: "Permet un bruteforce ou une attaque par dictionnaire sans blocage" },
-    { a: "Messages d'erreur differencies", b: "Distinguer 'utilisateur inconnu' de 'mot de passe incorrect' permet d'enumerer les comptes valides" },
-    { a: "Identifiants transmis en GET", b: "Visibles dans les journaux serveur, l'historique du navigateur et l'en-tete Referer" },
-    { a: "Identifiant de session previsible", b: "Un identifiant sequentiel ou faiblement aleatoire peut etre devine" },
-    { a: "Absence de MFA", b: "Un seul facteur compromis suffit a prendre le controle du compte" },
+    { a: "Messages d'erreur différenciés", b: "Distinguer 'utilisateur inconnu' de 'mot de passe incorrect' permet d'énumérer les comptes valides" },
+    { a: "Identifiants transmis en GET", b: "Visibles dans les journaux serveur, l'historique du navigateur et l'en-tête Referer" },
+    { a: "Identifiant de session prévisible", b: "Un identifiant séquentiel ou faiblement aléatoire peut être deviné" },
+    { a: "Absence de MFA", b: "Un seul facteur compromis suffit à prendre le contrôle du compte" },
   ]}
 />
 
@@ -75,10 +75,10 @@ Un point essentiel, souvent mal compris : un JWT est **signé, pas chiffré** pa
   titleA="Faiblesse JWT"
   titleB="Principe"
   rows={[
-    { a: "Algorithme 'none' accepte", b: "Une implementation mal configuree accepte un jeton sans signature si l'en-tete indique alg:none" },
-    { a: "Secret de signature faible", b: "Un secret HS256 court ou previsible peut etre retrouve, permettant de forger des jetons valides" },
-    { a: "Confusion d'algorithme (RS256 vers HS256)", b: "Le serveur est amene a verifier avec une cle publique connue utilisee comme secret symetrique" },
-    { a: "Expiration non verifiee", b: "Un jeton expire reste accepte si le serveur ne controle pas le claim exp" },
+    { a: "Algorithme 'none' accepté", b: "Une implémentation mal configurée accepte un jeton sans signature si l'en-tête indique alg:none" },
+    { a: "Secret de signature faible", b: "Un secret HS256 court ou prévisible peut être retrouvé, permettant de forger des jetons valides" },
+    { a: "Confusion d'algorithme (RS256 vers HS256)", b: "Le serveur est amené à vérifier avec une clé publique connue utilisée comme secret symétrique" },
+    { a: "Expiration non vérifiée", b: "Un jeton expiré reste accepté si le serveur ne contrôle pas le claim exp" },
   ]}
 />
 
@@ -89,10 +89,10 @@ La racine de la plupart des failles JWT est que le serveur laisse le jeton lui d
 ## Corriger : les défenses fiables
 
 <AttackDefenseTable rows={[
-  { phase: "Bruteforce", attack: "Tentatives de connexion illimitees", defense: "Limitation de debit, verrouillage temporaire, CAPTCHA, journalisation" },
-  { phase: "Enumeration", attack: "Messages d'erreur differencies et temps de reponse variables", defense: "Message generique unique et temps de reponse egalise" },
-  { phase: "Session", attack: "Identifiant de session previsible ou transmis en GET", defense: "Identifiant aleatoire fort, transmis via cookie HttpOnly/Secure, renouvele a la connexion" },
-  { phase: "JWT", attack: "Algorithme none / confusion d'algorithme", defense: "Algorithme attendu fixe cote serveur, verification de exp et de l'emetteur" },
+  { phase: "Bruteforce", attack: "Tentatives de connexion illimitées", defense: "Limitation de débit, verrouillage temporaire, CAPTCHA, journalisation" },
+  { phase: "Énumération", attack: "Messages d'erreur différenciés et temps de réponse variables", defense: "Message générique unique et temps de réponse égalisé" },
+  { phase: "Session", attack: "Identifiant de session prévisible ou transmis en GET", defense: "Identifiant aléatoire fort, transmis via cookie HttpOnly/Secure, renouvelé à la connexion" },
+  { phase: "JWT", attack: "Algorithme none / confusion d'algorithme", defense: "Algorithme attendu fixé côté serveur, vérification de exp et de l'émetteur" },
 ]} />
 
 <AuditCallout>
@@ -108,13 +108,13 @@ Le débutant laisse des messages d'erreur différenciés par souci d'ergonomie, 
 **Environnement** : Kali Linux (terminal Nyx Shell) et navigateur de test (observation et correction)
 
 <Steps steps={[
-  { title: "Observer les messages d'erreur", description: "Tente une connexion avec un compte inexistant puis avec un compte existant et un mauvais mot de passe ; compare les messages et les temps de reponse pour reperer une fuite d'information." },
-  { title: "Analyser la gestion de session", description: "Inspecte le cookie de session : est-il marque HttpOnly et Secure, et son identifiant semble-t-il suffisamment aleatoire ?" },
-  { title: "Décoder un JWT", description: "Decode la charge utile d'un JWT de lab pour constater que son contenu est lisible, preuve qu'il n'est pas chiffre.", code: "echo 'eyJhbGciOiJIUzI1NiJ9' | base64 -d" },
-  { title: "Corriger les messages et le débit", description: "Remplace les messages par un message generique unique et ajoute une limitation de debit et un verrouillage temporaire sur l'authentification." },
-  { title: "Durcir la vérification JWT", description: "Configure le serveur pour imposer l'algorithme attendu, rejeter alg:none et verifier l'expiration." },
-  { title: "Activer la MFA", description: "Mets en place un second facteur sur le compte de test et verifie qu'un mot de passe seul ne suffit plus a se connecter." },
-  { title: "Vérifier les corrections", description: "Reproduis les observations des etapes 1 a 3 et confirme que les fuites et faiblesses ont disparu." },
+  { title: "Observer les messages d'erreur", description: "Tente une connexion avec un compte inexistant puis avec un compte existant et un mauvais mot de passe ; compare les messages et les temps de réponse pour repérer une fuite d'information." },
+  { title: "Analyser la gestion de session", description: "Inspecte le cookie de session : est-il marqué HttpOnly et Secure, et son identifiant semble-t-il suffisamment aléatoire ?" },
+  { title: "Décoder un JWT", description: "Décode la charge utile d'un JWT de lab pour constater que son contenu est lisible, preuve qu'il n'est pas chiffré.", code: "echo 'eyJhbGciOiJIUzI1NiJ9' | base64 -d" },
+  { title: "Corriger les messages et le débit", description: "Remplace les messages par un message générique unique et ajoute une limitation de débit et un verrouillage temporaire sur l'authentification." },
+  { title: "Durcir la vérification JWT", description: "Configure le serveur pour imposer l'algorithme attendu, rejeter alg:none et vérifier l'expiration." },
+  { title: "Activer la MFA", description: "Mets en place un second facteur sur le compte de test et vérifie qu'un mot de passe seul ne suffit plus à se connecter." },
+  { title: "Vérifier les corrections", description: "Reproduis les observations des étapes 1 à 3 et confirme que les fuites et faiblesses ont disparu." },
 ]} />
 
 ## À retenir

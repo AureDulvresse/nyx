@@ -32,10 +32,10 @@ Si l'entrée contient elle-même des caractères SQL, comme une apostrophe suivi
 
 ```mermaid
 flowchart LR
-    A["Entree utilisateur"] --> B{"Validee / parametree ?"}
+    A["Entrée utilisateur"] --> B{"Validee / parametree ?"}
     B -->|"Non : concatenation"| C["Interpretee comme du SQL"]
-    C --> D["Structure de la requete detournee"]
-    B -->|"Oui : requete preparee"| E["Traitee comme une donnee"]
+    C --> D["Structure de la requête détournée"]
+    B -->|"Oui : requête préparée"| E["Traitee comme une donnee"]
     E --> F["Aucune injection possible"]
 ```
 
@@ -51,10 +51,10 @@ Toutes les injections ne se présentent pas de la même façon. Le type dépend 
   titleA="Type"
   titleB="Principe"
   rows={[
-    { a: "Union-based", b: "Les resultats d'une requete arbitraire sont combines a la requete legitime et affiches directement a l'ecran" },
-    { a: "Boolean-blind", b: "La page ne renvoie aucune donnee, mais son comportement differe selon qu'une condition injectee est vraie ou fausse" },
-    { a: "Time-blind", b: "Une fonction de delai fait varier le temps de reponse, revelant l'information meme sans changement visible" },
-    { a: "Error-based", b: "Les messages d'erreur SQL renvoyes exposent des donnees directement dans le texte de l'erreur" },
+    { a: "Union-based", b: "Les résultats d'une requête arbitraire sont combinés à la requête légitime et affichés directement à l'écran" },
+    { a: "Boolean-blind", b: "La page ne renvoie aucune donnée, mais son comportement diffère selon qu'une condition injectée est vraie ou fausse" },
+    { a: "Time-blind", b: "Une fonction de délai fait varier le temps de réponse, révélant l'information même sans changement visible" },
+    { a: "Error-based", b: "Les messages d'erreur SQL renvoyés exposent des données directement dans le texte de l'erreur" },
   ]}
 />
 
@@ -116,10 +116,10 @@ cur.execute("SELECT * FROM produits WHERE id = %s", (request.args["id"],))
 En complément, une **validation d'entrée** stricte (un identifiant attendu numérique doit être rejeté s'il ne l'est pas) et un **mapping objet-relationnel** utilisé correctement réduisent encore la surface. Mais ces mesures viennent après la règle fondamentale, elles ne la remplacent pas.
 
 <AttackDefenseTable rows={[
-  { phase: "Cause", attack: "Concatenation d'une entree dans une requete SQL", defense: "Requetes preparees avec parametres lies : la seule protection reellement fiable" },
-  { phase: "Fuite d'information", attack: "Messages d'erreur SQL detailles exposes", defense: "Desactiver l'affichage des erreurs en production, journaliser cote serveur uniquement" },
-  { phase: "Limitation d'impact", attack: "Un compte SQL trop privilegie amplifie l'injection", defense: "Moindre privilege : pas de FILE, acces restreint aux seules tables necessaires" },
-  { phase: "Detection", attack: "Extraction progressive et requetes lentes", defense: "Journaliser et alerter sur les motifs anormaux (A09), WAF en defense en profondeur" },
+  { phase: "Cause", attack: "Concaténation d'une entrée dans une requête SQL", defense: "Requêtes préparées avec paramètres liés : la seule protection réellement fiable" },
+  { phase: "Fuite d'information", attack: "Messages d'erreur SQL détaillés exposés", defense: "Désactiver l'affichage des erreurs en production, journaliser côté serveur uniquement" },
+  { phase: "Limitation d'impact", attack: "Un compte SQL trop privilégié amplifie l'injection", defense: "Moindre privilège : pas de FILE, accès restreint aux seules tables nécessaires" },
+  { phase: "Détection", attack: "Extraction progressive et requêtes lentes", defense: "Journaliser et alerter sur les motifs anormaux (A09), WAF en défense en profondeur" },
 ]} />
 
 <AuditCallout>
@@ -137,13 +137,13 @@ Le débutant confond souvent « pas de message d'erreur visible » avec « pas d
 **Environnement** : Kali Linux (terminal Nyx Shell), labs web-001 et web-002 (observation et correction)
 
 <Steps steps={[
-  { title: "Observer un comportement anormal", description: "Sur la cible de lab, ajoute une apostrophe a un parametre et observe si la reponse change (erreur, page differente) : c'est le symptome d'une entree non parametree.", code: "curl \"http://10.10.0.10/produit.php?id=1'\"" },
-  { title: "Localiser la cause dans le code", description: "Ouvre le code source de la page concernee et identifie la ligne ou le parametre est concatene dans la requete SQL." },
-  { title: "Reconnaitre le type", description: "Determine si l'application renvoie des donnees, un simple changement de comportement, ou un delai : union, boolean-blind ou time-blind." },
-  { title: "Corriger le code", description: "Reecris la requete en requete preparee avec parametre lie, et ajoute une validation du type attendu pour le parametre." },
-  { title: "Durcir le compte SQL", description: "Verifie que le compte applicatif n'a que les droits strictement necessaires et retire tout privilege FILE ou administrateur." },
-  { title: "Verifier la correction", description: "Repasse les memes entrees qu'a l'etape 1 et confirme que l'application les traite desormais comme de simples donnees sans changement de comportement." },
-  { title: "Mettre en place la detection", description: "Ajoute une regle de journalisation qui signale les parametres contenant des caracteres SQL suspects, pour detecter de futures tentatives." },
+  { title: "Observer un comportement anormal", description: "Sur la cible de lab, ajoute une apostrophe à un paramètre et observe si la réponse change (erreur, page différente) : c'est le symptôme d'une entrée non paramétrée.", code: "curl \"http://10.10.0.10/produit.php?id=1'\"" },
+  { title: "Localiser la cause dans le code", description: "Ouvre le code source de la page concernée et identifie la ligne où le paramètre est concaténé dans la requête SQL." },
+  { title: "Reconnaître le type", description: "Détermine si l'application renvoie des données, un simple changement de comportement, ou un délai : union, boolean-blind ou time-blind." },
+  { title: "Corriger le code", description: "Réécris la requête en requête préparée avec paramètre lié, et ajoute une validation du type attendu pour le paramètre." },
+  { title: "Durcir le compte SQL", description: "Vérifie que le compte applicatif n'a que les droits strictement nécessaires et retire tout privilège FILE ou administrateur." },
+  { title: "Vérifier la correction", description: "Repasse les mêmes entrées qu'à l'étape 1 et confirme que l'application les traite désormais comme de simples données sans changement de comportement." },
+  { title: "Mettre en place la détection", description: "Ajoute une règle de journalisation qui signale les paramètres contenant des caractères SQL suspects, pour détecter de futures tentatives." },
 ]} />
 
 ## À retenir

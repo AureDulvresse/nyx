@@ -25,10 +25,10 @@ La **chaîne d'approvisionnement logicielle** (software supply chain) désigne l
 
 ```mermaid
 flowchart LR
-    A["Code source de l'equipe"] --> B["Dependances tierces"]
+    A["Code source de l'équipe"] --> B["Dependances tierces"]
     B --> C["Outils de build et CI"]
     C --> D["Registre de paquets ou d'images"]
-    D --> E["Deploiement en production"]
+    D --> E["Déploiement en production"]
 ```
 
 <WarningCallout>
@@ -43,10 +43,10 @@ Quelques incidents publics illustrent ces risques. L'attaque **SolarWinds** (202
   titleA="Risque"
   titleB="Principe"
   rows={[
-    { a: "Vulnerabilite connue non corrigee", b: "Une dependance contient une CVE publiee, mais l'application ne l'a jamais mise a jour" },
-    { a: "Dependance abandonnee", b: "Un composant critique n'est plus maintenu : aucune correction de securite future n'est a attendre" },
-    { a: "Typosquatting de paquet", b: "Un attaquant publie un paquet malveillant au nom tres proche d'un paquet legitime, esperant une faute de frappe a l'installation" },
-    { a: "Confusion de dependances", b: "Un paquet public porte le meme nom qu'un paquet interne et est installe a sa place par un gestionnaire mal configure" },
+    { a: "Vulnérabilité connue non corrigée", b: "Une dépendance contient une CVE publiée, mais l'application ne l'a jamais mise à jour" },
+    { a: "Dépendance abandonnée", b: "Un composant critique n'est plus maintenu : aucune correction de sécurité future n'est à attendre" },
+    { a: "Typosquatting de paquet", b: "Un attaquant publie un paquet malveillant au nom très proche d'un paquet légitime, espérant une faute de frappe à l'installation" },
+    { a: "Confusion de dépendances", b: "Un paquet public porte le même nom qu'un paquet interne et est installé à sa place par un gestionnaire mal configuré" },
     { a: "Compromission d'un mainteneur", b: "Le compte du mainteneur d'un paquet populaire est compromis, permettant de publier une version malveillante" },
     { a: "Compromission du build", b: "L'outil de build ou la CI est compromis et injecte du code dans l'artefact, sans trace dans le code source" },
   ]}
@@ -63,10 +63,10 @@ De la même façon qu'un audit de code cherche des vulnérabilités dans le code
 Un **SBOM** (Software Bill of Materials) est un inventaire structuré et exhaustif de tous les composants logiciels d'une application, avec leurs versions précises, leurs licences et leurs relations. Comme la liste des ingrédients d'un produit alimentaire, il permet de savoir exactement ce qui est utilisé, sans devoir le redécouvrir lorsqu'une nouvelle CVE critique est publiée. Deux formats standards dominent : **CycloneDX** (projet OWASP) et **SPDX** (Linux Foundation, norme ISO/IEC 5962).
 
 <Steps steps={[
-  { title: "Générer le SBOM au moment du build", description: "Le SBOM est genere automatiquement a partir des dependances reellement utilisees lors de la construction de l'application, pas declare a la main." },
-  { title: "Conserver et versionner le SBOM", description: "Chaque version publiee dispose de son propre SBOM, permettant de savoir exactement quels composants elle contenait a un instant donne." },
-  { title: "Croiser le SBOM avec les nouvelles CVE", description: "Quand une CVE critique est publiee, interroger les SBOM des applications en production pour identifier immediatement celles qui sont concernees." },
-  { title: "Prioriser", description: "Croiser avec le catalogue CISA KEV et le score EPSS pour traiter d'abord les vulnerabilites activement exploitees." },
+  { title: "Générer le SBOM au moment du build", description: "Le SBOM est généré automatiquement à partir des dépendances réellement utilisées lors de la construction de l'application, pas déclaré à la main." },
+  { title: "Conserver et versionner le SBOM", description: "Chaque version publiée dispose de son propre SBOM, permettant de savoir exactement quels composants elle contenait à un instant donné." },
+  { title: "Croiser le SBOM avec les nouvelles CVE", description: "Quand une CVE critique est publiée, interroger les SBOM des applications en production pour identifier immédiatement celles qui sont concernées." },
+  { title: "Prioriser", description: "Croiser avec le catalogue CISA KEV et le score EPSS pour traiter d'abord les vulnérabilités activement exploitées." },
 ]} />
 
 ```bash
@@ -105,10 +105,10 @@ L'ISO/IEC 27001:2022 contient des contrôles dédiés à la sécurité de l'info
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Dependance vulnerable", attack: "Exploiter une CVE connue dans une bibliotheque obsolete", defense: "SBOM, SCA en CI, priorisation KEV/EPSS, mises a jour regulieres" },
-  { phase: "Paquet malveillant", attack: "Typosquatting ou confusion de dependances", defense: "Registre interne, scopes reserves, revue des nouvelles dependances, verrouillage" },
-  { phase: "Mainteneur compromis", attack: "Publier une version malveillante d'un paquet populaire", defense: "Versions epinglees, delai avant adoption des nouvelles versions, surveillance" },
-  { phase: "Build compromis", attack: "Injecter du code pendant la construction", defense: "SLSA, build isole, provenance et signature des artefacts (Sigstore)" },
+  { phase: "Dépendance vulnérable", attack: "Exploiter une CVE connue dans une bibliothèque obsolète", defense: "SBOM, SCA en CI, priorisation KEV/EPSS, mises à jour régulières" },
+  { phase: "Paquet malveillant", attack: "Typosquatting ou confusion de dépendances", defense: "Registre interne, scopes réservés, revue des nouvelles dépendances, verrouillage" },
+  { phase: "Mainteneur compromis", attack: "Publier une version malveillante d'un paquet populaire", defense: "Versions épinglées, délai avant adoption des nouvelles versions, surveillance" },
+  { phase: "Build compromis", attack: "Injecter du code pendant la construction", defense: "SLSA, build isolé, provenance et signature des artefacts (Sigstore)" },
 ]} />
 
 ## Erreurs fréquentes
@@ -120,12 +120,12 @@ Les erreurs courantes sont : ne regarder que les dépendances directes en ignora
 **Environnement** : Kali Linux (terminal Nyx Shell), sur un projet de lab
 
 <Steps steps={[
-  { title: "Inventorier les dépendances", description: "Ouvre le fichier de dependances et le fichier de verrouillage du projet de lab ; compare le nombre de dependances directes et transitives." },
-  { title: "Générer un SBOM", description: "Genere un SBOM CycloneDX du projet et parcours sa structure (composants, versions, licences).", code: "syft dir:. -o cyclonedx-json > sbom.cdx.json" },
-  { title: "Analyser le SBOM", description: "Recherche les vulnerabilites connues des composants inventories et note les plus severes.", code: "grype sbom:./sbom.cdx.json" },
-  { title: "Prioriser", description: "Pour les deux vulnerabilites les plus severes, verifie leur presence au catalogue CISA KEV et leur score EPSS." },
-  { title: "Corriger", description: "Mets a jour les composants concernes vers une version corrigee, regenere le fichier de verrouillage et relance les tests." },
-  { title: "Vérifier", description: "Regenere le SBOM et relance l'analyse pour confirmer la disparition des vulnerabilites corrigees, puis archive ce SBOM avec la version." },
+  { title: "Inventorier les dépendances", description: "Ouvre le fichier de dépendances et le fichier de verrouillage du projet de lab ; compare le nombre de dépendances directes et transitives." },
+  { title: "Générer un SBOM", description: "Génère un SBOM CycloneDX du projet et parcours sa structure (composants, versions, licences).", code: "syft dir:. -o cyclonedx-json > sbom.cdx.json" },
+  { title: "Analyser le SBOM", description: "Recherche les vulnérabilités connues des composants inventoriés et note les plus sévères.", code: "grype sbom:./sbom.cdx.json" },
+  { title: "Prioriser", description: "Pour les deux vulnérabilités les plus sévères, vérifie leur présence au catalogue CISA KEV et leur score EPSS." },
+  { title: "Corriger", description: "Mets à jour les composants concernés vers une version corrigée, régénère le fichier de verrouillage et relance les tests." },
+  { title: "Vérifier", description: "Régénère le SBOM et relance l'analyse pour confirmer la disparition des vulnérabilités corrigées, puis archive ce SBOM avec la version." },
 ]} />
 
 ## À retenir

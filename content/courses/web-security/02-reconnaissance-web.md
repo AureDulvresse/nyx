@@ -63,11 +63,11 @@ Gobuster dispose aussi d'un mode `fuzz` qui remplace le mot-clé `FUZZ` dans une
   titleA="Option gobuster"
   titleB="Effet"
   rows={[
-    { a: "-u", b: "URL cible a enumerer" },
-    { a: "-w", b: "Wordlist utilisee pour le brute-force des chemins" },
-    { a: "-x", b: "Extensions de fichiers a tester (php, txt, bak, old, zip...)" },
-    { a: "-t", b: "Nombre de threads : accelere le scan mais le rend plus detectable" },
-    { a: "-s / -b", b: "Codes de statut a inclure (whitelist) ou exclure (blacklist)" },
+    { a: "-u", b: "URL cible à énumérer" },
+    { a: "-w", b: "Wordlist utilisée pour le brute-force des chemins" },
+    { a: "-x", b: "Extensions de fichiers à tester (php, txt, bak, old, zip...)" },
+    { a: "-t", b: "Nombre de threads : accélère le scan mais le rend plus détectable" },
+    { a: "-s / -b", b: "Codes de statut à inclure (whitelist) ou exclure (blacklist)" },
   ]}
 />
 
@@ -84,19 +84,19 @@ sequenceDiagram
     participant N as "Navigateur"
     participant B as "Burp Proxy"
     participant S as "Serveur cible"
-    N->>B: "Requete HTTP"
+    N->>B: "Requête HTTP"
     B->>B: "Intercept : pause et modification possible"
-    B->>S: "Requete (eventuellement modifiee)"
-    S->>B: "Reponse HTTP"
-    B->>N: "Reponse transmise au navigateur"
+    B->>S: "Requête (éventuellement modifiée)"
+    S->>B: "Réponse HTTP"
+    B->>N: "Réponse transmise au navigateur"
 ```
 
 <Steps steps={[
-  { title: "Configurer le proxy du navigateur", description: "Pointe le proxy HTTP/HTTPS du navigateur vers 127.0.0.1:8080 (valeur par defaut de Burp)." },
-  { title: "Intercepter une requete", description: "Active 'Intercept is on' dans l'onglet Proxy, puis navigue : chaque requete s'affiche et attend ta validation avant d'etre envoyee." },
-  { title: "Envoyer vers Repeater", description: "Clic droit sur une requete puis 'Send to Repeater' pour la modifier et la rejouer autant de fois que necessaire en observant la reponse." },
-  { title: "Explorer le site map", description: "L'onglet Target construit automatiquement une arborescence du site a partir de tout le trafic observe : une cartographie vivante." },
-  { title: "Automatiser avec Intruder", description: "Pour tester une liste de valeurs sur un parametre (identifiants, chemins), Intruder automatise les variations ; l'edition Community est limitee en vitesse mais fonctionnelle." },
+  { title: "Configurer le proxy du navigateur", description: "Pointe le proxy HTTP/HTTPS du navigateur vers 127.0.0.1:8080 (valeur par défaut de Burp)." },
+  { title: "Intercepter une requête", description: "Active 'Intercept is on' dans l'onglet Proxy, puis navigue : chaque requête s'affiche et attend ta validation avant d'être envoyée." },
+  { title: "Envoyer vers Repeater", description: "Clic droit sur une requête puis 'Send to Repeater' pour la modifier et la rejouer autant de fois que nécessaire en observant la réponse." },
+  { title: "Explorer le site map", description: "L'onglet Target construit automatiquement une arborescence du site à partir de tout le trafic observé : une cartographie vivante." },
+  { title: "Automatiser avec Intruder", description: "Pour tester une liste de valeurs sur un paramètre (identifiants, chemins), Intruder automatise les variations ; l'édition Community est limitée en vitesse mais fonctionnelle." },
 ]} />
 
 <CehCallout>
@@ -109,13 +109,13 @@ Identifier précisément le serveur, le langage, le framework et leurs versions 
 
 <CompareTable
   titleA="Indice"
-  titleB="Ce qu'il revele"
+  titleB="Ce qu'il révèle"
   rows={[
-    { a: "En-tete Server / X-Powered-By", b: "Serveur web et langage backend (Apache/PHP, nginx/Node, IIS/.NET...)" },
-    { a: "Extension de fichier (.php, .aspx, .jsp)", b: "Langage de programmation cote serveur" },
-    { a: "Cookies (PHPSESSID, JSESSIONID, ASP.NET_SessionId)", b: "Technologie de session, donc souvent le framework utilise" },
-    { a: "Messages d'erreur detailles", b: "Version exacte du framework, parfois la requete SQL brute" },
-    { a: "Commentaires HTML et chemins de ressources", b: "CMS, generateur de site, bibliotheques front chargees" },
+    { a: "En-tête Server / X-Powered-By", b: "Serveur web et langage backend (Apache/PHP, nginx/Node, IIS/.NET...)" },
+    { a: "Extension de fichier (.php, .aspx, .jsp)", b: "Langage de programmation côté serveur" },
+    { a: "Cookies (PHPSESSID, JSESSIONID, ASP.NET_SessionId)", b: "Technologie de session, donc souvent le framework utilisé" },
+    { a: "Messages d'erreur détaillés", b: "Version exacte du framework, parfois la requête SQL brute" },
+    { a: "Commentaires HTML et chemins de ressources", b: "CMS, générateur de site, bibliothèques front chargées" },
   ]}
 />
 
@@ -145,9 +145,9 @@ Un message d'erreur détaillé affichant une trace d'exécution complète (stack
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Decouverte de contenu", attack: "Enumerer repertoires et fichiers de sauvegarde avec une wordlist", defense: "Supprimer les fichiers .bak/.old, interdire le listing, retourner un 404 uniforme" },
-  { phase: "Fingerprinting", attack: "Lire version et stack dans les en-tetes et messages d'erreur", defense: "Masquer les en-tetes Server/X-Powered-By, desactiver l'affichage des erreurs" },
-  { phase: "Enumeration de sous-domaines", attack: "Decouvrir les environnements oublies (dev, staging)", defense: "Inventorier et retirer d'Internet les sous-domaines non necessaires" },
+  { phase: "Découverte de contenu", attack: "Énumérer répertoires et fichiers de sauvegarde avec une wordlist", defense: "Supprimer les fichiers .bak/.old, interdire le listing, retourner un 404 uniforme" },
+  { phase: "Fingerprinting", attack: "Lire version et stack dans les en-têtes et messages d'erreur", defense: "Masquer les en-têtes Server/X-Powered-By, désactiver l'affichage des erreurs" },
+  { phase: "Énumération de sous-domaines", attack: "Découvrir les environnements oubliés (dev, staging)", defense: "Inventorier et retirer d'Internet les sous-domaines non nécessaires" },
 ]} />
 
 ## Erreurs fréquentes
@@ -159,13 +159,13 @@ Le débutant limite souvent sa reconnaissance aux pages visibles dans le navigat
 **Environnement** : Kali Linux (terminal Nyx Shell) et proxy Burp Suite
 
 <Steps steps={[
-  { title: "Lire les sources passives", description: "Recupere robots.txt et sitemap.xml et note chaque chemin mentionne.", code: "curl -s http://10.10.0.10/robots.txt" },
-  { title: "Cartographier les repertoires", description: "Lance une decouverte de contenu complete avec plusieurs extensions.", code: "gobuster dir -u http://10.10.0.10 -w /usr/share/wordlists/seclists/Discovery/Web-Content/common.txt -x php,txt,bak,old,zip" },
-  { title: "Identifier la stack technique", description: "Utilise whatweb pour determiner serveur, langage et versions.", code: "whatweb -v http://10.10.0.10" },
-  { title: "Chercher des parametres caches", description: "Fuzz les noms de parametres sur une page dynamique pour reveler des entrees non documentees.", code: "ffuf -u 'http://10.10.0.10/page.php?FUZZ=test' -w /usr/share/wordlists/seclists/Discovery/Web-Content/burp-parameter-names.txt -fs 0" },
-  { title: "Observer dans Burp", description: "Navigue sur chaque page decouverte avec le proxy actif et laisse le site map de l'onglet Target se construire." },
-  { title: "Rejouer et modifier une requete", description: "Choisis une requete interessante, envoie-la dans Repeater et modifie un parametre pour observer le comportement." },
-  { title: "Documenter la cartographie", description: "Liste chaque page/endpoint decouvert avec son objectif apparent et les technologies associees, en vue des chapitres d'exploitation." },
+  { title: "Lire les sources passives", description: "Récupère robots.txt et sitemap.xml et note chaque chemin mentionné.", code: "curl -s http://10.10.0.10/robots.txt" },
+  { title: "Cartographier les répertoires", description: "Lance une découverte de contenu complète avec plusieurs extensions.", code: "gobuster dir -u http://10.10.0.10 -w /usr/share/wordlists/seclists/Discovery/Web-Content/common.txt -x php,txt,bak,old,zip" },
+  { title: "Identifier la stack technique", description: "Utilise whatweb pour déterminer serveur, langage et versions.", code: "whatweb -v http://10.10.0.10" },
+  { title: "Chercher des paramètres cachés", description: "Fuzz les noms de paramètres sur une page dynamique pour révéler des entrées non documentées.", code: "ffuf -u 'http://10.10.0.10/page.php?FUZZ=test' -w /usr/share/wordlists/seclists/Discovery/Web-Content/burp-parameter-names.txt -fs 0" },
+  { title: "Observer dans Burp", description: "Navigue sur chaque page découverte avec le proxy actif et laisse le site map de l'onglet Target se construire." },
+  { title: "Rejouer et modifier une requête", description: "Choisis une requête intéressante, envoie-la dans Repeater et modifie un paramètre pour observer le comportement." },
+  { title: "Documenter la cartographie", description: "Liste chaque page/endpoint découvert avec son objectif apparent et les technologies associées, en vue des chapitres d'exploitation." },
 ]} />
 
 ## À retenir

@@ -28,7 +28,7 @@ flowchart TD
     A["Cadrage et autorisation"] --> B["Reconnaissance"]
     B --> C["Cartographie"]
     C --> D["Authentification et sessions"]
-    D --> E["Controle d'acces"]
+    D --> E["Contrôle d'accès"]
     E --> F["Injections (SQL, XSS)"]
     F --> G["Configuration et composants"]
     G --> H["Priorisation des findings"]
@@ -38,11 +38,11 @@ flowchart TD
 
 <CompareTable
   titleA="Phase"
-  titleB="Chapitres de ce cours associes"
+  titleB="Chapitres de ce cours associés"
   rows={[
     { a: "Reconnaissance / Cartographie", b: "Chapitres 1 et 2" },
     { a: "Injection (SQL, XSS)", b: "Chapitres 3 et 4" },
-    { a: "Authentification et controle d'acces", b: "Chapitres 5 et 6" },
+    { a: "Authentification et contrôle d'accès", b: "Chapitres 5 et 6" },
     { a: "Configuration et composants", b: "Chapitre 7" },
     { a: "Priorisation et rapport", b: "Chapitre 8" },
   ]}
@@ -60,10 +60,10 @@ Toutes les vulnérabilités ne se valent pas, et le client doit savoir par où c
 
 <CompareTable
   titleA="Score CVSS"
-  titleB="Severite"
+  titleB="Sévérité"
   rows={[
     { a: "9.0 - 10.0", b: "Critique" },
-    { a: "7.0 - 8.9", b: "Elevee" },
+    { a: "7.0 - 8.9", b: "Élevée" },
     { a: "4.0 - 6.9", b: "Moyenne" },
     { a: "0.1 - 3.9", b: "Faible" },
     { a: "0.0", b: "Aucune" },
@@ -83,10 +83,10 @@ Le score n'est pas tout. Une faille « critique » sur un serveur de test isolé
 ## Structure d'un rapport de pentest professionnel
 
 <Steps steps={[
-  { title: "Synthèse exécutive (1 à 2 pages)", description: "Destinee a la direction : contexte, nombre de vulnerabilites par severite, niveau de risque global, recommandations prioritaires, sans jargon technique." },
-  { title: "Méthodologie et périmètre", description: "Perimetre teste, dates, approche (boite noire, grise, blanche), referentiels suivis (OWASP WSTG), limites du test et ce qui n'a PAS ete teste." },
-  { title: "Détail de chaque vulnérabilité", description: "Description, preuve de concept reproductible, score CVSS avec son vecteur, impact metier, recommandation de correction precise." },
-  { title: "Annexes techniques", description: "Sorties d'outils, journaux, captures detaillees, matrice de couverture : pour l'equipe technique qui devra corriger." },
+  { title: "Synthèse exécutive (1 à 2 pages)", description: "Destinée à la direction : contexte, nombre de vulnérabilités par sévérité, niveau de risque global, recommandations prioritaires, sans jargon technique." },
+  { title: "Méthodologie et périmètre", description: "Périmètre testé, dates, approche (boîte noire, grise, blanche), référentiels suivis (OWASP WSTG), limites du test et ce qui n'a PAS été testé." },
+  { title: "Détail de chaque vulnérabilité", description: "Description, preuve de concept reproductible, score CVSS avec son vecteur, impact métier, recommandation de correction précise." },
+  { title: "Annexes techniques", description: "Sorties d'outils, journaux, captures détaillées, matrice de couverture : pour l'équipe technique qui devra corriger." },
 ]} />
 
 ```text
@@ -124,10 +124,10 @@ Plusieurs erreurs reviennent chez les débutants. Ils confondent sévérité tec
 Le rapport est le point où l'angle offensif se convertit en amélioration défensive. Chaque fiche doit répondre à trois questions : qu'est-ce qui est vulnérable, comment le corriger, et comment détecter une exploitation future.
 
 <AttackDefenseTable rows={[
-  { phase: "Constat", attack: "Vulnerabilite identifiee pendant le test", defense: "Fiche reproductible avec preuve, severite et impact metier" },
-  { phase: "Correction", attack: "Cause racine dans le code ou la configuration", defense: "Recommandation precise et actionnable, rattachee a un referentiel" },
-  { phase: "Detection", attack: "Exploitation future possible avant correction", defense: "Regle de journalisation ou d'alerte proposee en mesure transitoire" },
-  { phase: "Verification", attack: "Correctif partiel ou contournable", defense: "Contre-test apres correction et mise a jour du rapport" },
+  { phase: "Constat", attack: "Vulnérabilité identifiée pendant le test", defense: "Fiche reproductible avec preuve, sévérité et impact métier" },
+  { phase: "Correction", attack: "Cause racine dans le code ou la configuration", defense: "Recommandation précise et actionnable, rattachée à un référentiel" },
+  { phase: "Détection", attack: "Exploitation future possible avant correction", defense: "Règle de journalisation ou d'alerte proposée en mesure transitoire" },
+  { phase: "Vérification", attack: "Correctif partiel ou contournable", defense: "Contre-test après correction et mise à jour du rapport" },
 ]} />
 
 ## Lab — Mise en pratique
@@ -135,12 +135,12 @@ Le rapport est le point où l'angle offensif se convertit en amélioration défe
 **Environnement** : réflexion guidée et Kali Linux (terminal Nyx Shell)
 
 <Steps steps={[
-  { title: "Rédiger une synthèse exécutive", description: "En cinq lignes maximum, resume pour une direction non technique les resultats d'un test ayant trouve une faille critique et trois moyennes, en termes de risque metier." },
-  { title: "Prioriser des vulnérabilités", description: "Attribue une severite a ces trois cas et justifie : (a) injection SQL avec acces administrateur a la base, (b) en-tete Server revelant la version d'Apache, (c) IDOR permettant de lire les commandes d'autres clients." },
-  { title: "Affiner avec EPSS et KEV", description: "Pour un composant obsolete identifie au chapitre 7, recherche si sa CVE figure au catalogue CISA KEV et note sa valeur EPSS ; explique si cela modifie ta priorite." },
-  { title: "Documenter une vulnérabilité complète", description: "Reprends une vulnerabilite observee dans un lab Nyx precedent et redige sa fiche complete selon la structure de ce chapitre, avec recommandation precise." },
-  { title: "Construire la matrice de couverture", description: "Liste les categories testees (authentification, controle d'acces, injection, configuration) et indique pour chacune le resultat, y compris quand rien n'a ete trouve." },
-  { title: "Planifier le contre-test", description: "Pour chaque fiche, ecris le test qui permettra de verifier que la correction est effective." },
+  { title: "Rédiger une synthèse exécutive", description: "En cinq lignes maximum, résume pour une direction non technique les résultats d'un test ayant trouvé une faille critique et trois moyennes, en termes de risque métier." },
+  { title: "Prioriser des vulnérabilités", description: "Attribue une sévérité à ces trois cas et justifie : (a) injection SQL avec accès administrateur à la base, (b) en-tête Server révélant la version d'Apache, (c) IDOR permettant de lire les commandes d'autres clients." },
+  { title: "Affiner avec EPSS et KEV", description: "Pour un composant obsolète identifié au chapitre 7, recherche si sa CVE figure au catalogue CISA KEV et note sa valeur EPSS ; explique si cela modifie ta priorité." },
+  { title: "Documenter une vulnérabilité complète", description: "Reprends une vulnérabilité observée dans un lab Nyx précédent et rédige sa fiche complète selon la structure de ce chapitre, avec recommandation précise." },
+  { title: "Construire la matrice de couverture", description: "Liste les catégories testées (authentification, contrôle d'accès, injection, configuration) et indique pour chacune le résultat, y compris quand rien n'a été trouvé." },
+  { title: "Planifier le contre-test", description: "Pour chaque fiche, écris le test qui permettra de vérifier que la correction est effective." },
 ]} />
 
 ## À retenir

@@ -79,9 +79,9 @@ flowchart TD
     D["corp.local"] --> U["OU Utilisateurs"]
     D --> P["OU Postes"]
     D --> S["OU Serveurs"]
-    D --> A["OU Administration (comptes a privileges)"]
+    D --> A["OU Administration (comptes à privilèges)"]
     U --> U1["Comptabilite"]
-    U --> U2["Developpement"]
+    U --> U2["Développement"]
     P --> P1["Site Pointe-Noire"]
     P --> P2["Site Brazzaville"]
 ```

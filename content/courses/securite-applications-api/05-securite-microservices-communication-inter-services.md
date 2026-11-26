@@ -47,9 +47,9 @@ Le **mTLS** (mutual TLS) étend le principe du TLS classique. Dans le TLS d'un s
   titleA="TLS classique (client-serveur web)"
   titleB="mTLS (inter-services)"
   rows={[
-    { a: "Seul le serveur presente un certificat", b: "Client ET serveur (chaque service) presentent un certificat" },
-    { a: "Le client fait confiance au serveur identifie", b: "Chaque service verifie mutuellement l'identite de l'autre" },
-    { a: "Empeche l'interception mais pas l'usurpation du client", b: "Empeche aussi qu'un service compromis ou non autorise s'insere dans la communication" },
+    { a: "Seul le serveur présente un certificat", b: "Client ET serveur (chaque service) présentent un certificat" },
+    { a: "Le client fait confiance au serveur identifié", b: "Chaque service vérifie mutuellement l'identité de l'autre" },
+    { a: "Empêche l'interception mais pas l'usurpation du client", b: "Empêche aussi qu'un service compromis ou non autorisé s'insère dans la communication" },
   ]}
 />
 
@@ -72,10 +72,10 @@ Un service périphérique compromis peut servir de pivot vers des services plus 
 </WarningCallout>
 
 <Steps steps={[
-  { title: "Authentifier chaque appel inter-services", description: "Ne jamais faire confiance a une requete parce qu'elle provient du reseau interne : chaque appel presente une identite verifiee (mTLS, jeton de service)." },
-  { title: "Autoriser par service", description: "Definir explicitement quels services peuvent appeler quelles operations, avec un refus par defaut." },
-  { title: "Limiter les permissions de chaque service", description: "Moindre privilege : chaque service n'accede qu'aux donnees et aux autres services strictement necessaires a sa fonction." },
-  { title: "Segmenter le réseau interne", description: "Restreindre les communications reseau possibles entre services, par exemple avec des politiques reseau Kubernetes (NetworkPolicy)." },
+  { title: "Authentifier chaque appel inter-services", description: "Ne jamais faire confiance à une requête parce qu'elle provient du réseau interne : chaque appel présente une identité vérifiée (mTLS, jeton de service)." },
+  { title: "Autoriser par service", description: "Définir explicitement quels services peuvent appeler quelles opérations, avec un refus par défaut." },
+  { title: "Limiter les permissions de chaque service", description: "Moindre privilège : chaque service n'accède qu'aux données et aux autres services strictement nécessaires à sa fonction." },
+  { title: "Segmenter le réseau interne", description: "Restreindre les communications réseau possibles entre services, par exemple avec des politiques réseau Kubernetes (NetworkPolicy)." },
   { title: "Observer et alerter", description: "Journaliser les appels inter-services et alerter sur un flux inhabituel, comme le service Notification qui appelle le service Paiement." },
 ]} />
 
@@ -96,10 +96,10 @@ L'architecture Zero Trust est décrite par le NIST dans la publication SP 800-20
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Point d'entree", attack: "Compromettre un service peripherique peu surveille", defense: "Durcissement de chaque service, API Gateway, correctifs" },
-  { phase: "Mouvement lateral", attack: "Utiliser le service compromis comme pivot vers des services sensibles", defense: "mTLS, autorisation par service avec refus par defaut, segmentation reseau" },
-  { phase: "Usurpation d'utilisateur", attack: "Forger un en-tete d'identifiant utilisateur entre services", defense: "Jeton signe a audience restreinte, valide par chaque service" },
-  { phase: "Secrets", attack: "Extraire des secrets d'une image ou d'un depot", defense: "Gestionnaire de secrets, rotation, secrets dynamiques" },
+  { phase: "Point d'entrée", attack: "Compromettre un service périphérique peu surveillé", defense: "Durcissement de chaque service, API Gateway, correctifs" },
+  { phase: "Mouvement latéral", attack: "Utiliser le service compromis comme pivot vers des services sensibles", defense: "mTLS, autorisation par service avec refus par défaut, segmentation réseau" },
+  { phase: "Usurpation d'utilisateur", attack: "Forger un en-tête d'identifiant utilisateur entre services", defense: "Jeton signé à audience restreinte, validé par chaque service" },
+  { phase: "Secrets", attack: "Extraire des secrets d'une image ou d'un dépôt", defense: "Gestionnaire de secrets, rotation, secrets dynamiques" },
 ]} />
 
 ## Erreurs fréquentes
@@ -112,11 +112,11 @@ L'erreur fondatrice est de croire le réseau interne sûr. Viennent ensuite : s�
 
 <Steps steps={[
   { title: "Identifier un pivot possible", description: "Si le service Notification est compromis, liste les services qu'il pourrait atteindre sans authentification inter-services rigoureuse." },
-  { title: "Construire la matrice d'appels", description: "Pour chaque service, indique quels autres services il a reellement besoin d'appeler ; tout le reste doit etre refuse." },
-  { title: "Expliquer l'intérêt du mTLS", description: "Explique pourquoi le mTLS protege mieux qu'un simple TLS a sens unique entre deux microservices." },
-  { title: "Concevoir la propagation d'identité", description: "Decris comment le service Paiement peut verifier qu'une demande transmise par Commandes concerne bien l'utilisateur authentifie." },
-  { title: "Planifier la gestion des secrets", description: "Pour le service Paiement, liste les secrets necessaires et explique comment ils seraient fournis et renouveles sans apparaitre dans le code." },
-  { title: "Définir la détection", description: "Propose deux alertes qui signaleraient un mouvement lateral entre services." },
+  { title: "Construire la matrice d'appels", description: "Pour chaque service, indique quels autres services il a réellement besoin d'appeler ; tout le reste doit être refusé." },
+  { title: "Expliquer l'intérêt du mTLS", description: "Explique pourquoi le mTLS protège mieux qu'un simple TLS à sens unique entre deux microservices." },
+  { title: "Concevoir la propagation d'identité", description: "Décris comment le service Paiement peut vérifier qu'une demande transmise par Commandes concerne bien l'utilisateur authentifié." },
+  { title: "Planifier la gestion des secrets", description: "Pour le service Paiement, liste les secrets nécessaires et explique comment ils seraient fournis et renouvelés sans apparaître dans le code." },
+  { title: "Définir la détection", description: "Propose deux alertes qui signaleraient un mouvement latéral entre services." },
 ]} />
 
 ## À retenir

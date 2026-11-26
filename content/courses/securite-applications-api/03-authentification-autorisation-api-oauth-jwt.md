@@ -34,8 +34,8 @@ sequenceDiagram
     C->>AS: "1. Redirige l'utilisateur (avec code_challenge PKCE)"
     U->>AS: "2. S'authentifie et consent"
     AS->>C: "3. Renvoie un code d'autorisation"
-    C->>AS: "4. Echange le code (avec code_verifier)"
-    AS->>C: "5. Emet un jeton d'acces (access token)"
+    C->>AS: "4. Échange le code (avec code_verifier)"
+    AS->>C: "5. Émet un jeton d'accès (access token)"
     C->>API: "6. Appelle l'API avec le jeton"
 ```
 
@@ -55,10 +55,10 @@ Les bonnes pratiques ont beaucoup évolué depuis 2012. La **RFC 9700** (OAuth 2
   titleA="Flux ou pratique"
   titleB="Statut actuel"
   rows={[
-    { a: "Code d'autorisation + PKCE", b: "Recommande pour tous les clients, y compris applications mobiles et monopages" },
-    { a: "Client credentials", b: "Adapte aux appels de service a service, sans utilisateur" },
-    { a: "Flux implicite (jeton dans l'URL)", b: "Deconseille : le jeton transite dans l'URL et peut fuiter" },
-    { a: "Resource Owner Password Credentials", b: "A proscrire : le client manipule directement le mot de passe de l'utilisateur" },
+    { a: "Code d'autorisation + PKCE", b: "Recommandé pour tous les clients, y compris applications mobiles et monopages" },
+    { a: "Client credentials", b: "Adapté aux appels de service à service, sans utilisateur" },
+    { a: "Flux implicite (jeton dans l'URL)", b: "Déconseillé : le jeton transite dans l'URL et peut fuiter" },
+    { a: "Resource Owner Password Credentials", b: "À proscrire : le client manipule directement le mot de passe de l'utilisateur" },
     { a: "URI de redirection", b: "Correspondance exacte obligatoire, jamais de joker ni de redirection ouverte" },
   ]}
 />
@@ -96,13 +96,13 @@ La charge utile d'un JWT n'est pas chiffrée par défaut : elle est seulement en
 ### Les vulnérabilités classiques des JWT
 
 <CompareTable
-  titleA="Vulnerabilite JWT"
-  titleB="Principe et defense"
+  titleA="Vulnérabilité JWT"
+  titleB="Principe et défense"
   rows={[
-    { a: "Algorithme 'none' accepte", b: "Une implementation mal configuree accepte un jeton sans signature si l'en-tete l'indique. Defense : rejeter none, fixer la liste des algorithmes acceptes" },
-    { a: "Confusion d'algorithme (RS256 vers HS256)", b: "Le serveur verifie avec une cle symetrique que l'attaquant connait (la cle publique) au lieu de la cle asymetrique attendue. Defense : algorithme impose cote serveur" },
-    { a: "Secret HS256 faible", b: "Un secret court ou previsible peut etre retrouve par force brute. Defense : secret aleatoire long, ou signature asymetrique" },
-    { a: "Expiration non verifiee", b: "Un jeton expire reste accepte si le claim exp n'est pas controle. Defense : verifier exp, nbf, iss et aud" },
+    { a: "Algorithme 'none' accepté", b: "Une implémentation mal configurée accepte un jeton sans signature si l'en-tête l'indique. Défense : rejeter none, fixer la liste des algorithmes acceptés" },
+    { a: "Confusion d'algorithme (RS256 vers HS256)", b: "Le serveur vérifie avec une clé symétrique que l'attaquant connaît (la clé publique) au lieu de la clé asymétrique attendue. Défense : algorithme imposé côté serveur" },
+    { a: "Secret HS256 faible", b: "Un secret court ou prévisible peut être retrouvé par force brute. Défense : secret aléatoire long, ou signature asymétrique" },
+    { a: "Expiration non vérifiée", b: "Un jeton expiré reste accepté si le claim exp n'est pas contrôlé. Défense : vérifier exp, nbf, iss et aud" },
   ]}
 />
 
@@ -130,12 +130,12 @@ Un JWT auto-porteur a un inconvénient : il reste valide jusqu'à son expiration
 Une **clé API** est un identifiant secret, généralement statique, transmis à chaque requête pour authentifier une application ou un service, et non un utilisateur individuel. Elle est plus simple à mettre en œuvre qu'OAuth 2.0 mais offre beaucoup moins de granularité : pas de portée limitée ni d'expiration automatique par défaut.
 
 <CompareTable
-  titleA="Cle API"
+  titleA="Clé API"
   titleB="OAuth 2.0 / JWT"
   rows={[
-    { a: "Authentifie generalement une application entiere", b: "Peut authentifier un utilisateur avec une portee precise" },
-    { a: "Souvent statique, sans expiration automatique", b: "Limite en duree (exp) et en portee (scope)" },
-    { a: "Simple, mais rotation manuelle", b: "Plus complexe, mais granulaire et revocable" },
+    { a: "Authentifie généralement une application entière", b: "Peut authentifier un utilisateur avec une portée précise" },
+    { a: "Souvent statique, sans expiration automatique", b: "Limité en durée (exp) et en portée (scope)" },
+    { a: "Simple, mais rotation manuelle", b: "Plus complexe, mais granulaire et révocable" },
   ]}
 />
 
@@ -146,10 +146,10 @@ Une clé API codée en dur dans une application distribuée au client (mobile, f
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Flux OAuth", attack: "Intercepter un code d'autorisation ou detourner une redirection", defense: "PKCE obligatoire, URI de redirection en correspondance exacte, parametre state" },
-  { phase: "Validation JWT", attack: "Jeton non signe ou confusion d'algorithme", defense: "Algorithme impose, verification de iss, aud et exp, bibliotheque maintenue" },
-  { phase: "Duree de vie", attack: "Reutiliser un jeton vole longtemps apres", defense: "Jetons d'acces courts, rotation des jetons de rafraichissement, revocation" },
-  { phase: "Secrets", attack: "Extraire une cle API du code client ou des journaux", defense: "Cle cote serveur, gestionnaire de secrets, en-tete, rotation, detection de secrets" },
+  { phase: "Flux OAuth", attack: "Intercepter un code d'autorisation ou détourner une redirection", defense: "PKCE obligatoire, URI de redirection en correspondance exacte, paramètre state" },
+  { phase: "Validation JWT", attack: "Jeton non signé ou confusion d'algorithme", defense: "Algorithme imposé, vérification de iss, aud et exp, bibliothèque maintenue" },
+  { phase: "Durée de vie", attack: "Réutiliser un jeton volé longtemps après", defense: "Jetons d'accès courts, rotation des jetons de rafraîchissement, révocation" },
+  { phase: "Secrets", attack: "Extraire une clé API du code client ou des journaux", defense: "Clé côté serveur, gestionnaire de secrets, en-tête, rotation, détection de secrets" },
 ]} />
 
 <AuditCallout>
@@ -165,13 +165,13 @@ Les erreurs récurrentes sont : utiliser OAuth 2.0 seul pour authentifier un uti
 **Environnement** : Kali Linux (terminal Nyx Shell) et API de lab (analyse et correction)
 
 <Steps steps={[
-  { title: "Décoder un JWT", description: "Decode la charge utile d'un JWT de lab sans connaitre son secret et constate que son contenu est lisible.", code: "echo '<partie_charge_utile_du_jwt>' | base64 -d" },
-  { title: "Inventorier les claims", description: "Identifie dans la charge utile les claims iss, aud, exp et scope ; calcule la duree de vie du jeton a partir de exp." },
-  { title: "Auditer la validation", description: "Dans le code de l'API de lab, verifie si l'algorithme est impose, et si iss, aud et exp sont controles." },
-  { title: "Corriger la validation", description: "Modifie le code pour imposer l'algorithme attendu et verifier emetteur, audience et expiration." },
-  { title: "Raccourcir la durée de vie", description: "Configure une duree de vie courte pour les jetons d'acces et observe le comportement de rafraichissement." },
-  { title: "Chasser les secrets", description: "Recherche dans le depot du lab une cle API ou un secret code en dur, puis deplace-le dans une variable d'environnement ou un gestionnaire de secrets." },
-  { title: "Vérifier", description: "Confirme qu'un jeton expire ou destine a une autre audience est desormais refuse par l'API." },
+  { title: "Décoder un JWT", description: "Décode la charge utile d'un JWT de lab sans connaître son secret et constate que son contenu est lisible.", code: "echo '<partie_charge_utile_du_jwt>' | base64 -d" },
+  { title: "Inventorier les claims", description: "Identifie dans la charge utile les claims iss, aud, exp et scope ; calcule la durée de vie du jeton à partir de exp." },
+  { title: "Auditer la validation", description: "Dans le code de l'API de lab, vérifie si l'algorithme est imposé, et si iss, aud et exp sont contrôlés." },
+  { title: "Corriger la validation", description: "Modifie le code pour imposer l'algorithme attendu et vérifier émetteur, audience et expiration." },
+  { title: "Raccourcir la durée de vie", description: "Configure une durée de vie courte pour les jetons d'accès et observe le comportement de rafraîchissement." },
+  { title: "Chasser les secrets", description: "Recherche dans le dépôt du lab une clé API ou un secret code en dur, puis déplace-le dans une variable d'environnement ou un gestionnaire de secrets." },
+  { title: "Vérifier", description: "Confirme qu'un jeton expiré ou destiné à une autre audience est désormais refusé par l'API." },
 ]} />
 
 ## À retenir

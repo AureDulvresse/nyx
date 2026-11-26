@@ -30,14 +30,14 @@ Corriger une faille découverte en production coûte généralement bien plus ch
 ```mermaid
 flowchart LR
     A["Exigences"] --> B["Conception"]
-    B --> C["Developpement"]
+    B --> C["Développement"]
     C --> D["Test"]
-    D --> E["Deploiement"]
+    D --> E["Déploiement"]
     E --> F["Maintenance"]
-    A -.-> A1["Exigences de securite"]
+    A -.-> A1["Exigences de sécurité"]
     B -.-> B1["Modelisation des menaces"]
     C -.-> C1["Revue de code, SAST, SCA"]
-    D -.-> D1["DAST, tests de securite"]
+    D -.-> D1["DAST, tests de sécurité"]
     E -.-> E1["Configuration durcie"]
     F -.-> F1["Veille et correctifs"]
 ```
@@ -49,13 +49,13 @@ Chaque étape reçoit une activité de sécurité adaptée. Aux **exigences**, o
 Plusieurs référentiels publics structurent le SSDLC. Il n'est pas nécessaire de les appliquer tous ; il faut savoir à quoi chacun sert.
 
 <CompareTable
-  titleA="Referentiel"
+  titleA="Référentiel"
   titleB="Usage"
   rows={[
-    { a: "NIST SP 800-218 (SSDF)", b: "Secure Software Development Framework : pratiques de developpement securise regroupees en quatre familles (preparer l'organisation, proteger le logiciel, produire un logiciel bien securise, repondre aux vulnerabilites)" },
-    { a: "OWASP SAMM", b: "Modele de maturite permettant d'evaluer et d'ameliorer progressivement le programme de securite logicielle d'une organisation" },
-    { a: "OWASP ASVS", b: "Liste d'exigences de verification de securite applicative, utilisable comme cahier des charges et comme grille de test" },
-    { a: "ISO/IEC 27001:2022", b: "L'annexe A contient un controle dedie au cycle de developpement securise et des controles sur le codage securise et les tests de securite (theme technologique A.8)" },
+    { a: "NIST SP 800-218 (SSDF)", b: "Secure Software Development Framework : pratiques de développement sécurisé regroupées en quatre familles (préparer l'organisation, protéger le logiciel, produire un logiciel bien sécurisé, répondre aux vulnérabilités)" },
+    { a: "OWASP SAMM", b: "Modèle de maturité permettant d'évaluer et d'améliorer progressivement le programme de sécurité logicielle d'une organisation" },
+    { a: "OWASP ASVS", b: "Liste d'exigences de vérification de sécurité applicative, utilisable comme cahier des charges et comme grille de test" },
+    { a: "ISO/IEC 27001:2022", b: "L'annexe A contient un contrôle dédié au cycle de développement sécurisé et des contrôles sur le codage sécurisé et les tests de sécurité (thème technologique A.8)" },
   ]}
 />
 
@@ -70,11 +70,11 @@ La **modélisation des menaces** est un exercice structuré, réalisé dès la c
 Une manière simple de la retenir tient en quatre questions, popularisées par le Threat Modeling Manifesto : sur quoi travaillons-nous, qu'est-ce qui peut mal tourner, que faisons-nous pour y remédier, et avons-nous fait du bon travail ?
 
 <Steps steps={[
-  { title: "Modéliser l'architecture", description: "Representer les composants de l'application et leurs flux de donnees, le plus souvent via un diagramme de flux de donnees (DFD)." },
-  { title: "Identifier les frontières de confiance", description: "Reperer les points ou les donnees passent d'une zone de confiance a une autre, par exemple d'Internet vers le serveur applicatif." },
-  { title: "Énumérer les menaces", description: "Pour chaque element et chaque frontiere, se demander systematiquement ce qui pourrait etre attaque : c'est ici qu'intervient STRIDE." },
-  { title: "Prioriser et traiter", description: "Classer les menaces par risque et definir pour chacune une mesure : attenuer, eliminer, transferer ou accepter explicitement." },
-  { title: "Valider", description: "Verifier que chaque mesure decidee a bien ete implementee et testee, et mettre a jour le modele quand l'architecture evolue." },
+  { title: "Modéliser l'architecture", description: "Représenter les composants de l'application et leurs flux de données, le plus souvent via un diagramme de flux de données (DFD)." },
+  { title: "Identifier les frontières de confiance", description: "Repérer les points où les données passent d'une zone de confiance à une autre, par exemple d'Internet vers le serveur applicatif." },
+  { title: "Énumérer les menaces", description: "Pour chaque élément et chaque frontière, se demander systématiquement ce qui pourrait être attaqué : c'est ici qu'intervient STRIDE." },
+  { title: "Prioriser et traiter", description: "Classer les menaces par risque et définir pour chacune une mesure : atténuer, éliminer, transférer ou accepter explicitement." },
+  { title: "Valider", description: "Vérifier que chaque mesure décidée a bien été implémentée et testée, et mettre à jour le modèle quand l'architecture évolue." },
 ]} />
 
 ### Le diagramme de flux de données
@@ -83,10 +83,10 @@ Le **DFD** (Data Flow Diagram) utilise quelques éléments simples : des **entit
 
 ```mermaid
 flowchart LR
-    U["Utilisateur (Internet)"] -->|"Requete HTTPS"| GW["API Gateway"]
+    U["Utilisateur (Internet)"] -->|"Requête HTTPS"| GW["API Gateway"]
     subgraph Zone_interne["Zone de confiance interne"]
         GW --> APP["Service applicatif"]
-        APP --> DB[("Base de donnees")]
+        APP --> DB[("Base de données")]
         APP --> PAY["Fournisseur de paiement"]
     end
 ```
@@ -98,15 +98,15 @@ Une **frontière de confiance** est un point où les données traversent une zon
 **STRIDE**, conçu chez Microsoft, structure l'énumération des menaces en six catégories, chacune violant une propriété de sécurité.
 
 <CompareTable
-  titleA="Categorie STRIDE"
-  titleB="Menace et propriete violee"
+  titleA="Catégorie STRIDE"
+  titleB="Menace et propriété violée"
   rows={[
-    { a: "Spoofing (usurpation)", b: "Se faire passer pour un autre utilisateur ou systeme ; viole l'authentification" },
-    { a: "Tampering (alteration)", b: "Modifier des donnees ou du code sans autorisation ; viole l'integrite" },
-    { a: "Repudiation (repudiation)", b: "Nier avoir realise une action, faute de journalisation suffisante ; viole la non-repudiation" },
-    { a: "Information disclosure (divulgation)", b: "Exposer des informations a des personnes non autorisees ; viole la confidentialite" },
-    { a: "Denial of Service (deni de service)", b: "Rendre un service indisponible ; viole la disponibilite" },
-    { a: "Elevation of privilege (elevation de privilege)", b: "Obtenir des droits superieurs a ceux accordes ; viole l'autorisation" },
+    { a: "Spoofing (usurpation)", b: "Se faire passer pour un autre utilisateur ou système ; viole l'authentification" },
+    { a: "Tampering (altération)", b: "Modifier des données ou du code sans autorisation ; viole l'intégrité" },
+    { a: "Repudiation (répudiation)", b: "Nier avoir réalisé une action, faute de journalisation suffisante ; viole la non-répudiation" },
+    { a: "Information disclosure (divulgation)", b: "Exposer des informations à des personnes non autorisées ; viole la confidentialité" },
+    { a: "Denial of Service (déni de service)", b: "Rendre un service indisponible ; viole la disponibilité" },
+    { a: "Elevation of privilege (élévation de privilège)", b: "Obtenir des droits supérieurs à ceux accordés ; viole l'autorisation" },
   ]}
 />
 
@@ -144,9 +144,9 @@ E - Elevation    : acces a la commande d'un autre client (BOLA)
 ## Angle offensif et défensif
 
 <AttackDefenseTable rows={[
-  { phase: "Conception", attack: "Exploiter un defaut d'architecture impossible a corriger par un simple patch", defense: "Modelisation des menaces des la conception, exigences de securite explicites" },
-  { phase: "Frontiere de confiance", attack: "Envoyer des donnees non fiables a travers une frontiere non controlee", defense: "Authentifier, valider et autoriser a chaque frontiere" },
-  { phase: "Tracabilite", attack: "Agir sans laisser de trace exploitable", defense: "Journalisation horodatee couvrant la menace de repudiation" },
+  { phase: "Conception", attack: "Exploiter un défaut d'architecture impossible à corriger par un simple patch", defense: "Modélisation des menaces dès la conception, exigences de sécurité explicites" },
+  { phase: "Frontière de confiance", attack: "Envoyer des données non fiables à travers une frontière non contrôlée", defense: "Authentifier, valider et autoriser à chaque frontière" },
+  { phase: "Traçabilité", attack: "Agir sans laisser de trace exploitable", defense: "Journalisation horodatée couvrant la menace de répudiation" },
 ]} />
 
 ## Erreurs fréquentes
@@ -158,12 +158,12 @@ La première erreur est de considérer la modélisation des menaces comme un doc
 **Environnement** : réflexion guidée (sans terminal), ou OWASP Threat Dragon si disponible
 
 <Steps steps={[
-  { title: "Dessiner le DFD", description: "Pour une application web classique (client, API gateway, service applicatif, base de donnees, fournisseur de paiement), dessine le diagramme de flux de donnees." },
-  { title: "Placer les frontières de confiance", description: "Identifie les frontieres traversees par une requete utilisateur et justifie le changement de niveau de confiance a chacune." },
-  { title: "Appliquer STRIDE à un formulaire de connexion", description: "Identifie au moins une menace plausible pour chacune des six categories de STRIDE." },
-  { title: "Appliquer STRIDE à un endpoint d'API", description: "Reprends l'endpoint GET /api/commandes/{id} et propose une mesure d'attenuation par menace." },
-  { title: "Prioriser", description: "Classe les menaces trouvees selon leur probabilite et leur impact, et choisis les trois a traiter en premier." },
-  { title: "Formuler des exigences", description: "Transforme chaque mesure retenue en exigence de securite verifiable, par exemple sous la forme d'un critere d'acceptation." },
+  { title: "Dessiner le DFD", description: "Pour une application web classique (client, API gateway, service applicatif, base de données, fournisseur de paiement), dessine le diagramme de flux de données." },
+  { title: "Placer les frontières de confiance", description: "Identifie les frontières traversées par une requête utilisateur et justifie le changement de niveau de confiance à chacune." },
+  { title: "Appliquer STRIDE à un formulaire de connexion", description: "Identifie au moins une menace plausible pour chacune des six catégories de STRIDE." },
+  { title: "Appliquer STRIDE à un endpoint d'API", description: "Reprends l'endpoint GET /api/commandes/{id} et propose une mesure d'atténuation par menace." },
+  { title: "Prioriser", description: "Classe les menaces trouvées selon leur probabilité et leur impact, et choisis les trois à traiter en premier." },
+  { title: "Formuler des exigences", description: "Transforme chaque mesure retenue en exigence de sécurité vérifiable, par exemple sous la forme d'un critère d'acceptation." },
 ]} />
 
 ## À retenir
