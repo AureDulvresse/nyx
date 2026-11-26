@@ -1,0 +1,77 @@
+[
+  {
+    "id": "algebre-lineaire-001",
+    "front": "Qu'est-ce qu'un vecteur en data science ?",
+    "back": "Une liste ordonnée de nombres représentant les caractéristiques d'une donnée, par exemple le nombre de liens ou la taille d'un email."
+  },
+  {
+    "id": "algebre-lineaire-002",
+    "front": "Comment calcule-t-on le produit scalaire de deux vecteurs ?",
+    "back": "On multiplie les composantes correspondantes des deux vecteurs puis on additionne tous les résultats."
+  },
+  {
+    "id": "algebre-lineaire-003",
+    "front": "Espace vectoriel",
+    "back": "Ensemble de tous les vecteurs possibles d'une dimension donnée, muni de l'addition et de la multiplication par un scalaire."
+  },
+  {
+    "id": "algebre-lineaire-004",
+    "front": "Que représente une matrice de 100 lignes et 3 colonnes ?",
+    "back": "Un jeu de 100 observations, chacune décrite par 3 caractéristiques numériques (ex: 100 emails à 3 traits chacun)."
+  },
+  {
+    "id": "algebre-lineaire-005",
+    "front": "Quelle condition de dimensions permet de multiplier deux matrices A et B ?",
+    "back": "Le nombre de colonnes de A doit être égal au nombre de lignes de B."
+  },
+  {
+    "id": "algebre-lineaire-006",
+    "front": "Matrice identité",
+    "back": "Matrice avec des 1 sur la diagonale et des 0 ailleurs ; multiplier une matrice par elle la laisse inchangée."
+  },
+  {
+    "id": "algebre-lineaire-007",
+    "front": "Que révèle le déterminant d'une matrice carrée ?",
+    "back": "Si la matrice est inversible (déterminant non nul) ou si elle écrase l'espace en une dimension inférieure (déterminant nul)."
+  },
+  {
+    "id": "algebre-lineaire-008",
+    "front": "Formule du déterminant d'une matrice 2x2 [[a,b],[c,d]]",
+    "back": "det = a×d - b×c."
+  },
+  {
+    "id": "algebre-lineaire-009",
+    "front": "Chiffre de Hill",
+    "back": "Chiffrement par blocs qui chiffre en multipliant le message par une matrice clé ; déchiffrer nécessite l'inverse de cette matrice."
+  },
+  {
+    "id": "algebre-lineaire-010",
+    "front": "Vecteur propre d'une matrice",
+    "back": "Vecteur qui garde exactement la même direction après transformation par la matrice, seulement étiré ou compressé."
+  },
+  {
+    "id": "algebre-lineaire-011",
+    "front": "Équation qui définit une valeur propre λ et son vecteur propre v pour une matrice M",
+    "back": "M × v = λ × v."
+  },
+  {
+    "id": "algebre-lineaire-012",
+    "front": "À quoi servent les vecteurs propres de la matrice de covariance en PCA ?",
+    "back": "Ils indiquent les directions de variance maximale des données et deviennent les nouveaux axes (composantes principales)."
+  },
+  {
+    "id": "algebre-lineaire-013",
+    "front": "Différence entre norme L1 et norme L2 ?",
+    "back": "L1 (Manhattan) est la somme des valeurs absolues des composantes ; L2 (euclidienne) est la racine carrée de la somme des carrés."
+  },
+  {
+    "id": "algebre-lineaire-014",
+    "front": "Comment calcule-t-on la similarité cosinus entre deux vecteurs A et B ?",
+    "back": "(A·B) divisé par (norme de A × norme de B) ; résultat entre -1 et 1, insensible à la longueur des vecteurs."
+  },
+  {
+    "id": "algebre-lineaire-015",
+    "front": "Pourquoi préférer la similarité cosinus à la distance euclidienne pour comparer des documents ?",
+    "back": "Elle mesure l'orientation des vecteurs plutôt que leur magnitude, donc insensible à la longueur des documents comparés."
+  }
+]

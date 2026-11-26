@@ -10,7 +10,7 @@ objectives:
   - Identifier les failles courantes d'authentification et de gestion de session
   - Comprendre le principe du bruteforce automatisé et comment le détecter et le contrer
   - Comprendre la structure d'un JWT et ses faiblesses classiques
-  - Appliquer les défenses fiables : MFA, verrouillage, messages génériques, validation stricte des jetons
+  - "Appliquer les défenses fiables : MFA, verrouillage, messages génériques, validation stricte des jetons"
 ---
 
 ## Introduction

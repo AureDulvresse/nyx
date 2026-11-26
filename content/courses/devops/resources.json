@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "Atlassian — What is DevOps?",
+      "url": "https://www.atlassian.com/devops",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "Pro Git — Branching Workflows",
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "GitHub Actions — About Workflows",
+      "url": "https://docs.github.com/en/actions/writing-workflows/about-workflows",
+      "type": "link"
+    }
+  ],
+  "4": [
+    {
+      "title": "Docker — Building Best Practices",
+      "url": "https://docs.docker.com/build/building/best-practices/",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Kubernetes — Concepts : Pods",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "HashiCorp Terraform — Introduction",
+      "url": "https://developer.hashicorp.com/terraform/intro",
+      "type": "link"
+    }
+  ],
+  "7": [
+    {
+      "title": "Prometheus — Vue d’ensemble",
+      "url": "https://prometheus.io/docs/introduction/overview/",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "AWS — Continuous Delivery",
+      "url": "https://aws.amazon.com/devops/continuous-delivery/",
+      "type": "link"
+    }
+  ]
+}

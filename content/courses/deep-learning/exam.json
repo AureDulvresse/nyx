@@ -1,0 +1,827 @@
+{
+  "title": "Examen final — Deep Learning",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "perceptron"
+      ],
+      "correct": 0,
+      "options": [
+        "Une somme pondérée de ses entrées, plus un biais",
+        "La dérivée de l'erreur par rapport à chaque poids",
+        "Une carte d'activation résultant d'une convolution",
+        "Un état caché résumant les entrées précédentes"
+      ],
+      "question": "Que calcule un perceptron avant d'appliquer sa fonction d'activation ?",
+      "difficulty": "easy",
+      "explanation": "Un perceptron calcule une somme pondérée de ses entrées additionnée d'un biais, avant d'appliquer sa fonction d'activation."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "activation",
+        "non-linearite"
+      ],
+      "correct": 0,
+      "options": [
+        "Sans elle, même un empilement de couches ne pourrait modéliser que des relations linéaires",
+        "Sans elle, le réseau ne pourrait pas calculer de somme pondérée",
+        "Sans elle, la descente de gradient deviendrait instantanée",
+        "Sans elle, le perceptron ne pourrait recevoir qu'une seule entrée"
+      ],
+      "question": "Pourquoi la non-linéarité apportée par la fonction d'activation est-elle indispensable dans un réseau de neurones ?",
+      "difficulty": "medium",
+      "explanation": "Sans fonction d'activation non linéaire, un perceptron ou un empilement de perceptrons ne pourrait modéliser que des relations linéaires, quel que soit le nombre de couches."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "xor",
+        "perceptron"
+      ],
+      "correct": 0,
+      "options": [
+        "La fonction logique XOR",
+        "La détection de contours dans une image",
+        "La traduction automatique de texte",
+        "La prédiction de séries temporelles longues"
+      ],
+      "question": "Quel problème classique illustre la limite d'un perceptron isolé ?",
+      "difficulty": "medium",
+      "explanation": "Un perceptron isolé ne peut résoudre que des problèmes linéairement séparables ; il est par exemple incapable d'apprendre la fonction XOR."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "descente-de-gradient"
+      ],
+      "correct": 0,
+      "options": [
+        "Ajuster progressivement les paramètres pour minimiser l'erreur entre prédiction et valeur attendue",
+        "Utiliser exclusivement des arbres de décision pour la prédiction",
+        "Appliquer uniquement la fonction sigmoïde en sortie",
+        "Nécessiter obligatoirement un GPU pour converger"
+      ],
+      "question": "Quel principe la descente de gradient appliquée au perceptron partage-t-elle avec la régression linéaire du cours Machine Learning ?",
+      "difficulty": "hard",
+      "explanation": "La descente de gradient ajuste progressivement les poids et le biais pour minimiser l'erreur, exactement le même principe que pour la régression linéaire, ici appliqué à une unité incluant une fonction d'activation."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "architecture"
+      ],
+      "correct": 0,
+      "options": [
+        "Une couche d'entrée, une ou plusieurs couches cachées, et une couche de sortie",
+        "Uniquement des couches de convolution et de pooling",
+        "Une porte d'oubli, une porte d'entrée et une porte de sortie",
+        "Un encodeur et un mécanisme d'attention"
+      ],
+      "question": "Quelles couches composent un réseau de neurones profond ?",
+      "difficulty": "easy",
+      "explanation": "Un réseau de neurones profond empile une couche d'entrée, une ou plusieurs couches cachées, et une couche de sortie."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "retropropagation"
+      ],
+      "correct": 0,
+      "options": [
+        "La contribution de chaque poids, à chaque couche, à l'erreur finale",
+        "La valeur maximale d'une carte d'activation",
+        "L'état caché résumant toute une séquence",
+        "Le nombre optimal de couches cachées à utiliser"
+      ],
+      "question": "Qu'est-ce que la rétropropagation permet de calculer ?",
+      "difficulty": "medium",
+      "explanation": "La rétropropagation calcule l'erreur à la sortie puis la propage en arrière, couche par couche, pour déterminer la contribution de chaque poids à l'erreur finale."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "retropropagation",
+        "mathematiques"
+      ],
+      "correct": 0,
+      "options": [
+        "La règle de dérivation en chaîne",
+        "Le théorème de Bayes",
+        "La règle des trois sigmas",
+        "Le produit matriciel simple"
+      ],
+      "question": "Quelle règle de calcul différentiel est utilisée par la rétropropagation ?",
+      "difficulty": "medium",
+      "explanation": "La rétropropagation utilise la règle de dérivation en chaîne pour déterminer précisément la contribution de chaque poids à l'erreur finale, couche par couche."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "retropropagation",
+        "importance"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'ajuster individuellement chaque poids d'un grand réseau serait autrement numériquement intraitable",
+        "Parce qu'elle supprime totalement le besoin de fonctions d'activation",
+        "Parce qu'elle remplace la descente de gradient par une méthode plus rapide sans calcul de dérivée",
+        "Parce qu'elle élimine le besoin de couches cachées"
+      ],
+      "question": "Pourquoi la rétropropagation a-t-elle été une innovation nécessaire pour l'entraînement des réseaux profonds ?",
+      "difficulty": "hard",
+      "explanation": "Sans la rétropropagation, ajuster individuellement chaque poids d'un grand réseau (potentiellement des millions) serait numériquement intraitable."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "cnn",
+        "limite-reseau-dense"
+      ],
+      "correct": 0,
+      "options": [
+        "Il ignore la structure spatiale de l'image et produit un nombre de poids explosif",
+        "Il ne peut traiter que des images en noir et blanc",
+        "Il nécessite obligatoirement un mécanisme d'attention",
+        "Il ne peut appliquer aucune fonction d'activation"
+      ],
+      "question": "Pourquoi un réseau dense classique est-il mal adapté au traitement direct d'images ?",
+      "difficulty": "easy",
+      "explanation": "Connecter chaque pixel à chaque neurone d'une couche dense produirait un nombre de poids explosif, tout en ignorant la structure spatiale de l'image."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "convolution"
+      ],
+      "correct": 0,
+      "options": [
+        "Il calcule à chaque position un produit scalaire entre le filtre et la portion d'image correspondante",
+        "Il supprime les pixels correspondant à la valeur minimale",
+        "Il additionne uniquement les valeurs RGB de chaque pixel",
+        "Il remplace chaque pixel par la moyenne globale de l'image"
+      ],
+      "question": "Que fait un filtre (noyau) de convolution lorsqu'il se déplace sur une image ?",
+      "difficulty": "medium",
+      "explanation": "Le filtre glisse sur toute l'image, calculant à chaque position un produit scalaire entre le filtre et la portion d'image correspondante, produisant une carte d'activation."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "pooling"
+      ],
+      "correct": 0,
+      "options": [
+        "Réduire la dimension et rendre la détection plus robuste à de petites variations de position",
+        "Augmenter le nombre de poids du réseau pour améliorer la précision",
+        "Remplacer entièrement les couches de convolution",
+        "Ajouter une fonction d'activation supplémentaire à chaque filtre"
+      ],
+      "question": "Quel est le rôle du pooling (max-pooling) dans un CNN ?",
+      "difficulty": "medium",
+      "explanation": "Le max-pooling réduit la taille d'une carte d'activation en conservant la valeur maximale sur de petites régions, réduisant le calcul et améliorant la robustesse à de petites variations de position."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "cnn",
+        "partage-de-poids"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce que le même filtre est réutilisé à toutes les positions de l'image, au lieu d'un poids différent par pixel",
+        "Parce que les images sont automatiquement compressées avant l'entraînement",
+        "Parce que le pooling supprime la totalité des poids après chaque couche",
+        "Parce que chaque couche convolutive ne contient qu'un seul neurone"
+      ],
+      "question": "Pourquoi le partage de poids dans un CNN réduit-il drastiquement le nombre de paramètres par rapport à un réseau dense ?",
+      "difficulty": "hard",
+      "explanation": "Le partage de poids réutilise le même filtre sur toute l'image, ce qui réduit drastiquement le nombre de poids par rapport à un réseau dense classique, tout en rendant la détection invariante à la position."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "rnn",
+        "limite"
+      ],
+      "correct": 0,
+      "options": [
+        "Ils traitent chaque entrée indépendamment, sans mémoire des entrées précédentes",
+        "Ils ne peuvent traiter que des données numériques continues",
+        "Ils nécessitent obligatoirement un mécanisme d'attention",
+        "Ils ne peuvent produire qu'une seule sortie par réseau"
+      ],
+      "question": "Pourquoi les réseaux denses et les CNN sont-ils inadaptés au traitement de séquences comme des commandes shell ?",
+      "difficulty": "easy",
+      "explanation": "Les architectures comme les réseaux denses ou les CNN traitent chaque entrée indépendamment, sans mémoire des entrées précédentes, inadapté à une séquence où le sens dépend du contexte passé."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "rnn",
+        "etat-cache"
+      ],
+      "correct": 0,
+      "options": [
+        "Le mécanisme d'état caché transmis d'une étape à l'autre",
+        "Le mécanisme de pooling",
+        "Le partage de poids d'un filtre convolutif",
+        "La fonction d'activation ReLU uniquement"
+      ],
+      "question": "Qu'est-ce qui permet à un RNN de détecter des motifs qui s'étendent sur plusieurs éléments d'une séquence ?",
+      "difficulty": "medium",
+      "explanation": "Le mécanisme d'état caché transmis d'une étape à l'autre permet à un RNN de détecter des motifs qui s'étendent sur plusieurs éléments d'une séquence."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "lstm"
+      ],
+      "correct": 0,
+      "options": [
+        "Porte d'oubli, porte d'entrée, porte de sortie",
+        "Porte de convolution, porte de pooling, porte dense",
+        "Porte d'attention, porte d'encodage, porte de décodage",
+        "Porte de gradient, porte de biais, porte d'activation"
+      ],
+      "question": "Quelles sont les trois portes d'un LSTM ?",
+      "difficulty": "medium",
+      "explanation": "Un LSTM régule sa mémoire via trois portes : la porte d'oubli, la porte d'entrée et la porte de sortie."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "gradient-evanouissant"
+      ],
+      "correct": 0,
+      "options": [
+        "Le gradient rétropropagé à travers de nombreuses étapes temporelles tend à devenir extrêmement petit",
+        "Le RNN ne dispose d'aucune fonction d'activation",
+        "Le RNN traite toutes les étapes de la séquence en parallèle, ce qui dilue le gradient",
+        "Le RNN ne peut recevoir qu'une seule entrée par séquence"
+      ],
+      "question": "Pourquoi un RNN classique souffre-t-il particulièrement du problème du gradient qui s'évanouit sur de longues séquences ?",
+      "difficulty": "hard",
+      "explanation": "Sur une longue séquence, le gradient rétropropagé à travers de nombreuses étapes temporelles tend à devenir extrêmement petit, limitant l'apprentissage de dépendances lointaines."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "attention",
+        "transformers"
+      ],
+      "correct": 0,
+      "options": [
+        "La contrainte séquentielle qui empêche la parallélisation du calcul",
+        "L'impossibilité de traiter des données d'image",
+        "Le besoin d'une fonction d'activation non linéaire",
+        "L'obligation d'utiliser un GPU pour l'inférence"
+      ],
+      "question": "Quelle limite des RNN/LSTM le mécanisme d'attention permet-il de dépasser ?",
+      "difficulty": "easy",
+      "explanation": "Le mécanisme d'attention permet de traiter toute la séquence en parallèle, dépassant la contrainte séquentielle des RNN/LSTM qui empêchait cette parallélisation."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "transformers",
+        "architecture"
+      ],
+      "correct": 0,
+      "options": [
+        "Elle applique l'attention sur toute la séquence en parallèle, puis empile plusieurs couches d'attention",
+        "Elle les traite un par un dans l'ordre strict de la séquence",
+        "Elle les convertit en cartes d'activation par convolution",
+        "Elle les compresse en un seul état caché avant traitement"
+      ],
+      "question": "Que fait l'architecture Transformer avec les vecteurs représentant chaque mot d'une séquence ?",
+      "difficulty": "medium",
+      "explanation": "L'architecture Transformer applique l'attention sur toute la séquence en parallèle, puis empile plusieurs couches d'attention pour capturer des relations de plus en plus abstraites."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "transformers",
+        "phishing"
+      ],
+      "correct": 0,
+      "options": [
+        "La détection de phishing par analyse de texte",
+        "L'analyse forensique d'images disque",
+        "La détection d'intrusion réseau par signatures",
+        "Le chiffrement des communications"
+      ],
+      "question": "Quelle application des Transformers en cybersécurité concerne la compréhension du contexte complet d'un email ?",
+      "difficulty": "medium",
+      "explanation": "La détection de phishing par analyse de texte s'appuie sur la compréhension du contexte complet d'un email pour repérer des tournures suspectes."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "transformers",
+        "hallucination"
+      ],
+      "correct": 0,
+      "options": [
+        "Il reste un outil statistique sans compréhension réelle, pouvant halluciner des réponses plausibles mais incorrectes",
+        "Il ne peut traiter que des séquences de moins de dix éléments",
+        "Il ne peut jamais être entraîné sur du texte en français",
+        "Il remplace automatiquement toute supervision humaine"
+      ],
+      "question": "Pourquoi faut-il rester prudent face aux réponses produites par un modèle basé sur les Transformers, même en contexte de sécurité ?",
+      "difficulty": "hard",
+      "explanation": "Un modèle basé sur les Transformers reste un outil statistique sans compréhension réelle, pouvant produire des hallucinations, une limite critique là où la précision est essentielle."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "gpu"
+      ],
+      "correct": 0,
+      "options": [
+        "Ils disposent de milliers de cœurs adaptés à la parallélisation massive des multiplications matricielles",
+        "Ils sont toujours moins chers à l'achat que les CPU",
+        "Ils exécutent nativement la règle de dérivation en chaîne",
+        "Ils ne nécessitent aucun refroidissement"
+      ],
+      "question": "Pourquoi les GPU sont-ils préférés aux CPU pour l'entraînement du deep learning ?",
+      "difficulty": "easy",
+      "explanation": "Les GPU disposent de milliers de cœurs plus simples, optimisés pour effectuer la même opération en parallèle sur d'immenses volumes de données, contrairement aux CPU optimisés pour des tâches séquentielles."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "mini-batch"
+      ],
+      "correct": 0,
+      "options": [
+        "Paralléliser efficacement le calcul sur GPU tout en gardant un entraînement suffisamment stable",
+        "Éliminer totalement le besoin de calculer un gradient",
+        "Garantir qu'aucun surapprentissage ne puisse survenir",
+        "Remplacer la nécessité d'un ensemble de validation"
+      ],
+      "question": "Quel est le compromis apporté par l'entraînement par mini-batchs ?",
+      "difficulty": "medium",
+      "explanation": "L'entraînement par mini-batchs offre un compromis entre stabilité et parallélisation, en calculant le gradient moyen sur de petits groupes de données."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "surapprentissage"
+      ],
+      "correct": 0,
+      "options": [
+        "En raison de ses millions de paramètres, surtout si les données d'entraînement sont limitées",
+        "Parce qu'il ne peut utiliser aucune fonction d'activation non linéaire",
+        "Parce qu'il est entraîné exclusivement sur un seul exemple à la fois",
+        "Parce qu'il ne peut jamais être évalué sur un ensemble de validation"
+      ],
+      "question": "Pourquoi un réseau de neurones profond est-il particulièrement sujet au surapprentissage ?",
+      "difficulty": "medium",
+      "explanation": "Un réseau de neurones profond, avec ses millions de paramètres, est particulièrement sujet au surapprentissage, surtout si les données d'entraînement sont limitées par rapport à la taille du modèle."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "regularisation"
+      ],
+      "correct": 0,
+      "options": [
+        "Le dropout, l'arrêt précoce, et l'augmentation de données",
+        "La convolution, le pooling, et la couche dense",
+        "La porte d'oubli, la porte d'entrée, et la porte de sortie",
+        "Le partage de poids, l'attention, et la rétropropagation"
+      ],
+      "question": "Quelles sont les trois techniques de régularisation spécifiques au deep learning présentées dans ce chapitre ?",
+      "difficulty": "hard",
+      "explanation": "Le dropout, l'arrêt précoce (early stopping) et l'augmentation de données sont les techniques de régularisation spécifiques au deep learning présentées dans ce chapitre."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "deploiement"
+      ],
+      "correct": 0,
+      "options": [
+        "La taille et le coût de calcul souvent bien plus importants des modèles profonds",
+        "L'impossibilité totale de surveiller la dérive du modèle",
+        "Le fait qu'un modèle de deep learning ne peut jamais être sérialisé",
+        "L'absence de toute interface d'exposition possible"
+      ],
+      "question": "Quelle contrainte supplémentaire, propre au deep learning, complique le déploiement par rapport au machine learning classique ?",
+      "difficulty": "easy",
+      "explanation": "Les mêmes principes de mise en production s'appliquent au deep learning, avec une contrainte supplémentaire : la taille et le coût de calcul souvent bien plus importants des modèles profonds."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "adversarial"
+      ],
+      "correct": 0,
+      "options": [
+        "Lui faire classer à tort un fichier malveillant comme bénin, avec une confiance élevée, via une perturbation minime",
+        "Supprimer définitivement tous les poids appris du modèle",
+        "Doubler automatiquement la taille du modèle déployé",
+        "Empêcher totalement le modèle de produire une sortie"
+      ],
+      "question": "Qu'est-ce qu'une attaque adversariale peut faire à un CNN de détection de malware ?",
+      "difficulty": "medium",
+      "explanation": "Une image ou un fichier légèrement perturbé peut faire classer un malware comme bénin par un CNN de détection, avec une confiance élevée, malgré une modification souvent imperceptible."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "adversarial",
+        "defense"
+      ],
+      "correct": 0,
+      "options": [
+        "L'entraînement adversarial et la détection d'anomalies sur les entrées",
+        "Le dropout et l'augmentation de données classiques",
+        "Le max-pooling et la convolution",
+        "L'attention et la rétropropagation"
+      ],
+      "question": "Quelles sont deux approches complémentaires pour se défendre contre les attaques adversariales, selon ce chapitre ?",
+      "difficulty": "medium",
+      "explanation": "L'entraînement adversarial (inclure volontairement des exemples perturbés) et la détection d'anomalies sur les entrées sont deux approches complémentaires, aucune n'étant une solution définitive."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "synthese",
+        "limites"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'il reste opaque, vulnérable aux attaques adversariales, sujet à la dérive de concept et dépendant de la qualité des données",
+        "Parce qu'il est toujours moins précis qu'un arbre de décision sur toutes les tâches",
+        "Parce qu'il ne peut jamais être déployé en production",
+        "Parce qu'il ne peut traiter que des données tabulaires simples"
+      ],
+      "question": "Selon la synthèse critique finale du cours, pourquoi un modèle de deep learning ne devrait-il jamais constituer une autorité de décision autonome en cybersécurité ?",
+      "difficulty": "hard",
+      "explanation": "Opacité, vulnérabilité aux attaques adversariales, dérive de concept et forte dépendance aux données sont les limites majeures qui imposent de traiter le deep learning comme un outil d'aide à la décision, combiné à supervision humaine, jamais comme une autorité autonome infaillible."
+    },
+    {
+      "id": "e29",
+      "question": "Dans le lab du chapitre 1, quelle fonction est utilisée pour transformer la somme pondérée du perceptron en sortie finale ?",
+      "options": [
+        "La sigmoïde",
+        "ReLU",
+        "Tanh",
+        "Softmax"
+      ],
+      "correct": 0,
+      "explanation": "Le lab du chapitre 1 implémente le perceptron avec numpy en appliquant la fonction sigmoïde à la somme pondérée (fonction forward), pour obtenir une sortie entre 0 et 1.",
+      "difficulty": "easy",
+      "tags": [
+        "perceptron",
+        "activation",
+        "lab"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Parmi les fonctions d'activation présentées au chapitre 1, laquelle est centrée sur 0, avec des valeurs comprises entre -1 et 1 ?",
+      "options": [
+        "ReLU",
+        "Tanh",
+        "Sigmoïde",
+        "Softmax"
+      ],
+      "correct": 1,
+      "explanation": "Le tableau comparatif du chapitre 1 précise que Tanh est similaire à la sigmoïde mais centrée sur 0, avec des valeurs entre -1 et 1, contrairement à la sigmoïde (0 à 1) et à ReLU.",
+      "difficulty": "medium",
+      "tags": [
+        "activation",
+        "tanh"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Dans la formule d'un perceptron (somme pondérée des entrées plus un biais), à quoi sert précisément le terme de biais b ?",
+      "options": [
+        "Il introduit la non-linéarité nécessaire au réseau",
+        "Il permet de décaler le seuil de décision indépendamment des valeurs des entrées",
+        "Il remplace la fonction d'activation",
+        "Il réduit le nombre de poids nécessaires au calcul"
+      ],
+      "correct": 1,
+      "explanation": "Le biais b s'ajoute à la somme pondérée (w1*x1 + w2*x2 + w3*x3 + b) et permet de décaler le seuil de décision, indépendamment des entrées reçues ; la non-linéarité, elle, vient de la fonction d'activation appliquée ensuite.",
+      "difficulty": "medium",
+      "tags": [
+        "perceptron",
+        "biais"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Que calcule précisément la propagation avant (forward pass) dans un réseau de neurones profond ?",
+      "options": [
+        "Le gradient de chaque poids à chaque couche",
+        "La sortie prédite du réseau pour une entrée donnée, couche après couche",
+        "L'erreur rétropropagée depuis la sortie",
+        "Le taux d'apprentissage optimal du réseau"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 décrit la propagation avant comme le calcul de la sortie du réseau : les données traversent la couche d'entrée, puis les couches cachées, jusqu'à la couche de sortie qui produit la prédiction finale.",
+      "difficulty": "easy",
+      "tags": [
+        "forward-pass",
+        "reseau-profond"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Selon le chapitre 2, à quoi peut-on comparer ce qu'apprend chaque couche cachée successive d'un réseau de neurones profond ?",
+      "options": [
+        "Un filtre de convolution fixe qui ne change jamais",
+        "Une couche de pooling qui réduit la dimension",
+        "Une représentation intermédiaire de plus en plus abstraite des données",
+        "Une porte de mémoire comparable à celle d'un LSTM"
+      ],
+      "correct": 2,
+      "explanation": "Le chapitre 2 précise que chaque couche cachée peut être vue comme apprenant une représentation intermédiaire de plus en plus abstraite des données, à mesure que l'information traverse le réseau.",
+      "difficulty": "medium",
+      "tags": [
+        "reseau-profond",
+        "representation"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Dans le lab du chapitre 2, comment le gradient de la couche cachée (delta_hidden) est-il calculé à partir du gradient de la couche de sortie ?",
+      "options": [
+        "En multipliant le gradient de sortie par les poids de la couche de sortie et par la dérivée de l'activation de la couche cachée",
+        "En additionnant simplement le gradient de sortie à chaque poids de la couche cachée",
+        "En recalculant entièrement la propagation avant",
+        "En ignorant la couche de sortie et en repartant des entrées brutes"
+      ],
+      "correct": 0,
+      "explanation": "Le code du lab calcule delta_hidden = delta_output * W2 * sigmoid_deriv(h), c'est-à-dire le gradient de sortie multiplié par les poids reliant la couche cachée à la sortie, puis par la dérivée de la sigmoïde de la couche cachée — application directe de la règle de dérivation en chaîne.",
+      "difficulty": "hard",
+      "tags": [
+        "retropropagation",
+        "lab",
+        "gradient"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Que représente une carte d'activation (feature map) produite par une couche de convolution ?",
+      "options": [
+        "Le nombre total de paramètres du réseau",
+        "Une nouvelle grille de valeurs indiquant où le motif détecté par le filtre est présent dans l'image",
+        "La valeur maximale de chaque région de l'image après pooling",
+        "Le résultat final de la classification produite par le CNN"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 explique que le glissement du filtre sur l'image produit une feature map, une grille de valeurs indiquant où le motif détecté par ce filtre apparaît dans l'image.",
+      "difficulty": "easy",
+      "tags": [
+        "cnn",
+        "feature-map"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Dans la hiérarchie des couches d'un CNN décrite au chapitre 3, que détectent typiquement les couches les plus profondes, par opposition aux premières couches ?",
+      "options": [
+        "Des contours et des coins simples",
+        "Des concepts abstraits comme des visages ou des véhicules",
+        "Uniquement du bruit aléatoire sans signification",
+        "Le taux d'apprentissage utilisé pour l'entraînement"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 décrit une hiérarchie : les premières couches détectent des motifs simples (contours, coins), les couches suivantes des formes plus complexes (yeux, roues), et les couches profondes des concepts abstraits comme des visages ou des véhicules.",
+      "difficulty": "medium",
+      "tags": [
+        "cnn",
+        "hierarchie"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Lesquelles de ces propositions sur le partage de poids (weight sharing) dans un CNN sont vraies, selon le chapitre 3 ? (2 réponses)",
+      "options": [
+        "Le même filtre est réutilisé sur toute l'image, rendant la détection invariante à sa position",
+        "Il réduit drastiquement le nombre de poids par rapport à un réseau dense classique",
+        "Il nécessite un filtre différent pour chaque position de l'image",
+        "Il remplace complètement le besoin d'une couche de pooling"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le chapitre 3 explique que le partage de poids réutilise le même filtre sur toute l'image (rendant la détection invariante à la position) et réduit drastiquement le nombre de poids par rapport à un réseau dense ; il ne remplace en rien le pooling, qui a un rôle distinct de réduction de dimension.",
+      "difficulty": "hard",
+      "tags": [
+        "cnn",
+        "weight-sharing",
+        "multi"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Que retient précisément l'état caché d'un RNN au fil du traitement d'une séquence ?",
+      "options": [
+        "Uniquement la valeur de l'entrée actuelle",
+        "Un résumé de l'information des éléments précédents de la séquence",
+        "Les poids complets du réseau",
+        "La carte d'activation produite par un CNN"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 décrit l'état caché comme maintenant un résumé de l'information des éléments précédents, jouant le rôle d'une mémoire du contexte passé à chaque étape du traitement de la séquence.",
+      "difficulty": "easy",
+      "tags": [
+        "rnn",
+        "etat-cache"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Lesquelles de ces affirmations, tirées de la comparaison RNN classique / LSTM du chapitre 4, sont vraies ? (2 réponses)",
+      "options": [
+        "Le RNN classique souffre fortement du problème du gradient qui s'évanouit sur de longues séquences",
+        "Le LSTM est plus coûteux en calcul mais bien plus performant sur des séquences longues",
+        "Le LSTM ne peut traiter que des séquences très courtes",
+        "Le RNN classique est toujours plus lent à entraîner que le LSTM"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le tableau comparatif du chapitre 4 indique que le RNN classique souffre fortement du gradient qui s'évanouit, tandis que le LSTM, plus coûteux en calcul via son mécanisme de portes, est bien plus performant sur les séquences longues ; c'est au contraire le RNN classique qui est décrit comme plus simple et rapide à entraîner.",
+      "difficulty": "medium",
+      "tags": [
+        "rnn",
+        "lstm",
+        "multi"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Dans le lab du chapitre 4 sur le LSTM, quelle formule combine la porte d'oubli et la porte d'entrée pour produire la nouvelle mémoire (cell state) ?",
+      "options": [
+        "c_t = forget_gate + input_gate",
+        "c_t = forget_gate * c_prev + input_gate * candidate",
+        "c_t = output_gate * tanh(c_prev)",
+        "c_t = candidate seul, sans tenir compte des portes"
+      ],
+      "correct": 1,
+      "explanation": "Le code du lab calcule c_t = forget_gate * c_prev + input_gate * candidate : la porte d'oubli module la mémoire précédente conservée, tandis que la porte d'entrée module la nouvelle information ajoutée à cette mémoire.",
+      "difficulty": "hard",
+      "tags": [
+        "lstm",
+        "lab",
+        "cell-state"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Que permet la parallélisation du calcul de l'attention sur toute une séquence, par rapport au traitement élément par élément d'un RNN ?",
+      "options": [
+        "Une mémoire théoriquement infinie sans aucune limite",
+        "L'entraînement sur des quantités de texte considérablement plus grandes",
+        "La suppression totale du besoin d'empiler des couches d'attention",
+        "Une réduction du nombre de mots que le modèle peut traiter"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 explique que la capacité à traiter toute la séquence en parallèle, plutôt qu'élément par élément comme un RNN, a permis d'entraîner des modèles sur des quantités de texte considérablement plus grandes, à l'origine des LLM modernes.",
+      "difficulty": "easy",
+      "tags": [
+        "transformers",
+        "parallelisation"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Dans le lab du chapitre 5, à quoi servent les vecteurs Query, Key et Value calculés pour chaque mot ?",
+      "options": [
+        "Ce sont les poids d'un filtre convolutif appliqué au texte",
+        "Ils représentent les trois portes d'un LSTM appliquées au texte",
+        "Ils servent à calculer les scores d'attention entre les mots de la séquence",
+        "Ils déterminent la taille du mini-batch utilisé pour l'entraînement"
+      ],
+      "correct": 2,
+      "explanation": "Le lab du chapitre 5 construit des matrices Query/Key/Value simplifiées puis calcule les scores d'attention bruts via le produit scalaire Query.Key, avant de les normaliser en poids d'attention par un softmax.",
+      "difficulty": "medium",
+      "tags": [
+        "transformers",
+        "attention",
+        "lab"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Parmi les applications des Transformers en cybersécurité présentées au chapitre 5, lesquelles sont explicitement mentionnées ? (2 réponses)",
+      "options": [
+        "L'analyse de logs à grande échelle, sans les limites de mémoire d'un RNN",
+        "La détection de phishing en comprenant le contexte complet d'un email",
+        "La génération automatique de correctifs de sécurité",
+        "Le chiffrement homomorphe des données sensibles"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le tableau du chapitre 5 cite l'analyse de logs à grande échelle et la détection de phishing par compréhension du contexte complet d'un email comme applications des Transformers en cybersécurité, aux côtés des assistants conversationnels — ni la génération de correctifs ni le chiffrement homomorphe n'y sont mentionnés.",
+      "difficulty": "hard",
+      "tags": [
+        "transformers",
+        "cybersecurite",
+        "multi"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Que désigne précisément une 'époque' (epoch) dans l'entraînement d'un modèle de deep learning ?",
+      "options": [
+        "Un seul mini-batch traité par le réseau",
+        "Un passage complet sur l'ensemble du jeu de données d'entraînement",
+        "Le taux d'apprentissage utilisé pour la descente de gradient",
+        "Une couche supplémentaire ajoutée au réseau"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 6 définit une époque comme un passage complet sur l'ensemble du jeu de données d'entraînement, généralement décomposé en de nombreux mini-batchs successifs.",
+      "difficulty": "easy",
+      "tags": [
+        "entrainement",
+        "epoch"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Dans le lab du chapitre 6 comparant les tailles de batch, que montre la comparaison de l'écart-type du gradient entre un exemple unique et un mini-batch de 4 exemples ?",
+      "options": [
+        "Le mini-batch lisse la variabilité du gradient par rapport à un seul exemple",
+        "Un seul exemple donne toujours un gradient plus stable qu'un mini-batch",
+        "Le batch complet est toujours plus rapide à calculer qu'un mini-batch",
+        "La taille du batch n'a aucun effet sur la variabilité du gradient"
+      ],
+      "correct": 0,
+      "explanation": "Le lab illustre que l'écart-type du gradient calculé par mini-batchs de 4 exemples est plus faible que celui calculé exemple par exemple : le mini-batch lisse la variabilité du gradient tout en restant bien moins coûteux que le batch complet.",
+      "difficulty": "medium",
+      "tags": [
+        "mini-batch",
+        "lab",
+        "gradient"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Dans l'implémentation du dropout du chapitre 6, pourquoi les activations restantes sont-elles divisées par (1 - dropout_rate) après application du masque ?",
+      "options": [
+        "Pour annuler complètement l'effet du dropout sur le réseau",
+        "Pour compenser la perte d'activations désactivées et conserver une échelle cohérente",
+        "Pour augmenter artificiellement le nombre de neurones de la couche",
+        "Pour remplacer la fonction d'activation utilisée par le réseau"
+      ],
+      "correct": 1,
+      "explanation": "Le code du lab met à l'échelle les activations restantes (activations * mask / (1 - dropout_rate)) afin de compenser la désactivation aléatoire d'une partie des neurones et de conserver une échelle d'activation cohérente entre entraînement et inférence.",
+      "difficulty": "hard",
+      "tags": [
+        "dropout",
+        "regularisation",
+        "lab"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Selon le chapitre 7, quelle contrainte de déploiement propre au deep learning peut rendre un modèle trop lent pour une décision en temps réel, comme le blocage instantané d'une connexion réseau ?",
+      "options": [
+        "Le manque de données d'entraînement disponibles",
+        "La latence de l'inférence du modèle",
+        "L'absence de rétropropagation lors du déploiement",
+        "Le nombre de couches de pooling utilisées"
+      ],
+      "correct": 1,
+      "explanation": "Le tableau du chapitre 7 identifie la latence comme une contrainte spécifique : un modèle profond peut être trop lent pour une décision en temps réel, comme le blocage instantané d'une connexion réseau suspecte.",
+      "difficulty": "medium",
+      "tags": [
+        "deploiement",
+        "latence"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Selon la synthèse critique du chapitre 7, qu'est-ce qui rend un réseau de neurones profond plus difficile à auditer qu'un arbre de décision ?",
+      "options": [
+        "Il utilise nécessairement moins de données pour être entraîné",
+        "Il est largement opaque, sans explication claire de ses décisions",
+        "Il ne peut pas être entraîné sur GPU",
+        "Il ne peut traiter que des données d'image"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 7 souligne l'opacité (manque d'interprétabilité) comme une limite majeure : contrairement à un arbre de décision, il est difficile d'expliquer précisément pourquoi un réseau profond a pris une décision donnée.",
+      "difficulty": "hard",
+      "tags": [
+        "limites",
+        "opacite",
+        "synthese"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

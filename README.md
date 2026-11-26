@@ -1,6 +1,6 @@
 # Nyx
 
-Nyx est une plateforme personnelle d'apprentissage de la cybersécurité : cours Markdown, quiz, flashcards, travaux pratiques et laboratoires isolés dans Docker. L'interface et les contenus sont en français.
+Nyx est une plateforme personnelle d'apprentissage de la cybersécurité et de l'IA. Une boucle simple : lire un chapitre, le valider par son quiz (chaque erreur devient une flashcard), réviser chaque jour en répétition espacée, puis pratiquer (TP guidés, labs isolés dans Docker) et passer l'examen final du cours. L'interface et les contenus sont en français.
 
 ## Stack et architecture
 
@@ -10,7 +10,8 @@ Nyx est une plateforme personnelle d'apprentissage de la cybersécurité : cours
 - **Fichiers** : stockage disque local (`./storage`, volume `uploads_data` dans Docker), servi sous `/uploads`.
 - **Labs** : conteneurs Docker ; images et scénarios dans [infra/](./infra/) et [content/labs/](./content/labs/).
 - **Lecture audio** : Piper, synthèse vocale neuronale locale (service `piper` du Compose), audio mis en cache sur disque.
-- **Code** : composants sous [src/](./src/), schéma et seed sous [prisma/](./prisma/), cours sous [content/courses/](./content/courses/).
+- **Interface** : Tailwind 4, thème clair/sombre par tokens CSS, composants [shadcn/ui](https://ui.shadcn.com/docs/) (Radix) dans [src/components/ui/](./src/components/ui/).
+- **Code** : application sous [src/](./src/), schéma et import du contenu sous [prisma/](./prisma/), contenu pédagogique sous [content/](./content/).
 
 Les scripts et services disponibles sont définis dans [package.json](./package.json) et [docker-compose.yml](./docker-compose.yml). Il existe également une configuration de préproduction avec Nginx dans [docker-compose.preprod.yml](./docker-compose.preprod.yml).
 
@@ -54,6 +55,11 @@ LAB_MAX_CONCURRENT_SESSIONS="3"
 
 PIPER_URL="http://localhost:8082"
 
+# Compte créé par `npm run db:seed` uniquement si aucun utilisateur n'existe
+NYX_ADMIN_EMAIL="<ton-email>"
+NYX_ADMIN_PASSWORD="<mot-de-passe-fort>"
+# NYX_ADMIN_NAME="<ton-nom>"   # optionnel
+
 # Optionnel — répertoire des fichiers uploadés (défaut : ./storage)
 # STORAGE_DIR="./storage"
 ```
@@ -68,7 +74,7 @@ docker compose up -d postgres redis piper
 
 PostgreSQL est publié sur `localhost:5432`, Redis sur `localhost:6379` et Piper sur `localhost:8082`. Le premier build de Piper télécharge la voix française (~60 Mo). Piper est facultatif : sans lui, seul le bouton « Écouter ce chapitre » est indisponible.
 
-### 4. Initialiser la base et charger les données de démonstration
+### 4. Initialiser la base et importer le contenu
 
 ```bash
 npx prisma generate
@@ -76,7 +82,25 @@ npm run db:push
 npm run db:seed
 ```
 
-**Attention :** le seed n'est pas une migration. Il supprime les données applicatives existantes et vide Redis avant de recréer les données, dont le compte de démonstration. Ne l'exécutez que sur une base et un Redis de développement isolés ; ne l'utilisez jamais sur des données à conserver ou en production. Les identifiants du compte de démonstration sont définis en clair dans [prisma/seed.ts](./prisma/seed.ts) : ils sont réservés au développement et ne doivent jamais être exposés sur un service public.
+Le premier compte est administrateur ; il crée ensuite les autres comptes depuis **Gestion des comptes** (menu du compte, en haut à droite). Il n'y a pas d'inscription publique, et chaque compte a sa propre progression.
+
+`db:seed` synchronise la base avec [content/](./content/) et peut être relancé à volonté : il met à jour le contenu (cours, quiz, examens, flashcards, TP, labs, mémo des commandes) **sans toucher à la progression** (chapitres validés, tentatives, état des flashcards, favoris, TP terminés, sessions de lab). Il crée le compte `NYX_ADMIN_EMAIL` seulement si la base n'a encore aucun utilisateur, et ne vide que les caches de lecture Redis. Un élément retiré de `content/` n'est pas supprimé de la base : l'import le signale.
+
+#### Format du contenu
+
+| Fichier | Contenu |
+| --- | --- |
+| `content/courses/<slug>/course.json` | Titre, description, catégorie, icône, couleur, ordre, prérequis, liste des chapitres |
+| `content/courses/<slug>/NN-titre.md` | Texte du chapitre (Markdown/MDX) |
+| `content/courses/<slug>/quizzes.json` | Quiz par numéro de chapitre |
+| `content/courses/<slug>/exam.json` | Examen final du cours |
+| `content/courses/<slug>/flashcards.json` | Cartes (`id` stable : ne jamais le réutiliser pour une autre carte) |
+| `content/courses/<slug>/resources.json` · `tps.json` | Ressources et TP par numéro de chapitre |
+| `content/labs/<slug>.json` + `<slug>.md` | Métadonnées/flags du lab et son énoncé |
+| `content/cheatsheet.json` | Mémo des commandes |
+| `content/speech-lexicon.json` | Corrections de prononciation de la lecture audio (`"terme": "écriture phonétique"`) |
+
+Chaque fichier est validé (zod) avant toute écriture : un fichier invalide fait échouer l'import sans rien modifier.
 
 ### 5. Démarrer l'application
 
@@ -103,7 +127,7 @@ docker compose up -d --build
 | `npm run build` | Build Next.js de production |
 | `npm run start` | Démarre le serveur Node en mode production |
 | `npm run db:push` | Synchronise le schéma Prisma avec la base |
-| `npm run db:seed` | Réinitialise et peuple les données de démonstration |
+| `npm run db:seed` | Importe/met à jour le contenu de `content/` sans toucher à la progression |
 | `npm run db:studio` | Ouvre Prisma Studio |
 | `npm run docker:build-kali` | Construit l'image `nyx/kali-tools:latest` |
 | `npm run docker:build-labs` | Construit les images de labs personnalisées déclarées dans les scripts |
@@ -129,7 +153,7 @@ La configuration préproduction utilise l'image construite par le [Dockerfile](.
    npm run db:push
    ```
 
-   Ne lancez pas `npm run db:seed` sur une base contenant des données à conserver.
+   Puis `npm run db:seed` pour importer le contenu (sans risque pour la progression existante).
 
 4. Construisez et démarrez l'application préproduction et Nginx :
 
@@ -149,7 +173,8 @@ La configuration fournie n'est pas un déploiement de production prêt à l'empl
 ## Dépannage
 
 - **Prisma ne se connecte pas** : vérifiez que PostgreSQL est démarré (`docker compose ps`) et que `DATABASE_URL` utilise `localhost` depuis l'hôte ou `postgres` depuis un conteneur.
-- **Erreur Redis pendant le seed** : le seed vide Redis ; vérifiez `REDIS_URL` et que Redis est démarré.
+- **Erreur pendant `db:seed`** : le message indique le fichier de `content/` invalide et le champ fautif ; pour Redis, vérifiez `REDIS_URL` et que Redis est démarré.
+- **Dépendance manquante dans le conteneur `app`** : son `node_modules` est un volume séparé ; après un changement de `package.json`, lancez `docker compose exec app npm install`.
 - **Upload impossible** : vérifiez que le répertoire `STORAGE_DIR` (défaut `./storage`) est accessible en écriture par le processus Node.
 - **Terminal/labs indisponibles** : vérifiez l'accès au moteur Docker, la présence de l'image Kali (`npm run docker:build-kali`) et les images cibles requises par le lab.
 - **L'application conteneurisée ne joint pas un service** : dans les URL utilisées par le conteneur, `localhost` désigne le conteneur lui-même ; utilisez le nom du service Compose.

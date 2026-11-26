@@ -1,0 +1,20 @@
+{
+  "3": {
+    "title": "Classer une méthodologie d'attaque",
+    "environment": "Réflexion guidée (sans terminal)",
+    "objectives": [
+      "Classer des actions par phase CEH",
+      "Relier la Cyber Kill Chain à des mesures défensives concrètes"
+    ],
+    "steps": [
+      {
+        "title": "Classer des actions",
+        "description": "Range chacune des actions suivantes dans la bonne phase CEH : scan Nmap, recherche LinkedIn, tâche planifiée post-accès, suppression de logs."
+      },
+      {
+        "title": "Proposer des défenses",
+        "description": "Pour la phase 'Delivery' de la Kill Chain, propose deux mesures défensives concrètes."
+      }
+    ]
+  }
+}

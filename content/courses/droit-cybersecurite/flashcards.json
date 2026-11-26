@@ -1,0 +1,77 @@
+[
+  {
+    "id": "droit-cybersecurite-001",
+    "front": "Que sanctionnent les articles 323-1 et suivants du Code pénal français ?",
+    "back": "L'accès ou le maintien frauduleux dans un système de traitement automatisé de données (STAD), jusqu'à 3 ans de prison et 100 000€ d'amende."
+  },
+  {
+    "id": "droit-cybersecurite-002",
+    "front": "Qu'est-ce que le 'scope creep' en test d'intrusion ?",
+    "back": "Tester ou explorer un système hors du périmètre autorisé, même découvert par hasard — cela constitue une infraction distincte."
+  },
+  {
+    "id": "droit-cybersecurite-003",
+    "front": "Citer trois éléments obligatoires d'une autorisation écrite de pentest.",
+    "back": "Périmètre exact, fenêtre temporelle précise, et signature des deux parties habilitées à engager leur organisation."
+  },
+  {
+    "id": "droit-cybersecurite-004",
+    "front": "RGPD",
+    "back": "Règlement Général sur la Protection des Données — texte européen imposant des principes de sécurité et de gestion des données personnelles."
+  },
+  {
+    "id": "droit-cybersecurite-005",
+    "front": "Quel est le délai maximal pour notifier une violation de données à la CNIL ?",
+    "back": "72 heures après la prise de connaissance de la violation, sauf risque jugé peu probable pour les personnes."
+  },
+  {
+    "id": "droit-cybersecurite-006",
+    "front": "Qu'est-ce que le principe d'accountability en RGPD ?",
+    "back": "L'obligation pour le responsable de traitement de pouvoir prouver sa conformité par des documents, pas seulement l'affirmer."
+  },
+  {
+    "id": "droit-cybersecurite-007",
+    "front": "Que certifie réellement la norme ISO 27001 ?",
+    "back": "L'existence d'un Système de Management de la Sécurité de l'Information (SMSI) basé sur le cycle PDCA, pas l'absence de failles."
+  },
+  {
+    "id": "droit-cybersecurite-008",
+    "front": "PCI-DSS",
+    "back": "Payment Card Industry Data Security Standard — norme sectorielle imposée contractuellement à toute organisation traitant des données de cartes bancaires."
+  },
+  {
+    "id": "droit-cybersecurite-009",
+    "front": "Que protège une clause d'indemnisation ('hold harmless') dans un contrat de pentest ?",
+    "back": "Elle engage le client à ne pas poursuivre le prestataire pour des actions menées dans le périmètre autorisé."
+  },
+  {
+    "id": "droit-cybersecurite-010",
+    "front": "Une clause contractuelle peut-elle limiter la responsabilité pénale d'un pentester ?",
+    "back": "Non, la responsabilité pénale ne peut jamais être limitée ou exclue par contrat, contrairement à la responsabilité civile."
+  },
+  {
+    "id": "droit-cybersecurite-011",
+    "front": "Citer les quatre critères de recevabilité d'une preuve numérique.",
+    "back": "Intégrité, authenticité, traçabilité et licéité de la collecte."
+  },
+  {
+    "id": "droit-cybersecurite-012",
+    "front": "Chaîne de custody",
+    "back": "Documentation complète du parcours d'une preuve (qui, quand, comment) garantissant qu'elle n'a pas été altérée sans détection."
+  },
+  {
+    "id": "droit-cybersecurite-013",
+    "front": "Pourquoi utiliser un write-blocker lors de l'acquisition d'un disque ?",
+    "back": "Il empêche toute écriture accidentelle sur l'original pendant la copie et constitue lui-même un élément de preuve d'intégrité."
+  },
+  {
+    "id": "droit-cybersecurite-014",
+    "front": "Quelle nouveauté NIS2 introduit-elle concernant les dirigeants d'entreprise ?",
+    "back": "La responsabilité personnelle des organes de direction en cas de défaut de mise en œuvre des mesures de cybersécurité."
+  },
+  {
+    "id": "droit-cybersecurite-015",
+    "front": "Qu'est-ce qu'un TLPT imposé par DORA ?",
+    "back": "Un test de pénétration basé sur la menace, simulant une attaque APT avancée sur les fonctions critiques d'une institution financière."
+  }
+]

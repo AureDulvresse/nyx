@@ -1,0 +1,31 @@
+{
+  "title": "L'API Fragile",
+  "category": "web",
+  "difficulty": "intermediate",
+  "estimatedTime": 45,
+  "totalPoints": 500,
+  "description": "Une API REST de gestion de commandes souffre de deux failles caractéristiques des API modernes : un contrôle d'accès défaillant au niveau des objets (BOLA) et une vérification JWT mal implémentée.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "api-server",
+      "image": "nyx/lab-web-api-fragile",
+      "ip": "10.10.0.10",
+      "hostname": "api.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Modifie l’identifiant de commande dans l’URL pour accéder à celle d’un autre utilisateur",
+      "value": "FLAG{bola_object_exposed}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Le serveur accepte un JWT dont l’en-tête indique l’algorithme \"none\"",
+      "value": "FLAG{jwt_alg_none_forged}",
+      "points": 300
+    }
+  ]
+}

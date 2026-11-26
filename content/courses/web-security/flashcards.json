@@ -1,0 +1,77 @@
+[
+  {
+    "id": "web-security-001",
+    "front": "Que signifie l'acronyme OWASP ?",
+    "back": "Open Web Application Security Project — organisation qui publie le classement des risques de sécurité web les plus critiques (OWASP Top 10)."
+  },
+  {
+    "id": "web-security-002",
+    "front": "Pourquoi un pare-feu réseau ne suffit-il pas à sécuriser une application web ?",
+    "back": "Le port 443 doit rester ouvert pour que le service fonctionne ; la sécurité doit donc se jouer dans le code et la configuration de l'application."
+  },
+  {
+    "id": "web-security-003",
+    "front": "À quoi sert l'onglet Repeater de Burp Suite ?",
+    "back": "À modifier une requête HTTP interceptée et à la renvoyer à volonté pour observer les changements de réponse."
+  },
+  {
+    "id": "web-security-004",
+    "front": "Pourquoi inclure les extensions .bak, .old, ~ dans une découverte de contenu ?",
+    "back": "Ces fichiers de sauvegarde oubliés contiennent parfois le code source complet, y compris des identifiants codés en dur."
+  },
+  {
+    "id": "web-security-005",
+    "front": "Injection SQL boolean-blind",
+    "back": "Technique où la page ne renvoie aucune donnée, mais son comportement (vrai/faux) diffère selon la véracité de la condition injectée."
+  },
+  {
+    "id": "web-security-006",
+    "front": "Quelle est la seule protection réellement fiable contre l'injection SQL ?",
+    "back": "Les requêtes préparées (prepared statements) avec paramètres liés, plutôt que la concaténation directe d'entrées utilisateur."
+  },
+  {
+    "id": "web-security-007",
+    "front": "À quoi sert l'option --dump de sqlmap ?",
+    "back": "Elle extrait et affiche le contenu complet d'une table de base de données identifiée."
+  },
+  {
+    "id": "web-security-008",
+    "front": "Différence entre XSS stocké et XSS réfléchi ?",
+    "back": "Le stocké est enregistré côté serveur et touche chaque visiteur sans piège ; le réfléchi est renvoyé immédiatement et nécessite de piéger la victime via un lien."
+  },
+  {
+    "id": "web-security-009",
+    "front": "Rôle de l'attribut HttpOnly sur un cookie de session ?",
+    "back": "Il rend le cookie inaccessible à JavaScript (document.cookie), limitant l'impact d'un XSS même réussi."
+  },
+  {
+    "id": "web-security-010",
+    "front": "Pourquoi des messages d'erreur de connexion différenciés sont-ils risqués ?",
+    "back": "Ils permettent d'énumérer les comptes valides (\"utilisateur inconnu\" vs \"mot de passe incorrect\") sans casser aucun mot de passe."
+  },
+  {
+    "id": "web-security-011",
+    "front": "Un JWT est-il chiffré par défaut ?",
+    "back": "Non, il est seulement signé — son payload reste lisible par quiconque le décode en Base64."
+  },
+  {
+    "id": "web-security-012",
+    "front": "Définition d'une IDOR (Insecure Direct Object Reference)",
+    "back": "Exposition d'une référence directe à une ressource (ex: identifiant dans une URL) sans vérifier que l'utilisateur est autorisé à y accéder."
+  },
+  {
+    "id": "web-security-013",
+    "front": "Élévation de privilèges horizontale vs verticale ?",
+    "back": "Horizontale : accès aux données d'un utilisateur de même niveau. Verticale : accès à des fonctionnalités d'un niveau de privilège supérieur."
+  },
+  {
+    "id": "web-security-014",
+    "front": "Que cible une SSRF via l'adresse 169.254.169.254 en environnement cloud ?",
+    "back": "Le endpoint de métadonnées de l'instance, pouvant exposer des identifiants IAM temporaires sensibles."
+  },
+  {
+    "id": "web-security-015",
+    "front": "Que mesure le score CVSS ?",
+    "back": "La sévérité d'une vulnérabilité de 0 à 10 selon des critères objectifs (vecteur d'attaque, complexité, privilèges requis, impact)."
+  }
+]

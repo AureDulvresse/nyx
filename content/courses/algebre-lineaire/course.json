@@ -1,0 +1,41 @@
+{
+  "title": "Algèbre Linéaire",
+  "category": "Fondamentaux",
+  "color": "#8b5cf6",
+  "order": 9,
+  "icon": "GridTableIcon",
+  "dependsOn": [
+    "maths"
+  ],
+  "description": "Vecteurs, matrices et transformations linéaires — le socle mathématique du machine learning et de l'analyse de données.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Vecteurs et espaces vectoriels"
+    },
+    {
+      "number": 2,
+      "title": "Matrices — opérations fondamentales"
+    },
+    {
+      "number": 3,
+      "title": "Déterminant et inverse d'une matrice"
+    },
+    {
+      "number": 4,
+      "title": "Transformations linéaires"
+    },
+    {
+      "number": 5,
+      "title": "Valeurs propres et vecteurs propres"
+    },
+    {
+      "number": 6,
+      "title": "Normes et distances entre vecteurs"
+    },
+    {
+      "number": 7,
+      "title": "Synthèse — l’algèbre linéaire au service de la data et du ML"
+    }
+  ]
+}

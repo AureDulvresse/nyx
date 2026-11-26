@@ -1,0 +1,33 @@
+{
+  "title": "Rédaction de Rapports et Documentation Technique",
+  "category": "Transversal",
+  "color": "#0ea5e9",
+  "order": 17,
+  "icon": "DocumentValidationIcon",
+  "dependsOn": [
+    "intro-cyber"
+  ],
+  "description": "Structurer, rédiger et présenter un rapport de pentest ou un rapport d'incident qui soit lu, compris et suivi d'effet.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Pourquoi documenter — la valeur d'un rapport bien écrit"
+    },
+    {
+      "number": 2,
+      "title": "Structurer un rapport de pentest"
+    },
+    {
+      "number": 3,
+      "title": "Rédiger des preuves de concept claires et scorer avec CVSS"
+    },
+    {
+      "number": 4,
+      "title": "Rapports d'incident et documentation SOC"
+    },
+    {
+      "number": 5,
+      "title": "Outils, gabarits et présentation orale des résultats"
+    }
+  ]
+}

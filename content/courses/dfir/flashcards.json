@@ -1,0 +1,77 @@
+[
+  {
+    "id": "dfir-001",
+    "front": "Pourquoi redémarrer un serveur compromis peut-il nuire à une investigation DFIR ?",
+    "back": "Cela détruit la mémoire vive, qui contient souvent les preuves les plus critiques et les plus volatiles de l'incident."
+  },
+  {
+    "id": "dfir-002",
+    "front": "Ordre de volatilité",
+    "back": "Principe consistant à collecter d'abord les preuves les plus volatiles (RAM) avant les moins volatiles (disque, logs archivés)."
+  },
+  {
+    "id": "dfir-003",
+    "front": "Write-blocker",
+    "back": "Dispositif matériel ou logiciel empêchant toute écriture sur un support suspect pendant son acquisition, préservant l'intégrité de la preuve."
+  },
+  {
+    "id": "dfir-004",
+    "front": "Pourquoi calcule-t-on un hash SHA-256 juste après l'acquisition d'un disque ?",
+    "back": "Pour disposer d'un point de référence permettant de vérifier ultérieurement que l'image n'a pas été altérée."
+  },
+  {
+    "id": "dfir-005",
+    "front": "Quelle est la différence entre acquisition physique et logique ?",
+    "back": "La physique copie bit-à-bit tout le support, y compris l'espace non alloué ; la logique ne copie que les fichiers actifs vus par le système de fichiers."
+  },
+  {
+    "id": "dfir-006",
+    "front": "Pourquoi un malware fileless échappe-t-il à l'analyse disque ?",
+    "back": "Il s'exécute entièrement en mémoire, souvent injecté dans un processus légitime, sans jamais écrire de fichier exécutable sur le disque."
+  },
+  {
+    "id": "dfir-007",
+    "front": "Que révèle le plugin malfind de Volatility ?",
+    "back": "Il détecte du code exécutable injecté dans des zones mémoire normalement non exécutables, signe d'une injection de processus."
+  },
+  {
+    "id": "dfir-008",
+    "front": "Prefetch (Windows)",
+    "back": "Artefact conservant l'historique des programmes exécutés, avec horodatage et nombre d'exécutions, même après suppression du programme."
+  },
+  {
+    "id": "dfir-009",
+    "front": "Qu'est-ce que le file carving ?",
+    "back": "Une technique de récupération de fichiers basée sur la reconnaissance de signatures binaires, fonctionnant même sur un système de fichiers corrompu."
+  },
+  {
+    "id": "dfir-010",
+    "front": "Timestomping",
+    "back": "Manipulation volontaire des métadonnées MACB d'un fichier par un attaquant pour masquer la date réelle de dépôt d'un outil malveillant."
+  },
+  {
+    "id": "dfir-011",
+    "front": "Que signifie l'Event ID 4688 dans les journaux Windows ?",
+    "back": "La création d'un processus, avec la ligne de commande complète si l'audit avancé est activé."
+  },
+  {
+    "id": "dfir-012",
+    "front": "Pourquoi synchroniser les fuseaux horaires avant de corréler des logs multi-sources ?",
+    "back": "Sans référentiel temporel commun (UTC), un événement peut sembler survenir avant sa cause réelle, biaisant toute la chronologie."
+  },
+  {
+    "id": "dfir-013",
+    "front": "Qu'est-ce que le beaconing en forensique réseau ?",
+    "back": "Des connexions sortantes à intervalles très réguliers vers la même destination, caractéristiques d'un malware C2 actif."
+  },
+  {
+    "id": "dfir-014",
+    "front": "Quelle métadonnée TLS reste exploitable malgré le chiffrement HTTPS ?",
+    "back": "Le SNI (Server Name Indication) du handshake, qui révèle le nom de domaine visé même si le contenu reste chiffré."
+  },
+  {
+    "id": "dfir-015",
+    "front": "Pourquoi un rapport DFIR doit-il distinguer faits établis et hypothèses ?",
+    "back": "Mélanger les deux nuit gravement à la crédibilité du rapport, surtout s'il sert de base à une décision juridique ou une communication publique."
+  }
+]

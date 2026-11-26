@@ -6,6 +6,8 @@ import { sessions } from './src/infrastructure/docker/sessions.store'
 import { cacheService, CACHE_KEYS, CACHE_TTL } from './src/infrastructure/cache'
 import { labConfig } from './src/config/lab.config'
 import { TERMINAL_WS_PATH } from './src/lib/constants'
+import { getToken } from 'next-auth/jwt'
+import type { IncomingMessage } from 'http'
 // NOT a top-level import: `src/repositories` transitively imports `@/lib/prisma`, which builds its
 // PrismaPg connection pool from `process.env.DATABASE_URL` at module-evaluation time. Top-level
 // imports execute before `app.prepare()` below runs Next's own .env loading, so importing it here
@@ -18,6 +20,22 @@ function getCommandLogRepo(): Promise<CommandLogRepo> {
   if (!commandLogRepoPromise) commandLogRepoPromise = import('./src/repositories').then((m) => m.commandLogRepo)
   return commandLogRepoPromise
 }
+
+// The terminal WebSocket bypasses Next (and its proxy), so it authenticates on its own: the Auth.js
+// session cookie must belong to an active account, and that account must own the Docker session.
+async function authenticateUpgrade(req: IncomingMessage): Promise<string | null> {
+  const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
+  if (!secret) return null
+  const headers = Object.fromEntries(Object.entries(req.headers).map(([k, v]) => [k, Array.isArray(v) ? v.join(', ') : (v ?? '')]))
+  const token = await getToken({ req: { headers }, secret, secureCookie: process.env.NEXTAUTH_URL?.startsWith('https://') ?? false })
+  if (!token?.sub) return null
+  const { userRepo } = await import('./src/repositories')
+  // Tokens issued before accounts existed carry the email as subject.
+  const user = (await userRepo.findById(token.sub)) ?? (token.email ? await userRepo.findByEmail(token.email) : null)
+  return user && !user.disabledAt ? user.id : null
+}
+
+const upgradeUsers = new WeakMap<IncomingMessage, string>()
 
 // Best-effort command journal: buffers raw keystrokes into lines, stripping the common ANSI
 // escape sequences (arrow keys, etc.) so history/tab-completion navigation doesn't pollute the
@@ -90,7 +108,17 @@ app.prepare().then(() => {
   server.on('upgrade', (req, socket, head) => {
     const { pathname } = new URL(req.url!, 'http://localhost')
     if (pathname === TERMINAL_WS_PATH) {
-      wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req))
+      authenticateUpgrade(req)
+        .then((userId) => {
+          if (!userId) {
+            socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n')
+            socket.destroy()
+            return
+          }
+          upgradeUsers.set(req, userId)
+          wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req))
+        })
+        .catch(() => socket.destroy())
     } else {
       nextUpgradeHandler(req, socket, head).catch(() => socket.destroy())
     }
@@ -106,8 +134,9 @@ app.prepare().then(() => {
     }
 
     const session = sessions.get(sessionId)
-    if (!session) {
-      ws.close(1008, `Session ${sessionId} not found`)
+    // Same answer for "unknown" and "someone else's": don't reveal which sessions exist.
+    if (!session || session.ownerId !== upgradeUsers.get(req)) {
+      ws.close(1008, 'Session introuvable')
       return
     }
 

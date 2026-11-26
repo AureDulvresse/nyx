@@ -1,0 +1,28 @@
+{
+  "3": {
+    "title": "Analyse mémoire avec Volatility",
+    "environment": "Kali Linux (terminal Nyx Shell) — cible : lab dfir-001 (10.10.0.10)",
+    "objectives": [
+      "Identifier le profil du système à partir d’un dump mémoire",
+      "Lister les processus en cours au moment de l’acquisition",
+      "Repérer un processus suspect et ses connexions réseau associées"
+    ],
+    "steps": [
+      {
+        "title": "Identifier le profil du système",
+        "description": "Détermine automatiquement le système d’exploitation source du dump.",
+        "code": "vol.py -f memoire.dmp windows.info"
+      },
+      {
+        "title": "Lister les processus",
+        "description": "Affiche l’arborescence des processus actifs au moment du dump.",
+        "code": "vol.py -f memoire.dmp windows.pstree"
+      },
+      {
+        "title": "Examiner les connexions réseau",
+        "description": "Croise les processus suspects avec les connexions réseau actives.",
+        "code": "vol.py -f memoire.dmp windows.netscan"
+      }
+    ]
+  }
+}

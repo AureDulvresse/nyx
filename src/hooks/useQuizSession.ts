@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState, useTransition } from 'react'
 import { submitQuiz } from '@/actions'
-import type { Quiz, QuizAttemptResult, QuizQuestion } from '@/domain'
+import type { Quiz, QuizOutcome, QuizQuestion } from '@/domain'
 
 export interface QuizSessionState {
   currentIndex: number
@@ -10,8 +10,9 @@ export interface QuizSessionState {
   total: number
   selected: number | null
   revealed: boolean
-  result: QuizAttemptResult | null
+  result: QuizOutcome | null
   isSubmitting: boolean
+  error: string | null
   select: (choice: number) => void
   reveal: () => void
   next: () => void
@@ -24,7 +25,8 @@ export function useQuizSession(quiz: Quiz): QuizSessionState {
   const [answers, setAnswers] = useState<{ questionId: string; chosen: number }[]>([])
   const [selected, setSelected] = useState<number | null>(null)
   const [revealed, setRevealed] = useState(false)
-  const [result, setResult] = useState<QuizAttemptResult | null>(null)
+  const [result, setResult] = useState<QuizOutcome | null>(null)
+  const [error, setError] = useState<string | null>(null)
   const [isSubmitting, startTransition] = useTransition()
 
   const total = quiz.questions.length
@@ -54,6 +56,7 @@ export function useQuizSession(quiz: Quiz): QuizSessionState {
       const duration = Math.round((Date.now() - startedAt) / 1000)
       const res = await submitQuiz({ quizId: quiz.id, answers: updatedAnswers, duration })
       if (res.success) setResult(res.data)
+      else setError(res.error)
     })
   }, [answers, currentQuestion, currentIndex, quiz.id, selected, startedAt, total])
 
@@ -63,10 +66,11 @@ export function useQuizSession(quiz: Quiz): QuizSessionState {
     setSelected(null)
     setRevealed(false)
     setResult(null)
+    setError(null)
   }, [])
 
   return useMemo(
-    () => ({ currentIndex, currentQuestion, total, selected, revealed, result, isSubmitting, select, reveal, next, restart }),
-    [currentIndex, currentQuestion, total, selected, revealed, result, isSubmitting, select, reveal, next, restart]
+    () => ({ currentIndex, currentQuestion, total, selected, revealed, result, isSubmitting, error, select, reveal, next, restart }),
+    [currentIndex, currentQuestion, total, selected, revealed, result, isSubmitting, error, select, reveal, next, restart]
   )
 }

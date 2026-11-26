@@ -1,0 +1,72 @@
+{
+  "1": [
+    {
+      "title": "Offensive Security — OSCP",
+      "url": "https://www.offsec.com/courses/pen-200/",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "OSINT Framework",
+      "url": "https://osintframework.com/",
+      "type": "tool"
+    }
+  ],
+  "3": [
+    {
+      "title": "Nmap — Documentation officielle",
+      "url": "https://nmap.org/book/man.html",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "PortSwigger Web Security Academy",
+      "url": "https://portswigger.net/web-security",
+      "type": "link"
+    }
+  ],
+  "5": [
+    {
+      "title": "Rapid7 — Metasploit Documentation",
+      "url": "https://docs.rapid7.com/metasploit/",
+      "type": "tool"
+    }
+  ],
+  "6": [
+    {
+      "title": "GTFOBins",
+      "url": "https://gtfobins.github.io/",
+      "type": "tool"
+    }
+  ],
+  "7": [
+    {
+      "title": "BloodHound — Documentation officielle",
+      "url": "https://bloodhound.specterops.io/",
+      "type": "tool"
+    }
+  ],
+  "8": [
+    {
+      "title": "MITRE ATT&CK — Persistence",
+      "url": "https://attack.mitre.org/tactics/TA0003/",
+      "type": "link"
+    }
+  ],
+  "9": [
+    {
+      "title": "ANSSI — Cadre légal et réglementaire",
+      "url": "https://www.ssi.gouv.fr/",
+      "type": "link"
+    }
+  ],
+  "10": [
+    {
+      "title": "PTES — Reporting standard",
+      "url": "http://www.pentest-standard.org/index.php/Reporting",
+      "type": "article"
+    }
+  ]
+}

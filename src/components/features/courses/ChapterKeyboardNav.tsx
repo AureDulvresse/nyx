@@ -33,10 +33,10 @@ export function ChapterKeyboardNav({
   if (!previousHref && !nextHref) return null
 
   return (
-    <p className="hidden items-center justify-center gap-1.5 text-xs text-text-secondary lg:flex print:hidden">
+    <p className="hidden items-center justify-center gap-1.5 text-xs text-text-muted lg:flex print:hidden">
       <KeyboardIcon size={14} />
-      Astuce : <kbd className="rounded border border-border bg-surface px-1.5 font-mono">←</kbd>
-      <kbd className="rounded border border-border bg-surface px-1.5 font-mono">→</kbd> pour changer de chapitre
+      Astuce : <kbd className="rounded border border-border px-1.5 font-mono">←</kbd>
+      <kbd className="rounded border border-border px-1.5 font-mono">→</kbd> pour changer de chapitre
     </p>
   )
 }

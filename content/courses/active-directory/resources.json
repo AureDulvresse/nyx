@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "Microsoft Learn — Active Directory Domain Services",
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "BloodHound — dépôt officiel",
+      "url": "https://github.com/BloodHoundAD/BloodHound",
+      "type": "tool"
+    }
+  ],
+  "3": [
+    {
+      "title": "MITRE ATT&CK — Steal or Forge Kerberos Tickets",
+      "url": "https://attack.mitre.org/techniques/T1558/",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "MITRE ATT&CK — Lateral Movement",
+      "url": "https://attack.mitre.org/tactics/TA0008/",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "MITRE ATT&CK — Privilege Escalation",
+      "url": "https://attack.mitre.org/tactics/TA0004/",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "Microsoft Learn — Group Policy overview",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/group-policy/group-policy-overview",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "MITRE ATT&CK — Persistence",
+      "url": "https://attack.mitre.org/tactics/TA0003/",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "Microsoft — Tier model pour AD",
+      "url": "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model",
+      "type": "article"
+    }
+  ]
+}

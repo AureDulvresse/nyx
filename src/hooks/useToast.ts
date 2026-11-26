@@ -1,7 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
-import { useToastStore } from '@/lib/store/toast.store'
+import { toast } from 'sonner'
 
 export interface ToastApi {
   success: (message: string) => void
@@ -9,16 +8,13 @@ export interface ToastApi {
   info: (message: string) => void
 }
 
-// Memoized so consumers can safely list `toast` in hook dependency arrays.
-export function useToast(): ToastApi {
-  const push = useToastStore((s) => s.push)
+// Stable object (module-level): consumers can safely list it in hook dependency arrays.
+const api: ToastApi = {
+  success: (message) => void toast.success(message),
+  error: (message) => void toast.error(message),
+  info: (message) => void toast.info(message),
+}
 
-  return useMemo(
-    () => ({
-      success: (message: string) => push(message, 'success'),
-      error: (message: string) => push(message, 'error'),
-      info: (message: string) => push(message, 'info'),
-    }),
-    [push]
-  )
+export function useToast(): ToastApi {
+  return api
 }

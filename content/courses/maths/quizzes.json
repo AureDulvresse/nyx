@@ -1,0 +1,1068 @@
+{
+  "1": {
+    "title": "Quiz — Arithmétique modulaire",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que donne 23 mod 7 ?",
+        "options": [
+          "3",
+          "2",
+          "7",
+          "16"
+        ],
+        "correct": 1,
+        "explanation": "23 = 3×7 + 2, donc 23 mod 7 = 2.",
+        "difficulty": "easy",
+        "tags": [
+          "modulo"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi l’exponentiation modulaire rapide est-elle indispensable pour RSA ?",
+        "options": [
+          "Elle rend le calcul plus lent volontairement",
+          "Elle permet de calculer a^b mod n sans manipuler des nombres astronomiquement grands",
+          "Elle n’a aucun rapport avec RSA",
+          "Elle sert uniquement au hachage"
+        ],
+        "correct": 1,
+        "explanation": "Sans elle, les nombres intermédiaires seraient impraticables à manipuler.",
+        "difficulty": "medium",
+        "tags": [
+          "rsa"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que donne 29 mod 6 ?",
+        "options": [
+          "5",
+          "4",
+          "1",
+          "6"
+        ],
+        "correct": 0,
+        "explanation": "29 = 4×6 + 5, donc 29 mod 6 = 5.",
+        "difficulty": "easy",
+        "tags": [
+          "modulo"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que donne 100 mod 9 ?",
+        "options": [
+          "9",
+          "10",
+          "1",
+          "11"
+        ],
+        "correct": 2,
+        "explanation": "100 = 11×9 + 1, donc 100 mod 9 = 1.",
+        "difficulty": "easy",
+        "tags": [
+          "modulo"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que donne 15 mod 15, et que signifie ce résultat ?",
+        "options": [
+          "15, car le reste est égal au diviseur",
+          "1, car 15 se divise par lui-même",
+          "0, car 15 divise exactement 15 sans reste",
+          "5, par symétrie avec 15 mod 6"
+        ],
+        "correct": 2,
+        "explanation": "15 = 1×15 + 0 : le reste est nul car 15 est exactement divisible par lui-même.",
+        "difficulty": "medium",
+        "tags": [
+          "modulo"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "À quelle condition un nombre a possède-t-il un inverse modulaire par rapport à n ?",
+        "options": [
+          "a et n doivent être premiers entre eux (PGCD = 1)",
+          "a doit être un nombre premier",
+          "n doit être un nombre premier",
+          "a doit être strictement supérieur à n"
+        ],
+        "correct": 0,
+        "explanation": "L'inverse modulaire de a mod n n'existe que si a et n sont premiers entre eux, c'est-à-dire si leur PGCD vaut 1.",
+        "difficulty": "medium",
+        "tags": [
+          "inverse-modulaire"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Environ combien de chiffres décimaux comporte le nombre 2^1000, calculé directement ?",
+        "options": [
+          "Environ 30 chiffres",
+          "Plus de 300 chiffres",
+          "Environ 1000 chiffres",
+          "Environ 3 chiffres"
+        ],
+        "correct": 1,
+        "explanation": "Le cours indique que 2^1000 calculé directement produit un nombre de plus de 300 chiffres, ce qui serait impraticable à manipuler pour chaque opération RSA.",
+        "difficulty": "hard",
+        "tags": [
+          "exponentiation-modulaire"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "En vérifiant la propriété d'addition modulaire, que donne ((7 mod 5) + (9 mod 5)) mod 5, et ce résultat est-il égal à (7 + 9) mod 5 ?",
+        "options": [
+          "1, et c'est bien égal à (7+9) mod 5",
+          "4, et ce n'est pas égal à (7+9) mod 5",
+          "1, mais ce n'est pas égal à (7+9) mod 5",
+          "0, et c'est bien égal à (7+9) mod 5"
+        ],
+        "correct": 0,
+        "explanation": "(7 mod 5) + (9 mod 5) = 2 + 4 = 6, et 6 mod 5 = 1. Or (7+9) mod 5 = 16 mod 5 = 1 également : les deux calculs coïncident, illustrant la propriété.",
+        "difficulty": "medium",
+        "tags": [
+          "addition-modulaire"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Nombres premiers, PGCD et algorithme d’Euclide",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi RSA repose-t-il sur des nombres premiers ?",
+        "options": [
+          "Par tradition historique uniquement",
+          "Car factoriser le produit de deux grands nombres premiers est extrêmement coûteux en calcul",
+          "Les nombres premiers sont plus faciles à mémoriser",
+          "RSA n’utilise pas de nombres premiers"
+        ],
+        "correct": 1,
+        "explanation": "La sécurité de RSA repose entièrement sur cette difficulté de factorisation.",
+        "difficulty": "medium",
+        "tags": [
+          "rsa"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un PGCD non trivial entre deux modules RSA est-il dangereux ?",
+        "options": [
+          "Cela n’a aucune conséquence",
+          "Il révèle un facteur premier partagé, cassant les deux clés concernées",
+          "Cela ralentit uniquement les calculs",
+          "Cela ne concerne que les vieux systèmes"
+        ],
+        "correct": 1,
+        "explanation": "L’algorithme d’Euclide calcule ce PGCD en une fraction de seconde, révélant la faille.",
+        "difficulty": "hard",
+        "tags": [
+          "pgcd"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Lequel de ces nombres est premier ?",
+        "options": [
+          "21",
+          "23",
+          "27",
+          "33"
+        ],
+        "correct": 1,
+        "explanation": "21 = 3×7, 27 = 3×3×3 et 33 = 3×11 sont composés ; 23 n'a que deux diviseurs, 1 et lui-même.",
+        "difficulty": "easy",
+        "tags": [
+          "nombres-premiers"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel est le principe du crible d'Ératosthène pour trouver les nombres premiers jusqu'à une limite donnée ?",
+        "options": [
+          "Tester la divisibilité de chaque nombre par tous les nombres premiers connus au monde",
+          "Éliminer progressivement tous les multiples de chaque nombre premier trouvé",
+          "Générer des nombres au hasard et vérifier s'ils sont premiers",
+          "Calculer le PGCD de chaque paire de nombres de la liste"
+        ],
+        "correct": 1,
+        "explanation": "Le crible d'Ératosthène élimine progressivement les multiples de chaque nombre premier déjà identifié, ne laissant que les nombres premiers.",
+        "difficulty": "easy",
+        "tags": [
+          "crible-eratosthene"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "En appliquant l'algorithme d'Euclide, que vaut PGCD(56, 98) ?",
+        "options": [
+          "7",
+          "14",
+          "28",
+          "2"
+        ],
+        "correct": 1,
+        "explanation": "98 = 1×56 + 42 ; 56 = 1×42 + 14 ; 42 = 3×14 + 0 : le PGCD est donc 14.",
+        "difficulty": "medium",
+        "tags": [
+          "euclide"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "35 et 12 sont-ils premiers entre eux ?",
+        "options": [
+          "Non, leur PGCD vaut 5",
+          "Non, leur PGCD vaut 7",
+          "Oui, leur PGCD vaut 1",
+          "Non, car 12 n'est pas un nombre premier"
+        ],
+        "correct": 2,
+        "explanation": "35 = 2×12 + 11 ; 12 = 1×11 + 1 ; 11 = 11×1 + 0 : le PGCD vaut 1, donc 35 et 12 sont bien premiers entre eux (être premier entre eux ne nécessite pas que les nombres eux-mêmes soient premiers).",
+        "difficulty": "medium",
+        "tags": [
+          "pgcd"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel calcul permet de détecter que deux clés RSA partagent accidentellement un même facteur premier ?",
+        "options": [
+          "Factoriser complètement chacun des deux modules",
+          "Calculer le PGCD des deux modules avec l'algorithme d'Euclide",
+          "Comparer les deux clés bit à bit",
+          "Recalculer les deux clés depuis zéro"
+        ],
+        "correct": 1,
+        "explanation": "Calculer le PGCD des deux modules révèle instantanément un facteur premier commun, une opération rapide même pour des nombres de centaines de chiffres — contrairement à une factorisation complète, impraticable.",
+        "difficulty": "hard",
+        "tags": [
+          "securite-rsa"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi l'algorithme d'Euclide reste-t-il utilisable en pratique même sur des nombres RSA de plusieurs centaines de chiffres ?",
+        "options": [
+          "Il ne fonctionne en réalité que sur des petits nombres",
+          "Il calcule le PGCD en un nombre d'étapes remarquablement faible, même pour de très grands nombres",
+          "Il remplace le calcul exact par une approximation",
+          "Il utilise une table précalculée de tous les nombres premiers existants"
+        ],
+        "correct": 1,
+        "explanation": "Vieux de plus de 2300 ans, l'algorithme d'Euclide reste d'une efficacité remarquable, avec un nombre d'étapes très réduit quelle que soit la taille des nombres traités.",
+        "difficulty": "medium",
+        "tags": [
+          "euclide"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Logique booléenne",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence entre OU et XOR ?",
+        "options": [
+          "Aucune différence",
+          "XOR est vrai seulement si les deux valeurs sont différentes, OU est vrai si au moins une l’est",
+          "XOR est toujours faux",
+          "OU n’existe pas en informatique"
+        ],
+        "correct": 1,
+        "explanation": "Le XOR exclut le cas où les deux valeurs sont vraies simultanément.",
+        "difficulty": "easy",
+        "tags": [
+          "xor"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi réutiliser la même clé XOR pour deux messages est-il dangereux ?",
+        "options": [
+          "Ce n’est pas dangereux",
+          "Combiner les deux textes chiffrés par XOR annule la clé et révèle une relation entre les messages clairs",
+          "Le XOR devient plus lent",
+          "Cela n’affecte que les clés courtes"
+        ],
+        "correct": 1,
+        "explanation": "C’est pourquoi le masque jetable exige une clé à usage unique.",
+        "difficulty": "hard",
+        "tags": [
+          "vernam"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que vaut A OU B (OR) quand A=0 et B=0 ?",
+        "options": [
+          "1",
+          "0",
+          "Indéfini",
+          "Vrai"
+        ],
+        "correct": 1,
+        "explanation": "L'opérateur OU n'est vrai que si au moins une des deux valeurs est vraie ; avec A=0 et B=0, le résultat est 0 (faux).",
+        "difficulty": "easy",
+        "tags": [
+          "operateurs-logiques"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Avec message = 1010 et clé = 0110, que donne le chiffrement XOR (message XOR clé) ?",
+        "options": [
+          "1100",
+          "1110",
+          "0100",
+          "1000"
+        ],
+        "correct": 0,
+        "explanation": "1 XOR 0 = 1 ; 0 XOR 1 = 1 ; 1 XOR 1 = 0 ; 0 XOR 0 = 0, ce qui donne 1100, exactement l'exemple du cours.",
+        "difficulty": "easy",
+        "tags": [
+          "xor"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon les lois de De Morgan, à quoi est équivalent NON(A ET B) ?",
+        "options": [
+          "(NON A) ET (NON B)",
+          "(NON A) OU (NON B)",
+          "A OU B",
+          "NON A ET B"
+        ],
+        "correct": 1,
+        "explanation": "La loi de De Morgan transforme NON(A ET B) en (NON A) OU (NON B), permettant de réécrire une condition complexe sous une forme équivalente plus lisible.",
+        "difficulty": "medium",
+        "tags": [
+          "de-morgan"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel est l'ordre de priorité correct entre NON, ET et OU en l'absence de parenthèses ?",
+        "options": [
+          "OU, puis ET, puis NON",
+          "ET, puis OU, puis NON",
+          "NON, puis ET, puis OU",
+          "Les trois ont exactement la même priorité"
+        ],
+        "correct": 2,
+        "explanation": "Comme en arithmétique, NON s'applique avant ET, qui s'applique avant OU — les parenthèses lèvent toute ambiguïté restante.",
+        "difficulty": "medium",
+        "tags": [
+          "priorite-operateurs"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "À quelle condition le chiffrement de Vernam (masque jetable) est-il mathématiquement prouvé incassable ?",
+        "options": [
+          "La clé fait au moins 128 bits",
+          "La clé est aussi longue que le message et n'est utilisée qu'une seule fois",
+          "Le message est chiffré deux fois par XOR",
+          "L'algorithme XOR est remplacé par un ET logique"
+        ],
+        "correct": 1,
+        "explanation": "Le masque jetable n'est prouvé incassable que si la clé est aussi longue que le message et utilisée une seule fois — c'est la seule méthode de chiffrement mathématiquement incassable dans ces conditions.",
+        "difficulty": "hard",
+        "tags": [
+          "vernam"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que se passe-t-il si on combine par XOR deux textes chiffrés avec la même clé de masque jetable ?",
+        "options": [
+          "Cela ne produit aucune information exploitable",
+          "La clé s'annule, révélant une relation directe entre les deux messages clairs",
+          "Les deux messages sont chiffrés plus fortement encore",
+          "Cela régénère automatiquement la clé d'origine en clair"
+        ],
+        "correct": 1,
+        "explanation": "En combinant les deux textes chiffrés par XOR, la clé s'annule et révèle une relation directe entre les deux messages clairs, souvent suffisante pour les retrouver entièrement.",
+        "difficulty": "hard",
+        "tags": [
+          "reutilisation-cle"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Probabilités fondamentaux",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Comment calcule-t-on l’espace de recherche d’un mot de passe de 6 caractères parmi 26 lettres ?",
+        "options": [
+          "6 × 26",
+          "26^6",
+          "26 + 6",
+          "6!"
+        ],
+        "correct": 1,
+        "explanation": "Chaque caractère indépendant multiplie l’espace de recherche total : 26 puissance 6.",
+        "difficulty": "medium",
+        "tags": [
+          "probabilites"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un mot de passe humain a-t-il une entropie réelle plus faible que théorique ?",
+        "options": [
+          "Les humains tapent plus lentement",
+          "Les mots de passe humains suivent des motifs prévisibles (mots, dates, substitutions courantes)",
+          "Ce n’est jamais le cas",
+          "Les claviers limitent les possibilités"
+        ],
+        "correct": 1,
+        "explanation": "Les attaques par dictionnaire exploitent justement cette prévisibilité.",
+        "difficulty": "medium",
+        "tags": [
+          "mots-de-passe"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la probabilité de deviner un code PIN à 4 chiffres au hasard en un seul essai ?",
+        "options": [
+          "1/10",
+          "1/1 000",
+          "1/10 000",
+          "1/100 000"
+        ],
+        "correct": 2,
+        "explanation": "Il existe 10×10×10×10 = 10 000 codes possibles, donc la probabilité de succès en un essai est de 1/10 000.",
+        "difficulty": "easy",
+        "tags": [
+          "probabilites"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon le tableau du cours, à combien de combinaisons possibles correspond un mot de passe de 8 caractères composé uniquement de minuscules (26 lettres) ?",
+        "options": [
+          "≈208 millions",
+          "26 × 8 = 208",
+          "≈208 milliards",
+          "≈6 millions de milliards"
+        ],
+        "correct": 2,
+        "explanation": "26^8 ≈ 208 milliards de combinaisons possibles, contre ≈6 millions de milliards pour un mot de passe de 8 caractères mixtes (94 caractères).",
+        "difficulty": "medium",
+        "tags": [
+          "espace-recherche"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Combien de combinaisons possède un mot de passe de 6 caractères composé uniquement de chiffres (0-9) ?",
+        "options": [
+          "60",
+          "1 000 000",
+          "6^10",
+          "10 000"
+        ],
+        "correct": 1,
+        "explanation": "10^6 = 1 000 000 combinaisons possibles pour 6 chiffres indépendants.",
+        "difficulty": "medium",
+        "tags": [
+          "espace-recherche"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Lequel est réellement le plus robuste : un mot de passe de 10 chiffres uniquement, ou un mot de passe de 6 caractères mixtes (alphabet de 94 caractères) ?",
+        "options": [
+          "Le mot de passe de 10 chiffres, car il est plus long",
+          "Le mot de passe de 6 caractères mixtes, car son espace de recherche (94^6) dépasse largement 10^10",
+          "Les deux sont strictement équivalents en robustesse",
+          "Le mot de passe de 10 chiffres, car les chiffres sont moins prévisibles"
+        ],
+        "correct": 1,
+        "explanation": "94^6 (plusieurs centaines de milliards) dépasse largement 10^10 (10 milliards) : la diversité des caractères compense ici le nombre de caractères plus faible.",
+        "difficulty": "medium",
+        "tags": [
+          "espace-recherche"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "En détection d'intrusion, la probabilité qu'une alerte corresponde réellement à une attaque (et non à un faux positif) est un exemple de quel type de probabilité ?",
+        "options": [
+          "Probabilité simple",
+          "Probabilité indépendante",
+          "Probabilité conditionnelle",
+          "Probabilité cumulée"
+        ],
+        "correct": 2,
+        "explanation": "Il s'agit d'une probabilité conditionnelle : sachant qu'une alerte s'est déclenchée, quelle est la probabilité qu'il s'agisse réellement d'une attaque — une question centrale en analyse SOC.",
+        "difficulty": "hard",
+        "tags": [
+          "probabilite-conditionnelle"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi peut-on multiplier les probabilités de chaque caractère d'un mot de passe généré aléatoirement pour obtenir l'espace de recherche total ?",
+        "options": [
+          "Car chaque caractère est un événement indépendant des autres",
+          "Car la probabilité totale d'un mot de passe est toujours égale à 1",
+          "Car il s'agit d'une probabilité conditionnelle",
+          "Car les caractères sont toujours identiques entre eux"
+        ],
+        "correct": 0,
+        "explanation": "Pour des événements indépendants, la probabilité qu'ils se réalisent tous se calcule par le produit de leurs probabilités individuelles — chaque caractère d'un mot de passe aléatoire est indépendant des autres.",
+        "difficulty": "hard",
+        "tags": [
+          "independance"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Théorie de l’information et entropie",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que mesure l’entropie en théorie de l’information ?",
+        "options": [
+          "La vitesse de calcul",
+          "L’imprévisibilité (incertitude) d’une donnée, exprimée en bits",
+          "La taille physique d’un fichier",
+          "Le nombre de caractères d’un mot de passe uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Plus l’entropie est élevée, plus la donnée est imprévisible.",
+        "difficulty": "medium",
+        "tags": [
+          "entropie"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi une clé AES-256 doit-elle être générée par un générateur aléatoire cryptographiquement sûr ?",
+        "options": [
+          "Pour respecter une norme esthétique",
+          "Pour garantir que son entropie réelle atteigne bien 256 bits, condition de sa robustesse",
+          "Ce n’est pas nécessaire en pratique",
+          "Pour accélérer le chiffrement"
+        ],
+        "correct": 1,
+        "explanation": "Un mauvais générateur réduirait l’entropie réelle bien en dessous de 256 bits.",
+        "difficulty": "hard",
+        "tags": [
+          "generation-cle"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la formule de l'entropie (en bits) pour une donnée ayant N possibilités équiprobables ?",
+        "options": [
+          "Entropie = N / 2",
+          "Entropie = log2(N)",
+          "Entropie = N^2",
+          "Entropie = 2 × N"
+        ],
+        "correct": 1,
+        "explanation": "L'entropie en bits d'une donnée à N possibilités équiprobables vaut log2(N).",
+        "difficulty": "easy",
+        "tags": [
+          "formule-entropie"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon le cours, quelle est l'entropie approximative d'un caractère choisi parmi 94 possibilités ?",
+        "options": [
+          "≈9,4 bits",
+          "≈94 bits",
+          "≈6,55 bits",
+          "≈1,97 bit"
+        ],
+        "correct": 2,
+        "explanation": "log2(94) ≈ 6,55 bits par caractère, valeur donnée directement dans le cours.",
+        "difficulty": "medium",
+        "tags": [
+          "entropie"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est l'entropie totale approximative d'un mot de passe de 8 caractères choisis parmi ces mêmes 94 possibilités ?",
+        "options": [
+          "≈6,55 bits",
+          "≈13,1 bits",
+          "≈52,4 bits",
+          "≈524 bits"
+        ],
+        "correct": 2,
+        "explanation": "8 × 6,55 ≈ 52,4 bits, en multipliant l'entropie par caractère par le nombre de caractères.",
+        "difficulty": "medium",
+        "tags": [
+          "entropie"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "D'après le lab du cours, quelle est l'entropie approximative d'un mot de passe de 10 caractères choisis uniquement parmi les 26 lettres minuscules (log2(26) ≈ 4,7 bits par caractère) ?",
+        "options": [
+          "≈4,7 bits",
+          "≈26 bits",
+          "≈47 bits",
+          "≈260 bits"
+        ],
+        "correct": 2,
+        "explanation": "10 × 4,7 ≈ 47 bits d'entropie totale.",
+        "difficulty": "medium",
+        "tags": [
+          "entropie"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi le mot de passe 'P@ssw0rd123!' a-t-il une entropie théorique élevée mais une entropie réelle très faible ?",
+        "options": [
+          "Car il ne contient aucun chiffre",
+          "Car il suit un motif prévisible présent dans les dictionnaires d'attaque malgré sa longueur et sa diversité de caractères",
+          "Car l'entropie théorique et réelle sont toujours strictement égales",
+          "Car il contient trop peu de caractères au total"
+        ],
+        "correct": 1,
+        "explanation": "Malgré 12 caractères mixtes en apparence solides, ce motif est bien connu des dictionnaires d'attaque, ce qui réduit drastiquement son entropie réelle exploitable par un attaquant.",
+        "difficulty": "hard",
+        "tags": [
+          "entropie-reelle"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle relation lie l'espace de recherche d'un mot de passe (vu au chapitre 4) et son entropie (chapitre 5) ?",
+        "options": [
+          "L'entropie est l'inverse de l'espace de recherche",
+          "L'entropie est le logarithme en base 2 de l'espace de recherche",
+          "Il n'existe aucun lien mathématique entre les deux notions",
+          "L'entropie est toujours égale à l'espace de recherche divisé par 2"
+        ],
+        "correct": 1,
+        "explanation": "L'entropie est simplement le logarithme en base 2 de l'espace de recherche — les deux mesurent la même réalité sous deux formes différentes, l'entropie étant une échelle plus pratique pour comparer des mots de passe de tailles différentes.",
+        "difficulty": "hard",
+        "tags": [
+          "entropie",
+          "espace-recherche"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Statistiques descriptives",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi la médiane est-elle plus robuste que la moyenne face à des valeurs extrêmes ?",
+        "options": [
+          "Elle est toujours plus grande",
+          "Elle n’est pas déformée par une valeur aberrante isolée, contrairement à la moyenne",
+          "Elle est plus facile à calculer",
+          "Il n’y a aucune différence"
+        ],
+        "correct": 1,
+        "explanation": "La médiane reste représentative même en présence d’une valeur extrême.",
+        "difficulty": "medium",
+        "tags": [
+          "mediane"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que signifie un écart-type élevé pour un jeu de données ?",
+        "options": [
+          "Les valeurs sont toutes identiques",
+          "Les valeurs sont fortement dispersées autour de la moyenne",
+          "La moyenne est fausse",
+          "Il n’y a pas assez de données"
+        ],
+        "correct": 1,
+        "explanation": "Un écart-type élevé indique une forte dispersion des valeurs.",
+        "difficulty": "easy",
+        "tags": [
+          "ecart-type"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pour le jeu de données 2, 3, 3, 4, 5, 100, quel est le mode ?",
+        "options": [
+          "19,5",
+          "100",
+          "3",
+          "3,5"
+        ],
+        "correct": 2,
+        "explanation": "Le mode est la valeur la plus fréquente : 3 apparaît deux fois, plus que toute autre valeur.",
+        "difficulty": "easy",
+        "tags": [
+          "mode"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pour ce même jeu de données (2, 3, 3, 4, 5, 100), quelle est la médiane ?",
+        "options": [
+          "3,5",
+          "19,5",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "explanation": "En triant les valeurs (2,3,3,4,5,100), la médiane est la moyenne des deux valeurs centrales (3 et 4), soit 3,5.",
+        "difficulty": "medium",
+        "tags": [
+          "mediane"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Après avoir calculé l'écart de chaque valeur à la moyenne, quelle est l'étape suivante pour obtenir l'écart-type ?",
+        "options": [
+          "Diviser chaque écart par le nombre de valeurs",
+          "Élever chaque écart au carré puis calculer la moyenne de ces carrés (la variance)",
+          "Prendre directement la racine carrée de chaque écart",
+          "Multiplier chaque écart par 2"
+        ],
+        "correct": 1,
+        "explanation": "On élève chaque écart au carré pour éliminer les signes négatifs, puis on moyenne ces carrés pour obtenir la variance, avant de prendre sa racine carrée.",
+        "difficulty": "medium",
+        "tags": [
+          "ecart-type"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pour le jeu de temps de réponse serveur 45, 48, 50, 47, 46, 300 (en ms), quelle est la moyenne arrondie ?",
+        "options": [
+          "≈47 ms",
+          "≈89 ms",
+          "≈300 ms",
+          "≈46 ms"
+        ],
+        "correct": 1,
+        "explanation": "(45+48+50+47+46+300)/6 = 536/6 ≈ 89,3 ms, fortement tirée vers le haut par la valeur 300.",
+        "difficulty": "medium",
+        "tags": [
+          "moyenne"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pour ce même jeu de données (45, 48, 50, 47, 46, 300), quelle est la médiane ?",
+        "options": [
+          "89,3 ms",
+          "50 ms",
+          "300 ms",
+          "47,5 ms"
+        ],
+        "correct": 3,
+        "explanation": "En triant les valeurs (45,46,47,48,50,300), la médiane est la moyenne des deux valeurs centrales (47 et 48), soit 47,5 ms — bien plus représentative du comportement typique que la moyenne.",
+        "difficulty": "hard",
+        "tags": [
+          "mediane"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Sur quelle règle empirique repose une détection d'anomalies statistique simple basée sur l'écart-type ?",
+        "options": [
+          "Signaler toute valeur égale au mode de la distribution",
+          "Signaler toute valeur inférieure à la moyenne",
+          "Signaler toute valeur s'écartant de plus de 2 ou 3 écarts-types de la moyenne habituelle",
+          "Signaler toute valeur supérieure à la médiane"
+        ],
+        "correct": 2,
+        "explanation": "Cette règle empirique, liée à la distribution normale, consiste à signaler tout écart de plus de 2 ou 3 écarts-types par rapport à la moyenne habituelle.",
+        "difficulty": "hard",
+        "tags": [
+          "detection-anomalies"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Théorie des graphes appliquée à la sécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi BloodHound utilise-t-il un graphe orienté plutôt que non orienté ?",
+        "options": [
+          "Par choix esthétique",
+          "Car les relations de privilège AD sont asymétriques (A peut agir sur B sans que l’inverse soit vrai)",
+          "Les graphes non orientés n’existent pas",
+          "Cela n’a aucune importance"
+        ],
+        "correct": 1,
+        "explanation": "La directionnalité permet de modéliser fidèlement les relations de privilège.",
+        "difficulty": "medium",
+        "tags": [
+          "bloodhound"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un nœud au degré de connexions élevé dans un graphe AD est-il à surveiller ?",
+        "options": [
+          "Il ralentit le graphe",
+          "Il représente souvent un point de compromission à fort effet de levier",
+          "Cela n’a aucune signification particulière",
+          "Il s’agit toujours d’un compte administrateur"
+        ],
+        "correct": 1,
+        "explanation": "Un nœud très connecté offre potentiellement plus de chemins d’attaque exploitables.",
+        "difficulty": "medium",
+        "tags": [
+          "tiering"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que représente le degré d'un nœud dans un graphe ?",
+        "options": [
+          "Le nombre de connexions (arêtes) que possède ce nœud",
+          "La distance la plus courte jusqu'au nœud de départ",
+          "Le nombre total de nœuds du graphe",
+          "La direction dans laquelle pointe le nœud"
+        ],
+        "correct": 0,
+        "explanation": "Le degré d'un nœud est le nombre de connexions (arêtes) qu'il possède avec d'autres nœuds.",
+        "difficulty": "easy",
+        "tags": [
+          "vocabulaire-graphes"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans un graphe orienté de type BloodHound, que peut représenter une arête ?",
+        "options": [
+          "Une relation à sens unique comme 'peut réinitialiser le mot de passe de'",
+          "Uniquement une adresse IP",
+          "Une distance géographique entre deux ordinateurs",
+          "Un mot de passe en clair"
+        ],
+        "correct": 0,
+        "explanation": "Une arête représente une relation entre deux nœuds, par exemple 'membre de' ou 'peut réinitialiser le mot de passe de', souvent à sens unique dans un graphe orienté.",
+        "difficulty": "medium",
+        "tags": [
+          "graphe-oriente"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel algorithme de parcours de graphe explore niveau par niveau et trouve le chemin le plus court en nombre d'arêtes ?",
+        "options": [
+          "Le parcours en profondeur (DFS)",
+          "L'algorithme d'Euclide",
+          "Le parcours en largeur (BFS)",
+          "Le crible d'Ératosthène"
+        ],
+        "correct": 2,
+        "explanation": "Le parcours en largeur (BFS) explore le graphe niveau par niveau depuis le nœud de départ et trouve le chemin le plus court en nombre d'arêtes.",
+        "difficulty": "medium",
+        "tags": [
+          "bfs"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que fait un parcours en profondeur (DFS), par opposition à un parcours en largeur (BFS) ?",
+        "options": [
+          "Il garantit toujours de trouver le chemin le plus court",
+          "Il explore une branche jusqu'au bout avant de revenir en arrière, sans garantir le chemin le plus court",
+          "Il ne fonctionne que sur des graphes non orientés",
+          "Il n'explore que les nœuds de degré élevé"
+        ],
+        "correct": 1,
+        "explanation": "Le DFS explore une branche jusqu'au bout avant de revenir en arrière — utile pour vérifier l'existence d'un chemin, mais pas nécessairement le plus court.",
+        "difficulty": "medium",
+        "tags": [
+          "dfs"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans l'exemple du cours (Alice membre de Support IT → Support IT peut réinitialiser le mot de passe de Compte Admin → Compte Admin membre des Administrateurs du domaine), que permet ce chemin à un attaquant compromettant Alice ?",
+        "options": [
+          "Uniquement lire les emails de Support IT",
+          "Remonter jusqu'aux droits d'Administrateur du domaine sans exploiter de vulnérabilité technique",
+          "Casser directement le mot de passe de Compte Admin par force brute",
+          "Obtenir un accès physique au serveur"
+        ],
+        "correct": 1,
+        "explanation": "En suivant chaque arête du graphe de relations de privilège, l'attaquant peut remonter jusqu'aux droits d'Administrateur du domaine sans jamais exploiter une seule vulnérabilité technique.",
+        "difficulty": "hard",
+        "tags": [
+          "bloodhound",
+          "chemin-attaque"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que cherche à faire le modèle de tiering évoqué à propos des nœuds à degré de connexions élevé dans un graphe Active Directory ?",
+        "options": [
+          "Fusionner ces comptes avec des comptes standards pour les banaliser",
+          "Isoler et protéger en priorité ces comptes à fort effet de levier",
+          "Les ignorer car ils ne représentent pas un risque réel",
+          "Supprimer systématiquement tous les comptes concernés"
+        ],
+        "correct": 1,
+        "explanation": "Un nœud à degré de connexions élevé représente souvent un point de compromission à fort effet de levier, que le modèle de tiering cherche à isoler et protéger en priorité.",
+        "difficulty": "hard",
+        "tags": [
+          "tiering"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Synthèse mathématiques pour la cybersécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle notion mathématique explique le fonctionnement de BloodHound ?",
+        "options": [
+          "L’arithmétique modulaire",
+          "La théorie des graphes",
+          "Les statistiques descriptives",
+          "La logique booléenne"
+        ],
+        "correct": 1,
+        "explanation": "BloodHound modélise un domaine AD comme un graphe et calcule des chemins d’attaque.",
+        "difficulty": "easy",
+        "tags": [
+          "synthese"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi n’est-il pas nécessaire de démontrer rigoureusement chaque théorème pour utiliser ces notions en cybersécurité ?",
+        "options": [
+          "Les mathématiques ne servent à rien en pratique",
+          "Comprendre le principe suffit largement à l’usage professionnel de ces outils",
+          "Il faut toujours une preuve formelle avant d’utiliser un outil",
+          "Ce n’est vrai que pour les experts"
+        ],
+        "correct": 1,
+        "explanation": "La compréhension du principe est suffisante pour un usage professionnel efficace.",
+        "difficulty": "easy",
+        "tags": [
+          "methodologie"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle notion mathématique du cours est directement liée aux règles de pare-feu et aux requêtes SIEM ?",
+        "options": [
+          "L'entropie",
+          "La logique booléenne et le XOR",
+          "La théorie des graphes",
+          "Les statistiques descriptives"
+        ],
+        "correct": 1,
+        "explanation": "Le panorama du cours relie la logique booléenne et le XOR (ch.3) aux règles de pare-feu, aux requêtes SIEM et au chiffrement de Vernam.",
+        "difficulty": "easy",
+        "tags": [
+          "synthese"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Vers quel cours le panorama de synthèse oriente-t-il pour approfondir les primitives cryptographiques avancées comme les courbes elliptiques ?",
+        "options": [
+          "Analyse SOC",
+          "Data Science Complète",
+          "Algèbre Linéaire",
+          "Active Directory & Windows"
+        ],
+        "correct": 2,
+        "explanation": "Le cours Algèbre Linéaire (matrices, vecteurs) complète le socle de ce cours pour aborder des primitives cryptographiques plus avancées, dont les courbes elliptiques.",
+        "difficulty": "medium",
+        "tags": [
+          "parcours-suivant"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle notion mathématique du cours permet de détecter des clés RSA compromises via un facteur premier partagé ?",
+        "options": [
+          "Les nombres premiers et le PGCD",
+          "L'entropie",
+          "La théorie des graphes",
+          "La logique booléenne"
+        ],
+        "correct": 0,
+        "explanation": "Le panorama relie les nombres premiers et le PGCD (ch.2) à la sécurité de RSA et à la détection de clés compromises via un PGCD partagé.",
+        "difficulty": "medium",
+        "tags": [
+          "synthese"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle notion du cours sert de base à l'estimation de l'espace de recherche d'un mot de passe pratiquée dans le TP Hydra ?",
+        "options": [
+          "Les probabilités",
+          "La théorie des graphes",
+          "La logique booléenne",
+          "L'arithmétique modulaire"
+        ],
+        "correct": 0,
+        "explanation": "Le panorama relie les probabilités (ch.4) à l'estimation de l'espace de recherche d'un mot de passe, directement mobilisée dans le TP Hydra.",
+        "difficulty": "medium",
+        "tags": [
+          "synthese"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Selon le panorama du cours, quel chapitre mériterait d'être approfondi en priorité par quelqu'un visant le métier d'analyste SOC ?",
+        "options": [
+          "Le chapitre 1 (arithmétique modulaire)",
+          "Le chapitre 3 (logique booléenne)",
+          "Le chapitre 6 (statistiques descriptives)",
+          "Le chapitre 7 (théorie des graphes)"
+        ],
+        "correct": 2,
+        "explanation": "Le cours indique explicitement que les statistiques descriptives et la détection d'anomalies (ch.6) forment la base conceptuelle du cours Analyse SOC.",
+        "difficulty": "hard",
+        "tags": [
+          "parcours-suivant"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon la mise en garde méthodologique de ce chapitre, que suffit-il de maîtriser pour utiliser efficacement ces notions mathématiques en pratique professionnelle ?",
+        "options": [
+          "Une démonstration formelle complète de chaque théorème sous-jacent",
+          "Le principe de la notion, sans nécessairement savoir démontrer rigoureusement chaque théorème",
+          "Uniquement des formules mémorisées par cœur",
+          "Un diplôme universitaire spécialisé en mathématiques"
+        ],
+        "correct": 1,
+        "explanation": "Comprendre le principe d'une notion mathématique est largement suffisant en pratique professionnelle — il n'est pas nécessaire de savoir démontrer rigoureusement chaque théorème sous-jacent.",
+        "difficulty": "easy",
+        "tags": [
+          "methodologie"
+        ]
+      }
+    ]
+  }
+}

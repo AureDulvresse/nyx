@@ -1,0 +1,46 @@
+{
+  "title": "Sécurité Web (OWASP)",
+  "category": "Offensif",
+  "color": "#f85149",
+  "order": 3,
+  "icon": "Globe02Icon",
+  "dependsOn": [
+    "linux",
+    "reseaux"
+  ],
+  "description": "Identifie et exploite les vulnérabilités web les plus critiques du Top 10 OWASP : injection SQL, XSS, contrôle d'accès et plus.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction à la sécurité web et l’OWASP Top 10"
+    },
+    {
+      "number": 2,
+      "title": "Reconnaissance web — cartographier une application"
+    },
+    {
+      "number": 3,
+      "title": "Injection SQL — détection et exploitation"
+    },
+    {
+      "number": 4,
+      "title": "Cross-Site Scripting (XSS)"
+    },
+    {
+      "number": 5,
+      "title": "Authentification et gestion de sessions"
+    },
+    {
+      "number": 6,
+      "title": "Contrôle d’accès cassé et IDOR"
+    },
+    {
+      "number": 7,
+      "title": "SSRF, mauvaises configurations et composants vulnérables"
+    },
+    {
+      "number": 8,
+      "title": "Méthodologie de test web et rédaction de rapport"
+    }
+  ]
+}

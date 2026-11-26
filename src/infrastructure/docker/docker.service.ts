@@ -10,9 +10,11 @@ export interface EnvironmentHandle {
 }
 
 export interface IDockerService {
-  startLabEnvironment(lab: Lab, sessionId: string): Promise<EnvironmentHandle>
+  startLabEnvironment(lab: Lab, sessionId: string, ownerId: string): Promise<EnvironmentHandle>
   stopLabEnvironment(sessionId: string): Promise<void>
-  startTPEnvironment(sessionId: string, kaliImage: string, targets: DockerTarget[]): Promise<EnvironmentHandle>
+  startTPEnvironment(sessionId: string, kaliImage: string, targets: DockerTarget[], ownerId: string): Promise<EnvironmentHandle>
+  /** Who started a running lab/TP session (null when unknown or expired). */
+  getSessionOwner(sessionId: string): Promise<string | null>
   stopTPEnvironment(sessionId: string): Promise<void>
   countActiveTPSessions(): Promise<number>
 }
@@ -21,6 +23,7 @@ type SessionKind = 'lab' | 'tp'
 
 interface CachedSession extends EnvironmentHandle {
   startedAt: string
+  ownerId: string
 }
 
 const SESSION_CACHE: Record<SessionKind, { key: (sessionId: string) => string; ttl: number }> = {
@@ -96,20 +99,29 @@ export class DockerLabService implements IDockerService {
     return getDockerClient()
   }
 
-  startLabEnvironment(lab: Lab, sessionId: string): Promise<EnvironmentHandle> {
-    return this.startEnvironment('lab', sessionId, lab.kaliImage, lab.targets)
+  startLabEnvironment(lab: Lab, sessionId: string, ownerId: string): Promise<EnvironmentHandle> {
+    return this.startEnvironment('lab', sessionId, lab.kaliImage, lab.targets, ownerId)
   }
 
   stopLabEnvironment(sessionId: string): Promise<void> {
     return this.stopEnvironment('lab', sessionId)
   }
 
-  startTPEnvironment(sessionId: string, kaliImage: string, targets: DockerTarget[]): Promise<EnvironmentHandle> {
-    return this.startEnvironment('tp', sessionId, kaliImage, targets)
+  startTPEnvironment(sessionId: string, kaliImage: string, targets: DockerTarget[], ownerId: string): Promise<EnvironmentHandle> {
+    return this.startEnvironment('tp', sessionId, kaliImage, targets, ownerId)
   }
 
   stopTPEnvironment(sessionId: string): Promise<void> {
     return this.stopEnvironment('tp', sessionId)
+  }
+
+  async getSessionOwner(sessionId: string): Promise<string | null> {
+    const inMemory = sessions.get(sessionId)
+    if (inMemory) return inMemory.ownerId
+    const cached =
+      (await cacheService.get<CachedSession>(SESSION_CACHE.lab.key(sessionId))) ??
+      (await cacheService.get<CachedSession>(SESSION_CACHE.tp.key(sessionId)))
+    return cached?.ownerId ?? null
   }
 
   async countActiveTPSessions(): Promise<number> {
@@ -120,7 +132,8 @@ export class DockerLabService implements IDockerService {
     kind: SessionKind,
     sessionId: string,
     kaliImage: string,
-    targets: DockerTarget[]
+    targets: DockerTarget[],
+    ownerId: string
   ): Promise<EnvironmentHandle> {
     const docker = this.docker
     const { network, prefix } = await createSessionNetwork(docker, sessionId)
@@ -165,10 +178,10 @@ export class DockerLabService implements IDockerService {
       const cache = SESSION_CACHE[kind]
       await cacheService.set<CachedSession>(
         cache.key(sessionId),
-        { ...handle, startedAt: new Date().toISOString() },
+        { ...handle, startedAt: new Date().toISOString(), ownerId },
         cache.ttl
       )
-      sessions.set(sessionId, { kaliId: kali.id })
+      sessions.set(sessionId, { kaliId: kali.id, ownerId })
 
       if (kind === 'tp') {
         // stopEnvironment only decrements when the matching session key is still around (see its

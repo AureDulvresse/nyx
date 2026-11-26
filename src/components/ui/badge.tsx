@@ -12,6 +12,7 @@ const badgeVariants = cva('inline-flex items-center whitespace-nowrap rounded-fu
       orange: 'bg-orange/15 text-orange',
       teal: 'bg-teal/15 text-teal',
       outline: 'border border-border text-text-secondary',
+      muted: 'bg-surface-raised text-text-secondary',
     },
   },
   defaultVariants: { variant: 'default' },

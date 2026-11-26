@@ -1,0 +1,807 @@
+{
+  "title": "Examen final — Introduction Cybersécurité",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "cia"
+      ],
+      "correct": 0,
+      "options": [
+        "Que l'information et les services restent accessibles quand nécessaire",
+        "Que seules les personnes autorisées accèdent à l'information",
+        "Que l'information n'est jamais modifiée",
+        "Que l'origine de l'information est vérifiée"
+      ],
+      "question": "Que garantit la propriété 'Disponibilité' au sein de la triade CIA ?",
+      "difficulty": "easy",
+      "explanation": "La disponibilité garantit que l'information et les services restent accessibles quand nécessaire."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "ceh",
+        "phases"
+      ],
+      "correct": 0,
+      "options": [
+        "Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks",
+        "Weaponization, Delivery, Exploitation, Installation, Command & Control",
+        "Identify, Protect, Detect, Respond, Recover",
+        "Pre-engagement, Reconnaissance, Exploitation, Post-Exploitation, Reporting"
+      ],
+      "question": "Quelles sont les 5 phases d'attaque officiellement définies par le référentiel CEH ?",
+      "difficulty": "easy",
+      "explanation": "Le CEH structure officiellement son référentiel autour de ces 5 phases d'attaque."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "cia",
+        "ddos"
+      ],
+      "correct": 0,
+      "options": [
+        "Disponibilité",
+        "Confidentialité",
+        "Intégrité",
+        "Authenticité"
+      ],
+      "question": "Une entreprise subit un déni de service pendant lequel aucune donnée n'est volée ni modifiée, mais les clients ne peuvent plus commander. Quelle propriété de la triade CIA est directement affectée ?",
+      "difficulty": "medium",
+      "explanation": "Une attaque DDoS vise uniquement la disponibilité du service, sans toucher confidentialité ni intégrité."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "acteurs-menace"
+      ],
+      "correct": 0,
+      "options": [
+        "Hacktiviste",
+        "Cybercriminel organisé",
+        "APT étatique",
+        "Script kiddie"
+      ],
+      "question": "Quel acteur de la menace est caractérisé par une motivation idéologique ou politique plutôt que financière ?",
+      "difficulty": "medium",
+      "explanation": "Le hacktiviste agit par motivation idéologique ou politique, contrairement au cybercriminel organisé motivé financièrement."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "parkerian-hexad"
+      ],
+      "correct": 0,
+      "options": [
+        "Possession / Contrôle",
+        "Utilité",
+        "Authenticité",
+        "Disponibilité"
+      ],
+      "question": "Quelle propriété du Parkerian Hexad capture la perte de contrôle d'une donnée sans qu'elle soit rendue publique, typique d'un ransomware qui chiffre sans exfiltrer ?",
+      "difficulty": "hard",
+      "explanation": "La Possession/Contrôle capture cette nuance que la triade CIA seule ne couvre pas bien."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "statistiques"
+      ],
+      "correct": 0,
+      "options": [
+        "Le phishing et le vol d'identifiants",
+        "L'exploitation de vulnérabilités zero-day",
+        "Les attaques DDoS",
+        "Le vol physique de matériel"
+      ],
+      "question": "D'après les rapports cités dans le cours, quel est le vecteur d'accès initial le plus fréquent lors d'incidents de sécurité ?",
+      "difficulty": "medium",
+      "explanation": "Le phishing et le vol d'identifiants restent, année après année, le vecteur d'accès initial le plus fréquent."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "ethique"
+      ],
+      "correct": 0,
+      "options": [
+        "L'autorisation écrite préalable",
+        "Le type d'outils utilisés",
+        "Le niveau de compétence de l'attaquant",
+        "La durée de l'intrusion"
+      ],
+      "question": "Quelle est la seule différence fondamentale entre le hacking éthique et la cybercriminalité ?",
+      "difficulty": "easy",
+      "explanation": "Les techniques sont identiques ; seule l'autorisation écrite préalable distingue le pentester éthique du cybercriminel."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "rules-of-engagement"
+      ],
+      "correct": 0,
+      "options": [
+        "Le montant de la prime de bug bounty",
+        "Le périmètre (scope)",
+        "La fenêtre temporelle du test",
+        "Le contact d'urgence"
+      ],
+      "question": "Quel élément n'est PAS listé parmi les composants indispensables d'une autorisation de test (Rules of Engagement) ?",
+      "difficulty": "medium",
+      "explanation": "Les Rules of Engagement couvrent le périmètre, la fenêtre temporelle, les techniques autorisées, le contact d'urgence et la confidentialité — pas une prime de bug bounty."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "loi-godfrain"
+      ],
+      "correct": 0,
+      "options": [
+        "La loi Godfrain",
+        "Le RGPD",
+        "La LPM de 2018",
+        "La Convention de Budapest"
+      ],
+      "question": "Quelle loi française réprime l'accès et le maintien frauduleux dans un système de traitement automatisé de données ?",
+      "difficulty": "medium",
+      "explanation": "La loi Godfrain, intégrée aux articles 323-1 à 323-8 du Code pénal, est le texte de référence en France."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "divulgation-responsable"
+      ],
+      "correct": 0,
+      "options": [
+        "Contacter l'organisation par un canal privé et laisser un délai raisonnable (souvent 90 jours) avant divulgation publique",
+        "Publier immédiatement la faille sur les réseaux sociaux pour alerter les utilisateurs",
+        "Exploiter la faille en profondeur pour évaluer tout l'impact possible",
+        "Attendre que l'organisation découvre elle-même la faille sans la contacter"
+      ],
+      "question": "Concernant la divulgation responsable d'une vulnérabilité découverte par hasard, quelle est la bonne pratique décrite dans le cours ?",
+      "difficulty": "hard",
+      "explanation": "La divulgation responsable implique un contact privé et un délai raisonnable, généralement 90 jours, avant toute divulgation publique."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "bug-bounty"
+      ],
+      "correct": 0,
+      "options": [
+        "Un programme de bug bounty (HackerOne, Bugcrowd)",
+        "Un audit ISO 27001",
+        "Une certification CEH",
+        "Une Rules of Engagement classique signée pour un client unique"
+      ],
+      "question": "Quel programme constitue, selon le cours, une autorisation de test permanente et publique limitée à un périmètre défini ?",
+      "difficulty": "easy",
+      "explanation": "Un programme de bug bounty est décrit comme une autorisation de test permanente et publique, limitée à un scope défini."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "ceh-phases"
+      ],
+      "correct": 0,
+      "options": [
+        "Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks",
+        "Scanning, Gaining Access, Reconnaissance, Covering Tracks, Maintaining Access",
+        "Gaining Access, Scanning, Reconnaissance, Maintaining Access, Covering Tracks",
+        "Reconnaissance, Gaining Access, Covering Tracks, Scanning, Maintaining Access"
+      ],
+      "question": "Dans quel ordre se déroulent les 5 phases du CEH ?",
+      "difficulty": "easy",
+      "explanation": "L'ordre officiel des 5 phases CEH est Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "reconnaissance"
+      ],
+      "correct": 0,
+      "options": [
+        "Un scan de ports avec Nmap",
+        "Une recherche WHOIS",
+        "Une recherche d'informations sur LinkedIn",
+        "Une recherche Google dorking"
+      ],
+      "question": "Laquelle de ces techniques relève de la reconnaissance active plutôt que passive ?",
+      "difficulty": "medium",
+      "explanation": "Le scan de ports implique une interaction directe avec la cible, ce qui en fait de la reconnaissance active."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "kill-chain"
+      ],
+      "correct": 0,
+      "options": [
+        "7",
+        "5",
+        "10",
+        "14"
+      ],
+      "question": "Combien d'étapes compte la Cyber Kill Chain de Lockheed Martin ?",
+      "difficulty": "medium",
+      "explanation": "La Cyber Kill Chain comprend 7 étapes, de Reconnaissance à Actions on Objectives."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "kill-chain",
+        "defense"
+      ],
+      "correct": 0,
+      "options": [
+        "Surveillance réseau et détection de trafic anormal",
+        "Filtrage email",
+        "Sandboxing et EDR",
+        "DLP (Data Loss Prevention)"
+      ],
+      "question": "Quelle mesure défensive correspond à l'étape 'Command & Control' de la Cyber Kill Chain ?",
+      "difficulty": "hard",
+      "explanation": "Le tableau du chapitre associe la défense contre le C2 à la surveillance réseau et à la détection de trafic anormal."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "ptes"
+      ],
+      "correct": 0,
+      "options": [
+        "PTES (Penetration Testing Execution Standard)",
+        "MITRE ATT&CK",
+        "NIST CSF",
+        "ISO 27001"
+      ],
+      "question": "Quel standard de méthodologie détaille 7 phases incluant explicitement 'Pre-engagement' et 'Reporting' comme phases à part entière ?",
+      "difficulty": "medium",
+      "explanation": "Le PTES détaille 7 phases, de Pre-engagement à Reporting, englobant et dépassant les 5 phases du CEH."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "mitre-attck"
+      ],
+      "correct": 0,
+      "options": [
+        "MITRE ATT&CK",
+        "PTES",
+        "Parkerian Hexad",
+        "CIS Controls"
+      ],
+      "question": "Quel référentiel structure les tactiques et techniques d'attaque de façon plus granulaire que la Cyber Kill Chain, très utilisé par les SOC modernes ?",
+      "difficulty": "easy",
+      "explanation": "MITRE ATT&CK documente des centaines de techniques réelles, plus granulaire que la Kill Chain, et sert de langage commun entre Red Team et Blue Team."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "risque"
+      ],
+      "correct": 0,
+      "options": [
+        "Risque = Menace × Vulnérabilité × Impact",
+        "Risque = Vulnérabilité / Menace",
+        "Risque = Impact seul",
+        "Risque = Menace + Vulnérabilité"
+      ],
+      "question": "Quelle formule simplifiée résume le risque en cybersécurité ?",
+      "difficulty": "easy",
+      "explanation": "Cette formule simplifiée montre que sans vulnérabilité ou sans menace active, le risque reste nul ou théorique."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "strategies-risque"
+      ],
+      "correct": 0,
+      "options": [
+        "Transférer",
+        "Éviter",
+        "Réduire",
+        "Accepter"
+      ],
+      "question": "Parmi les quatre stratégies de traitement du risque, laquelle consiste à souscrire une cyber-assurance ou à externaliser à un prestataire ?",
+      "difficulty": "medium",
+      "explanation": "La stratégie 'Transférer' consiste à souscrire une cyber-assurance ou externaliser le risque à un prestataire."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "iso27001"
+      ],
+      "correct": 0,
+      "options": [
+        "ISO/IEC 27001",
+        "NIST CSF",
+        "CIS Controls",
+        "RGPD"
+      ],
+      "question": "Quel référentiel encadre un système de management de la sécurité de l'information (SMSI) certifiable ?",
+      "difficulty": "medium",
+      "explanation": "ISO/IEC 27001 encadre spécifiquement un SMSI certifiable, exigeant une analyse de risque documentée."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "ale"
+      ],
+      "correct": 0,
+      "options": [
+        "ALE = SLE × ARO",
+        "ALE = SLE / ARO",
+        "ALE = SLE + ARO",
+        "ALE = SLE × valeur de l'actif"
+      ],
+      "question": "Dans le calcul ALE (Annual Loss Expectancy), quelle formule relie SLE et ARO ?",
+      "difficulty": "hard",
+      "explanation": "L'ALE se calcule en multipliant le SLE (Single Loss Expectancy) par l'ARO (fréquence annuelle estimée)."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "nist-csf"
+      ],
+      "correct": 0,
+      "options": [
+        "Identify, Protect, Detect, Respond, Recover",
+        "Plan, Protect, Detect, Respond, Audit",
+        "Identify, Prevent, Detect, React, Restore",
+        "Assess, Protect, Detect, Respond, Recover"
+      ],
+      "question": "Quelles sont les 5 fonctions historiques du NIST Cybersecurity Framework (version 1.1), reprises dans la version 2.0 ?",
+      "difficulty": "medium",
+      "explanation": "Le NIST CSF 1.1 était structuré en 5 fonctions : Identify, Protect, Detect, Respond, Recover. Le CSF 2.0 (2024) y ajoute une sixième fonction transverse, Govern."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "pci-dss"
+      ],
+      "correct": 0,
+      "options": [
+        "PCI-DSS",
+        "HDS/HIPAA",
+        "SOC 2",
+        "EBIOS Risk Manager"
+      ],
+      "question": "Quel référentiel est obligatoire pour toute organisation traitant des paiements par carte bancaire ?",
+      "difficulty": "easy",
+      "explanation": "PCI-DSS est obligatoire pour toute organisation traitant des paiements par carte bancaire."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "metiers"
+      ],
+      "correct": 0,
+      "options": [
+        "Offensif (Red Team)",
+        "Défensif (Blue Team)",
+        "GRC",
+        "Sécurité applicative"
+      ],
+      "question": "Quelle famille de métiers regroupe le pentester et le Red Teamer ?",
+      "difficulty": "easy",
+      "explanation": "Le pentester et le Red Teamer appartiennent à la famille Offensif (Red Team)."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "parcours"
+      ],
+      "correct": 0,
+      "options": [
+        "eJPT",
+        "OSCP",
+        "CISSP",
+        "GCFE"
+      ],
+      "question": "Selon le parcours de certifications de Nyx, quelle certification suit directement le CEH pour développer une première approche 100% pratique ?",
+      "difficulty": "medium",
+      "explanation": "L'eJPT est décrite comme la première certification 100% pratique, accessible en sortie de CEH."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "oscp"
+      ],
+      "correct": 0,
+      "options": [
+        "OSCP",
+        "Security+",
+        "CEH",
+        "PNPT"
+      ],
+      "question": "Quelle certification est décrite comme la référence historique de l'exigence pratique en pentest ?",
+      "difficulty": "medium",
+      "explanation": "L'OSCP est présentée comme la référence historique de l'exigence pratique en pentest."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "parcours",
+        "erreur"
+      ],
+      "correct": 0,
+      "options": [
+        "Viser l'OSCP trop tôt sans bases solides en réseau et en Linux",
+        "Passer trop de temps sur la reconnaissance passive",
+        "Négliger la veille technologique après l'obtention d'une certification",
+        "Choisir le Security+ avant le CEH"
+      ],
+      "question": "Quelle erreur de parcours le cours met-il particulièrement en garde pour les débutants ?",
+      "difficulty": "hard",
+      "explanation": "Le cours avertit qu'une erreur fréquente est de viser l'OSCP trop tôt, sans bases réseau ni Linux solides."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "portfolio"
+      ],
+      "correct": 0,
+      "options": [
+        "Des write-ups de CTF documentés (TryHackMe/HackTheBox)",
+        "Un certificat de complétion d'un MOOC générique",
+        "Une simple liste de compétences sur un CV",
+        "Un score élevé à un test de QI"
+      ],
+      "question": "Quel élément de portfolio, en complément des certifications, est recommandé dans le cours pour valoriser un profil auprès des recruteurs ?",
+      "difficulty": "easy",
+      "explanation": "Le cours recommande de documenter les write-ups de CTF comme brique de portfolio réutilisable."
+    },
+    {
+      "id": "e29",
+      "question": "Quel principe informel, cité dans le cours, énonce qu'on ne peut pas maximiser simultanément la sécurité, la fonctionnalité et la facilité d'utilisation d'un système ?",
+      "options": [
+        "La triade CIA",
+        "Le triangle sécurité / fonctionnalité / facilité d'utilisation",
+        "Le Parkerian Hexad",
+        "La Cyber Kill Chain"
+      ],
+      "correct": 1,
+      "explanation": "Le cours présente ce triangle informel : chaque décision de sécurité implique un compromis sur les deux autres axes, illustré par l'exemple d'un mot de passe très sécurisé mais impraticable sans gestionnaire de mots de passe.",
+      "difficulty": "easy",
+      "tags": [
+        "fondamentaux",
+        "gouvernance"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Dans le Parkerian Hexad présenté en complément de la triade CIA, quelle propriété garantit que l'origine d'une information correspond bien à celle annoncée ?",
+      "options": [
+        "Utilité",
+        "Possession / Contrôle",
+        "Authenticité",
+        "Disponibilité"
+      ],
+      "correct": 2,
+      "explanation": "L'authenticité, l'une des propriétés étendues du Parkerian Hexad, vise notamment à contrer l'usurpation d'identité en garantissant que l'origine d'une information est bien celle annoncée.",
+      "difficulty": "medium",
+      "tags": [
+        "fondamentaux",
+        "parkerian-hexad"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Selon les rapports cités dans le cours (IBM Cost of a Data Breach, Verizon DBIR), quel est l'ordre de grandeur du délai moyen de détection d'une violation de données ?",
+      "options": [
+        "Quelques heures",
+        "Une semaine environ",
+        "Plus de 200 jours",
+        "Plusieurs années"
+      ],
+      "correct": 2,
+      "explanation": "Le cours indique un délai moyen de détection souvent supérieur à 200 jours, ce qui illustre pourquoi la cybersécurité est devenue une priorité stratégique plutôt qu'un sujet purement technique.",
+      "difficulty": "medium",
+      "tags": [
+        "fondamentaux",
+        "statistiques"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Lesquelles de ces affirmations sur les acteurs de la menace décrites dans le cours sont vraies ? (2 réponses)",
+      "options": [
+        "Les script kiddies utilisent des outils tout faits et ont peu de compétences techniques",
+        "Les hacktivistes sont principalement motivés par un gain financier direct",
+        "Les groupes APT sont souvent sophistiqués, étatiques et mènent des campagnes longues et discrètes",
+        "Les insiders désignent exclusivement des attaquants externes ayant piraté un compte"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Les script kiddies utilisent des outils préexistants avec peu de compétence technique, tandis que les APT sont des groupes sophistiqués et souvent étatiques menant des campagnes discrètes. Les hacktivistes sont motivés par l'idéologie et non par le gain financier (propre aux cybercriminels organisés), et les insiders sont par définition des employés ou prestataires internes.",
+      "difficulty": "hard",
+      "tags": [
+        "fondamentaux",
+        "acteurs-menace"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Quel texte de loi américain est décrit dans le cours comme la référence historiquement large et souvent invoquée en matière de cybercriminalité ?",
+      "options": [
+        "Le RGPD",
+        "Le Computer Fraud and Abuse Act (CFAA)",
+        "La Convention de Budapest",
+        "La loi Godfrain"
+      ],
+      "correct": 1,
+      "explanation": "Le Computer Fraud and Abuse Act (CFAA) est présenté comme le texte de référence américain, historiquement large et fréquemment invoqué en matière de cybercriminalité.",
+      "difficulty": "easy",
+      "tags": [
+        "légal",
+        "cadre-legal"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Quel texte s'applique directement dès qu'un test d'intrusion touche des données à caractère personnel, selon le cours ?",
+      "options": [
+        "Le CFAA",
+        "La Convention de Budapest",
+        "Le RGPD",
+        "Le Code d'éthique EC-Council"
+      ],
+      "correct": 2,
+      "explanation": "Le RGPD encadre le traitement des données personnelles au niveau européen et s'applique dès qu'un test touche des données à caractère personnel, indépendamment du cadre contractuel du pentest.",
+      "difficulty": "medium",
+      "tags": [
+        "légal",
+        "rgpd"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Un stagiaire tombe par accident sur une URL mal protégée d'un site public et, sans intention de nuire, explore volontairement le système au-delà de cette découverte fortuite. D'après le cours, que risque-t-il légalement ?",
+      "options": [
+        "Rien, l'absence d'intention de nuire exclut toute infraction",
+        "Une infraction pour maintien frauduleux, même sans intention malveillante",
+        "Une sanction uniquement si des données ont été copiées",
+        "Une sanction seulement en cas de récidive"
+      ],
+      "correct": 1,
+      "explanation": "Le cours souligne que le maintien frauduleux est puni même sans intention de nuire : un accès obtenu par erreur qui se transforme en exploration volontaire peut déjà constituer une infraction au regard de la loi Godfrain, indépendamment de toute malveillance.",
+      "difficulty": "hard",
+      "tags": [
+        "légal",
+        "loi-godfrain"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Depuis la Loi de Programmation Militaire (LPM) de 2018, quel organisme peut, dans un cadre encadré, scanner des systèmes d'importance vitale (OIV) sans consentement préalable individuel systématique ?",
+      "options": [
+        "La CNIL",
+        "L'ANSSI",
+        "Interpol",
+        "Le C2iF"
+      ],
+      "correct": 1,
+      "explanation": "La LPM de 2018 a renforcé les capacités de l'ANSSI, qui peut, dans un cadre légal strict de cyberdéfense nationale, mettre en œuvre des dispositifs de détection et d'analyse pour protéger les opérateurs d'importance vitale (OIV).",
+      "difficulty": "medium",
+      "tags": [
+        "légal",
+        "lpm"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Parmi ces outils cités dans le cours, lequel illustre une technique de reconnaissance passive ?",
+      "options": [
+        "nmap pour scanner les ports",
+        "whois pour interroger un enregistrement de domaine",
+        "hydra pour un bruteforce d'authentification",
+        "ping pour tester la disponibilité d'un hôte"
+      ],
+      "correct": 1,
+      "explanation": "whois interroge une base d'enregistrement DNS publique sans interaction directe avec la cible : c'est un exemple de reconnaissance passive donné dans le cours, contrairement au scan de ports ou au ping qui interagissent directement avec elle.",
+      "difficulty": "easy",
+      "tags": [
+        "méthodologie",
+        "reconnaissance"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Dans le standard PTES, quelle phase consiste à croiser les actifs identifiés avec les menaces les plus pertinentes afin de prioriser l'effort de test ?",
+      "options": [
+        "Intelligence Gathering",
+        "Threat Modeling",
+        "Vulnerability Analysis",
+        "Post Exploitation"
+      ],
+      "correct": 1,
+      "explanation": "La phase Threat Modeling du PTES vise précisément à croiser les actifs identifiés avec les menaces les plus pertinentes pour prioriser l'effort de test, avant de passer à l'analyse de vulnérabilités.",
+      "difficulty": "medium",
+      "tags": [
+        "méthodologie",
+        "ptes"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Dans la matrice MITRE ATT&CK, que représente un identifiant comme T1110 ?",
+      "options": [
+        "Une tactique de haut niveau, comme Persistence",
+        "Une technique précise, comme le bruteforce",
+        "Une phase de la Cyber Kill Chain",
+        "Un identifiant de vulnérabilité CVE"
+      ],
+      "correct": 1,
+      "explanation": "Un identifiant comme T1110 désigne une technique précise (ici le bruteforce) dans MITRE ATT&CK, à distinguer des tactiques de plus haut niveau (les 'pourquoi', comme Persistence ou Privilege Escalation).",
+      "difficulty": "medium",
+      "tags": [
+        "méthodologie",
+        "mitre-attck"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Parmi les actions suivantes, lesquelles relèvent de la reconnaissance passive plutôt qu'active ? (2 réponses)",
+      "options": [
+        "Interroger whois sur le nom de domaine de la cible",
+        "Lancer un scan de ports avec Nmap sur la cible",
+        "Rechercher l'exposition de la cible sur Shodan",
+        "Envoyer des pings directs vers l'infrastructure de la cible"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "whois et Shodan permettent de collecter des informations sans interaction directe avec la cible, donc de façon indétectable : ce sont des exemples de reconnaissance passive. Le scan de ports et le ping impliquent une interaction directe et relèvent de la reconnaissance active.",
+      "difficulty": "hard",
+      "tags": [
+        "méthodologie",
+        "reconnaissance"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Quelle méthode d'analyse de risque française, portée par l'ANSSI, est citée dans le cours parmi les référentiels complémentaires ?",
+      "options": [
+        "EBIOS Risk Manager",
+        "PCI-DSS",
+        "SOC 2",
+        "CIS Controls"
+      ],
+      "correct": 0,
+      "explanation": "EBIOS Risk Manager est la méthode française d'analyse de risque portée par l'ANSSI, souvent utilisée en complément d'ISO 27001 pour l'analyse de risque détaillée.",
+      "difficulty": "easy",
+      "tags": [
+        "risque",
+        "ebios"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Quel référentiel est décrit dans le cours comme très demandé par les clients de solutions SaaS B2B américaines ?",
+      "options": [
+        "HDS / HIPAA",
+        "SOC 2",
+        "PCI-DSS",
+        "EBIOS Risk Manager"
+      ],
+      "correct": 1,
+      "explanation": "SOC 2 est présenté comme un référentiel américain très demandé par les clients de solutions SaaS B2B, contrairement à HDS/HIPAA qui concerne l'hébergement de données de santé ou PCI-DSS qui concerne les paiements par carte.",
+      "difficulty": "medium",
+      "tags": [
+        "risque",
+        "referentiels"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Quelle fonction du NIST Cybersecurity Framework correspond à la mise en place des capacités de détection d'incident comme un SOC ou un SIEM ?",
+      "options": [
+        "Identify",
+        "Protect",
+        "Detect",
+        "Respond"
+      ],
+      "correct": 2,
+      "explanation": "La fonction Detect du NIST CSF couvre la mise en place des capacités de détection d'incident (SOC, SIEM), à distinguer de Protect (mesures de protection) ou Respond (plan de réponse à incident).",
+      "difficulty": "medium",
+      "tags": [
+        "risque",
+        "nist-csf"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Concernant l'approche quantitative du risque (méthode ALE) présentée dans le cours, lesquelles de ces affirmations sont vraies ? (2 réponses)",
+      "options": [
+        "Le SLE se calcule en multipliant la valeur de l'actif par le facteur d'exposition",
+        "L'approche qualitative permet de justifier précisément un budget en euros auprès de la direction",
+        "L'ALE s'obtient en multipliant le SLE par l'ARO (fréquence annuelle estimée)",
+        "L'approche quantitative est plus rapide à mettre en place que l'approche qualitative"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le cours définit SLE = valeur de l'actif × facteur d'exposition, puis ALE = SLE × ARO. C'est en réalité l'approche qualitative qui est plus rapide à mettre en place mais moins précise, tandis que l'approche quantitative, plus lente à établir, permet de justifier un budget en valeur monétaire.",
+      "difficulty": "hard",
+      "tags": [
+        "risque",
+        "ale"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Quelle famille de métiers regroupe l'analyste DFIR et l'investigateur numérique, selon la classification du cours ?",
+      "options": [
+        "Sécurité applicative",
+        "Gouvernance, Risque, Conformité (GRC)",
+        "Réponse à incident / Forensique",
+        "Offensif (Red Team)"
+      ],
+      "correct": 2,
+      "explanation": "L'analyste DFIR et l'investigateur numérique appartiennent à la famille Réponse à incident / Forensique, distincte du GRC (RSSI, auditeur, DPO) ou de l'offensif (pentester, Red Teamer).",
+      "difficulty": "easy",
+      "tags": [
+        "parcours",
+        "métiers"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Quelle spécialisation, mentionnée dans le cours parmi les trajectoires possibles après une première certification pratique, est associée à l'analyse statique et dynamique de binaires malveillants ?",
+      "options": [
+        "Cloud Security",
+        "Threat Intelligence (GCTI)",
+        "Reverse engineering / Malware Analysis (GREM)",
+        "Red Team avancée (OSCE³, CRTO)"
+      ],
+      "correct": 2,
+      "explanation": "Le reverse engineering / Malware Analysis, illustré par la certification GREM, est la spécialisation associée à l'analyse statique et dynamique de binaires malveillants dans le cours.",
+      "difficulty": "medium",
+      "tags": [
+        "parcours",
+        "spécialisation"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Que doivent obtenir régulièrement les titulaires de certifications comme le CISSP ou le CEH pour maintenir leur certification active, selon le cours ?",
+      "options": [
+        "Des crédits de formation continue (CPE/ECE)",
+        "Une nouvelle lettre de recommandation annuelle",
+        "Un nouvel examen théorique complet chaque année",
+        "Une validation par un tribunal professionnel"
+      ],
+      "correct": 0,
+      "explanation": "Le maintien des certifications professionnelles comme le CISSP ou le CEH exige explicitement des crédits de formation continue (CPE/ECE) : la veille technique est une condition contractuelle de renouvellement, pas seulement une bonne pratique informelle.",
+      "difficulty": "medium",
+      "tags": [
+        "parcours",
+        "veille"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Parmi les sources de veille citées dans le cours pour le contexte francophone, laquelle diffuse des avis sur les vulnérabilités ?",
+      "options": [
+        "Le CERT-FR",
+        "DEF CON",
+        "Bugcrowd",
+        "L'EC-Council"
+      ],
+      "correct": 0,
+      "explanation": "Le CERT-FR est cité dans le cours comme source d'avis de vulnérabilités pour le contexte francophone, aux côtés des bulletins CVE/NVD internationaux.",
+      "difficulty": "hard",
+      "tags": [
+        "parcours",
+        "veille"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

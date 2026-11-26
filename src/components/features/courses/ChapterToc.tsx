@@ -63,7 +63,7 @@ function TocLinks({
                 h.level === 3 ? 'pl-6' : 'pl-3',
                 isActive
                   ? 'border-violet-nyx font-medium text-purple'
-                  : 'border-transparent text-text-secondary hover:border-border hover:text-text-primary'
+                  : 'border-transparent text-text-muted hover:border-border-strong hover:text-text-primary'
               )}
             >
               {h.text}
@@ -86,9 +86,9 @@ export function ChapterTocDesktop({ headings }: { headings: MarkdownHeading[] })
   return (
     <nav
       aria-label="Sommaire du chapitre"
-      className="sticky top-20 hidden max-h-[calc(100vh-6rem)] w-56 shrink-0 self-start overflow-y-auto xl:block print:hidden"
+      className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto print:hidden"
     >
-      <p className="mb-2 flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-text-secondary">
+      <p className="mb-3 flex items-center gap-2 px-1 font-display text-lg text-text-primary">
         <LeftToRightListBulletIcon size={14} /> Sur cette page
       </p>
       <TocLinks headings={headings} active={active} />
@@ -102,7 +102,7 @@ export function ChapterTocMobile({ headings }: { headings: MarkdownHeading[] }):
   if (headings.length < 2) return null
 
   return (
-    <nav aria-label="Sommaire du chapitre" className="mb-6 rounded-lg border border-border bg-surface xl:hidden print:hidden">
+    <nav aria-label="Sommaire du chapitre" className="mb-8 rounded-2xl border border-border bg-surface 2xl:hidden print:hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

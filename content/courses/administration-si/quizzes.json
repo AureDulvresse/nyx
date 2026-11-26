@@ -1,0 +1,1114 @@
+{
+  "1": {
+    "title": "Quiz — Architecture d'un système d'information d'entreprise",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi une DMZ est-elle isolée du reste du réseau interne ?",
+        "options": [
+          "Pour des raisons esthétiques uniquement",
+          "Pour limiter l’accès d’un attaquant ayant compromis un service public exposé",
+          "Parce qu’elle ne contient aucun serveur",
+          "Elle n’est jamais isolée en pratique"
+        ],
+        "correct": 1,
+        "explanation": "La DMZ héberge les services exposés à Internet ; l’isoler limite la propagation en cas de compromission.",
+        "difficulty": "easy",
+        "tags": [
+          "dmz"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi la sécurité et l’administration système sont-elles difficiles à séparer en pratique ?",
+        "options": [
+          "Elles sont toujours confiées à des équipes totalement indépendantes",
+          "La majorité des vulnérabilités exploitées relèvent de décisions d’administration quotidienne",
+          "La sécurité ne concerne jamais les serveurs",
+          "Ce sont deux métiers sans aucun lien"
+        ],
+        "correct": 1,
+        "explanation": "Mots de passe par défaut, correctifs non appliqués, comptes surprivilégiés relèvent de l’administration quotidienne.",
+        "difficulty": "medium",
+        "tags": [
+          "securite"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon le chapitre, quelle brique du SI assure l'authentification centralisée et la gestion des identités et des droits ?",
+        "options": [
+          "L'annuaire (Active Directory / LDAP)",
+          "L'infrastructure réseau",
+          "Les postes de travail",
+          "La supervision et la sauvegarde"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des briques constitutives situe l'annuaire (AD/LDAP) comme responsable de l'authentification centralisée et de la gestion des identités et des droits.",
+        "difficulty": "easy",
+        "tags": [
+          "si",
+          "annuaire"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le schéma de zonage réseau présenté au chapitre, qu'est-ce qui sépare la DMZ du LAN interne ?",
+        "options": [
+          "Un second pare-feu interne",
+          "Un simple câble réseau sans filtrage",
+          "Un VLAN partagé sans séparation",
+          "Aucun équipement, l'accès est direct"
+        ],
+        "correct": 0,
+        "explanation": "Le schéma mermaid montre Internet -> Pare-feu externe -> DMZ -> Pare-feu interne -> LAN : un second pare-feu sépare bien la DMZ du LAN.",
+        "difficulty": "medium",
+        "tags": [
+          "zonage",
+          "dmz"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi les environnements de production, pré-production et développement ne doivent-ils jamais être interconnectés directement, selon le chapitre ?",
+        "options": [
+          "Pour éviter qu'un test en développement ne perturbe la production",
+          "Pour respecter une convention de nommage esthétique",
+          "Parce que la loi l'interdit dans tous les pays",
+          "Parce que cela ralentit uniquement le réseau interne"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que ces environnements sont 'jamais interconnectés directement, pour éviter qu'un test ne perturbe la production'.",
+        "difficulty": "medium",
+        "tags": [
+          "environnements",
+          "si"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "D'après le tableau comparatif du chapitre, quel est le réflexe de sécurisation associé à 'ouvrir un port pour qu'un service fonctionne' ?",
+        "options": [
+          "Restreindre ce port à la plage IP strictement nécessaire",
+          "Ouvrir tous les ports par prudence",
+          "Fermer définitivement le service concerné",
+          "Ignorer le port une fois le service lancé"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable oppose 'ouvrir un port' (exploitation) à 'restreindre ce port à la plage IP strictement nécessaire' (sécurisation).",
+        "difficulty": "easy",
+        "tags": [
+          "securisation",
+          "reseau"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Selon le chapitre, quelle catégorie d'éléments du SI est décrite comme 'souvent le maillon le plus exposé' ?",
+        "options": [
+          "Les postes de travail et périphériques",
+          "Les contrôleurs de domaine",
+          "Les switches et routeurs",
+          "Les serveurs de sauvegarde"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des briques constitutives qualifie les postes de travail et périphériques de 'points d'accès utilisateurs, souvent le maillon le plus exposé'.",
+        "difficulty": "hard",
+        "tags": [
+          "postes-travail",
+          "si"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle affirmation résume le mieux le lien entre administration système et sécurité, selon le chapitre ?",
+        "options": [
+          "La majorité des vulnérabilités exploitées relèvent de décisions d'administration quotidienne",
+          "Ce sont deux métiers totalement indépendants sans aucun lien",
+          "La sécurité ne concerne jamais l'administration système",
+          "Seules les attaques sophistiquées représentent un risque réel"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout du chapitre insiste sur le fait que la majorité des vulnérabilités exploitées (mots de passe par défaut, correctifs non appliqués, comptes surprivilégiés) relèvent de l'administration quotidienne.",
+        "difficulty": "medium",
+        "tags": [
+          "securite",
+          "administration"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Windows Server et Active Directory",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi une entreprise dispose-t-elle presque toujours de plusieurs contrôleurs de domaine ?",
+        "options": [
+          "Pour respecter un quota Microsoft",
+          "Pour garantir la disponibilité de l’authentification si l’un d’eux tombe en panne",
+          "Un seul contrôleur est toujours interdit techniquement",
+          "Pour répartir uniquement la charge réseau"
+        ],
+        "correct": 1,
+        "explanation": "La redondance des contrôleurs de domaine garantit la continuité de l’authentification Kerberos.",
+        "difficulty": "easy",
+        "tags": [
+          "active-directory"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi une GPO mal sécurisée peut-elle devenir un vecteur d’attaque majeur ?",
+        "options": [
+          "Les GPO ne s’appliquent qu’à un seul poste",
+          "Un attaquant y ayant accès en écriture peut y injecter un script exécuté sur tout le domaine",
+          "Les GPO ne concernent que l’affichage",
+          "Ce risque n’existe pas en pratique"
+        ],
+        "correct": 1,
+        "explanation": "Une GPO appliquée à l’ensemble du domaine et compromise permet une exécution de code à grande échelle.",
+        "difficulty": "hard",
+        "tags": [
+          "gpo"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Outre l'annuaire LDAP, que fournit un contrôleur de domaine Active Directory selon le chapitre ?",
+        "options": [
+          "Authentification Kerberos, DNS intégré et stratégies de groupe",
+          "Uniquement un espace de stockage de fichiers partagé",
+          "Un pare-feu applicatif intégré au domaine",
+          "Une sauvegarde automatique de tous les postes"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des fonctions du contrôleur de domaine cite l'annuaire LDAP, l'authentification Kerberos, le DNS intégré et les GPO.",
+        "difficulty": "easy",
+        "tags": [
+          "active-directory",
+          "controleur-domaine"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Sur quel type d'objet de l'annuaire applique-t-on les GPO, selon le chapitre ?",
+        "options": [
+          "Les unités d'organisation (OU)",
+          "Directement chaque utilisateur individuellement",
+          "Uniquement les contrôleurs de domaine",
+          "Les groupes de distribution"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que 'c'est sur les OU que s'appliquent les GPO, pas directement sur les utilisateurs'.",
+        "difficulty": "medium",
+        "tags": [
+          "gpo",
+          "ou"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est la différence entre un groupe de sécurité et un groupe de distribution, selon le chapitre ?",
+        "options": [
+          "Un groupe de sécurité porte des droits d'accès, un groupe de distribution ne sert qu'à la messagerie",
+          "Ce sont deux termes strictement synonymes",
+          "Un groupe de distribution porte les droits d'administration du domaine",
+          "Un groupe de sécurité ne sert qu'à la messagerie interne"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que confondre ces deux types de groupes est une erreur fréquente de conception.",
+        "difficulty": "easy",
+        "tags": [
+          "groupes",
+          "active-directory"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que permet la délégation d'administration à une équipe de support niveau 1, selon le chapitre ?",
+        "options": [
+          "Réinitialiser des mots de passe sans droits d'administrateur du domaine",
+          "Devenir automatiquement administrateur du domaine",
+          "Modifier les GPO appliquées à la racine du domaine",
+          "Créer de nouveaux contrôleurs de domaine"
+        ],
+        "correct": 0,
+        "explanation": "La délégation d'administration permet d'accorder un droit précis (ex: réinitialisation de mot de passe) sans donner les droits d'administrateur du domaine.",
+        "difficulty": "medium",
+        "tags": [
+          "delegation",
+          "administration"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un compte de service ne doit-il jamais être un compte utilisateur réel, selon le chapitre ?",
+        "options": [
+          "Pour respecter le moindre privilège, avec mot de passe complexe et rotation dédiée",
+          "Car cela ralentit toujours l'authentification Kerberos",
+          "Car Windows Server l'interdit techniquement",
+          "Car un compte utilisateur ne peut pas démarrer un service"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'un compte de service doit être dédié, avec mot de passe complexe, rotation régulière et moindre privilège strictement appliqué.",
+        "difficulty": "hard",
+        "tags": [
+          "compte-service",
+          "moindre-privilege"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Parmi les exemples de GPO courantes cités dans le chapitre, laquelle restreint l'exécution de logiciels non autorisés ?",
+        "options": [
+          "AppLocker",
+          "Le verrouillage d'écran automatique",
+          "Le déploiement d'un antivirus/EDR",
+          "La politique de mot de passe"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre liste 'Restriction d'exécution de logiciels non autorisés (AppLocker)' parmi les exemples de GPO courantes.",
+        "difficulty": "medium",
+        "tags": [
+          "gpo",
+          "applocker"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Administration Linux en production",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "À quoi sert `journalctl -u <service> -f` ?",
+        "options": [
+          "À redémarrer le service",
+          "À suivre en temps réel les logs d’un service géré par systemd",
+          "À désinstaller un service",
+          "À changer les permissions d’un fichier"
+        ],
+        "correct": 1,
+        "explanation": "Le mode \"follow\" de journalctl affiche les nouveaux logs en continu, comme un tail -f.",
+        "difficulty": "easy",
+        "tags": [
+          "systemd"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi ni la précipitation ni l’excès de prudence ne conviennent-ils face à un correctif de sécurité critique ?",
+        "options": [
+          "Il faut toujours attendre la prochaine version majeure",
+          "Un déploiement précipité peut casser la production, un report indéfini expose à une faille connue exploitée",
+          "Les correctifs de sécurité ne cassent jamais rien",
+          "Il faut toujours appliquer immédiatement sans test"
+        ],
+        "correct": 1,
+        "explanation": "Un équilibre entre test en pré-production et rapidité de déploiement est nécessaire.",
+        "difficulty": "medium",
+        "tags": [
+          "maintenance"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel système centralise la journalisation des services gérés par systemd, selon le chapitre ?",
+        "options": [
+          "journald",
+          "crontab",
+          "Ansible",
+          "GRUB"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que toute sortie d'un service géré par systemd est capturée par journald.",
+        "difficulty": "easy",
+        "tags": [
+          "systemd",
+          "journald"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que permettent les directives systemd 'After=' et 'Requires=', selon le chapitre ?",
+        "options": [
+          "Déclarer l'ordre de démarrage et les dépendances entre services",
+          "Chiffrer les communications entre services",
+          "Limiter la mémoire allouée à un service",
+          "Planifier une tâche cron récurrente"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que systemd permet de déclarer l'ordre de démarrage entre services dépendants via After= et Requires=.",
+        "difficulty": "medium",
+        "tags": [
+          "systemd",
+          "dependances"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle commande, citée dans le chapitre, permet de suivre en temps réel les logs d'un service en mode 'follow' ?",
+        "options": [
+          "journalctl -u nginx -f",
+          "systemctl status nginx",
+          "crontab -l",
+          "ansible-playbook site.yml"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout compare journalctl -u nginx -f à un tail -f classique pour observer un service en temps réel.",
+        "difficulty": "easy",
+        "tags": [
+          "journalctl",
+          "diagnostic"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Selon le tableau du chapitre, quel outil est adapté à une 'configuration déclarative reproductible d'un parc de serveurs' ?",
+        "options": [
+          "Ansible",
+          "Cron seul",
+          "journald seul",
+          "systemd timers seul"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable associe Ansible à la configuration déclarative reproductible d'un parc de serveurs.",
+        "difficulty": "medium",
+        "tags": [
+          "ansible",
+          "automatisation"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Face à un correctif de sécurité critique, que recommande d'abord le chapitre avant de décider du calendrier d'application ?",
+        "options": [
+          "Classer le correctif par criticité (ex: RCE activement exploitée)",
+          "Attendre systématiquement la prochaine version majeure",
+          "Ignorer le correctif si le service fonctionne bien actuellement",
+          "Appliquer immédiatement sans aucune vérification"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'un correctif critique n'attend pas la prochaine fenêtre de maintenance mensuelle, contrairement à un correctif mineur.",
+        "difficulty": "hard",
+        "tags": [
+          "patch-management",
+          "criticite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "D'après le chapitre, quelle est statistiquement la première cause d'incident en administration système, avant les attaques externes ?",
+        "options": [
+          "Les erreurs humaines lors de tâches manuelles répétées",
+          "Les pannes matérielles aléatoires",
+          "Les attaques zero-day",
+          "Les coupures de courant"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout affirme que les erreurs humaines sont statistiquement la première cause d'incident, bien avant les attaques externes.",
+        "difficulty": "medium",
+        "tags": [
+          "erreurs-humaines",
+          "automatisation"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Virtualisation et conteneurs",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi un échappement de conteneur (container escape) est-il particulièrement dangereux ?",
+        "options": [
+          "Il n’a aucun impact réel",
+          "Les conteneurs partagent le noyau de l’hôte, un échappement peut donner accès direct à l’hôte",
+          "Il ne concerne que Windows",
+          "Il est impossible techniquement"
+        ],
+        "correct": 1,
+        "explanation": "Le partage du noyau rend l’isolation plus fragile qu’une VM classique.",
+        "difficulty": "medium",
+        "tags": [
+          "docker"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que risque-t-on à monter le socket Docker de l’hôte dans un conteneur non maîtrisé ?",
+        "options": [
+          "Rien de particulier",
+          "Un attaquant peut créer un conteneur privilégié montant le disque de l’hôte, équivalent à un accès root",
+          "Le conteneur devient plus lent",
+          "Cela améliore la sécurité"
+        ],
+        "correct": 1,
+        "explanation": "L’accès au socket Docker équivaut souvent à un accès root sur la machine hôte.",
+        "difficulty": "hard",
+        "tags": [
+          "docker-socket"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qu'est-ce qui distingue fondamentalement une VM d'un conteneur au niveau de l'isolation, selon le chapitre ?",
+        "options": [
+          "Chaque VM embarque son propre noyau OS complet, alors que les conteneurs partagent le noyau de l'hôte",
+          "Les conteneurs démarrent toujours plus lentement qu'une VM",
+          "Une VM ne peut jamais isoler plusieurs OS différents",
+          "Les conteneurs utilisent systématiquement un hyperviseur dédié"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable oppose noyau complet par VM à noyau hôte partagé par les conteneurs (namespaces, cgroups).",
+        "difficulty": "easy",
+        "tags": [
+          "virtualisation",
+          "isolation"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi le mode --privileged est-il déconseillé pour un conteneur, selon le chapitre ?",
+        "options": [
+          "Il désactive quasiment toute l'isolation de sécurité apportée par les namespaces",
+          "Il ralentit uniquement le démarrage du conteneur",
+          "Il empêche le conteneur d'accéder au réseau",
+          "Il double automatiquement la consommation mémoire"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que --privileged désactive quasiment toute l'isolation normalement apportée par les namespaces.",
+        "difficulty": "medium",
+        "tags": [
+          "docker",
+          "privileged"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que recommande le chapitre concernant le choix des images de conteneurs ?",
+        "options": [
+          "Préférer des images officielles ou minimalistes ('distroless')",
+          "Toujours utiliser l'image la plus complète disponible",
+          "Compiler chaque image depuis un noyau personnalisé",
+          "Éviter systématiquement les images officielles"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre recommande des images officielles ou distroless, réduisant la surface d'attaque.",
+        "difficulty": "easy",
+        "tags": [
+          "images",
+          "docker"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi monter le socket Docker de l'hôte dans un conteneur non maîtrisé est-il particulièrement dangereux, selon le chapitre ?",
+        "options": [
+          "Un attaquant peut créer depuis l'intérieur un conteneur privilégié montant le disque de l'hôte",
+          "Cela ralentit uniquement les performances réseau du conteneur",
+          "Cela empêche le conteneur de démarrer correctement",
+          "Cela ne présente aucun risque documenté"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise que cela permet de créer un nouveau conteneur privilégié montant le disque de l'hôte, équivalent à un accès root complet.",
+        "difficulty": "hard",
+        "tags": [
+          "docker-socket",
+          "escalade"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans quel cas le chapitre recommande-t-il la virtualisation plutôt que la conteneurisation seule ?",
+        "options": [
+          "Pour faire tourner plusieurs OS différents (ex Windows et Linux) sur un même hôte",
+          "Pour déployer rapidement de nombreux microservices identiques",
+          "Pour réduire au minimum le temps de démarrage des charges",
+          "Pour partager systématiquement le même noyau entre toutes les charges"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable indique qu'un conteneur Linux ne peut pas faire tourner un noyau Windows, ce qui impose la virtualisation dans ce cas.",
+        "difficulty": "medium",
+        "tags": [
+          "choix-isolation",
+          "virtualisation"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Comment Nyx applique-t-il un compromis pragmatique dans ses labs, selon le chapitre ?",
+        "options": [
+          "En utilisant des conteneurs Docker isolés par réseau dédié avec des limites de ressources strictes",
+          "En donnant les droits --privileged à chaque conteneur de lab",
+          "En partageant le socket Docker de l'hôte avec chaque session utilisateur",
+          "En utilisant exclusivement des VM complètes pour chaque mission"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout décrit ce compromis entre rapidité de déploiement et isolation raisonnable pour un usage pédagogique.",
+        "difficulty": "medium",
+        "tags": [
+          "nyx-labs",
+          "docker"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Sauvegarde, PRA et PCA",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que signifie la règle 3-2-1 en sauvegarde ?",
+        "options": [
+          "3 sauvegardes par jour",
+          "3 copies, 2 supports différents, 1 copie hors site",
+          "3 supports, 2 copies, 1 sauvegarde par an",
+          "Aucune règle standard n’existe"
+        ],
+        "correct": 1,
+        "explanation": "La règle 3-2-1 structure une stratégie de sauvegarde robuste face à différents scénarios de sinistre.",
+        "difficulty": "easy",
+        "tags": [
+          "sauvegarde"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence entre PRA et PCA ?",
+        "options": [
+          "Aucune différence",
+          "Le PRA reconstruit l’IT après sinistre, le PCA maintient l’activité métier pendant le sinistre",
+          "Le PCA ne concerne que l’informatique",
+          "Le PRA est toujours plus rapide que le PCA"
+        ],
+        "correct": 1,
+        "explanation": "Les deux plans sont complémentaires et doivent être pensés ensemble.",
+        "difficulty": "medium",
+        "tags": [
+          "pra-pca"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que signifie précisément le '1' de la règle 3-2-1 de sauvegarde, selon le chapitre ?",
+        "options": [
+          "1 copie hors site (offsite)",
+          "1 seule sauvegarde suffisante par an",
+          "1 administrateur responsable unique de la sauvegarde",
+          "1 support de stockage unique pour toutes les copies"
+        ],
+        "correct": 0,
+        "explanation": "La règle 3-2-1 impose 3 copies, 2 supports différents, et 1 copie hors site.",
+        "difficulty": "easy",
+        "tags": [
+          "3-2-1",
+          "sauvegarde"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi une sauvegarde immuable ou air-gapped protège-t-elle spécifiquement contre un ransomware moderne, selon le chapitre ?",
+        "options": [
+          "Le ransomware cible d'abord les sauvegardes accessibles depuis le réseau compromis, qu'il ne peut alors ni atteindre ni modifier",
+          "Elle est toujours moins chère à mettre en place",
+          "Elle supprime totalement le besoin de tester la restauration",
+          "Elle ne nécessite aucun support de stockage physique"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise que le ransomware cible les sauvegardes accessibles avant même de chiffrer la production ; l'immutabilité ou l'air-gap les protège.",
+        "difficulty": "medium",
+        "tags": [
+          "ransomware",
+          "sauvegarde"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon le chapitre, qu'est-ce qu'une sauvegarde qui n'a jamais été testée en restauration ?",
+        "options": [
+          "Une hypothèse non vérifiée",
+          "Une garantie suffisante de résilience",
+          "Une pratique conforme par défaut à la norme ISO 27001",
+          "Un investissement inutile en administration système"
+        ],
+        "correct": 0,
+        "explanation": "L'introduction du chapitre affirme qu'une sauvegarde jamais testée en restauration 'est une hypothèse non vérifiée'.",
+        "difficulty": "easy",
+        "tags": [
+          "test-restauration",
+          "sauvegarde"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle est la différence fondamentale entre un PRA et un PCA, selon le chapitre ?",
+        "options": [
+          "Le PRA reconstruit l'infrastructure IT après sinistre, le PCA maintient l'activité métier pendant le sinistre",
+          "Le PRA et le PCA sont deux noms différents pour le même plan",
+          "Le PCA ne concerne que la sauvegarde des serveurs informatiques",
+          "Le PRA est toujours exécuté avant même la sauvegarde elle-même"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable distingue clairement le PRA (systèmes informatiques) du PCA (processus métier pendant le sinistre).",
+        "difficulty": "medium",
+        "tags": [
+          "pra-pca",
+          "resilience"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Un système a un RPO cible de 15 minutes. Quelle fréquence de sauvegarde minimale cela impose-t-il, selon la logique du chapitre ?",
+        "options": [
+          "Au moins une sauvegarde toutes les 15 minutes",
+          "Une sauvegarde quotidienne suffit largement",
+          "Une sauvegarde hebdomadaire suffit largement",
+          "Le RPO ne détermine jamais la fréquence de sauvegarde"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que c'est le RPO cible qui détermine la fréquence de sauvegarde à mettre en œuvre, pas l'inverse.",
+        "difficulty": "hard",
+        "tags": [
+          "rpo",
+          "frequence-sauvegarde"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que mesure le RTO (Recovery Time Objective), selon le chapitre ?",
+        "options": [
+          "La durée maximale acceptable d'indisponibilité avant reprise du service",
+          "Le volume maximal de données qu'il est acceptable de perdre",
+          "Le nombre de copies de sauvegarde nécessaires",
+          "Le coût total d'une stratégie de sauvegarde"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des indicateurs définit le RTO comme la durée maximale acceptable d'indisponibilité avant reprise du service.",
+        "difficulty": "medium",
+        "tags": [
+          "rto",
+          "resilience"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Supervision et monitoring",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence de rôle entre métriques et logs ?",
+        "options": [
+          "Aucune différence",
+          "Les métriques signalent qu’un problème existe, les logs expliquent pourquoi",
+          "Les logs ne servent qu’à la facturation",
+          "Les métriques remplacent totalement les logs"
+        ],
+        "correct": 1,
+        "explanation": "Les métriques détectent une tendance anormale, les logs permettent le diagnostic détaillé.",
+        "difficulty": "easy",
+        "tags": [
+          "observabilite"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi la fatigue d’alerte est-elle dangereuse du point de vue sécurité ?",
+        "options": [
+          "Elle n’a aucun impact réel",
+          "Trop d’alertes non critiques conduisent à ignorer les notifications, y compris les incidents réels",
+          "Elle ralentit uniquement les serveurs",
+          "Elle ne concerne que les grandes entreprises"
+        ],
+        "correct": 1,
+        "explanation": "Un excès d’alertes non actionnables fait perdre leur crédibilité aux notifications critiques.",
+        "difficulty": "medium",
+        "tags": [
+          "alerting"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Parmi les trois piliers de l'observabilité cités dans le chapitre, lequel permet de suivre une requête à travers plusieurs services ?",
+        "options": [
+          "Les traces",
+          "Les métriques",
+          "Les logs",
+          "Les alertes"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des piliers précise que les traces suivent une requête à travers plusieurs services, utile en architecture microservices.",
+        "difficulty": "easy",
+        "tags": [
+          "observabilite",
+          "traces"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon le chapitre, à quelle question répondent les métriques, par opposition aux logs ?",
+        "options": [
+          "'Quelque chose ne va pas'",
+          "Uniquement 'combien ça coûte'",
+          "Exclusivement 'qui s'est connecté'",
+          "Rien, elles ne servent qu'à l'affichage esthétique"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout résume : 'les métriques répondent à quelque chose ne va pas, les logs répondent à pourquoi'.",
+        "difficulty": "medium",
+        "tags": [
+          "metriques",
+          "logs"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Qu'est-ce que la 'fatigue d'alerte' (alert fatigue) décrite dans le chapitre ?",
+        "options": [
+          "Le fait d'ignorer les notifications à cause d'un excès d'alertes non critiques",
+          "Un ralentissement technique du serveur de supervision",
+          "Une panne du système d'alerte lui-même",
+          "Une certification que doivent obtenir les administrateurs"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout définit la fatigue d'alerte comme le fait d'ignorer les notifications, y compris les incidents réels, à cause d'un excès d'alertes non critiques.",
+        "difficulty": "easy",
+        "tags": [
+          "alert-fatigue",
+          "supervision"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans l'exemple de seuils progressifs du chapitre pour un disque qui se remplit, que propose la démarche décrite ?",
+        "options": [
+          "Un avertissement à 80% de remplissage et une alerte critique à 95%",
+          "Une seule alerte unique déclenchée à 100% de remplissage",
+          "Un avertissement à 50% et aucune alerte ensuite",
+          "Aucun seuil, uniquement une vérification manuelle quotidienne"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre propose des seuils progressifs : avertissement à 80%, alerte critique à 95%, plutôt qu'un seuil brutal unique.",
+        "difficulty": "medium",
+        "tags": [
+          "seuils",
+          "alerting"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi le chapitre affirme-t-il que la frontière entre supervision infrastructure et détection SOC est 'poreuse' ?",
+        "options": [
+          "Un pic anormal remonté comme problème de performance peut en réalité être le symptôme d'une activité malveillante comme un cryptominer",
+          "Les deux équipes utilisent toujours exactement les mêmes outils",
+          "La supervision infrastructure remplace entièrement le SIEM",
+          "Il n'existe absolument aucun lien entre les deux activités"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout donne précisément cet exemple d'un pic de CPU pouvant révéler un cryptominer déployé par un attaquant.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "supervision"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Parmi les outils cités dans le chapitre, lequel est donné comme exemple de détection SOC (SIEM) plutôt que de supervision infrastructure classique ?",
+        "options": [
+          "Microsoft Sentinel",
+          "Zabbix",
+          "Grafana",
+          "Prometheus"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable classe Prometheus, Grafana et Zabbix côté supervision infrastructure, et Splunk, Elastic Security, Microsoft Sentinel côté détection SOC.",
+        "difficulty": "medium",
+        "tags": [
+          "siem",
+          "outils"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Gestion des identités et des accès (IAM)",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’apporte le RBAC par rapport à une gestion individuelle des droits ?",
+        "options": [
+          "Rien de particulier",
+          "Il structure les accès par rôle métier, ce qui facilite les audits de conformité",
+          "Il supprime le besoin d’authentification",
+          "Il ne concerne que les administrateurs"
+        ],
+        "correct": 1,
+        "explanation": "Auditer des rôles est bien plus simple qu’auditer des droits individuels accumulés au fil du temps.",
+        "difficulty": "medium",
+        "tags": [
+          "rbac"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi le MFA par SMS est-il considéré comme moins robuste que le TOTP ou une clé FIDO2 ?",
+        "options": [
+          "Le SMS est toujours plus rapide donc plus sûr",
+          "Il reste vulnérable au SIM swapping",
+          "Le SMS ne fonctionne pas à l’étranger",
+          "Il n’y a aucune différence de robustesse"
+        ],
+        "correct": 1,
+        "explanation": "Un attaquant peut transférer le numéro de la victime vers sa propre carte SIM pour intercepter les codes.",
+        "difficulty": "medium",
+        "tags": [
+          "mfa"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que signifie le principe du moindre privilège, selon le chapitre ?",
+        "options": [
+          "Un utilisateur ou service ne doit disposer que des droits strictement nécessaires à sa fonction",
+          "Chaque utilisateur doit avoir un accès administrateur par défaut",
+          "Seuls les comptes de service ont besoin de droits limités",
+          "Ce principe ne s'applique qu'aux managers d'équipe"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout définit le moindre privilège comme le fait de ne disposer que des droits strictement nécessaires à sa fonction, ni plus.",
+        "difficulty": "easy",
+        "tags": [
+          "moindre-privilege",
+          "iam"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon le tableau comparatif du chapitre, quelle est l'application correcte du principe face à un développeur qui a besoin d'un accès admin ponctuel en production ?",
+        "options": [
+          "Accès en lecture seule par défaut, avec élévation temporaire tracée en cas de besoin réel",
+          "Un accès admin permanent en production pour éviter les tickets",
+          "Un accès total à toutes les données du service sans restriction",
+          "Une suppression totale et définitive de tout accès administrateur"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable oppose l'accès admin permanent (violation fréquente) à l'accès lecture seule avec élévation temporaire tracée (application correcte).",
+        "difficulty": "medium",
+        "tags": [
+          "moindre-privilege",
+          "acces-temporaire"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel facteur d'authentification correspond à 'ce que je possède', selon le tableau du chapitre ?",
+        "options": [
+          "Une clé de sécurité physique (FIDO2) ou une application d'authentification",
+          "Un mot de passe",
+          "Une empreinte digitale",
+          "Un code PIN mémorisé"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des facteurs MFA classe le téléphone/application et la clé FIDO2 dans 'ce que je possède'.",
+        "difficulty": "easy",
+        "tags": [
+          "mfa",
+          "facteurs"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi le MFA par SMS est-il jugé moins robuste que le TOTP ou une clé FIDO2, selon le chapitre ?",
+        "options": [
+          "Il reste vulnérable au SIM swapping",
+          "Il ne fonctionne jamais à l'étranger",
+          "Il nécessite un abonnement payant supplémentaire",
+          "Il est techniquement incompatible avec le RBAC"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise que le SMS reste vulnérable au SIM swapping, contrairement au TOTP ou à une clé FIDO2.",
+        "difficulty": "medium",
+        "tags": [
+          "mfa",
+          "sim-swapping"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans le cycle de vie IAM présenté par le chapitre, quel maillon est identifié comme le plus souvent négligé ?",
+        "options": [
+          "La révocation immédiate des accès au départ d'un employé",
+          "L'attribution du rôle à l'arrivée",
+          "La mobilité interne",
+          "La révision périodique des droits"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise que le départ est le maillon le plus souvent négligé, un compte pouvant rester actif plusieurs mois.",
+        "difficulty": "hard",
+        "tags": [
+          "cycle-de-vie",
+          "depart"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Qu'apporte le RBAC par rapport à une gestion individuelle des droits, selon le chapitre ?",
+        "options": [
+          "Il facilite les audits de conformité en structurant les accès par rôle métier",
+          "Il supprime totalement le besoin d'authentification",
+          "Il ne concerne que les comptes de service applicatifs",
+          "Il complexifie systématiquement la gestion des accès"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout précise qu'auditer des rôles est bien plus simple qu'auditer les droits individuels accumulés au fil du temps.",
+        "difficulty": "medium",
+        "tags": [
+          "rbac",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Durcissement et maintenance en conditions réelles",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi désinstaller un service non utilisé réduit-il le risque, même sans vulnérabilité connue ?",
+        "options": [
+          "Cela n’a aucun effet réel",
+          "Un service qui ne tourne pas ne peut pas être exploité, ce qui réduit la surface d’attaque",
+          "Cela ralentit le serveur",
+          "Ce n’est utile que pour la performance"
+        ],
+        "correct": 1,
+        "explanation": "Réduire la surface d’attaque est un principe fondamental du durcissement système.",
+        "difficulty": "easy",
+        "tags": [
+          "durcissement"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que signifie \"isoler\" un système legacy plutôt que l’ignorer ?",
+        "options": [
+          "Le débrancher définitivement",
+          "Le segmenter réseau, renforcer sa surveillance et planifier sa migration",
+          "Ne rien faire de particulier",
+          "Lui donner plus de droits pour compenser"
+        ],
+        "correct": 1,
+        "explanation": "Des mesures compensatoires limitent le risque en attendant remplacement ou migration.",
+        "difficulty": "medium",
+        "tags": [
+          "legacy"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que recommandent les référentiels comme les CIS Benchmarks, selon le chapitre ?",
+        "options": [
+          "Des checklists de durcissement détaillées, système par système",
+          "Une configuration universelle unique valable pour tous les systèmes",
+          "Une revue budgétaire annuelle du parc informatique",
+          "Une certification obligatoire pour tous les administrateurs"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise que les CIS Benchmarks fournissent des checklists détaillées, système par système.",
+        "difficulty": "easy",
+        "tags": [
+          "cis-benchmarks",
+          "durcissement"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi désinstaller un service non utilisé réduit-il le risque, même sans vulnérabilité connue, selon le chapitre ?",
+        "options": [
+          "Un service qui ne tourne pas ne peut pas être exploité, ce qui réduit la surface d'attaque",
+          "Cela améliore uniquement les performances globales du serveur",
+          "Cela n'a en réalité aucun effet sur la sécurité du système",
+          "Cela remplace totalement le besoin de mises à jour de sécurité"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre applique le principe fondamental de réduction de la surface d'attaque : un service inactif ne peut pas être exploité.",
+        "difficulty": "medium",
+        "tags": [
+          "surface-attaque",
+          "durcissement"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Parmi les mesures compensatoires proposées pour un système legacy, laquelle vise à limiter la portée d'une compromission ?",
+        "options": [
+          "La segmentation réseau stricte (VLAN dédié, pare-feu renforcé)",
+          "L'ouverture d'un accès direct depuis Internet",
+          "La suppression de toute surveillance spécifique",
+          "Le maintien de la configuration par défaut du système"
+        ],
+        "correct": 0,
+        "explanation": "Le CompareTable des mesures compensatoires cite la segmentation réseau stricte pour limiter la portée d'une compromission.",
+        "difficulty": "easy",
+        "tags": [
+          "legacy",
+          "segmentation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Selon le chapitre, qu'est-ce qui rend la maintenance préventive régulière généralement moins coûteuse ?",
+        "options": [
+          "Elle évite la gestion en urgence, coûteuse en temps, en stress et en risque après un incident",
+          "Elle supprime totalement le besoin de sauvegardes régulières",
+          "Elle ne nécessite jamais aucune fenêtre de maintenance",
+          "Elle remplace entièrement la nécessité de documentation"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout précise que la maintenance préventive est systématiquement moins coûteuse que la maintenance corrective menée dans l'urgence.",
+        "difficulty": "medium",
+        "tags": [
+          "maintenance-preventive",
+          "cout"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans la routine de maintenance préventive décrite au chapitre, quelle action concrète correspond à l'application du cycle de vie IAM vu au chapitre 7 ?",
+        "options": [
+          "La revue périodique des accès pour détecter les comptes orphelins",
+          "Le test de restauration des sauvegardes",
+          "La revue des seuils de supervision",
+          "La documentation de l'architecture du SI"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre relie explicitement la revue périodique des accès à l'application concrète du cycle de vie IAM du chapitre 7.",
+        "difficulty": "hard",
+        "tags": [
+          "iam",
+          "maintenance"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi un plan de migration daté est-il présenté comme important pour un système legacy, même à long terme ?",
+        "options": [
+          "Pour éviter qu'un système 'temporaire' ne le reste indéfiniment sans échéance",
+          "Pour respecter une obligation légale identique dans tous les pays",
+          "Parce qu'un système legacy n'a en réalité jamais besoin d'être remplacé",
+          "Pour justifier l'absence de toute surveillance renforcée"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des mesures compensatoires précise que le plan de migration daté évite qu'un système temporaire ne le reste indéfiniment.",
+        "difficulty": "medium",
+        "tags": [
+          "legacy",
+          "migration"
+        ]
+      }
+    ]
+  }
+}

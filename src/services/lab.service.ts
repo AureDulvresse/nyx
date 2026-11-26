@@ -34,11 +34,22 @@ export class LabService {
     )
   }
 
-  async startSession(labId: string): Promise<LabSession> {
+  /** The session, if it belongs to this learner and is still running. */
+  private async ownedActiveSession(userId: string, sessionId: string): Promise<LabSession | null> {
+    const session = await this.labRepo.findSession(sessionId)
+    return session && session.userId === userId && session.status === 'active' ? session : null
+  }
+
+  async startSession(userId: string, labId: string): Promise<LabSession> {
     // A session whose Docker containers were torn down without going through stopSession (browser
     // closed, process killed, host rebooted) stays "active" in the DB forever otherwise, silently
     // eating one of the few concurrent slots until nobody can start a lab at all.
     await this.reapStaleSessions()
+
+    // One lab at a time per learner, so one account can't hold every shared slot.
+    if (await this.labRepo.findActiveSessionForUser(userId)) {
+      throw new Error('Tu as déjà un lab en cours : termine-le ou arrête-le avant d’en lancer un autre.')
+    }
 
     const { maxConcurrentSessions } = labConfig
     const activeCount = await this.labRepo.countActiveSessions()
@@ -50,14 +61,14 @@ export class LabService {
     if (!lab || !lab.published) throw new Error('Lab introuvable ou non publié')
 
     const sessionId = crypto.randomUUID()
-    const { kaliId, networkId } = await this.dockerService.startLabEnvironment(lab, sessionId)
+    const { kaliId, networkId } = await this.dockerService.startLabEnvironment(lab, sessionId, userId)
 
-    return this.labRepo.createSession(sessionId, labId, kaliId, networkId)
+    return this.labRepo.createSession(sessionId, labId, userId, kaliId, networkId)
   }
 
-  async submitFlag(sessionId: string, flagValue: string, activeElapsedSeconds?: number): Promise<FlagSubmitResult> {
-    const session = await this.labRepo.findSession(sessionId)
-    if (!session || session.status !== 'active') return { success: false }
+  async submitFlag(userId: string, sessionId: string, flagValue: string, activeElapsedSeconds?: number): Promise<FlagSubmitResult> {
+    const session = await this.ownedActiveSession(userId, sessionId)
+    if (!session) return { success: false }
 
     const lab = await this.labRepo.findById(session.labId)
     const flag = lab?.flags?.find((f) => f.value === flagValue)
@@ -94,14 +105,15 @@ export class LabService {
     }
   }
 
-  async stopSession(sessionId: string): Promise<void> {
+  async stopSession(userId: string, sessionId: string): Promise<void> {
+    if (!(await this.ownedActiveSession(userId, sessionId))) throw new Error('Session introuvable ou déjà terminée.')
     await this.dockerService.stopLabEnvironment(sessionId)
     await this.labRepo.updateSessionStatus(sessionId, 'expired')
   }
 
-  async unlockHint(sessionId: string, flagId: string): Promise<HintUnlockResult> {
-    const session = await this.labRepo.findSession(sessionId)
-    if (!session || session.status !== 'active') throw new Error('Session introuvable ou inactive')
+  async unlockHint(userId: string, sessionId: string, flagId: string): Promise<HintUnlockResult> {
+    const session = await this.ownedActiveSession(userId, sessionId)
+    if (!session) throw new Error('Session introuvable ou inactive')
 
     const lab = await this.labRepo.findById(session.labId)
     const flag = lab?.flags?.find((f) => f.id === flagId)

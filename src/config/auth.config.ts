@@ -14,20 +14,24 @@ export const authConfig: NextAuthConfig = {
         const password = credentials?.password
         if (typeof email !== 'string' || typeof password !== 'string') return null
 
-        const valid = await verifyCredentials(email, password)
-        if (!valid) return null
-
-        return { id: email, email }
+        const user = await verifyCredentials(email, password)
+        return user ? { id: user.id, email: user.email, name: user.name, role: user.role } : null
       },
     }),
   ],
   callbacks: {
+    // The JWT only carries identity; role and "disabled" are re-checked from the DB on each request
+    // (see getCurrentUser), so an admin's change applies without waiting for the token to expire.
     jwt({ token, user }) {
+      if (user?.id) token.sub = user.id
       if (user?.email) token.email = user.email
       return token
     },
     session({ session, token }) {
-      if (session.user && token.email) session.user.email = token.email as string
+      if (session.user && token.sub) {
+        session.user.id = token.sub
+        if (token.email) session.user.email = token.email
+      }
       return session
     },
   },

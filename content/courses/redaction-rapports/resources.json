@@ -1,0 +1,37 @@
+{
+  "1": [
+    {
+      "title": "OWASP Web Security Testing Guide — Reporting",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "PTES — Reporting standard",
+      "url": "http://www.pentest-standard.org/index.php/Reporting",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "FIRST — Calculateur CVSS 4.0",
+      "url": "https://www.first.org/cvss/calculator/4.0",
+      "type": "tool"
+    }
+  ],
+  "4": [
+    {
+      "title": "NIST SP 800-61r3 — Incident Response Recommendations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "type": "pdf"
+    }
+  ],
+  "5": [
+    {
+      "title": "Pandoc — Documentation officielle",
+      "url": "https://pandoc.org/",
+      "type": "tool"
+    }
+  ]
+}

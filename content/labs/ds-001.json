@@ -1,0 +1,24 @@
+{
+  "title": "Le Trafic Suspect",
+  "category": "ds",
+  "difficulty": "intermediate",
+  "estimatedTime": 45,
+  "totalPoints": 500,
+  "description": "Détecte une exfiltration de données noyée dans du trafic réseau normal, via une méthode statistique simple puis un modèle IsolationForest.",
+  "kaliImage": "nyx/lab-ds-toolkit",
+  "targets": [],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Une règle IQR ou un z-score sur bytes_transferred isole immédiatement la première anomalie",
+      "value": "FLAG{iqr_exfiltration_detectee}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Entraîne IsolationForest sur bytes_transferred, duration_seconds et dst_port ensemble pour la seconde anomalie",
+      "value": "FLAG{isolation_forest_signal_faible}",
+      "points": 300
+    }
+  ]
+}

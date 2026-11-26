@@ -1,0 +1,55 @@
+{
+  "title": "Cybersécurité Défensive",
+  "category": "Défensif",
+  "color": "#22c55e",
+  "order": 16,
+  "icon": "Shield01Icon",
+  "dependsOn": [
+    "administration-si",
+    "soc-analysis",
+    "dfir"
+  ],
+  "description": "Construire une défense en profondeur : durcissement, détection, réponse à incident et amélioration continue post-mortem.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Les principes de la défense en profondeur"
+    },
+    {
+      "number": 2,
+      "title": "Durcissement des systèmes (synthèse pratique)"
+    },
+    {
+      "number": 3,
+      "title": "Segmentation réseau et Zero Trust"
+    },
+    {
+      "number": 4,
+      "title": "Gestion des identités et des accès en profondeur"
+    },
+    {
+      "number": 5,
+      "title": "Détection — SIEM, EDR et supervision (synthèse pratique)"
+    },
+    {
+      "number": 6,
+      "title": "Réponse à incident — méthodologie complète"
+    },
+    {
+      "number": 7,
+      "title": "Sauvegarde et plan de continuité d'activité"
+    },
+    {
+      "number": 8,
+      "title": "Threat intelligence et veille défensive"
+    },
+    {
+      "number": 9,
+      "title": "Exercices Red Team, Blue Team et Purple Team"
+    },
+    {
+      "number": 10,
+      "title": "Amélioration continue — post-mortem et maturité de sécurité"
+    }
+  ]
+}

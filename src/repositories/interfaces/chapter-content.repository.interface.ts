@@ -1,20 +1,9 @@
-import type { Comment, Resource, ResourceType } from '@/domain'
-
-export interface ICommentRepository {
-  findByChapter(chapterId: string): Promise<Comment[]>
-  create(chapterId: string, author: string, content: string): Promise<Comment>
-  delete(id: string): Promise<void>
-}
+import type { Resource, ResourceType } from '@/domain'
 
 export interface IResourceRepository {
-  findByChapter(chapterId: string): Promise<Resource[]>
-  create(input: {
-    chapterId: string
-    title: string
-    url: string
-    type: ResourceType
-    note?: string
-    isCurated?: boolean
-  }): Promise<Resource>
-  delete(id: string): Promise<void>
+  /** Curated resources + the ones this learner added. */
+  findByChapter(chapterId: string, userId: string): Promise<Resource[]>
+  create(userId: string, input: { chapterId: string; title: string; url: string; type: ResourceType; note?: string }): Promise<Resource>
+  /** Only the learner's own resources can be deleted; returns false otherwise. */
+  delete(userId: string, id: string): Promise<boolean>
 }

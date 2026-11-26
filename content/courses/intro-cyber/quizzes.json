@@ -1,0 +1,692 @@
+{
+  "1": {
+    "title": "Quiz — Fondamentaux de la cybersécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que signifie l’acronyme CIA en cybersécurité ?",
+        "options": [
+          "Confidentiality, Integrity, Availability",
+          "Central Intelligence Agency",
+          "Cyber Incident Analysis",
+          "Control, Inspect, Audit"
+        ],
+        "correct": 0,
+        "explanation": "La triade CIA structure toute analyse de sécurité : confidentialité, intégrité, disponibilité.",
+        "difficulty": "easy",
+        "tags": [
+          "fondamentaux"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Une attaque DDoS touche principalement quelle propriété de la triade CIA ?",
+        "options": [
+          "Confidentialité",
+          "Intégrité",
+          "Disponibilité",
+          "Aucune des trois"
+        ],
+        "correct": 2,
+        "explanation": "Un DDoS vise à rendre un service indisponible, sans nécessairement voler ni altérer de données.",
+        "difficulty": "medium",
+        "tags": [
+          "fondamentaux"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle propriété de la triade CIA est violée lors d'une fuite de base de données clients, sans altération ni interruption de service ?",
+        "options": [
+          "Confidentialité",
+          "Intégrité",
+          "Disponibilité",
+          "Authenticité"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'une fuite de base de données clients touche la confidentialité sans nécessairement affecter la disponibilité du service.",
+        "difficulty": "easy",
+        "tags": [
+          "cia",
+          "confidentialite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le modèle étendu du Parkerian Hexad, quelle propriété capture le fait qu'un ransomware chiffre des données sans les exfiltrer, alors que confidentialité et intégrité restent globalement préservées ?",
+        "options": [
+          "Possession / Contrôle",
+          "Authenticité",
+          "Utilité",
+          "Disponibilité"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique que la Possession/Contrôle capture la perte de contrôle d'une donnée sans forcément la rendre publique, exemple typique du ransomware qui chiffre sans exfiltrer.",
+        "difficulty": "medium",
+        "tags": [
+          "parkerian-hexad",
+          "ransomware"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "À quelle famille de menace appartiennent l'injection SQL et le XSS, selon le tableau du chapitre ?",
+        "options": [
+          "Exploitation applicative",
+          "Ingénierie sociale",
+          "Attaque réseau",
+          "Malware"
+        ],
+        "correct": 0,
+        "explanation": "L'injection SQL, le XSS et la désérialisation sont classés dans la famille 'Exploitation applicative'.",
+        "difficulty": "easy",
+        "tags": [
+          "menaces",
+          "web"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "D'après les rapports cités dans le chapitre (IBM Cost of a Data Breach, Verizon DBIR), quel est le vecteur d'accès initial le plus fréquent, avant même l'exploitation de failles zero-day ?",
+        "options": [
+          "Le phishing et le vol d'identifiants",
+          "L'exploitation de vulnérabilités zero-day",
+          "Les attaques par déni de service",
+          "L'ingénierie sociale physique (tailgating)"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que le phishing et le vol d'identifiants restent, année après année, le vecteur d'accès initial le plus fréquent, bien avant les zero-day.",
+        "difficulty": "medium",
+        "tags": [
+          "statistiques",
+          "phishing"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Le chapitre décrit un compromis appelé 'triangle sécurité / fonctionnalité / facilité d'utilisation'. Quelle affirmation illustre le mieux ce principe ?",
+        "options": [
+          "Un mot de passe de 32 caractères aléatoires est très sécurisé mais si difficile à retenir que les utilisateurs risquent de le contourner (post-it, réutilisation)",
+          "Un pare-feu bien configuré améliore simultanément la sécurité, la fonctionnalité et la facilité d'utilisation",
+          "La sécurité et la fonctionnalité évoluent toujours dans le même sens, sans compromis possible",
+          "La facilité d'utilisation n'a aucun impact sur le respect réel des mesures de sécurité par les utilisateurs"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre utilise précisément cet exemple : un mot de passe très sécurisé mais impossible à retenir pousse les utilisateurs à le contourner, illustrant le compromis du triangle.",
+        "difficulty": "hard",
+        "tags": [
+          "triangle-securite",
+          "facteur-humain"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon le chapitre, quelle affirmation décrit le mieux le rôle d'un bon RSSI concernant le niveau de sécurité à viser ?",
+        "options": [
+          "Rechercher le meilleur compromis acceptable pour l'organisation plutôt que la sécurité maximale absolue",
+          "Imposer systématiquement les mesures de sécurité les plus strictes disponibles, quel qu'en soit le coût opérationnel",
+          "Se concentrer uniquement sur la conformité réglementaire, indépendamment du risque réel",
+          "Déléguer entièrement les décisions de sécurité aux utilisateurs finaux"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'un bon RSSI ne cherche pas la sécurité maximale absolue, mais le meilleur compromis acceptable, car une mesure trop contraignante et non respectée n'apporte aucune protection réelle.",
+        "difficulty": "medium",
+        "tags": [
+          "gouvernance",
+          "rssi"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Cadre légal et éthique du hacking",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la seule différence fondamentale entre un pentester éthique et un cybercriminel ?",
+        "options": [
+          "Le niveau technique",
+          "L'autorisation écrite préalable",
+          "Le pays d’origine",
+          "Le type d’outils utilisés"
+        ],
+        "correct": 1,
+        "explanation": "Les techniques sont identiques ; seule l'autorisation écrite change la légalité de l'action.",
+        "difficulty": "easy",
+        "tags": [
+          "légal"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que signifie \"divulgation responsable\" ?",
+        "options": [
+          "Publier immédiatement la faille",
+          "Contacter l'organisation en privé avant toute divulgation publique",
+          "Vendre la faille au plus offrant",
+          "Ignorer la faille trouvée"
+        ],
+        "correct": 1,
+        "explanation": "La divulgation responsable consiste à alerter discrètement l’organisation et lui laisser un délai raisonnable pour corriger.",
+        "difficulty": "medium",
+        "tags": [
+          "légal",
+          "éthique"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la seule différence, selon le chapitre, entre les techniques utilisées par un pentester éthique et un cybercriminel ?",
+        "options": [
+          "L'autorisation",
+          "Le niveau de compétence technique",
+          "Le type d'outils utilisés",
+          "La nationalité de l'attaquant"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre insiste : les techniques sont strictement identiques, la seule différence est l'autorisation.",
+        "difficulty": "easy",
+        "tags": [
+          "ethique",
+          "autorisation"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel texte de loi français réprime l'accès et le maintien frauduleux dans un système de traitement automatisé de données (STAD) ?",
+        "options": [
+          "La loi Godfrain (articles 323-1 à 323-8 du Code pénal)",
+          "Le RGPD",
+          "La Convention de Budapest",
+          "Le Computer Fraud and Abuse Act (CFAA)"
+        ],
+        "correct": 0,
+        "explanation": "La loi Godfrain, intégrée aux articles 323-1 à 323-8 du Code pénal, réprime l'accès et le maintien frauduleux dans un STAD en France.",
+        "difficulty": "medium",
+        "tags": [
+          "loi-godfrain",
+          "legal"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Concernant la loi Godfrain, quelle affirmation est correcte d'après le chapitre ?",
+        "options": [
+          "Le maintien frauduleux dans un système est punissable même sans intention de nuire",
+          "Seul un accès avec intention de nuire prouvée est punissable",
+          "La loi Godfrain ne s'applique qu'aux systèmes appartenant à l'État",
+          "La loi Godfrain a été abrogée par la Loi de Programmation Militaire de 2018"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre souligne un point souvent mal compris : le maintien frauduleux est puni même sans intention de nuire.",
+        "difficulty": "medium",
+        "tags": [
+          "loi-godfrain",
+          "warning"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel délai est généralement considéré comme un standard de l'industrie avant une divulgation publique, dans le cadre de la divulgation responsable ?",
+        "options": [
+          "90 jours",
+          "24 heures",
+          "1 an",
+          "30 jours"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que laisser un délai raisonnable de correction, généralement 90 jours, est un standard de l'industrie.",
+        "difficulty": "easy",
+        "tags": [
+          "divulgation-responsable"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Depuis la Loi de Programmation Militaire (LPM) de 2018, quel organisme peut effectuer des scans de vulnérabilités sur des systèmes d'importance vitale (OIV) sans consentement préalable individuel systématique ?",
+        "options": [
+          "L'ANSSI et certains organismes de test agréés",
+          "N'importe quel pentester certifié CEH",
+          "Uniquement les forces de police judiciaire",
+          "Les hébergeurs cloud sans restriction"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que la LPM de 2018 permet à l'ANSSI et à certains organismes de test agréés d'effectuer ces scans dans un cadre encadré de cyberdéfense nationale.",
+        "difficulty": "hard",
+        "tags": [
+          "lpm",
+          "oiv",
+          "anssi"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "D'après le tableau comparatif du chapitre, qu'impose le code d'éthique EC-Council (CEH) à ses titulaires ?",
+        "options": [
+          "Un engagement écrit à n'utiliser leurs compétences que dans un cadre légal et autorisé",
+          "L'obligation de publier systématiquement toute vulnérabilité découverte",
+          "L'interdiction de participer à des programmes de bug bounty",
+          "Une immunité juridique automatique en cas de test non autorisé"
+        ],
+        "correct": 0,
+        "explanation": "Le code d'éthique EC-Council impose un engagement écrit à n'utiliser les compétences que dans un cadre légal et autorisé.",
+        "difficulty": "medium",
+        "tags": [
+          "code-ethique",
+          "ceh"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Méthodologie d'un test d'intrusion",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la première phase du CEH ?",
+        "options": [
+          "Scanning",
+          "Reconnaissance",
+          "Gaining Access",
+          "Covering Tracks"
+        ],
+        "correct": 1,
+        "explanation": "La Reconnaissance est la première des 5 phases du référentiel CEH.",
+        "difficulty": "easy",
+        "tags": [
+          "méthodologie"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence entre reconnaissance passive et active ?",
+        "options": [
+          "Aucune différence",
+          "La passive n’interagit pas directement avec la cible, contrairement à l’active",
+          "La passive est illégale",
+          "L'active est toujours plus rapide"
+        ],
+        "correct": 1,
+        "explanation": "La reconnaissance passive évite toute interaction directe avec la cible, réduisant le risque de détection.",
+        "difficulty": "medium",
+        "tags": [
+          "méthodologie"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans quel ordre se déroulent les 5 phases du CEH, d'après le chapitre ?",
+        "options": [
+          "Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks",
+          "Scanning, Reconnaissance, Gaining Access, Covering Tracks, Maintaining Access",
+          "Gaining Access, Reconnaissance, Scanning, Maintaining Access, Covering Tracks",
+          "Reconnaissance, Gaining Access, Scanning, Covering Tracks, Maintaining Access"
+        ],
+        "correct": 0,
+        "explanation": "Le schéma du chapitre présente les 5 phases dans cet ordre précis.",
+        "difficulty": "easy",
+        "tags": [
+          "ceh",
+          "phases"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Laquelle de ces actions relève de la reconnaissance passive plutôt qu'active ?",
+        "options": [
+          "Consulter les informations WHOIS d'un domaine",
+          "Effectuer un ping vers la cible",
+          "Scanner les ports ouverts avec Nmap",
+          "Envoyer des requêtes DNS directes vers le serveur cible"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre classe le WHOIS comme reconnaissance passive, sans interaction directe avec la cible, contrairement au ping ou au scan de ports.",
+        "difficulty": "medium",
+        "tags": [
+          "reconnaissance",
+          "osint"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans la Cyber Kill Chain de Lockheed Martin, à quelle étape correspond l'envoi d'un email de phishing contenant un payload malveillant ?",
+        "options": [
+          "Delivery",
+          "Weaponization",
+          "Exploitation",
+          "Command & Control"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre associe l'étape 'Delivery' à l'envoi du payload par email, USB ou lien.",
+        "difficulty": "medium",
+        "tags": [
+          "kill-chain"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle est la principale différence mise en avant entre la Cyber Kill Chain et la matrice MITRE ATT&CK ?",
+        "options": [
+          "ATT&CK documente des centaines de techniques non nécessairement séquentielles avec des cas réels observés, alors que la Kill Chain est un modèle linéaire en 7 étapes",
+          "La Kill Chain est plus récente et remplace complètement ATT&CK dans les SOC modernes",
+          "ATT&CK ne concerne que les attaques sur le cloud",
+          "La Kill Chain contient plus de techniques documentées qu'ATT&CK"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau comparatif du chapitre oppose les 7 étapes linéaires de la Kill Chain aux 15 tactiques (14 avant 2026) et centaines de techniques documentées d'ATT&CK, avec des cas réels référencés.",
+        "difficulty": "hard",
+        "tags": [
+          "mitre-attck",
+          "kill-chain"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Selon le standard PTES, quelle phase intervient avant même la reconnaissance technique (Intelligence Gathering) ?",
+        "options": [
+          "Pre-engagement",
+          "Threat Modeling",
+          "Post Exploitation",
+          "Reporting"
+        ],
+        "correct": 0,
+        "explanation": "Le PTES place le 'Pre-engagement' (négociation du scope, signature des Rules of Engagement) avant toute technique, y compris la collecte de renseignements.",
+        "difficulty": "medium",
+        "tags": [
+          "ptes"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Qu'est-ce que le 'Purple Team' décrit dans le chapitre ?",
+        "options": [
+          "Une collaboration en temps réel entre Red Team et Blue Team pour ajuster immédiatement les règles de détection",
+          "Une équipe qui ne fait que de la reconnaissance passive",
+          "Un outil de scan automatisé combinant Nmap et Metasploit",
+          "Une certification intermédiaire entre CEH et OSCP"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit le Purple Team comme une collaboration en direct entre Red Team et Blue Team, raccourcissant la boucle d'amélioration par rapport à un pentest classique.",
+        "difficulty": "easy",
+        "tags": [
+          "purple-team"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Gestion des risques et normes de sécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence entre une vulnérabilité et un risque ?",
+        "options": [
+          "Aucune, ce sont des synonymes",
+          "Le risque combine probabilité d’exploitation et impact, la vulnérabilité est juste une faiblesse",
+          "La vulnérabilité est toujours plus grave",
+          "Le risque ne concerne que les données"
+        ],
+        "correct": 1,
+        "explanation": "Le risque pondère la vulnérabilité par la probabilité d’exploitation et l’impact potentiel.",
+        "difficulty": "medium",
+        "tags": [
+          "risque"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Combien de fonctions comporte le NIST Cybersecurity Framework 2.0 (2024) ?",
+        "options": [
+          "3",
+          "5",
+          "6",
+          "10"
+        ],
+        "correct": 2,
+        "explanation": "Le NIST CSF 2.0 compte 6 fonctions : Govern (ajoutée en 2024), Identify, Protect, Detect, Respond, Recover. La version 1.1 n'en comptait que 5.",
+        "difficulty": "easy",
+        "tags": [
+          "normes"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle formule simplifiée résume le concept de risque selon le chapitre ?",
+        "options": [
+          "Risque = Menace × Vulnérabilité × Impact",
+          "Risque = Vulnérabilité seule",
+          "Risque = Menace + Impact",
+          "Risque = Probabilité / Impact"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre donne cette formule simplifiée : sans vulnérabilité une menace ne peut rien faire, sans menace active une vulnérabilité reste théorique.",
+        "difficulty": "easy",
+        "tags": [
+          "risque",
+          "formule"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Un serveur utilise une version de PHP obsolète avec une faille RCE connue, mais reste isolé sur un réseau interne sans accès Internet. Que peut-on en dire, selon la logique du chapitre ?",
+        "options": [
+          "La vulnérabilité existe mais le risque réel est atténué car aucune menace ne peut facilement l'exploiter dans ce contexte isolé",
+          "Il n'y a ni vulnérabilité ni risque puisque le serveur est isolé",
+          "Le risque est automatiquement critique dès qu'une vulnérabilité RCE existe, quel que soit le contexte",
+          "La vulnérabilité disparaît tant qu'elle n'est pas exploitée"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre distingue vulnérabilité et risque : la vulnérabilité (le bug) existe indépendamment du contexte, mais le risque dépend de la probabilité qu'une menace l'exploite, réduite ici par l'isolation réseau.",
+        "difficulty": "medium",
+        "tags": [
+          "vulnerabilite",
+          "risque",
+          "isolation"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Une PME continue d'utiliser un vieux logiciel métier critique non maintenu car le migrer coûterait plus cher que l'incident potentiel le plus probable. Quelle stratégie de traitement du risque applique-t-elle ?",
+        "options": [
+          "Accepter",
+          "Éviter",
+          "Réduire",
+          "Transférer"
+        ],
+        "correct": 0,
+        "explanation": "Décider consciemment de vivre avec un risque parce que son coût de traitement dépasse son impact potentiel correspond à la stratégie 'Accepter'.",
+        "difficulty": "medium",
+        "tags": [
+          "strategie-risque"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans l'exemple de calcul ALE (Annual Loss Expectancy) du chapitre, pour un actif de 50 000 €, un facteur d'exposition de 40% et un ARO de 0.2, quel est l'ALE obtenu ?",
+        "options": [
+          "4 000 € / an",
+          "20 000 € / an",
+          "10 000 € / an",
+          "2 000 € / an"
+        ],
+        "correct": 0,
+        "explanation": "SLE = 50 000 × 0.4 = 20 000 €, puis ALE = 20 000 × 0.2 = 4 000 € / an, comme calculé dans le chapitre.",
+        "difficulty": "hard",
+        "tags": [
+          "ale",
+          "quantitatif"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelles sont les 5 fonctions historiques du NIST Cybersecurity Framework (version 1.1), reprises dans la version 2.0 ?",
+        "options": [
+          "Identify, Protect, Detect, Respond, Recover",
+          "Plan, Do, Check, Act, Review",
+          "Prevent, Detect, Respond, Recover, Audit",
+          "Identify, Protect, Investigate, Respond, Restore"
+        ],
+        "correct": 0,
+        "explanation": "Le NIST CSF 1.1 était structuré en 5 fonctions : Identify, Protect, Detect, Respond, Recover. Le CSF 2.0 (2024) y ajoute une sixième fonction transverse, Govern.",
+        "difficulty": "easy",
+        "tags": [
+          "nist-csf"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que désigne le 'risque résiduel' évoqué dans le chapitre ?",
+        "options": [
+          "Le risque qui subsiste après application des mesures de traitement, et que la direction doit accepter formellement",
+          "Un risque totalement éliminé grâce aux mesures de sécurité",
+          "Le risque théorique existant avant toute analyse",
+          "Un risque uniquement lié aux vulnérabilités zero-day"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'aucune mesure ne ramène le risque à zéro : le risque résiduel subsiste et doit être accepté formellement à un niveau hiérarchique approprié.",
+        "difficulty": "medium",
+        "tags": [
+          "risque-residuel",
+          "gouvernance"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Construire son parcours et choisir ses certifications",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle certification est généralement visée en premier dans le parcours Nyx ?",
+        "options": [
+          "OSCP",
+          "CISSP",
+          "Security+ ou CEH",
+          "GCFE"
+        ],
+        "correct": 2,
+        "explanation": "Security+ ou CEH servent de socle théorique avant de basculer vers des certifications pratiques.",
+        "difficulty": "easy",
+        "tags": [
+          "certifications"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est l'erreur de progression la plus fréquente évoquée dans ce chapitre ?",
+        "options": [
+          "Faire trop de labs",
+          "Viser l'OSCP trop tôt sans bases Linux/réseau solides",
+          "Trop lire de documentation",
+          "Changer de certification trop souvent"
+        ],
+        "correct": 1,
+        "explanation": "Viser l'OSCP sans prérequis solides mène à une difficulté qui vient des bases manquantes, pas du pentest lui-même.",
+        "difficulty": "medium",
+        "tags": [
+          "certifications"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon le parcours de certifications proposé par Nyx, quelle certification est positionnée comme base généraliste avant toute spécialisation ?",
+        "options": [
+          "CompTIA Security+",
+          "OSCP",
+          "GCFE",
+          "CISSP"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre positionne Security+ comme la base généraliste, prérequis conceptuel avant toute spécialisation.",
+        "difficulty": "easy",
+        "tags": [
+          "parcours",
+          "security-plus"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle certification est décrite comme 'la première certification 100% pratique, accessible en sortie de CEH' ?",
+        "options": [
+          "eJPT",
+          "PNPT",
+          "OSCP",
+          "CISSP"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre décrit l'eJPT comme la première certification 100% pratique, accessible en sortie de CEH.",
+        "difficulty": "medium",
+        "tags": [
+          "ejpt"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est l'erreur de progression la plus fréquente mise en garde dans ce chapitre ?",
+        "options": [
+          "Viser l'OSCP trop tôt, sans bases réseau ni Linux solides",
+          "Passer trop de certifications généralistes avant de se spécialiser",
+          "Négliger le CISSP au profit du Security+",
+          "Se concentrer uniquement sur le forensique avant le pentest"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre avertit qu'une erreur fréquente est de viser l'OSCP trop tôt, sans bases réseau ni Linux solides, ce qui démotive inutilement.",
+        "difficulty": "medium",
+        "tags": [
+          "progression",
+          "oscp"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Parmi les éléments suivants, lequel constitue un exemple de portfolio concret mentionné dans le chapitre, en complément des certifications ?",
+        "options": [
+          "Des write-ups de CTF documentés sur un blog ou GitHub",
+          "Un CV rédigé en plusieurs langues",
+          "Un abonnement à une plateforme de streaming technique",
+          "Une simple liste de logiciels installés"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre cite les write-ups de CTF (TryHackMe/HackTheBox) documentés comme élément clé de portfolio.",
+        "difficulty": "easy",
+        "tags": [
+          "portfolio"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que signifient les crédits CPE/ECE mentionnés à propos du maintien de certifications comme le CISSP ou le CEH ?",
+        "options": [
+          "Des crédits de formation continue exigés contractuellement pour renouveler la certification",
+          "Un score obtenu à l'examen initial de certification",
+          "Un type de certification cloud spécifique",
+          "Un indicateur de progression affiché sur la page Certifications de Nyx"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que le maintien de certifications comme CISSP ou CEH exige explicitement des crédits de formation continue (CPE/ECE), condition contractuelle de renouvellement.",
+        "difficulty": "hard",
+        "tags": [
+          "cpe",
+          "maintien-certification"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle famille de métiers correspond à un Analyste SOC ou Threat Hunter, selon la classification du chapitre ?",
+        "options": [
+          "Défensif (Blue Team)",
+          "Offensif (Red Team)",
+          "Gouvernance, Risque, Conformité (GRC)",
+          "Sécurité applicative"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre range l'Analyste SOC et le Threat Hunter dans la famille Défensif (Blue Team).",
+        "difficulty": "medium",
+        "tags": [
+          "metiers",
+          "blue-team"
+        ]
+      }
+    ]
+  }
+}

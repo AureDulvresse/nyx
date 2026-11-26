@@ -1,0 +1,31 @@
+{
+  "title": "La Clé Protégée",
+  "category": "crypto",
+  "difficulty": "intermediate",
+  "estimatedTime": 35,
+  "totalPoints": 400,
+  "description": "Une clé privée SSH exposée dans une sauvegarde est protégée par une phrase de passe issue d'un dictionnaire courant — de quoi la casser et s'en servir pour se connecter.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "backup-host",
+      "image": "kalilinux/kali-rolling",
+      "ip": "10.10.0.10",
+      "hostname": "backup.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "ssh2john convertit la clé privée en un format attaquable par john ou hashcat, puis rockyou.txt suffit",
+      "value": "FLAG{ssh_passphrase_cassee}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Utilise la clé privée déchiffrée pour te connecter en SSH à backup.lab",
+      "value": "FLAG{acces_ssh_via_cle_crackee}",
+      "points": 200
+    }
+  ]
+}

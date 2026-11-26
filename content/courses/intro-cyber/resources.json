@@ -1,0 +1,37 @@
+{
+  "1": [
+    {
+      "title": "CISA — Bonnes pratiques de cybersécurité",
+      "url": "https://www.cisa.gov/topics/cybersecurity-best-practices",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "ANSSI — Agence nationale de la sécurité des SI",
+      "url": "https://www.ssi.gouv.fr/",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "OWASP Web Security Testing Guide",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "ISO/IEC 27001 — Présentation officielle",
+      "url": "https://www.iso.org/isoiec-27001-information-security.html",
+      "type": "link"
+    }
+  ],
+  "5": [
+    {
+      "title": "CompTIA — Certifications cybersécurité",
+      "url": "https://www.comptia.org/certifications",
+      "type": "link"
+    }
+  ]
+}

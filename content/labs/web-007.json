@@ -1,0 +1,31 @@
+{
+  "title": "Le Mot de Passe Changé à Son Insu",
+  "category": "web",
+  "difficulty": "beginner",
+  "estimatedTime": 30,
+  "totalPoints": 350,
+  "description": "Un formulaire de changement de mot de passe envoyé en GET, sans jeton anti-CSRF, permet d'imposer un nouveau mot de passe à une victime connectée via un simple lien piégé.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "webapp",
+      "image": "vulnerables/web-dvwa",
+      "ip": "10.10.0.10",
+      "hostname": "intranet.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Le lien ou formulaire piégé déclenche la requête de changement de mot de passe pour la victime",
+      "value": "FLAG{csrf_requete_forgee_confirmee}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Connexion réussie avec le mot de passe imposé à la victime",
+      "value": "FLAG{compte_compromis_via_csrf}",
+      "points": 200
+    }
+  ]
+}

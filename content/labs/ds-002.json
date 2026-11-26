@@ -1,0 +1,18 @@
+{
+  "title": "Le Filtre à Phishing",
+  "category": "ds",
+  "difficulty": "intermediate",
+  "estimatedTime": 45,
+  "totalPoints": 500,
+  "description": "Entraîne un classifieur Naive Bayes sur un jeu d'emails étiquetés pour détecter automatiquement le phishing dans un jeu de test.",
+  "kaliImage": "nyx/lab-ds-toolkit",
+  "targets": [],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Vectorise sujet+corps avec TfidfVectorizer, entraîné uniquement sur le jeu d’entraînement",
+      "value": "FLAG{naive_bayes_email_suspect}",
+      "points": 500
+    }
+  ]
+}

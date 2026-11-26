@@ -1,0 +1,77 @@
+[
+  {
+    "id": "ia-cybersecurity-001",
+    "front": "Pourquoi un LLM semble-t-il « raisonner » sans réellement comprendre ?",
+    "back": "Il prédit la suite probable d'un texte à partir d'un entraînement sur d'immenses volumes, produisant des comportements qui imitent le raisonnement sans compréhension humaine."
+  },
+  {
+    "id": "ia-cybersecurity-002",
+    "front": "Dual-use de l'IA générative",
+    "back": "Une même capacité générative sert aussi bien la défense (résumer des alertes SOC) que l'attaque (générer du phishing personnalisé à grande échelle)."
+  },
+  {
+    "id": "ia-cybersecurity-003",
+    "front": "Autoencodeur",
+    "back": "Réseau de neurones entraîné à reconstruire sa propre entrée via une représentation intermédiaire fortement compressée."
+  },
+  {
+    "id": "ia-cybersecurity-004",
+    "front": "Comment un autoencodeur révèle-t-il une anomalie réseau ?",
+    "back": "En signalant une donnée quand son erreur de reconstruction dépasse un seuil, révélant un écart par rapport au trafic normal appris."
+  },
+  {
+    "id": "ia-cybersecurity-005",
+    "front": "TF-IDF",
+    "back": "Technique de vectorisation de texte qui pondère chaque mot selon sa fréquence dans un document et sa rareté dans l'ensemble des documents."
+  },
+  {
+    "id": "ia-cybersecurity-006",
+    "front": "À quoi sert la similarité cosinus en NLP sécurité ?",
+    "back": "À mesurer la proximité sémantique entre deux textes vectorisés, par exemple pour rapprocher un email suspect d'emails de phishing connus."
+  },
+  {
+    "id": "ia-cybersecurity-007",
+    "front": "Qu'est-ce qui distingue un agent IA d'un simple modèle de classification ?",
+    "back": "L'agent enchaîne plusieurs actions autonomes, appelle des outils externes et maintient un contexte, là où le modèle produit une sortie unique."
+  },
+  {
+    "id": "ia-cybersecurity-008",
+    "front": "Cycle observation-décision-action",
+    "back": "Boucle où l'agent observe le contexte, décide de la prochaine action, agit souvent via un outil, puis observe le résultat pour recommencer."
+  },
+  {
+    "id": "ia-cybersecurity-009",
+    "front": "Principe du triage assisté par IA en SOC",
+    "back": "L'agent enrichit le contexte d'une alerte, calcule un score de priorité, puis escalade les cas ambigus ou clôture automatiquement les cas bénins documentés."
+  },
+  {
+    "id": "ia-cybersecurity-010",
+    "front": "Pourquoi la traçabilité des décisions d'un agent SOC est-elle indispensable ?",
+    "back": "Sans elle, une attaque mal classée et clôturée silencieusement par l'agent peut passer totalement inaperçue, sans revue humaine possible."
+  },
+  {
+    "id": "ia-cybersecurity-011",
+    "front": "Prompt injection",
+    "back": "Attaque insérant des instructions cachées dans une donnée traitée par un agent IA (email, page web) pour détourner son comportement."
+  },
+  {
+    "id": "ia-cybersecurity-012",
+    "front": "Attaque adversariale contre un modèle de ML",
+    "back": "Modification minime et souvent imperceptible d'une entrée, suffisante pour tromper le modèle tout en restant compréhensible pour un humain."
+  },
+  {
+    "id": "ia-cybersecurity-013",
+    "front": "Comment un deepfake amplifie-t-il l'ingénierie sociale ?",
+    "back": "Il ajoute une preuve audio ou vidéo convaincante à un prétexte de fraude, renforçant l'efficacité des biais d'autorité et d'urgence exploités."
+  },
+  {
+    "id": "ia-cybersecurity-014",
+    "front": "AI Act européen",
+    "back": "Réglementation classant les systèmes d'IA selon leur niveau de risque ; le haut risque dépend du cas d'usage (annexe III : emploi, biométrie, services essentiels…), pas du seul fait d'être un outil de cybersécurité."
+  },
+  {
+    "id": "ia-cybersecurity-015",
+    "front": "Quel est le principal risque de gouvernance de l'IA en sécurité ?",
+    "back": "Une confiance excessive et non questionnée envers les décisions du modèle, traitées comme vérité incontestable plutôt que comme aide à la décision."
+  }
+]

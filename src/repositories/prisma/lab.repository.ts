@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { cacheService, STATS_CACHE_KEYS } from '@/infrastructure/cache'
+import { cacheService, statsCacheKeys } from '@/infrastructure/cache'
 import type { ILabRepository } from '../interfaces'
 import type { CompletedLabSession, Lab, LabSession, LabSessionStatus } from '@/domain'
 
@@ -13,17 +13,18 @@ export class PrismaLabRepository implements ILabRepository {
     return prisma.lab.findUnique({ where: { id }, include: { flags: true } }) as unknown as Promise<Lab | null>
   }
 
+  /** Platform-wide: Docker capacity is shared by every learner. */
   async countActiveSessions(): Promise<number> {
     return prisma.labSession.count({ where: { status: 'active' } })
   }
 
-  async countCompletedSessions(): Promise<number> {
-    return prisma.labSession.count({ where: { status: 'completed' } })
+  async findActiveSessionForUser(userId: string): Promise<LabSession | null> {
+    return prisma.labSession.findFirst({ where: { userId, status: 'active' } }) as unknown as Promise<LabSession | null>
   }
 
-  async findCompletedSessions(): Promise<CompletedLabSession[]> {
+  async findCompletedSessions(userId: string): Promise<CompletedLabSession[]> {
     const sessions = await prisma.labSession.findMany({
-      where: { status: 'completed' },
+      where: { status: 'completed', userId },
       include: { lab: true },
       orderBy: { completedAt: 'desc' },
     })
@@ -47,16 +48,16 @@ export class PrismaLabRepository implements ILabRepository {
     return sessions as unknown as LabSession[]
   }
 
-  async findSessionsByLabId(labId: string): Promise<LabSession[]> {
-    const sessions = await prisma.labSession.findMany({ where: { labId }, orderBy: { startedAt: 'desc' } })
+  async findSessionsByLabId(labId: string, userId: string): Promise<LabSession[]> {
+    const sessions = await prisma.labSession.findMany({ where: { labId, userId }, orderBy: { startedAt: 'desc' } })
     return sessions as unknown as LabSession[]
   }
 
-  async createSession(id: string, labId: string, kaliId: string, networkId: string): Promise<LabSession> {
+  async createSession(id: string, labId: string, userId: string, kaliId: string, networkId: string): Promise<LabSession> {
     const session = await prisma.labSession.create({
-      data: { id, labId, kaliId, networkId, status: 'active' },
+      data: { id, labId, userId, kaliId, networkId, status: 'active' },
     })
-    await cacheService.del(...STATS_CACHE_KEYS)
+    await cacheService.del(...statsCacheKeys(userId))
     return session as unknown as LabSession
   }
 
@@ -79,7 +80,7 @@ export class PrismaLabRepository implements ILabRepository {
         ...(status === 'completed' ? { completedAt: new Date() } : {}),
       },
     })
-    await cacheService.del(...STATS_CACHE_KEYS)
+    if (session.userId) await cacheService.del(...statsCacheKeys(session.userId))
     return session as unknown as LabSession
   }
 
@@ -89,8 +90,8 @@ export class PrismaLabRepository implements ILabRepository {
     })
     if (existing) return { alreadyCaptured: true }
 
-    await prisma.flagCapture.create({ data: { flagId, sessionId } })
-    await cacheService.del(...STATS_CACHE_KEYS)
+    const capture = await prisma.flagCapture.create({ data: { flagId, sessionId }, select: { session: { select: { userId: true } } } })
+    if (capture.session.userId) await cacheService.del(...statsCacheKeys(capture.session.userId))
     return { alreadyCaptured: false }
   }
 

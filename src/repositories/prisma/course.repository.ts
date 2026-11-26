@@ -1,8 +1,24 @@
 import { prisma } from '@/lib/prisma'
-import { cacheService, CACHE_KEYS, CACHE_TTL, STATS_CACHE_KEYS } from '@/infrastructure/cache'
+import { cacheService, CACHE_KEYS, CACHE_TTL, progressCacheKeys, statsCacheKeys } from '@/infrastructure/cache'
 import type { ICourseRepository, IChapterRepository, GlobalProgress } from '../interfaces'
 import type { Chapter, ChapterStatus, Course, CourseProgress, ResumePoint } from '@/domain'
 import { toPercentage } from '@/lib/utils/math.utils'
+
+type ChapterRow = { id: string; courseId: string; number: number; title: string }
+type ProgressRow = { status: string; completedAt: Date | null; notes: string | null }
+
+/** Content chapter + this learner's progress on it (defaults when never opened). */
+function withProgress(chapter: ChapterRow, progress: ProgressRow | undefined): Chapter {
+  return {
+    id: chapter.id,
+    courseId: chapter.courseId,
+    number: chapter.number,
+    title: chapter.title,
+    status: (progress?.status ?? 'not_started') as ChapterStatus,
+    completedAt: progress?.completedAt ?? null,
+    notes: progress?.notes ?? null,
+  }
+}
 
 export class PrismaCourseRepository implements ICourseRepository {
   async findAll(): Promise<Course[]> {
@@ -23,81 +39,91 @@ export class PrismaCourseRepository implements ICourseRepository {
     })
   }
 
-  async findWithChapters(slug: string): Promise<(Course & { chapters: Chapter[] }) | null> {
-    return prisma.course.findUnique({
+  async findWithChapters(slug: string, userId: string): Promise<(Course & { chapters: Chapter[] }) | null> {
+    const course = await prisma.course.findUnique({
       where: { slug },
-      include: { chapters: { orderBy: { number: 'asc' } } },
-    }) as unknown as Promise<(Course & { chapters: Chapter[] }) | null>
-  }
-
-  async updateCoverImage(id: string, coverImage: string): Promise<Course> {
-    const course = await prisma.course.update({ where: { id }, data: { coverImage } })
-    await cacheService.del(CACHE_KEYS.courses, CACHE_KEYS.course(course.slug))
-    return course as unknown as Course
+      include: {
+        chapters: {
+          orderBy: { number: 'asc' },
+          include: { progress: { where: { userId }, select: { status: true, completedAt: true, notes: true } } },
+        },
+      },
+    })
+    if (!course) return null
+    const { chapters, ...rest } = course
+    return {
+      ...(rest as unknown as Course),
+      chapters: chapters.map(({ progress, ...c }) => withProgress(c, progress[0])),
+    }
   }
 }
 
 export class PrismaChapterRepository implements IChapterRepository {
   async findById(id: string): Promise<Chapter | null> {
-    return prisma.chapter.findUnique({ where: { id } }) as unknown as Promise<Chapter | null>
+    const chapter = await prisma.chapter.findUnique({ where: { id }, select: { id: true, courseId: true, number: true, title: true } })
+    return chapter ? withProgress(chapter, undefined) : null
   }
 
-  async findByCourse(courseId: string): Promise<Chapter[]> {
-    return prisma.chapter.findMany({ where: { courseId }, orderBy: { number: 'asc' } }) as unknown as Promise<
-      Chapter[]
-    >
-  }
-
-  async updateStatus(id: string, status: ChapterStatus): Promise<Chapter> {
-    const chapter = await prisma.chapter.update({
-      where: { id },
-      data: { status, completedAt: status === 'completed' ? new Date() : null },
+  // Only the chapter quiz validates a chapter; re-passing it later keeps the original completion date.
+  async markCompleted(userId: string, chapterId: string): Promise<boolean> {
+    const chapter = await prisma.chapter.findUnique({ where: { id: chapterId }, select: { courseId: true } })
+    if (!chapter) return false
+    const existing = await prisma.chapterProgress.findUnique({ where: { userId_chapterId: { userId, chapterId } } })
+    if (existing?.status === 'completed') return false
+    await prisma.chapterProgress.upsert({
+      where: { userId_chapterId: { userId, chapterId } },
+      create: { userId, chapterId, status: 'completed', completedAt: new Date() },
+      update: { status: 'completed', completedAt: new Date() },
     })
-    await cacheService.del(
-      CACHE_KEYS.courseProgress(chapter.courseId),
-      CACHE_KEYS.globalProgress,
-      CACHE_KEYS.resumePoint,
-      ...STATS_CACHE_KEYS
-    )
-    return chapter as unknown as Chapter
+    await cacheService.del(...progressCacheKeys(userId, chapter.courseId))
+    return true
   }
 
-  async markStarted(id: string): Promise<boolean> {
-    const { count } = await prisma.chapter.updateMany({
-      where: { id, status: 'not_started' },
-      data: { status: 'in_progress' },
+  async markStarted(userId: string, chapterId: string): Promise<boolean> {
+    const existing = await prisma.chapterProgress.findUnique({ where: { userId_chapterId: { userId, chapterId } } })
+    if (existing && existing.status !== 'not_started') {
+      // Touch it so "Aujourd'hui" resumes the chapter opened most recently.
+      await prisma.chapterProgress.update({ where: { id: existing.id }, data: { updatedAt: new Date() } })
+      await cacheService.del(CACHE_KEYS.resumePoint(userId))
+      return false
+    }
+    await prisma.chapterProgress.upsert({
+      where: { userId_chapterId: { userId, chapterId } },
+      create: { userId, chapterId, status: 'in_progress' },
+      update: { status: 'in_progress' },
     })
-    if (count > 0) await cacheService.del(CACHE_KEYS.resumePoint)
-    return count > 0
+    await cacheService.del(CACHE_KEYS.resumePoint(userId))
+    return true
   }
 
-  async updateNotes(id: string, notes: string): Promise<Chapter> {
-    return prisma.chapter.update({ where: { id }, data: { notes } }) as unknown as Promise<Chapter>
+  async updateNotes(userId: string, chapterId: string, notes: string): Promise<void> {
+    await prisma.chapterProgress.upsert({
+      where: { userId_chapterId: { userId, chapterId } },
+      create: { userId, chapterId, notes },
+      update: { notes },
+    })
   }
 
-  async markReviewed(id: string): Promise<Chapter> {
-    return prisma.chapter.update({ where: { id }, data: { lastReviewedAt: new Date() } }) as unknown as Promise<Chapter>
-  }
-
-  async getGlobalProgress(): Promise<GlobalProgress> {
-    return cacheService.getOrSet(CACHE_KEYS.globalProgress, CACHE_TTL.progress, async () => {
+  async getGlobalProgress(userId: string): Promise<GlobalProgress> {
+    return cacheService.getOrSet(CACHE_KEYS.globalProgress(userId), CACHE_TTL.progress, async () => {
       const [total, completed] = await Promise.all([
         prisma.chapter.count(),
-        prisma.chapter.count({ where: { status: 'completed' } }),
+        prisma.chapterProgress.count({ where: { userId, status: 'completed' } }),
       ])
       return { total, completed, percentage: toPercentage(completed, total) }
     })
   }
 
-  async getProgressByCourse(courseId: string): Promise<CourseProgress> {
-    return cacheService.getOrSet(CACHE_KEYS.courseProgress(courseId), CACHE_TTL.progress, async () => {
-      const [course, total, completed, exam] = await Promise.all([
+  async getProgressByCourse(userId: string, courseId: string): Promise<CourseProgress> {
+    return cacheService.getOrSet(CACHE_KEYS.courseProgress(userId, courseId), CACHE_TTL.progress, async () => {
+      const [course, total, completed, opened, exam] = await Promise.all([
         prisma.course.findUniqueOrThrow({ where: { id: courseId } }),
         prisma.chapter.count({ where: { courseId } }),
-        prisma.chapter.count({ where: { courseId, status: 'completed' } }),
+        prisma.chapterProgress.count({ where: { userId, status: 'completed', chapter: { courseId } } }),
+        prisma.chapterProgress.count({ where: { userId, status: { not: 'not_started' }, chapter: { courseId } } }),
         prisma.courseExam.findUnique({
           where: { courseId },
-          include: { attempts: { where: { passed: true }, take: 1 } },
+          include: { attempts: { where: { userId, passed: true }, take: 1 } },
         }),
       ])
 
@@ -112,6 +138,7 @@ export class PrismaChapterRepository implements IChapterRepository {
         color: course.color,
         total,
         completed,
+        started: opened > 0,
         percentage,
         hasExam,
         examPassed,
@@ -122,43 +149,46 @@ export class PrismaChapterRepository implements IChapterRepository {
 
   // Reuses the per-course cache entries (and their existing invalidation) rather than caching the
   // aggregate under its own key, which every chapter/exam mutation would then also have to clear.
-  async getAllCourseProgress(): Promise<CourseProgress[]> {
+  async getAllCourseProgress(userId: string): Promise<CourseProgress[]> {
     const courses = await prisma.course.findMany({ select: { id: true }, orderBy: { order: 'asc' } })
-    return Promise.all(courses.map((c) => this.getProgressByCourse(c.id)))
+    return Promise.all(courses.map((c) => this.getProgressByCourse(userId, c.id)))
   }
 
-  // Most recently touched in-progress chapter; otherwise the first unfinished chapter after the most
+  // Most recently opened in-progress chapter; otherwise the first unfinished chapter after the most
   // recently completed one (same course). Wrapped in an object so a "nothing to resume" answer is cached too.
-  async findResumePoint(): Promise<ResumePoint | null> {
-    const { point } = await cacheService.getOrSet(CACHE_KEYS.resumePoint, CACHE_TTL.progress, async () => {
-      const inProgress = await prisma.chapter.findFirst({
-        where: { status: 'in_progress' },
+  async findResumePoint(userId: string): Promise<ResumePoint | null> {
+    const { point } = await cacheService.getOrSet(CACHE_KEYS.resumePoint(userId), CACHE_TTL.progress, async () => {
+      const inProgress = await prisma.chapterProgress.findFirst({
+        where: { userId, status: 'in_progress' },
         orderBy: { updatedAt: 'desc' },
-        select: RESUME_SELECT,
+        select: { chapter: { select: RESUME_SELECT } },
       })
-      if (inProgress) return { point: await toResumePoint(inProgress, 'in_progress') }
+      if (inProgress) return { point: await toResumePoint(userId, inProgress.chapter, 'in_progress') }
 
-      const lastCompleted = await prisma.chapter.findFirst({
-        where: { status: 'completed' },
+      const lastCompleted = await prisma.chapterProgress.findFirst({
+        where: { userId, status: 'completed' },
         orderBy: { completedAt: 'desc' },
-        select: { courseId: true, number: true },
+        select: { chapter: { select: { courseId: true, number: true } } },
       })
       if (!lastCompleted) return { point: null }
 
+      const { courseId, number } = lastCompleted.chapter
+      const notDone = { progress: { none: { userId, status: 'completed' } } }
       const next =
         (await prisma.chapter.findFirst({
-          where: { courseId: lastCompleted.courseId, status: { not: 'completed' }, number: { gt: lastCompleted.number } },
+          where: { courseId, number: { gt: number }, ...notDone },
           orderBy: { number: 'asc' },
           select: RESUME_SELECT,
         })) ??
-        (await prisma.chapter.findFirst({
-          where: { courseId: lastCompleted.courseId, status: { not: 'completed' } },
-          orderBy: { number: 'asc' },
-          select: RESUME_SELECT,
-        }))
-      return { point: next ? await toResumePoint(next, 'next') : null }
+        (await prisma.chapter.findFirst({ where: { courseId, ...notDone }, orderBy: { number: 'asc' }, select: RESUME_SELECT }))
+      return { point: next ? await toResumePoint(userId, next, 'next') : null }
     })
     return point
+  }
+
+  /** For changes outside chapter progress (a passed exam) that still change a course's state. */
+  invalidateCourse(userId: string, courseId: string): Promise<void> {
+    return cacheService.del(CACHE_KEYS.courseProgress(userId, courseId), ...statsCacheKeys(userId))
   }
 }
 
@@ -171,6 +201,7 @@ const RESUME_SELECT = {
 } as const
 
 async function toResumePoint(
+  userId: string,
   chapter: {
     id: string
     number: number
@@ -182,7 +213,7 @@ async function toResumePoint(
 ): Promise<ResumePoint> {
   const [courseTotal, courseCompleted] = await Promise.all([
     prisma.chapter.count({ where: { courseId: chapter.courseId } }),
-    prisma.chapter.count({ where: { courseId: chapter.courseId, status: 'completed' } }),
+    prisma.chapterProgress.count({ where: { userId, status: 'completed', chapter: { courseId: chapter.courseId } } }),
   ])
   return {
     kind,

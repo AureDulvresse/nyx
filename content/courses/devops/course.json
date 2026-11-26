@@ -1,0 +1,46 @@
+{
+  "title": "DevOps Fondamentaux",
+  "category": "Fondamentaux",
+  "color": "#6366f1",
+  "order": 24,
+  "icon": "Infinity01Icon",
+  "dependsOn": [
+    "linux",
+    "administration-si"
+  ],
+  "description": "Automatiser, déployer et fiabiliser un système : Git avancé, intégration et déploiement continus, conteneurs Docker, orchestration Kubernetes, Infrastructure as Code et observabilité en production.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Culture DevOps et boucle CALMS"
+    },
+    {
+      "number": 2,
+      "title": "Git avancé et workflows collaboratifs"
+    },
+    {
+      "number": 3,
+      "title": "Intégration continue (CI) et pipelines automatisés"
+    },
+    {
+      "number": 4,
+      "title": "Conteneurisation avec Docker"
+    },
+    {
+      "number": 5,
+      "title": "Orchestration avec Kubernetes"
+    },
+    {
+      "number": 6,
+      "title": "Infrastructure as Code (Terraform, Ansible)"
+    },
+    {
+      "number": 7,
+      "title": "Observabilité : logs, métriques et alerting"
+    },
+    {
+      "number": 8,
+      "title": "Déploiement continu (CD) et stratégies cloud"
+    }
+  ]
+}

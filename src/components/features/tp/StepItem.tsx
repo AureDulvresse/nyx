@@ -28,13 +28,13 @@ export function StepItem({ tpId, step, index }: { tpId: string; step: TPStep; in
       >
         {step.completed ? <CheckmarkSquare02Icon size={15} /> : index + 1}
       </button>
-      <div className="flex-1 pb-4">
+      <div className="min-w-0 flex-1 pb-4">
         <div className="flex items-center gap-2">
           <p className={cn('font-medium', step.completed ? 'text-text-secondary line-through' : 'text-text-primary')}>{step.title}</p>
         </div>
         <p className="mt-1 text-sm text-text-secondary">{step.description}</p>
         {step.code && (
-          <pre className="mt-2 overflow-x-auto rounded-md bg-background border border-border p-3 text-sm text-green">
+          <pre className="mt-2 overflow-x-auto rounded-xl bg-code-bg p-3 font-mono text-sm text-code-text">
             <code>{step.code}</code>
           </pre>
         )}

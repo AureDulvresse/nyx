@@ -1,0 +1,33 @@
+{
+  "3": {
+    "title": "Nettoyer un jeu de données avec pandas",
+    "environment": "Kali Linux (terminal Nyx Shell) — Jupyter/Python",
+    "objectives": [
+      "Charger un jeu de données CSV avec pandas",
+      "Identifier et traiter les valeurs manquantes",
+      "Supprimer les doublons et corriger les types de colonnes"
+    ],
+    "steps": [
+      {
+        "title": "Charger le jeu de données",
+        "description": "Importe un fichier CSV de logs réseau dans un DataFrame.",
+        "code": "import pandas as pd\ndf = pd.read_csv('logs_reseau.csv')\ndf.info()"
+      },
+      {
+        "title": "Traiter les valeurs manquantes",
+        "description": "Identifie les colonnes contenant des valeurs manquantes et choisis une stratégie (suppression ou imputation).",
+        "code": "df.isnull().sum()\ndf = df.dropna(subset=['ip_source'])"
+      },
+      {
+        "title": "Supprimer les doublons",
+        "description": "Élimine les lignes strictement dupliquées du jeu de données.",
+        "code": "df = df.drop_duplicates()"
+      },
+      {
+        "title": "Corriger les types de colonnes",
+        "description": "Convertit la colonne de date en type datetime exploitable.",
+        "code": "df['timestamp'] = pd.to_datetime(df['timestamp'])"
+      }
+    ]
+  }
+}

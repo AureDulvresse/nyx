@@ -84,7 +84,7 @@ export function QuestionCard({
               >
                 {OPTION_LETTERS[i]}
               </span>
-              <span className="flex-1 pt-0.5">{option}</span>
+              <span className="min-w-0 flex-1 pt-0.5 [overflow-wrap:anywhere]">{option}</span>
               {isCorrect && <CheckmarkCircle02Icon size={18} className="shrink-0" aria-label="Bonne réponse" />}
               {isWrong && <CancelCircleIcon size={18} className="shrink-0" aria-label="Ta réponse, incorrecte" />}
             </button>

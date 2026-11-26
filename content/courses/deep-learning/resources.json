@@ -1,0 +1,51 @@
+{
+  "1": [
+    {
+      "title": "3Blue1Brown — Neural Networks",
+      "url": "https://www.3blue1brown.com/topics/neural-networks",
+      "type": "video"
+    }
+  ],
+  "2": [
+    {
+      "title": "3Blue1Brown — Backpropagation calculus",
+      "url": "https://www.3blue1brown.com/topics/neural-networks",
+      "type": "video"
+    }
+  ],
+  "3": [
+    {
+      "title": "CS231n — Convolutional Neural Networks (Stanford)",
+      "url": "https://cs231n.github.io/convolutional-networks/",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "Colah’s Blog — Understanding LSTM Networks",
+      "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Jay Alammar — The Illustrated Transformer",
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "PyTorch — Documentation officielle",
+      "url": "https://pytorch.org/docs/stable/index.html",
+      "type": "tool"
+    }
+  ],
+  "7": [
+    {
+      "title": "MITRE ATLAS — Menaces contre les systèmes IA",
+      "url": "https://atlas.mitre.org/",
+      "type": "link"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "NIST — Cryptographic Standards and Guidelines",
+      "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "NIST FIPS 197 — Advanced Encryption Standard (AES)",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "type": "pdf"
+    }
+  ],
+  "3": [
+    {
+      "title": "OpenSSL — Documentation officielle",
+      "url": "https://docs.openssl.org/",
+      "type": "tool"
+    }
+  ],
+  "4": [
+    {
+      "title": "OWASP Cheat Sheet — Password Storage",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Let's Encrypt — Comment fonctionne HTTPS",
+      "url": "https://letsencrypt.org/how-it-works/",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "ANSSI — Recommandations cryptographiques",
+      "url": "https://www.ssi.gouv.fr/",
+      "type": "link"
+    }
+  ],
+  "7": [
+    {
+      "title": "Qualys SSL Labs — SSL Server Test",
+      "url": "https://www.ssllabs.com/ssltest/",
+      "type": "tool"
+    }
+  ],
+  "8": [
+    {
+      "title": "NIST — Post-Quantum Cryptography",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "type": "link"
+    }
+  ]
+}

@@ -1,0 +1,969 @@
+{
+  "1": {
+    "title": "Quiz — Vecteurs et espaces vectoriels",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce qu’un vecteur en data science ?",
+        "options": [
+          "Toujours une flèche géométrique",
+          "Une liste ordonnée de nombres représentant une donnée",
+          "Un type de matrice spéciale",
+          "Un algorithme de classification"
+        ],
+        "correct": 1,
+        "explanation": "Un email, une connexion réseau ou un document peuvent tous être représentés comme des vecteurs.",
+        "difficulty": "easy",
+        "tags": [
+          "vecteurs"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que mesure le produit scalaire de deux vecteurs ?",
+        "options": [
+          "La différence entre les deux vecteurs",
+          "À quel point les deux vecteurs pointent dans la même direction",
+          "Le nombre de dimensions des vecteurs",
+          "La somme de leurs normes"
+        ],
+        "correct": 1,
+        "explanation": "Un produit scalaire élevé indique une forte similarité de direction entre les vecteurs.",
+        "difficulty": "medium",
+        "tags": [
+          "produit-scalaire"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Calcule [3, 5] + [2, -1].",
+        "options": [
+          "[5, 4]",
+          "[1, 6]",
+          "[6, 5]",
+          "[5, -4]"
+        ],
+        "correct": 0,
+        "explanation": "L'addition de vecteurs se fait composante par composante : 3+2=5 et 5+(-1)=4, donc [5,4].",
+        "difficulty": "easy",
+        "tags": [
+          "vecteurs",
+          "addition"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Calcule 3 × [2, -1].",
+        "options": [
+          "[6, -1]",
+          "[6, -3]",
+          "[5, 2]",
+          "[6, 3]"
+        ],
+        "correct": 1,
+        "explanation": "La multiplication par un scalaire multiplie chaque composante par ce nombre : 3×2=6 et 3×(-1)=-3, donc [6,-3].",
+        "difficulty": "easy",
+        "tags": [
+          "vecteurs",
+          "scalaire"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Calcule le produit scalaire de [2, 3, 1] et [1, 0, 4].",
+        "options": [
+          "2",
+          "11",
+          "6",
+          "14"
+        ],
+        "correct": 2,
+        "explanation": "Le produit scalaire multiplie les composantes correspondantes puis somme : 2×1 + 3×0 + 1×4 = 2+0+4 = 6.",
+        "difficulty": "medium",
+        "tags": [
+          "vecteurs",
+          "produit-scalaire"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle est la norme (longueur) du vecteur [5, 12] ?",
+        "options": [
+          "17",
+          "13",
+          "169",
+          "8.5"
+        ],
+        "correct": 1,
+        "explanation": "La norme est la racine carrée de la somme des carrés : √(5²+12²) = √(25+144) = √169 = 13.",
+        "difficulty": "medium",
+        "tags": [
+          "vecteurs",
+          "norme"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Un jeu de documents texte où chaque document est représenté par la fréquence de chacun des 10 000 mots d'un vocabulaire forme un espace vectoriel de quelle dimension ?",
+        "options": [
+          "3",
+          "2",
+          "Impossible à définir au-delà de 3 dimensions",
+          "10000"
+        ],
+        "correct": 3,
+        "explanation": "La dimension d'un espace vectoriel correspond au nombre de composantes des vecteurs ; ici chaque document a une composante par mot du vocabulaire, soit 10 000, même si on ne peut plus le visualiser directement.",
+        "difficulty": "hard",
+        "tags": [
+          "espace-vectoriel",
+          "dimension"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "D'après le chapitre, que signifie un produit scalaire élevé entre deux vecteurs (par rapport à leurs normes) ?",
+        "options": [
+          "Les vecteurs sont orthogonaux",
+          "Les vecteurs pointent dans des directions opposées",
+          "Les vecteurs pointent dans une direction similaire (forte similarité)",
+          "Les vecteurs ont nécessairement la même norme"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre précise qu'un produit scalaire élevé, relativement aux normes des vecteurs, indique une forte similarité de direction entre eux.",
+        "difficulty": "hard",
+        "tags": [
+          "produit-scalaire",
+          "similarite"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Matrices, opérations fondamentales",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle condition faut-il vérifier avant de multiplier deux matrices A et B ?",
+        "options": [
+          "Elles doivent avoir la même taille",
+          "Le nombre de colonnes de A doit égaler le nombre de lignes de B",
+          "A et B doivent être carrées",
+          "Aucune condition n’est nécessaire"
+        ],
+        "correct": 1,
+        "explanation": "Cette compatibilité de dimensions est indispensable pour que la multiplication soit définie.",
+        "difficulty": "medium",
+        "tags": [
+          "matrices"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi A × B est-il généralement différent de B × A ?",
+        "options": [
+          "Ce n’est jamais le cas, ils sont toujours égaux",
+          "La multiplication matricielle n’est pas commutative",
+          "Seules les matrices carrées peuvent être multipliées",
+          "Cela dépend uniquement de la taille des matrices"
+        ],
+        "correct": 1,
+        "explanation": "Contrairement à la multiplication de nombres, l’ordre compte en multiplication matricielle.",
+        "difficulty": "medium",
+        "tags": [
+          "multiplication"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans l'exemple du chapitre, la matrice des 3 emails (lignes) x 3 caractéristiques (colonnes) a quelles dimensions ?",
+        "options": [
+          "3 lignes, 2 colonnes",
+          "2 lignes, 3 colonnes",
+          "3 lignes, 3 colonnes",
+          "9 lignes, 1 colonne"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre présente un tableau de 3 emails (3 lignes) chacun décrit par 3 caractéristiques (3 colonnes), soit une matrice 3×3.",
+        "difficulty": "easy",
+        "tags": [
+          "matrices",
+          "dimensions"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle condition doit être vérifiée pour additionner deux matrices ?",
+        "options": [
+          "Le nombre de colonnes de la première doit égaler le nombre de lignes de la seconde",
+          "Les deux matrices doivent avoir exactement les mêmes dimensions",
+          "Au moins une des deux matrices doit être carrée",
+          "Le déterminant des deux matrices doit être non nul"
+        ],
+        "correct": 1,
+        "explanation": "L'addition de matrices se fait terme à terme, ce qui exige que les deux matrices aient les mêmes dimensions.",
+        "difficulty": "easy",
+        "tags": [
+          "matrices",
+          "addition"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "D'après l'exemple du chapitre, que vaut A × B pour A = [[1,2],[3,4]] et B = [[5,6],[7,8]] ?",
+        "options": [
+          "[[23,34],[31,46]]",
+          "[[5,12],[21,32]]",
+          "[[19,22],[43,50]]",
+          "[[6,8],[10,12]]"
+        ],
+        "correct": 2,
+        "explanation": "Chaque élément du produit est un produit scalaire ligne × colonne : le chapitre donne A×B = [[19,22],[43,50]]. Les autres options correspondent à B×A, à une multiplication terme à terme erronée, ou à une simple addition A+B.",
+        "difficulty": "medium",
+        "tags": [
+          "matrices",
+          "multiplication"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Calcule le produit de [[2,0],[1,3]] par [[1,1],[0,2]].",
+        "options": [
+          "[[2,0],[0,6]]",
+          "[[3,3],[2,6]]",
+          "[[2,2],[1,6]]",
+          "[[2,2],[1,7]]"
+        ],
+        "correct": 3,
+        "explanation": "Ligne 1 : [2×1+0×0, 2×1+0×2]=[2,2]. Ligne 2 : [1×1+3×0, 1×1+3×2]=[1,7]. Résultat : [[2,2],[1,7]].",
+        "difficulty": "medium",
+        "tags": [
+          "matrices",
+          "multiplication"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Une matrice A de dimension (3×2) peut-elle être multipliée par une matrice B de dimension (2×4) ?",
+        "options": [
+          "Non, les dimensions sont incompatibles",
+          "Oui, et le résultat sera de dimension (2×2)",
+          "Oui, et le résultat sera de dimension (3×4)",
+          "Oui, mais seulement si B est carrée"
+        ],
+        "correct": 2,
+        "explanation": "Le nombre de colonnes de A (2) égale le nombre de lignes de B (2), la multiplication est donc possible et le résultat a les dimensions (3×4).",
+        "difficulty": "medium",
+        "tags": [
+          "matrices",
+          "compatibilite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que produit la multiplication d'une matrice M quelconque par la matrice identité I ?",
+        "options": [
+          "La matrice nulle",
+          "L'inverse de M",
+          "La matrice M inchangée",
+          "La transposée de M"
+        ],
+        "correct": 2,
+        "explanation": "La matrice identité joue le rôle du nombre 1 : multiplier M par I laisse M inchangée.",
+        "difficulty": "hard",
+        "tags": [
+          "matrices",
+          "identite"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Déterminant et inverse",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que signifie un déterminant nul pour une matrice carrée ?",
+        "options": [
+          "La matrice est toujours identité",
+          "La matrice n’est pas inversible",
+          "La matrice est très grande",
+          "Rien de particulier"
+        ],
+        "correct": 1,
+        "explanation": "Un déterminant nul indique que la matrice écrase l’espace et n’admet pas d’inverse.",
+        "difficulty": "medium",
+        "tags": [
+          "determinant"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Comment le chiffre de Hill utilise-t-il l’inversion matricielle ?",
+        "options": [
+          "Il ne l’utilise pas",
+          "Le déchiffrement consiste à multiplier par l’inverse de la matrice clé utilisée au chiffrement",
+          "Il calcule uniquement des déterminants",
+          "Il utilise l’inverse pour générer la clé aléatoirement"
+        ],
+        "correct": 1,
+        "explanation": "Si la matrice clé n’est pas inversible, le déchiffrement devient impossible.",
+        "difficulty": "hard",
+        "tags": [
+          "chiffre-hill"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Calcule le déterminant de [[3,1],[2,4]].",
+        "options": [
+          "10",
+          "14",
+          "-10",
+          "2"
+        ],
+        "correct": 0,
+        "explanation": "det = a×d - b×c = 3×4 - 1×2 = 12 - 2 = 10.",
+        "difficulty": "easy",
+        "tags": [
+          "determinant"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Calcule le déterminant de [[2,4],[1,2]].",
+        "options": [
+          "8",
+          "4",
+          "0",
+          "-4"
+        ],
+        "correct": 2,
+        "explanation": "det = 2×2 - 4×1 = 4 - 4 = 0.",
+        "difficulty": "easy",
+        "tags": [
+          "determinant"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que peut-on dire de la matrice [[2,4],[1,2]] d'après son déterminant ?",
+        "options": [
+          "Elle est inversible, son déterminant vaut 4",
+          "Elle n'est pas inversible : son déterminant est nul et ses lignes sont linéairement dépendantes",
+          "Elle est inversible car son déterminant est positif",
+          "Elle n'est pas inversible car ses lignes sont orthogonales"
+        ],
+        "correct": 1,
+        "explanation": "Son déterminant est nul (0), ce qui signifie qu'elle n'est pas inversible ; en effet la ligne [2,4] est le double de la ligne [1,2].",
+        "difficulty": "medium",
+        "tags": [
+          "determinant",
+          "inverse"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi le déchiffrement du chiffre de Hill est-il impossible avec certaines matrices clés ?",
+        "options": [
+          "Si la matrice est trop grande pour être manipulée",
+          "Si la matrice contient des nombres négatifs",
+          "Si la matrice n'est pas inversible (déterminant nul ou non premier avec la taille de l'alphabet)",
+          "Si le déterminant de la matrice est un nombre pair"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre explique que si la matrice clé n'est pas inversible (déterminant nul ou non premier avec la taille de l'alphabet), le déchiffrement devient impossible.",
+        "difficulty": "medium",
+        "tags": [
+          "cryptographie",
+          "chiffre-de-hill"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pour résoudre le système 2x+3y=8, 4x+5y=14 par la méthode matricielle, quelle est la première étape ?",
+        "options": [
+          "Additionner directement les deux équations",
+          "Transposer la matrice M des coefficients",
+          "Vérifier que le déterminant de M est non nul avant de calculer son inverse",
+          "Calculer M au carré"
+        ],
+        "correct": 2,
+        "explanation": "Avant de calculer M⁻¹ pour résoudre le système, il faut d'abord vérifier que det(M) est non nul, sinon l'inverse n'existe pas.",
+        "difficulty": "medium",
+        "tags": [
+          "systemes-equations",
+          "inverse"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi évite-t-on en pratique de calculer explicitement l'inverse d'une grande matrice en machine learning ?",
+        "options": [
+          "Parce que l'inverse n'existe jamais pour une grande matrice",
+          "Parce que c'est coûteux en calcul et numériquement instable",
+          "Parce que cela rend le déterminant négatif",
+          "Parce que cela viole la non-commutativité"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise que calculer explicitement l'inverse d'une grande matrice est coûteux et numériquement instable, d'où la préférence pour des méthodes de résolution plus robustes.",
+        "difficulty": "hard",
+        "tags": [
+          "inverse",
+          "calcul-numerique"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Transformations linéaires",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "En quel sens une matrice peut-elle être vue comme une fonction ?",
+        "options": [
+          "Elle ne peut pas être vue ainsi",
+          "Elle transforme un vecteur d’entrée en un vecteur de sortie",
+          "Elle ne fonctionne que sur des nombres uniques",
+          "Elle représente uniquement des rotations"
+        ],
+        "correct": 1,
+        "explanation": "Multiplier un vecteur par une matrice produit un nouveau vecteur, comme une fonction.",
+        "difficulty": "easy",
+        "tags": [
+          "transformations"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que fait typiquement une couche d’un réseau de neurones ?",
+        "options": [
+          "Uniquement du stockage de données",
+          "Une transformation linéaire (matrice de poids) suivie d’une fonction non linéaire",
+          "Un tri des données d’entrée",
+          "Un calcul de déterminant"
+        ],
+        "correct": 1,
+        "explanation": "Ce mécanisme permet au réseau de transformer progressivement une entrée en décision de sortie.",
+        "difficulty": "medium",
+        "tags": [
+          "reseaux-neurones"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel type de transformation réalise la matrice [[2,0],[0,2]] appliquée à un vecteur ?",
+        "options": [
+          "Une rotation de 90°",
+          "Une projection sur un axe",
+          "Une mise à l'échelle uniforme (facteur 2)",
+          "Un cisaillement"
+        ],
+        "correct": 2,
+        "explanation": "Multiplier chaque composante par 2 sans changer les axes correspond à une mise à l'échelle uniforme de facteur 2.",
+        "difficulty": "easy",
+        "tags": [
+          "transformations",
+          "mise-a-lechelle"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle matrice représente une rotation de 90° en 2D, d'après le chapitre ?",
+        "options": [
+          "[[1,0],[0,1]]",
+          "[[0,-1],[1,0]]",
+          "[[0,1],[1,0]]",
+          "[[-1,0],[0,-1]]"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre donne explicitement [[0,-1],[1,0]] comme forme mathématique de la matrice de rotation de 90° en 2D.",
+        "difficulty": "easy",
+        "tags": [
+          "transformations",
+          "rotation"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel type de transformation 'écrase' un vecteur sur un axe ou un plan, en perdant de l'information ?",
+        "options": [
+          "La rotation",
+          "Le cisaillement",
+          "La mise à l'échelle",
+          "La projection"
+        ],
+        "correct": 3,
+        "explanation": "D'après le tableau du chapitre, la projection écrase le vecteur sur un axe ou un plan et fait perdre de l'information.",
+        "difficulty": "medium",
+        "tags": [
+          "transformations",
+          "projection"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Si on applique d'abord la transformation A puis la transformation B à un vecteur v, à quelle opération cela correspond-il ?",
+        "options": [
+          "(A × B) × v",
+          "(B × A) × v",
+          "(A + B) × v",
+          "A × B × v, l'ordre importe peu"
+        ],
+        "correct": 1,
+        "explanation": "Appliquer A puis B équivaut exactement à multiplier v par la matrice produit B × A, dans cet ordre précis.",
+        "difficulty": "medium",
+        "tags": [
+          "transformations",
+          "composition"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi l'ordre d'une rotation suivie d'une mise à l'échelle peut-il donner un résultat différent de l'ordre inverse ?",
+        "options": [
+          "Car la rotation change toujours la norme du vecteur",
+          "Car la mise à l'échelle change toujours la direction du vecteur",
+          "Car la multiplication matricielle n'est pas commutative",
+          "Car seules les matrices carrées peuvent être composées"
+        ],
+        "correct": 2,
+        "explanation": "Comme pour la multiplication matricielle en général, composer des transformations n'est pas commutatif : l'ordre des matrices multipliées compte toujours.",
+        "difficulty": "hard",
+        "tags": [
+          "transformations",
+          "non-commutativite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans une couche de réseau de neurones, qu'applique-t-on typiquement après la transformation linéaire (multiplication par la matrice de poids) ?",
+        "options": [
+          "Une seconde transformation linéaire identique",
+          "Le calcul du déterminant de la matrice de poids",
+          "Une fonction non linéaire",
+          "Une projection PCA"
+        ],
+        "correct": 2,
+        "explanation": "Chaque couche applique une transformation linéaire suivie d'une fonction non linéaire, selon le chapitre.",
+        "difficulty": "hard",
+        "tags": [
+          "reseaux-de-neurones",
+          "transformations"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Valeurs propres et vecteurs propres",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que caractérise un vecteur propre d’une matrice ?",
+        "options": [
+          "Il change toujours de direction après transformation",
+          "Il garde la même direction après transformation, seulement mis à l’échelle",
+          "Il est toujours nul",
+          "Il n’a aucune propriété particulière"
+        ],
+        "correct": 1,
+        "explanation": "Le facteur d’échelle associé est la valeur propre correspondante.",
+        "difficulty": "medium",
+        "tags": [
+          "valeurs-propres"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est le rôle des valeurs propres dans la PCA ?",
+        "options": [
+          "Elles ne jouent aucun rôle",
+          "Elles indiquent l’importance (variance) de chaque composante principale",
+          "Elles servent uniquement à normaliser les données",
+          "Elles remplacent le besoin de matrice de covariance"
+        ],
+        "correct": 1,
+        "explanation": "Les composantes associées aux plus grandes valeurs propres captent le plus de variance.",
+        "difficulty": "hard",
+        "tags": [
+          "pca"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pour la matrice [[2,0],[0,3]], quelle est la valeur propre associée au vecteur propre [1,0] ?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "0"
+        ],
+        "correct": 2,
+        "explanation": "M × [1,0] = [2×1+0×0, 0×1+3×0] = [2,0] = 2×[1,0], donc la valeur propre associée est 2.",
+        "difficulty": "easy",
+        "tags": [
+          "valeurs-propres"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pour la matrice [[2,0],[0,3]], quelle est la valeur propre associée au vecteur propre [0,1] ?",
+        "options": [
+          "2",
+          "6",
+          "0",
+          "3"
+        ],
+        "correct": 3,
+        "explanation": "M × [0,1] = [2×0+0×1, 0×0+3×1] = [0,3] = 3×[0,1], donc la valeur propre associée est 3.",
+        "difficulty": "easy",
+        "tags": [
+          "valeurs-propres"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans l'équation M × v = λ × v, que représente λ ?",
+        "options": [
+          "Le déterminant de M",
+          "La norme du vecteur v",
+          "La valeur propre, le facteur d'étirement du vecteur propre",
+          "Le nombre de dimensions de l'espace"
+        ],
+        "correct": 2,
+        "explanation": "λ est la valeur propre associée au vecteur propre v : c'est le facteur par lequel v est étiré ou compressé, sans changer de direction.",
+        "difficulty": "medium",
+        "tags": [
+          "valeurs-propres",
+          "vecteurs-propres"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "En PCA, que représentent les vecteurs propres de la matrice de covariance ?",
+        "options": [
+          "Les valeurs moyennes de chaque variable",
+          "Les directions de variance maximale des données (nouveaux axes)",
+          "Les erreurs de mesure des données",
+          "Les corrélations négatives entre variables"
+        ],
+        "correct": 1,
+        "explanation": "Les vecteurs propres de la matrice de covariance indiquent les directions le long desquelles les données sont le plus étalées, devenant les nouveaux axes (composantes principales).",
+        "difficulty": "medium",
+        "tags": [
+          "pca",
+          "covariance"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que perd-on lorsqu'on ne conserve que les premières composantes principales en PCA ?",
+        "options": [
+          "Rien, l'opération est toujours sans perte",
+          "La totalité de l'information des données",
+          "Une partie de la variance (de l'information) associée aux composantes écartées",
+          "Uniquement les valeurs propres négatives"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre précise que la réduction par PCA n'est pas sans perte : les composantes écartées contiennent une part de variance qui n'est plus disponible.",
+        "difficulty": "medium",
+        "tags": [
+          "pca",
+          "reduction-dimension"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi une connexion réseau qui s'écarte fortement des directions principales du trafic normal peut-elle signaler une anomalie ?",
+        "options": [
+          "Car sa valeur propre est toujours négative",
+          "Car le trafic normal se concentre autour de quelques directions principales, un fort écart indique un comportement inhabituel",
+          "Car elle correspond nécessairement à un déterminant nul",
+          "Car elle a une norme nulle"
+        ],
+        "correct": 1,
+        "explanation": "Le trafic normal se concentre autour de quelques directions principales dans l'espace des caractéristiques ; un fort écart par rapport à ces directions peut signaler une anomalie.",
+        "difficulty": "hard",
+        "tags": [
+          "pca",
+          "detection-anomalies"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Normes et distances",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence entre la norme L1 et la norme L2 ?",
+        "options": [
+          "Elles sont identiques",
+          "L1 somme les valeurs absolues, L2 est la racine carrée de la somme des carrés",
+          "L2 ne fonctionne qu’en 2D",
+          "L1 est toujours plus précise"
+        ],
+        "correct": 1,
+        "explanation": "Ce sont deux façons différentes de mesurer la longueur d’un vecteur.",
+        "difficulty": "medium",
+        "tags": [
+          "normes"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi la similarité cosinus est-elle préférée pour comparer des documents de longueurs différentes ?",
+        "options": [
+          "Elle est plus rapide à calculer",
+          "Elle mesure l’orientation des vecteurs, insensible à leur magnitude",
+          "Elle ne fonctionne que sur des documents courts",
+          "Elle remplace toujours la distance euclidienne"
+        ],
+        "correct": 1,
+        "explanation": "La similarité cosinus ignore la longueur des documents et se concentre sur leur orientation.",
+        "difficulty": "medium",
+        "tags": [
+          "similarite-cosinus"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la norme L1 du vecteur [3,-4] ?",
+        "options": [
+          "5",
+          "1",
+          "7",
+          "-1"
+        ],
+        "correct": 2,
+        "explanation": "La norme L1 est la somme des valeurs absolues : |3| + |-4| = 3 + 4 = 7.",
+        "difficulty": "easy",
+        "tags": [
+          "normes",
+          "l1"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle est la norme L2 du vecteur [3,-4] ?",
+        "options": [
+          "7",
+          "25",
+          "5",
+          "1"
+        ],
+        "correct": 2,
+        "explanation": "La norme L2 est la racine carrée de la somme des carrés : √(3²+4²) = √25 = 5.",
+        "difficulty": "easy",
+        "tags": [
+          "normes",
+          "l2"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Calcule la distance euclidienne entre les vecteurs [1,2] et [4,6].",
+        "options": [
+          "25",
+          "7",
+          "4",
+          "5"
+        ],
+        "correct": 3,
+        "explanation": "distance = norme([4,6]-[1,2]) = norme([3,4]) = √(9+16) = √25 = 5.",
+        "difficulty": "medium",
+        "tags": [
+          "distance-euclidienne"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que signifie une similarité cosinus de 0 entre deux vecteurs ?",
+        "options": [
+          "Les vecteurs sont identiques",
+          "Les vecteurs sont opposés",
+          "Les vecteurs ont la même norme",
+          "Les vecteurs sont orthogonaux (aucune relation directionnelle)"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre indique qu'une similarité cosinus de 0 signifie une absence de relation, c'est-à-dire des vecteurs orthogonaux.",
+        "difficulty": "medium",
+        "tags": [
+          "similarite-cosinus"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi la similarité cosinus est-elle préférée à la distance euclidienne pour comparer deux documents de longueurs très différentes ?",
+        "options": [
+          "Car elle est plus rapide à calculer",
+          "Car elle est insensible à la magnitude des vecteurs, seule l'orientation compte",
+          "Car elle donne toujours une valeur entre 0 et 1",
+          "Car elle ignore les mots les plus fréquents"
+        ],
+        "correct": 1,
+        "explanation": "La similarité cosinus mesure l'orientation des vecteurs, pas leur magnitude, ce qui la rend robuste face à des documents de longueurs très différentes.",
+        "difficulty": "medium",
+        "tags": [
+          "similarite-cosinus",
+          "documents"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel type de norme est recommandé pour la détection d'anomalies robuste aux valeurs extrêmes, selon le chapitre ?",
+        "options": [
+          "La norme L2 (euclidienne)",
+          "La similarité cosinus",
+          "La norme L1 (Manhattan)",
+          "La norme infinie"
+        ],
+        "correct": 2,
+        "explanation": "Le tableau du chapitre recommande la norme L1 (Manhattan) pour la détection d'anomalies robustes aux valeurs extrêmes.",
+        "difficulty": "hard",
+        "tags": [
+          "normes",
+          "detection-anomalies"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Synthèse algèbre linéaire pour la data",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle notion est directement liée à la vectorisation d’une donnée brute ?",
+        "options": [
+          "Le déterminant",
+          "Les vecteurs",
+          "Les valeurs propres uniquement",
+          "La similarité cosinus uniquement"
+        ],
+        "correct": 1,
+        "explanation": "La vectorisation consiste précisément à représenter une donnée comme un vecteur.",
+        "difficulty": "easy",
+        "tags": [
+          "synthese"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi les valeurs propres sont-elles centrales dans la réduction de dimension ?",
+        "options": [
+          "Elles n’ont aucun lien avec la réduction de dimension",
+          "Elles indiquent quelles directions (composantes) capturent le plus de variance à conserver",
+          "Elles servent uniquement au chiffrement",
+          "Elles remplacent le besoin de vecteurs"
+        ],
+        "correct": 1,
+        "explanation": "La PCA garde les composantes associées aux plus grandes valeurs propres.",
+        "difficulty": "medium",
+        "tags": [
+          "reduction-dimension"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "D'après le pipeline du chapitre, quelle étape suit directement la 'vectorisation' des données brutes ?",
+        "options": [
+          "La normalisation",
+          "La formation d'une matrice de données",
+          "La réduction de dimension (PCA)",
+          "La prédiction finale"
+        ],
+        "correct": 1,
+        "explanation": "Le diagramme du pipeline montre : Données brutes → Vectorisation (ch.1) → Matrice de données, avant la normalisation.",
+        "difficulty": "easy",
+        "tags": [
+          "pipeline",
+          "synthese"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle notion du cours est directement associée à l'étape de normalisation des données dans le pipeline ?",
+        "options": [
+          "Les valeurs propres (ch.5)",
+          "Les transformations linéaires (ch.4)",
+          "Les normes (ch.6)",
+          "Le déterminant (ch.3)"
+        ],
+        "correct": 2,
+        "explanation": "Le pipeline relie l'étape de normalisation directement aux normes vues au chapitre 6.",
+        "difficulty": "medium",
+        "tags": [
+          "pipeline",
+          "normes"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle notion est utilisée pour l'étape de réduction de dimension dans le pipeline ?",
+        "options": [
+          "Les normes (ch.6)",
+          "Le déterminant et l'inverse (ch.3)",
+          "Les vecteurs (ch.1)",
+          "Les valeurs et vecteurs propres (ch.5, PCA)"
+        ],
+        "correct": 3,
+        "explanation": "Le pipeline associe la réduction de dimension à la PCA, basée sur les valeurs et vecteurs propres du chapitre 5.",
+        "difficulty": "medium",
+        "tags": [
+          "pipeline",
+          "pca"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle notion du cours est directement liée au fonctionnement des couches d'un modèle de réseau de neurones ?",
+        "options": [
+          "Les normes (ch.6)",
+          "Les transformations linéaires (ch.4)",
+          "Le déterminant (ch.3)",
+          "Les vecteurs (ch.1)"
+        ],
+        "correct": 1,
+        "explanation": "Le pipeline relie les couches du modèle aux transformations linéaires étudiées au chapitre 4.",
+        "difficulty": "medium",
+        "tags": [
+          "pipeline",
+          "reseaux-de-neurones"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel chapitre du cours établit un lien direct avec le chiffre de Hill en cryptographie ?",
+        "options": [
+          "Chapitre 4 (transformations linéaires)",
+          "Chapitre 5 (valeurs propres)",
+          "Chapitre 3 (déterminant et inverse)",
+          "Chapitre 6 (normes et distances)"
+        ],
+        "correct": 2,
+        "explanation": "Le tableau de synthèse relie explicitement le déterminant et l'inverse (chapitre 3) au chiffre de Hill.",
+        "difficulty": "hard",
+        "tags": [
+          "synthese",
+          "cryptographie"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon la synthèse, quels sont les deux cours de la roadmap Nyx qui mettent directement en pratique les notions de ce cours ?",
+        "options": [
+          "Cryptographie Avancée et DFIR",
+          "Réseaux Informatiques et Linux",
+          "Data Science Complète et IA & Agents en Cybersécurité",
+          "Active Directory et SOC Analysis"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre de synthèse indique explicitement que Data Science Complète et IA & Agents en Cybersécurité mettent en pratique ces notions.",
+        "difficulty": "hard",
+        "tags": [
+          "synthese",
+          "roadmap"
+        ]
+      }
+    ]
+  }
+}

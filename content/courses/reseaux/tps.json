@@ -1,0 +1,45 @@
+{
+  "3": {
+    "title": "Maîtriser Nmap — du scan basique à l’évasion",
+    "environment": "Kali Linux (terminal Nyx Shell) — cible : Metasploitable2 (10.10.0.10)",
+    "targets": [
+      {
+        "name": "target",
+        "image": "tleemcjr/metasploitable2",
+        "ip": "10.10.0.10"
+      }
+    ],
+    "objectives": [
+      "Distinguer les principaux types de scan Nmap (SYN, Connect, UDP)",
+      "Utiliser les scripts NSE pour la détection de vulnérabilités",
+      "Ajuster le timing et la fragmentation pour un scan plus discret"
+    ],
+    "steps": [
+      {
+        "title": "Scan de découverte",
+        "description": "Identifie les hôtes actifs sur le sous-réseau du lab.",
+        "code": "nmap -sn 10.10.0.0/24"
+      },
+      {
+        "title": "Scan SYN complet",
+        "description": "Scanne tous les ports TCP avec détection de version et OS.",
+        "code": "nmap -sS -p- -T4 -A 10.10.0.10"
+      },
+      {
+        "title": "Scan UDP ciblé",
+        "description": "Scanne les ports UDP les plus courants (plus lent que TCP).",
+        "code": "nmap -sU --top-ports 20 10.10.0.10"
+      },
+      {
+        "title": "Scripts NSE de détection de vulnérabilités",
+        "description": "Lance les scripts de vulnérabilité intégrés à Nmap.",
+        "code": "nmap --script vuln 10.10.0.10"
+      },
+      {
+        "title": "Scan discret (timing + fragmentation)",
+        "description": "Compare un scan agressif à un scan discret et note la différence de durée.",
+        "code": "nmap -T1 -f -p- 10.10.0.10"
+      }
+    ]
+  }
+}

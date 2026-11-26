@@ -1,0 +1,77 @@
+[
+  {
+    "id": "data-science-001",
+    "front": "Quelle proportion du temps d'un projet de data science est consacrée à la collecte et au nettoyage des données ?",
+    "back": "Généralement 60 à 80 %, bien avant la modélisation elle-même."
+  },
+  {
+    "id": "data-science-002",
+    "front": "Imputation (valeurs manquantes)",
+    "back": "Remplacer une valeur manquante par une estimation (moyenne, médiane...) ; préserve la taille du jeu de données mais introduit une approximation."
+  },
+  {
+    "id": "data-science-003",
+    "front": "Pourquoi ne faut-il pas nettoyer trop agressivement une valeur aberrante en sécurité ?",
+    "back": "Elle peut être une attaque réelle, comme une exfiltration, plutôt qu'une erreur — la supprimer élimine le signal recherché."
+  },
+  {
+    "id": "data-science-004",
+    "front": "Quel graphique affiche médiane, quartiles et valeurs aberrantes d'une distribution ?",
+    "back": "Le diagramme en boîte (boxplot) — les points isolés au-delà des moustaches sautent aux yeux."
+  },
+  {
+    "id": "data-science-005",
+    "front": "Corrélation visuelle entre deux variables",
+    "back": "N'implique jamais une relation de cause à effet — une troisième variable cachée peut expliquer les deux évolutions."
+  },
+  {
+    "id": "data-science-006",
+    "front": "Hypothèse nulle (H0)",
+    "back": "L'affirmation par défaut à réfuter dans un test d'hypothèse, ex : 'ce nouveau pare-feu n'a aucun effet'."
+  },
+  {
+    "id": "data-science-007",
+    "front": "Que mesure uniquement le coefficient de corrélation de Pearson ?",
+    "back": "Les relations linéaires — une relation forte mais non linéaire peut donner un r proche de 0."
+  },
+  {
+    "id": "data-science-008",
+    "front": "Dans l'algorithme des k plus proches voisins, que risque un k trop petit (ex k=1) ?",
+    "back": "Le modèle devient très sensible au bruit d'un seul exemple d'entraînement mal étiqueté."
+  },
+  {
+    "id": "data-science-009",
+    "front": "Arbre de décision (machine learning)",
+    "back": "Modèle qui classe via une série de questions successives sur les caractéristiques ; structure directement interprétable par un humain."
+  },
+  {
+    "id": "data-science-010",
+    "front": "Pourquoi le machine learning non supervisé aide-t-il face aux attaques zero-day ?",
+    "back": "Il repère des motifs sans étiquettes préalables, contrairement au supervisé, limité aux attaques déjà connues et étiquetées."
+  },
+  {
+    "id": "data-science-011",
+    "front": "k-means",
+    "back": "Algorithme de clustering qui assigne chaque point au centre le plus proche puis recalcule les centres jusqu'à stabilisation ; sensible à l'initialisation."
+  },
+  {
+    "id": "data-science-012",
+    "front": "Rappel (recall)",
+    "back": "VP / (VP + FN) — parmi les attaques réelles, la proportion effectivement détectée par le modèle."
+  },
+  {
+    "id": "data-science-013",
+    "front": "Pourquoi l'accuracy est-elle trompeuse sur un trafic contenant 1 % d'attaques ?",
+    "back": "Un modèle qui prédit toujours 'normal' atteint déjà 99 % d'accuracy sans jamais détecter d'attaque."
+  },
+  {
+    "id": "data-science-014",
+    "front": "Quel défi rend la détection de fraude financière particulièrement difficile ?",
+    "back": "Le comportement adversarial : les fraudeurs adaptent activement leurs techniques pour tromper le modèle en place."
+  },
+  {
+    "id": "data-science-015",
+    "front": "Biais de sélection (data science)",
+    "back": "Un modèle entraîné sur des données non représentatives, comme le trafic d'un seul pays, généralise mal à d'autres contextes."
+  }
+]

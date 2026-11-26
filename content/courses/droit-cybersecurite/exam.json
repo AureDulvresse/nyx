@@ -1,0 +1,821 @@
+{
+  "title": "Examen final — Droit et Réglementation de la Cybersécurité",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "autorisation",
+        "hacking-ethique"
+      ],
+      "correct": 1,
+      "options": [
+        "Le niveau de compétence technique",
+        "L'autorisation écrite préalable et le respect du périmètre convenu",
+        "Le prix payé pour les outils",
+        "La nationalité de l'opérateur"
+      ],
+      "question": "Qu'est-ce qui distingue fondamentalement un pentester d'un attaquant utilisant les mêmes outils techniques ?",
+      "difficulty": "easy",
+      "explanation": "Les outils sont identiques des deux côtés ; seule l'existence d'une autorisation écrite et le respect du périmètre font la différence juridique."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "code-penal"
+      ],
+      "correct": 1,
+      "options": [
+        "1 an et 15 000€ d'amende",
+        "3 ans et 100 000€ d'amende",
+        "10 ans et 1 million d'euros d'amende",
+        "Aucune peine d'emprisonnement possible"
+      ],
+      "question": "Quelle est la peine maximale prévue par les articles 323-1 et suivants du Code pénal français pour un accès frauduleux à un STAD ?",
+      "difficulty": "easy",
+      "explanation": "Le Code pénal prévoit jusqu'à 3 ans d'emprisonnement et 100 000€ d'amende, indépendamment de tout dommage causé."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "scope-creep"
+      ],
+      "correct": 1,
+      "options": [
+        "L'explorer discrètement puisque la découverte était fortuite",
+        "Documenter la découverte, arrêter immédiatement, puis informer le client",
+        "Continuer le test sans rien changer",
+        "Attendre la fin de la mission pour le signaler"
+      ],
+      "question": "Que doit faire un pentester qui découvre, par hasard, un accès à un système hors du périmètre autorisé ?",
+      "difficulty": "medium",
+      "explanation": "Le scope creep doit être stoppé immédiatement afin d'éviter une intrusion non autorisée sur un système non couvert par l'autorisation."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "autorisation"
+      ],
+      "correct": 2,
+      "options": [
+        "Le périmètre exact (IP, domaines, applications)",
+        "La fenêtre temporelle du test",
+        "Le montant total facturé au client",
+        "La signature des deux parties"
+      ],
+      "question": "Lequel de ces éléments n'est PAS obligatoire dans une autorisation écrite de test d'intrusion ?",
+      "difficulty": "medium",
+      "explanation": "Le montant facturé relève du contrat commercial, pas des éléments juridiques obligatoires d'une autorisation de test (identité des parties, périmètre, dates, type de test, contact d'urgence, signatures)."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "cfaa"
+      ],
+      "correct": 0,
+      "options": [
+        "Le Computer Fraud and Abuse Act (CFAA)",
+        "La Convention de Budapest",
+        "Le Computer Misuse Act",
+        "Le RGPD"
+      ],
+      "question": "Quel texte réprime l'accès non autorisé à un système informatique protégé aux États-Unis ?",
+      "difficulty": "easy",
+      "explanation": "Le CFAA est la loi américaine de référence sur l'accès non autorisé à un système informatique protégé."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "rgpd",
+        "violation"
+      ],
+      "correct": 1,
+      "options": [
+        "Non, car aucune donnée n'a été volée",
+        "Oui, car la violation couvre aussi l'atteinte à la disponibilité des données",
+        "Seulement si la CNIL le confirme explicitement",
+        "Non, sauf si les données sont publiées publiquement"
+      ],
+      "question": "Un ransomware chiffre une base de données clients sans preuve d'exfiltration. S'agit-il d'une violation de données au sens RGPD ?",
+      "difficulty": "medium",
+      "explanation": "Une violation de données RGPD couvre toute atteinte à la confidentialité, l'intégrité OU la disponibilité — le ransomware qui rend les données indisponibles suffit."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "rgpd",
+        "notification"
+      ],
+      "correct": 1,
+      "options": [
+        "24 heures",
+        "72 heures après la prise de connaissance",
+        "7 jours ouvrés",
+        "1 mois"
+      ],
+      "question": "Quel est le délai maximal de notification d'une violation de données à l'autorité de contrôle (CNIL en France) ?",
+      "difficulty": "medium",
+      "explanation": "Le RGPD impose une notification sous 72 heures après la prise de connaissance de la violation, sauf risque jugé peu probable."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "rgpd",
+        "sous-traitant"
+      ],
+      "correct": 1,
+      "options": [
+        "Responsable de traitement",
+        "Sous-traitant, nécessitant un accord de sous-traitance (DPA)",
+        "Autorité de contrôle",
+        "Tiers non concerné par le RGPD"
+      ],
+      "question": "Un cabinet de pentest reçoit temporairement un accès à une base de données de production. Quel est son rôle au sens RGPD ?",
+      "difficulty": "hard",
+      "explanation": "Manipuler des données de production dans le cadre d'un audit fait du cabinet un sous-traitant au sens RGPD, imposant un DPA avant le test."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "rgpd",
+        "accountability"
+      ],
+      "correct": 1,
+      "options": [
+        "La minimisation des données",
+        "L'accountability (responsabilité)",
+        "La limitation de la conservation",
+        "L'intégrité et la confidentialité"
+      ],
+      "question": "Quel principe RGPD explique l'obligation de tenir un registre des traitements et des analyses d'impact ?",
+      "difficulty": "medium",
+      "explanation": "Le principe d'accountability impose de pouvoir PROUVER sa conformité, d'où l'obligation documentaire."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "iso27001"
+      ],
+      "correct": 1,
+      "options": [
+        "L'absence totale de vulnérabilités techniques",
+        "L'existence d'un Système de Management de la Sécurité de l'Information (SMSI) structuré",
+        "La conformité automatique au RGPD",
+        "Un niveau minimal de chiffrement des données"
+      ],
+      "question": "Que certifie réellement la norme ISO 27001 ?",
+      "difficulty": "medium",
+      "explanation": "ISO 27001 certifie un processus continu de gestion des risques (SMSI, cycle PDCA), pas l'absence de failles techniques."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "nist-csf",
+        "soc"
+      ],
+      "correct": 1,
+      "options": [
+        "Identify et Protect",
+        "Detect et Respond",
+        "Uniquement Recover",
+        "Protect et Recover"
+      ],
+      "question": "Dans quelles fonctions du NIST Cybersecurity Framework se situe principalement le travail d'un analyste SOC ?",
+      "difficulty": "easy",
+      "explanation": "L'activité quotidienne d'un analyste SOC relève très majoritairement des fonctions Detect et Respond."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "pci-dss"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'il est directement transposé en droit pénal dans chaque pays",
+        "Parce qu'il est imposé contractuellement par les réseaux de cartes bancaires, avec des sanctions business sévères",
+        "Parce qu'il remplace intégralement le RGPD pour les données bancaires",
+        "Parce qu'il ne s'applique qu'aux administrations publiques"
+      ],
+      "question": "Pourquoi le PCI-DSS est-il aussi contraignant qu'une loi bien qu'il ne s'agisse pas d'un texte légal ?",
+      "difficulty": "medium",
+      "explanation": "Le non-respect du PCI-DSS expose à des amendes des réseaux de cartes et à la perte du droit d'accepter les paiements — un risque business majeur."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "pci-dss",
+        "segmentation"
+      ],
+      "correct": 1,
+      "options": [
+        "Le chiffrement en transit uniquement",
+        "La segmentation du réseau",
+        "La formation annuelle des employés",
+        "L'interdiction du télétravail"
+      ],
+      "question": "Quelle exigence PCI-DSS impose d'isoler l'environnement de traitement des cartes (CDE) du reste du réseau ?",
+      "difficulty": "medium",
+      "explanation": "La segmentation réseau isole le CDE pour limiter la surface soumise aux exigences PCI-DSS et la propagation d'une compromission."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "contrat",
+        "indemnisation"
+      ],
+      "correct": 1,
+      "options": [
+        "La confidentialité des données du client",
+        "Le prestataire contre des poursuites pour des actions menées dans le périmètre autorisé",
+        "Le client contre une facturation excessive",
+        "Le matériel informatique utilisé pendant le test"
+      ],
+      "question": "Que protège une clause d'indemnisation (« hold harmless ») dans un contrat de prestation de pentest ?",
+      "difficulty": "medium",
+      "explanation": "Cette clause protège le prestataire si un service est perturbé accidentellement pendant un test pourtant autorisé."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "responsabilite-penale"
+      ],
+      "correct": 1,
+      "options": [
+        "Oui, si la clause est rédigée explicitement en ce sens",
+        "Non, la responsabilité pénale ne peut jamais être limitée par contrat",
+        "Oui, mais uniquement pour une première infraction",
+        "Cela dépend du montant du contrat signé"
+      ],
+      "question": "Un contrat peut-il exonérer un pentester de sa responsabilité pénale en cas de dépassement de périmètre ?",
+      "difficulty": "hard",
+      "explanation": "Seule l'autorisation écrite et le respect strict du périmètre protègent réellement sur le plan pénal ; aucune clause contractuelle ne peut s'y substituer."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "nda"
+      ],
+      "correct": 1,
+      "options": [
+        "Il cesse le jour même de la fin de la mission",
+        "Souvent 3 à 5 ans après la fin de la mission",
+        "Toujours à vie, sans limite",
+        "Une semaine seulement"
+      ],
+      "question": "Combien de temps un NDA continue-t-il souvent de s'appliquer après la fin d'une mission ?",
+      "difficulty": "medium",
+      "explanation": "L'obligation de confidentialité d'un NDA survit généralement 3 à 5 ans après la fin de la mission."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "responsabilite"
+      ],
+      "correct": 1,
+      "options": [
+        "Aucune différence pratique",
+        "La civile peut être limitée par contrat, la pénale jamais",
+        "La pénale peut être limitée par contrat, la civile jamais",
+        "Les deux sont toujours illimitées"
+      ],
+      "question": "Quelle est la différence essentielle entre responsabilité civile et responsabilité pénale d'un pentester ?",
+      "difficulty": "medium",
+      "explanation": "La responsabilité civile (réparation d'un dommage) peut être plafonnée contractuellement ; la responsabilité pénale ne peut jamais l'être."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "preuve-numerique"
+      ],
+      "correct": 1,
+      "options": [
+        "Rapidité, coût, discrétion, exhaustivité",
+        "Intégrité, authenticité, traçabilité, licéité de la collecte",
+        "Popularité, ancienneté, taille, format",
+        "Chiffrement, compression, horodatage, signature"
+      ],
+      "question": "Quels sont les quatre critères qui rendent une preuve numérique recevable ?",
+      "difficulty": "easy",
+      "explanation": "Une preuve recevable doit être intègre, authentique, traçable, et collectée de façon licite."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "hash",
+        "forensics"
+      ],
+      "correct": 1,
+      "options": [
+        "À accélérer le transfert du fichier",
+        "À prouver que la preuve n'a pas été altérée depuis sa collecte",
+        "À chiffrer automatiquement la preuve",
+        "À identifier l'auteur d'un incident"
+      ],
+      "question": "À quoi sert le calcul d'une empreinte hash (SHA-256) lors de la collecte d'une preuve numérique ?",
+      "difficulty": "medium",
+      "explanation": "Le hash permet de vérifier à tout moment que la preuve est restée intègre depuis sa collecte initiale."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "dfir",
+        "chain-of-custody"
+      ],
+      "correct": 1,
+      "options": [
+        "Par manque de temps disponible",
+        "Car même une simple consultation peut modifier des métadonnées et rompre l'intégrité de la preuve",
+        "Le disque original est toujours chiffré et inaccessible",
+        "Ce n'est qu'une préférence, sans réelle conséquence"
+      ],
+      "question": "Pourquoi un analyste DFIR ne travaille-t-il jamais directement sur le disque original d'une machine compromise ?",
+      "difficulty": "medium",
+      "explanation": "Travailler sur une copie forensique évite toute altération accidentelle de l'original, y compris via une simple consultation de fichier."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "licéité"
+      ],
+      "correct": 1,
+      "options": [
+        "Rien, seule sa pertinence factuelle compte devant un tribunal",
+        "Elle peut être jugée irrecevable, indépendamment de sa valeur informative",
+        "Elle devient automatiquement plus solide juridiquement",
+        "Elle doit simplement être signalée dans le rapport final"
+      ],
+      "question": "Que risque une preuve numérique obtenue par un accès hors du périmètre légalement autorisé ?",
+      "difficulty": "hard",
+      "explanation": "La légalité de la collecte prime souvent sur la valeur informative de la preuve elle-même."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "nis2"
+      ],
+      "correct": 1,
+      "options": [
+        "Aucune obligation nouvelle pour les dirigeants",
+        "Leur responsabilité personnelle peut être engagée en cas de défaut de gestion des risques",
+        "Ils sont désormais totalement exemptés de toute responsabilité",
+        "NIS2 ne concerne que les employés techniques"
+      ],
+      "question": "Quelle nouveauté majeure la directive NIS2 introduit-elle concernant les dirigeants d'entreprise ?",
+      "difficulty": "hard",
+      "explanation": "NIS2 engage la responsabilité personnelle des organes de direction, au-delà de la seule responsabilité de l'entreprise."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "dora",
+        "tlpt"
+      ],
+      "correct": 1,
+      "options": [
+        "Le secteur de la santé, avec des audits HIPAA",
+        "Le secteur financier, avec des tests de pénétration basés sur la menace (TLPT)",
+        "Le secteur de l'énergie, avec des audits NIS2",
+        "Le secteur public, avec des audits ISO 27001"
+      ],
+      "question": "Quel secteur la réglementation DORA cible-t-elle spécifiquement, avec quel type de test avancé ?",
+      "difficulty": "medium",
+      "explanation": "DORA cible le secteur financier européen et impose des TLPT (Threat-Led Penetration Testing) pour les entités les plus critiques."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "nis2",
+        "categories"
+      ],
+      "correct": 1,
+      "options": [
+        "Entités publiques et entités privées",
+        "Entités essentielles et entités importantes",
+        "Entités nationales et entités internationales",
+        "Entités certifiées et entités non certifiées"
+      ],
+      "question": "Quelles catégories d'entités NIS2 distingue-t-il, avec des niveaux de supervision différents ?",
+      "difficulty": "medium",
+      "explanation": "NIS2 distingue les entités essentielles (supervision proactive, sanctions plus lourdes) des entités importantes (supervision réactive)."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "international",
+        "rgpd"
+      ],
+      "correct": 1,
+      "options": [
+        "HIPAA et le Computer Misuse Act",
+        "La CCPA/CPRA californienne et la LGPD brésilienne",
+        "Le CFAA et la Convention de Budapest",
+        "PCI-DSS et NIST CSF"
+      ],
+      "question": "Citez deux réglementations hors Europe s'inspirant largement du RGPD.",
+      "difficulty": "medium",
+      "explanation": "La CCPA/CPRA (Californie) et la LGPD (Brésil) s'inspirent fortement de l'esprit du RGPD tout en ajoutant des spécificités locales."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "scope-creep"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'il ralentit toujours le déroulement du test",
+        "Parce qu'explorer un système non listé dans l'autorisation constitue une intrusion non autorisée distincte",
+        "Parce qu'il est toujours détecté immédiatement par le client",
+        "Parce qu'il augmente uniquement le coût de la mission"
+      ],
+      "question": "Pourquoi le scope creep est-il considéré comme l'erreur la plus dangereuse juridiquement, même sans intention malveillante ?",
+      "difficulty": "medium",
+      "explanation": "Même sans intention malveillante, explorer un système hors périmètre constitue une infraction distincte de celle couverte par l'autorisation initiale."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "rgpd",
+        "accountability"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que la CNIL facture les entreprises qui ne documentent pas",
+        "Parce qu'elle constitue la preuve exigée par le principe d'accountability en cas de contrôle",
+        "Parce qu'elle remplace les mesures techniques de sécurité",
+        "Parce qu'elle n'est utile qu'en cas de violation de données"
+      ],
+      "question": "Pourquoi la documentation (registre des traitements, politiques de sécurité écrites) est-elle une obligation RGPD à part entière et non un simple détail administratif ?",
+      "difficulty": "medium",
+      "explanation": "Le principe d'accountability exige de pouvoir prouver sa conformité ; la documentation en est la preuve concrète attendue par les autorités."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "dora",
+        "tlpt"
+      ],
+      "correct": 1,
+      "options": [
+        "Il est toujours plus court et moins coûteux qu'un pentest classique",
+        "Il simule une attaque avancée ciblée inspirée de groupes APT réels, encadrée par un cadre méthodologique européen strict (TIBER-EU)",
+        "Il ne concerne que les applications web publiques",
+        "Il remplace entièrement l'obligation de notification d'incident"
+      ],
+      "question": "En quoi un TLPT imposé par DORA diffère-t-il d'un pentest de sécurité web classique ?",
+      "difficulty": "hard",
+      "explanation": "Le TLPT simule une attaque avancée et ciblée sur les fonctions critiques d'une institution financière, encadrée par le cadre TIBER-EU, bien au-delà d'un pentest web classique."
+    },
+    {
+      "id": "e29",
+      "question": "Que vise principalement la Convention de Budapest sur la cybercriminalité ?",
+      "options": [
+        "Fixer le montant maximal des amendes applicables aux cybercriminels en France",
+        "Établir un cadre de coopération internationale contre la cybercriminalité",
+        "Définir les éléments obligatoires d'une autorisation écrite de test d'intrusion",
+        "Réglementer le stockage des données de cartes bancaires"
+      ],
+      "correct": 1,
+      "explanation": "La Convention de Budapest est le cadre international de référence pour la coopération contre la cybercriminalité, distinct des textes pénaux nationaux comme le Code pénal français ou le CFAA américain.",
+      "difficulty": "easy",
+      "tags": [
+        "droit",
+        "legal",
+        "international"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Dans une autorisation écrite de test d'intrusion, à quoi correspond l'élément « type de test autorisé » ?",
+      "options": [
+        "Le prix et les modalités de paiement de la prestation",
+        "Le fait qu'il s'agisse d'un test boîte noire, grise ou blanche, et si l'ingénierie sociale ou le déni de service sont permis",
+        "La liste des outils logiciels que le pentester a le droit d'utiliser",
+        "Le nombre de personnes composant l'équipe de test"
+      ],
+      "correct": 1,
+      "explanation": "Le type de test précise la méthodologie (boîte noire/grise/blanche) et les techniques explicitement autorisées ou non, comme le déni de service ou l'ingénierie sociale.",
+      "difficulty": "medium",
+      "tags": [
+        "droit",
+        "legal",
+        "autorisation"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Lesquelles de ces informations doivent obligatoirement figurer dans une autorisation écrite de test d'intrusion ? (2 réponses)",
+      "options": [
+        "Le prix total facturé par le prestataire",
+        "La fenêtre temporelle précise (dates et heures) du test",
+        "Le nom de l'antivirus utilisé par le client",
+        "Un contact d'urgence joignable côté client en cas d'incident"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Parmi les six éléments obligatoires (identité des parties, périmètre exact, fenêtre temporelle, type de test, contact d'urgence, signatures), la fenêtre temporelle et le contact d'urgence en font partie ; le prix et l'antivirus du client ne sont pas des éléments juridiquement requis.",
+      "difficulty": "medium",
+      "tags": [
+        "droit",
+        "legal",
+        "autorisation"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Quel principe RGPD consiste à ne collecter et stocker que les données strictement nécessaires à une finalité donnée ?",
+      "options": [
+        "L'accountability (responsabilité)",
+        "La limitation de la conservation",
+        "La minimisation des données",
+        "L'intégrité et la confidentialité"
+      ],
+      "correct": 2,
+      "explanation": "La minimisation des données réduit la surface d'exposition en cas de fuite en limitant ce qui est collecté et stocké dès l'origine.",
+      "difficulty": "easy",
+      "tags": [
+        "rgpd",
+        "principes"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "À partir de quel moment démarre le délai de 72 heures de notification d'une violation de données à la CNIL ?",
+      "options": [
+        "Dès l'instant où la violation a techniquement eu lieu, même si elle n'a pas encore été détectée",
+        "Dès que le responsable de traitement a connaissance de la violation",
+        "Dès que les personnes concernées portent plainte",
+        "Dès la fin de l'investigation technique complète de l'incident"
+      ],
+      "correct": 1,
+      "explanation": "L'horloge légale démarre dès la prise de connaissance de la violation par le responsable de traitement, pas au moment où elle a effectivement eu lieu.",
+      "difficulty": "medium",
+      "tags": [
+        "rgpd",
+        "violation-donnees"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Dans quel cas une notification directe aux personnes concernées (au-delà de la seule autorité de contrôle) est-elle requise en cas de violation de données ?",
+      "options": [
+        "Systématiquement, pour toute violation quelle qu'elle soit",
+        "Uniquement si la violation dure plus de 72 heures",
+        "Lorsque le risque pour les personnes est jugé élevé (ex : mots de passe en clair, données de santé)",
+        "Jamais, seule l'autorité de contrôle doit être notifiée"
+      ],
+      "correct": 2,
+      "explanation": "La notification aux personnes concernées elles-mêmes n'est requise, sans délai injustifié, que lorsque l'évaluation du risque conclut à un risque élevé pour ces personnes.",
+      "difficulty": "medium",
+      "tags": [
+        "rgpd",
+        "violation-donnees"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Lesquelles de ces situations constituent une « violation de données » au sens du RGPD ? (2 réponses)",
+      "options": [
+        "Un ransomware qui rend une base de données clients indisponible, sans preuve d'exfiltration",
+        "Une mise à jour planifiée d'un serveur entraînant une interruption de service de 5 minutes",
+        "Un accès non autorisé d'un tiers à des données personnelles, même sans copie ni exfiltration",
+        "Un audit de sécurité interne réalisé dans le cadre normal de la conformité"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Une violation de données couvre toute atteinte à la confidentialité, l'intégrité OU la disponibilité de données personnelles : un ransomware rendant des données indisponibles et un accès non autorisé sont concernés, contrairement à une maintenance planifiée ou un audit normal.",
+      "difficulty": "medium",
+      "tags": [
+        "rgpd",
+        "violation-donnees"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Combien de contrôles compte l'Annexe A de la norme ISO 27001 dans sa version 2022 ?",
+      "options": [
+        "35",
+        "93",
+        "150",
+        "27"
+      ],
+      "correct": 1,
+      "explanation": "L'Annexe A de la version 2022 d'ISO 27001 compte 93 contrôles, mis en œuvre lors de la phase « Do » du cycle PDCA.",
+      "difficulty": "hard",
+      "tags": [
+        "normes",
+        "iso27001"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Que doit faire une organisation soumise au PCI-DSS concernant le cryptogramme visuel (CVV) d'une carte bancaire ?",
+      "options": [
+        "Le chiffrer et le conserver indéfiniment pour les litiges",
+        "Ne jamais le stocker après l'autorisation de la transaction",
+        "Le stocker uniquement si le client donne son consentement explicite",
+        "Le transmettre au réseau de carte une fois par mois pour audit"
+      ],
+      "correct": 1,
+      "explanation": "Le PCI-DSS interdit formellement de conserver le CVV une fois la transaction autorisée, quelle que soit la méthode de stockage envisagée.",
+      "difficulty": "easy",
+      "tags": [
+        "normes",
+        "pci-dss"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "À quelle question répond la fonction « Identify » du NIST Cybersecurity Framework ?",
+      "options": [
+        "Comment revenons-nous à un fonctionnement normal après un incident ?",
+        "Quels sont nos actifs, nos risques et notre surface d'exposition ?",
+        "Que faisons-nous une fois l'incident détecté ?",
+        "Comment savons-nous qu'un incident est en cours ?"
+      ],
+      "correct": 1,
+      "explanation": "La fonction Identify porte sur la connaissance des actifs, des risques et de la surface d'exposition de l'organisation, en amont des fonctions Protect, Detect, Respond et Recover.",
+      "difficulty": "medium",
+      "tags": [
+        "normes",
+        "nist"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Quel document encadre spécifiquement la confidentialité des informations échangées, souvent signé avant même le contrat de prestation ?",
+      "options": [
+        "Le rapport d'audit final",
+        "Le NDA (accord de confidentialité)",
+        "L'autorisation écrite de test",
+        "Le registre des traitements"
+      ],
+      "correct": 1,
+      "explanation": "Le NDA est fréquemment signé dès les échanges commerciaux préliminaires, avant le contrat de prestation lui-même.",
+      "difficulty": "easy",
+      "tags": [
+        "contrats",
+        "nda"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Que précise la clause « propriété du rapport » dans un contrat de prestation de pentest ?",
+      "options": [
+        "Le montant des pénalités en cas de retard de livraison",
+        "Qui peut utiliser, diffuser ou publier (même partiellement) le rapport livré",
+        "La durée pendant laquelle le NDA continue de s'appliquer",
+        "Le périmètre technique exact autorisé pour le test"
+      ],
+      "correct": 1,
+      "explanation": "Cette clause fixe les droits d'usage et de diffusion du rapport final, distincts de la confidentialité gérée par le NDA ou du périmètre défini par l'autorisation de test.",
+      "difficulty": "medium",
+      "tags": [
+        "contrats",
+        "responsabilite"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Pourquoi une clause de limitation de responsabilité peut-elle réduire l'exposition financière d'un prestataire, alors qu'une clause équivalente ne fonctionnerait jamais pour un dépassement de périmètre ?",
+      "options": [
+        "Parce que la responsabilité civile peut être plafonnée par contrat, contrairement à la responsabilité pénale qui ne peut jamais l'être",
+        "Parce que les tribunaux ignorent systématiquement les clauses contractuelles en matière de cybersécurité",
+        "Parce que le dépassement de périmètre n'engage que la responsabilité du client, jamais celle du prestataire",
+        "Parce qu'une clause de limitation de responsabilité s'applique uniquement aux missions de moins de 30 jours"
+      ],
+      "correct": 0,
+      "explanation": "La responsabilité civile (dommages) peut être plafonnée contractuellement, mais la responsabilité pénale (comme le dépassement de périmètre, une infraction) ne peut jamais être exclue ou limitée par un contrat.",
+      "difficulty": "hard",
+      "tags": [
+        "contrats",
+        "responsabilite"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Que garantit l'utilisation d'un write-blocker lors de l'acquisition forensique d'un disque ?",
+      "options": [
+        "Que la copie sera plus rapide à réaliser",
+        "Que l'original n'a subi aucune écriture accidentelle pendant la copie",
+        "Que le hash SHA-256 sera calculé automatiquement",
+        "Que la preuve sera automatiquement recevable devant un tribunal"
+      ],
+      "correct": 1,
+      "explanation": "Le write-blocker empêche toute écriture accidentelle sur le disque original pendant sa copie, ce qui constitue un élément de preuve en soi de l'intégrité de l'acquisition.",
+      "difficulty": "easy",
+      "tags": [
+        "preuve-numerique",
+        "forensics"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Pourquoi la documentation d'une chaîne de custody doit-elle être rédigée en temps réel plutôt que reconstituée de mémoire après coup ?",
+      "options": [
+        "Parce que la loi impose un format papier signé à chaque étape",
+        "Parce qu'une documentation rédigée après coup, de mémoire, fragilise la crédibilité et la traçabilité de la preuve",
+        "Parce que cela permet de réduire le temps total de l'investigation",
+        "Parce que seul un document rédigé en temps réel peut être chiffré"
+      ],
+      "correct": 1,
+      "explanation": "Une documentation reconstituée après coup, de mémoire, est une des erreurs identifiées qui fragilisent la recevabilité d'une preuve en affaiblissant sa traçabilité.",
+      "difficulty": "medium",
+      "tags": [
+        "preuve-numerique",
+        "chaine-custody"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Une image disque est transmise par clé USB à un second analyste, qui ne recalcule pas le hash à réception. Quel principe de la chaîne de custody est ainsi compromis ?",
+      "options": [
+        "La licéité de la collecte initiale de la preuve",
+        "La vérification d'intégrité à chaque étape de manipulation",
+        "L'authenticité de la source d'origine de la preuve",
+        "La proportionnalité de la mesure de sécurité appliquée"
+      ],
+      "correct": 1,
+      "explanation": "Chaque transfert de la preuve doit faire l'objet d'une vérification d'intégrité (recalcul du hash) ; l'omettre rompt la capacité à prouver qu'aucune altération n'a eu lieu entre la collecte et la réception.",
+      "difficulty": "hard",
+      "tags": [
+        "preuve-numerique",
+        "chaine-custody"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Quel texte impose une alerte précoce sous 24h, un rapport complet sous 72h, puis un rapport final sous un mois en cas d'incident ?",
+      "options": [
+        "Le RGPD",
+        "La directive NIS2",
+        "Le PCI-DSS",
+        "La norme ISO 27001"
+      ],
+      "correct": 1,
+      "explanation": "NIS2 impose ce calendrier de notification progressive (alerte précoce, rapport complet, rapport final), plus strict que les 72 heures du RGPD.",
+      "difficulty": "medium",
+      "tags": [
+        "nis2",
+        "reglementation"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Que désigne le cadre TIBER-EU évoqué à propos des tests de résilience imposés par DORA ?",
+      "options": [
+        "Un logiciel de gestion des accès aux systèmes bancaires",
+        "Le cadre méthodologique européen encadrant les TLPT (Threat-Led Penetration Testing)",
+        "Une certification équivalente à ISO 27001 réservée au secteur financier",
+        "Le registre européen des violations de données bancaires"
+      ],
+      "correct": 1,
+      "explanation": "TIBER-EU est le cadre méthodologique européen strict qui encadre la réalisation des TLPT, ces tests de pénétration basés sur la menace exigés par DORA.",
+      "difficulty": "hard",
+      "tags": [
+        "dora",
+        "reglementation"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Quelle obligation NIS2 introduit-il, en nouveauté par rapport à NIS1, concernant les fournisseurs et sous-traitants critiques d'une entité ?",
+      "options": [
+        "L'interdiction totale de recourir à des prestataires situés hors de l'Union européenne",
+        "L'obligation d'évaluer la sécurité de sa chaîne d'approvisionnement (fournisseurs et sous-traitants critiques)",
+        "L'obligation de certifier tous ses fournisseurs ISO 27001 avant signature de tout contrat",
+        "Le transfert automatique de la responsabilité pénale vers le fournisseur en cas d'incident"
+      ],
+      "correct": 1,
+      "explanation": "La gestion de la chaîne d'approvisionnement, c'est-à-dire l'évaluation de la sécurité des fournisseurs et sous-traitants critiques, est une nouveauté majeure de NIS2 par rapport à NIS1.",
+      "difficulty": "hard",
+      "tags": [
+        "nis2",
+        "reglementation"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Lesquelles de ces entités relèvent de la catégorie « entités essentielles » au sens de NIS2, avec une supervision proactive des autorités ? (2 réponses)",
+      "options": [
+        "Un fournisseur d'énergie",
+        "Une société de gestion des déchets",
+        "Un opérateur d'infrastructures numériques",
+        "Un fabricant de dispositifs médicaux"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Les entités essentielles couvrent notamment l'énergie, le transport, la santé, l'eau et les infrastructures numériques, avec une supervision proactive ; la gestion des déchets et la fabrication de dispositifs médicaux relèvent des entités importantes, supervisées de façon réactive.",
+      "difficulty": "medium",
+      "tags": [
+        "nis2",
+        "reglementation"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

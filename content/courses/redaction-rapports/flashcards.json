@@ -1,0 +1,77 @@
+[
+  {
+    "id": "redaction-rapports-001",
+    "front": "Quel est le véritable livrable d'une mission de pentest ?",
+    "back": "Le rapport, pas l'exploit technique — sans preuve documentée, une vulnérabilité trouvée n'a aucune valeur pour le client."
+  },
+  {
+    "id": "redaction-rapports-002",
+    "front": "Que signifie « documentation vivante » en sécurité ?",
+    "back": "Un document mis à jour en continu et jamais figé (runbook, procédure), contrairement à un rapport signé et définitif."
+  },
+  {
+    "id": "redaction-rapports-003",
+    "front": "Quels sont les trois publics principaux d'un rapport de pentest ?",
+    "back": "Direction/RSSI, équipe technique/DevOps, et juridique/conformité — chacun avec des attentes de lecture différentes."
+  },
+  {
+    "id": "redaction-rapports-004",
+    "front": "Quelle taille maximale doit avoir une synthèse exécutive ?",
+    "back": "Une page maximum — c'est souvent la seule partie du rapport réellement lue par la direction."
+  },
+  {
+    "id": "redaction-rapports-005",
+    "front": "Pourquoi rédiger la synthèse exécutive en dernier ?",
+    "back": "Pour garantir qu'elle reflète fidèlement l'ensemble des findings, y compris ceux découverts tardivement pendant la mission."
+  },
+  {
+    "id": "redaction-rapports-006",
+    "front": "Que doit contenir l'annexe technique d'un rapport de pentest ?",
+    "back": "Les sorties brutes complètes des outils (nmap, burp, sqlmap), logs et captures — réservées à l'équipe qui corrige."
+  },
+  {
+    "id": "redaction-rapports-007",
+    "front": "Qu'est-ce qu'une preuve de concept (PoC) reproductible ?",
+    "back": "Une requête, commande ou payload exacte permettant à quelqu'un d'autre de rejouer la faille, avec la réponse observée."
+  },
+  {
+    "id": "redaction-rapports-008",
+    "front": "Quel niveau de sévérité correspond à un score CVSS proche de 9.8 ?",
+    "back": "Critique — typique d'une injection SQL exploitable à distance, sans authentification ni interaction utilisateur."
+  },
+  {
+    "id": "redaction-rapports-009",
+    "front": "Pourquoi ne jamais donner un score CVSS sans son vecteur ?",
+    "back": "Parce que le client ne peut pas vérifier ni justifier le calcul sans le vecteur complet (ex: AV:N/AC:L/PR:N...)."
+  },
+  {
+    "id": "redaction-rapports-010",
+    "front": "Quelle est la différence entre confinement et éradication en réponse à incident ?",
+    "back": "Le confinement arrête la propagation immédiate ; l'éradication supprime la cause ; la remédiation corrige durablement pour éviter la récidive."
+  },
+  {
+    "id": "redaction-rapports-011",
+    "front": "Pourquoi horodater une timeline d'incident avec un fuseau explicite ?",
+    "back": "Pour éviter des timelines incohérentes quand plusieurs équipes ou pays sont impliqués, ce qui ralentirait l'investigation."
+  },
+  {
+    "id": "redaction-rapports-012",
+    "front": "En quoi un runbook diffère-t-il fondamentalement d'un rapport d'incident ?",
+    "back": "Le runbook est écrit avant la crise, prescriptif et vivant ; le rapport est écrit après, descriptif et figé une fois validé."
+  },
+  {
+    "id": "redaction-rapports-013",
+    "front": "Quel avantage offre la rédaction d'un rapport en Markdown plutôt qu'en Word ?",
+    "back": "Il peut être versionné dans Git comme du code, avec un historique clair des révisions avant livraison finale."
+  },
+  {
+    "id": "redaction-rapports-014",
+    "front": "À quoi servent des plateformes comme PlexTrac ou Dradis ?",
+    "back": "À industrialiser la rédaction via une bibliothèque de fiches de vulnérabilité réutilisables plutôt que rédiger à chaque fois depuis zéro."
+  },
+  {
+    "id": "redaction-rapports-015",
+    "front": "Que faut-il éviter de projeter lors d'une restitution orale devant un public mixte ?",
+    "back": "Les sorties brutes de terminal (ex: 100 lignes de sqlmap) — elles n'apportent rien à la direction et ralentissent la réunion."
+  }
+]

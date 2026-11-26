@@ -1,0 +1,1118 @@
+{
+  "1": {
+    "title": "Quiz — Introduction à la cryptographie moderne",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quels sont les quatre objectifs fondamentaux de la cryptographie ?",
+        "options": [
+          "Vitesse, coût, simplicité, popularité",
+          "Confidentialité, intégrité, authentification, non-répudiation",
+          "Chiffrement, hachage, signature, certificat",
+          "Symétrique, asymétrique, hybride, quantique"
+        ],
+        "correct": 1,
+        "explanation": "Ces quatre objectifs structurent l’ensemble des usages de la cryptographie moderne.",
+        "difficulty": "easy",
+        "tags": [
+          "fondamentaux"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que dit le principe de Kerckhoffs ?",
+        "options": [
+          "Un algorithme doit rester secret pour être sûr",
+          "Un système doit rester sûr même si son fonctionnement est public, la clé seule doit rester secrète",
+          "Seuls les gouvernements peuvent créer des algorithmes sûrs",
+          "Le chiffrement symétrique est toujours supérieur à l’asymétrique"
+        ],
+        "correct": 1,
+        "explanation": "C’est l’opposé de la sécurité par l’obscurité, règle d’or de la cryptographie moderne.",
+        "difficulty": "medium",
+        "tags": [
+          "kerckhoffs"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel objectif cryptographique garantit qu'un message n'a pas été altéré en chemin ?",
+        "options": [
+          "Confidentialité",
+          "Intégrité",
+          "Authentification",
+          "Non-répudiation"
+        ],
+        "correct": 1,
+        "explanation": "L'intégrité garantit que le message reçu est identique à celui envoyé, sans altération en chemin.",
+        "difficulty": "easy",
+        "tags": [
+          "objectifs",
+          "integrite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi HTTPS combine-t-il chiffrement asymétrique et symétrique plutôt que d'utiliser l'un des deux seul ?",
+        "options": [
+          "Parce que c'est une obligation légale sans raison technique",
+          "L'asymétrique établit une clé de session de façon sûre, puis le symétrique chiffre rapidement le gros du trafic",
+          "Le symétrique seul est illégal pour le web",
+          "L'asymétrique seul serait plus rapide mais moins sûr"
+        ],
+        "correct": 1,
+        "explanation": "L'asymétrique résout l'échange de clé, puis le symétrique (bien plus rapide) prend le relais pour chiffrer la session.",
+        "difficulty": "medium",
+        "tags": [
+          "https",
+          "hybride"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Parmi les algorithmes suivants, lequel est cité comme un exemple de chiffrement symétrique ?",
+        "options": [
+          "RSA",
+          "ECC",
+          "AES",
+          "Diffie-Hellman"
+        ],
+        "correct": 2,
+        "explanation": "AES et ChaCha20 sont donnés comme exemples de chiffrement symétrique, RSA et ECC comme exemples d'asymétrique.",
+        "difficulty": "easy",
+        "tags": [
+          "symetrique",
+          "aes"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "D'après ce chapitre, que doit-on utiliser à la place de concevoir son propre algorithme de chiffrement ?",
+        "options": [
+          "Un algorithme personnel gardé secret",
+          "Des bibliothèques éprouvées comme OpenSSL ou libsodium",
+          "Un mélange de plusieurs algorithmes obsolètes",
+          "Aucune bibliothèque, coder le chiffrement à la main"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre recommande d'utiliser des bibliothèques éprouvées plutôt qu'une implémentation artisanale.",
+        "difficulty": "easy",
+        "tags": [
+          "bonnes-pratiques"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "D'après le TipCallout du chapitre, pourquoi le chiffrement seul ne garantit-il pas l'intégrité d'un message ?",
+        "options": [
+          "Parce que le chiffrement est toujours cassable",
+          "Un message chiffré peut être intercepté et modifié sans que le destinataire s'en aperçoive, sans mécanisme comme un MAC ou une signature",
+          "Parce que l'intégrité n'existe pas en cryptographie",
+          "Parce que seul l'asymétrique peut garantir l'intégrité"
+        ],
+        "correct": 1,
+        "explanation": "Sans mécanisme d'intégrité associé (signature, MAC), un message chiffré modifié en chemin peut passer inaperçu.",
+        "difficulty": "hard",
+        "tags": [
+          "integrite",
+          "chiffrement"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel est le principal inconvénient du chiffrement symétrique évoqué dans ce chapitre ?",
+        "options": [
+          "Il est trop lent pour de gros volumes de données",
+          "Le problème de comment échanger la clé secrète en toute sécurité",
+          "Il ne peut pas être standardisé",
+          "Il ne fonctionne que sur de petits volumes"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre souligne que le symétrique est rapide mais pose la question de l'échange sécurisé de la clé partagée.",
+        "difficulty": "medium",
+        "tags": [
+          "symetrique",
+          "echange-cle"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Chiffrement symétrique AES",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi le mode ECB est-il dangereux ?",
+        "options": [
+          "Il est trop lent",
+          "Des blocs identiques en clair produisent des blocs identiques chiffrés, révélant des motifs",
+          "Il ne fonctionne qu’avec des clés courtes",
+          "Il n’existe pas en pratique"
+        ],
+        "correct": 1,
+        "explanation": "Les motifs visuels du fichier original restent visibles malgré le chiffrement en mode ECB.",
+        "difficulty": "medium",
+        "tags": [
+          "ecb"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qu’est-ce qu’un mode AEAD comme GCM ?",
+        "options": [
+          "Un mode qui ne garantit que la confidentialité",
+          "Un mode combinant chiffrement et authentification en une seule opération",
+          "Un algorithme de hachage",
+          "Un protocole d’échange de clé"
+        ],
+        "correct": 1,
+        "explanation": "AEAD garantit confidentialité ET intégrité simultanément.",
+        "difficulty": "medium",
+        "tags": [
+          "gcm"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la taille de bloc utilisée par AES, quelle que soit la taille de clé (128, 192 ou 256 bits) ?",
+        "options": [
+          "64 bits",
+          "128 bits",
+          "256 bits",
+          "512 bits"
+        ],
+        "correct": 1,
+        "explanation": "AES chiffre toujours des blocs de 128 bits, indépendamment de la taille de la clé utilisée.",
+        "difficulty": "easy",
+        "tags": [
+          "aes",
+          "bloc"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel algorithme AES a-t-il remplacé lors de sa standardisation par le NIST en 2001 ?",
+        "options": [
+          "RSA",
+          "DES",
+          "MD5",
+          "RC4"
+        ],
+        "correct": 1,
+        "explanation": "AES a été sélectionné après un concours public, remplaçant l'ancien DES devenu trop faible.",
+        "difficulty": "medium",
+        "tags": [
+          "aes",
+          "histoire"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi AES-256 n'est-il pas 'plus sûr' qu'AES-128 dans un sens pratique immédiat ?",
+        "options": [
+          "Parce qu'AES-256 est en réalité moins sûr",
+          "Les deux sont considérés comme sûrs contre toute attaque connue actuelle ; AES-256 n'apporte qu'une marge pour l'avenir",
+          "Parce qu'AES-128 est un algorithme différent d'AES-256",
+          "Parce que la taille de clé n'a aucun impact sur la sécurité"
+        ],
+        "correct": 1,
+        "explanation": "Les deux résistent aux attaques connues avec les moyens actuels ; AES-256 offre juste une marge de sécurité supplémentaire pour l'avenir.",
+        "difficulty": "hard",
+        "tags": [
+          "aes-256",
+          "aes-128"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Combien de tours de transformation subit un bloc lors du chiffrement AES, selon la taille de clé ?",
+        "options": [
+          "1 à 3 tours",
+          "10 à 14 tours",
+          "50 à 100 tours",
+          "Un seul tour unique"
+        ],
+        "correct": 1,
+        "explanation": "Chaque bloc subit une série de 10 à 14 tours de transformation selon la taille de clé utilisée.",
+        "difficulty": "easy",
+        "tags": [
+          "aes",
+          "tours"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi la réutilisation d'un même IV avec la même clé est-elle risquée, en CBC comme en GCM ?",
+        "options": [
+          "Cela n'a aucun effet sur la sécurité",
+          "Cela peut gravement compromettre la sécurité du chiffrement, l'IV doit être unique à chaque opération",
+          "Cela ralentit uniquement le déchiffrement",
+          "Cela ne concerne que le mode ECB"
+        ],
+        "correct": 1,
+        "explanation": "Un IV réutilisé avec la même clé peut compromettre gravement la sécurité, que ce soit en CBC ou en GCM.",
+        "difficulty": "hard",
+        "tags": [
+          "iv",
+          "gcm",
+          "cbc"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que garantit uniquement le mode CBC seul, par rapport au mode GCM (AEAD) ?",
+        "options": [
+          "Uniquement la confidentialité, sans mécanisme d'intégrité intégré",
+          "Confidentialité et intégrité simultanément",
+          "Rien, CBC ne garantit aucune propriété",
+          "Une meilleure performance que GCM dans tous les cas"
+        ],
+        "correct": 0,
+        "explanation": "CBC seul ne garantit que la confidentialité et nécessite un HMAC séparé pour l'intégrité, contrairement à GCM qui l'intègre nativement.",
+        "difficulty": "medium",
+        "tags": [
+          "cbc",
+          "gcm",
+          "aead"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Chiffrement asymétrique RSA et ECC",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Sur quel problème mathématique repose RSA ?",
+        "options": [
+          "Le logarithme discret",
+          "La factorisation d’un grand nombre en deux nombres premiers",
+          "Le calcul de racines carrées",
+          "La résolution d’équations linéaires"
+        ],
+        "correct": 1,
+        "explanation": "La difficulté de factoriser le module RSA garantit la sécurité du système.",
+        "difficulty": "medium",
+        "tags": [
+          "rsa"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi ECC est-il préféré à RSA sur mobile/IoT ?",
+        "options": [
+          "ECC est toujours gratuit",
+          "À sécurité équivalente, ECC utilise des clés bien plus petites",
+          "RSA ne fonctionne pas sur mobile",
+          "ECC ne nécessite aucune clé privée"
+        ],
+        "correct": 1,
+        "explanation": "Des clés plus petites réduisent la charge de calcul et de bande passante.",
+        "difficulty": "medium",
+        "tags": [
+          "ecc"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "À quoi sert la clé publique dans le fonctionnement de RSA ?",
+        "options": [
+          "À déchiffrer un message ou signer un document",
+          "À chiffrer un message ou vérifier une signature",
+          "À générer aléatoirement les nombres premiers",
+          "Elle ne sert à rien, seule la clé privée est utilisée"
+        ],
+        "correct": 1,
+        "explanation": "La clé publique, dérivée du module, sert à chiffrer un message ou à vérifier une signature, elle peut être diffusée librement.",
+        "difficulty": "easy",
+        "tags": [
+          "rsa",
+          "cle-publique"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon la table de correspondance du chapitre, quelle taille de clé RSA offre un niveau de sécurité équivalent à 128 bits ?",
+        "options": [
+          "RSA 2048 bits",
+          "RSA 3072 bits",
+          "RSA 15360 bits",
+          "RSA 512 bits"
+        ],
+        "correct": 1,
+        "explanation": "Un niveau de sécurité de 128 bits correspond à RSA 3072 bits, contre ECC 256 bits pour un niveau équivalent.",
+        "difficulty": "medium",
+        "tags": [
+          "rsa",
+          "ecc",
+          "tailles-cles"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle attaque spécifique permet de casser un chiffrement RSA utilisant un exposant public e=3 sans padding sécurisé ?",
+        "options": [
+          "L'attaque par force brute classique",
+          "L'attaque de Håstad",
+          "L'attaque par canal auxiliaire",
+          "L'attaque de l'homme du milieu"
+        ],
+        "correct": 1,
+        "explanation": "Un exposant public trop petit (e=3) mal utilisé, sans padding, expose à l'attaque de Håstad permettant de retrouver le message clair.",
+        "difficulty": "hard",
+        "tags": [
+          "rsa",
+          "hastad"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que révèle le calcul du PGCD entre deux modules RSA générés avec un nombre premier partagé par erreur ?",
+        "options": [
+          "Rien, le PGCD est toujours égal à 1 pour RSA",
+          "Un facteur premier commun, ce qui casse les deux clés concernées",
+          "Uniquement la longueur des clés utilisées",
+          "La date de génération des clés"
+        ],
+        "correct": 1,
+        "explanation": "Le PGCD des deux modules révèle le facteur premier partagé, cassant les deux clés impliquées.",
+        "difficulty": "medium",
+        "tags": [
+          "rsa",
+          "pgcd"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle absence de mécanisme rend RSA vulnérable à des attaques adaptatives sur le texte chiffré ?",
+        "options": [
+          "L'absence de padding sécurisé, comme OAEP",
+          "L'absence de nombres premiers dans la clé",
+          "L'absence de courbes elliptiques",
+          "L'absence de mode opératoire ECB"
+        ],
+        "correct": 0,
+        "explanation": "Sans padding sécurisé comme OAEP, RSA devient vulnérable à des attaques adaptatives sur le texte chiffré.",
+        "difficulty": "medium",
+        "tags": [
+          "rsa",
+          "oaep",
+          "padding"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "D'où proviennent, selon ce chapitre, la quasi-totalité des failles pratiques observées sur RSA ?",
+        "options": [
+          "Des faiblesses mathématiques de l'algorithme lui-même",
+          "Des erreurs d'implémentation (génération faible, réutilisation de premiers, absence de padding)",
+          "De la lenteur intrinsèque de RSA",
+          "De l'utilisation de courbes elliptiques incompatibles"
+        ],
+        "correct": 1,
+        "explanation": "La quasi-totalité des failles pratiques de RSA viennent d'erreurs d'implémentation, pas de l'algorithme mathématique lui-même.",
+        "difficulty": "medium",
+        "tags": [
+          "rsa",
+          "implementation"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Fonctions de hachage",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi SHA-256 seul est-il un mauvais choix pour stocker des mots de passe ?",
+        "options": [
+          "Il n’est pas assez précis",
+          "Il est trop rapide, permettant des milliards de tentatives par seconde sur GPU",
+          "Il ne fonctionne qu’avec des nombres",
+          "Ce n’est pas un problème en pratique"
+        ],
+        "correct": 1,
+        "explanation": "Bcrypt/Argon2 sont conçus pour être délibérément lents, contrairement à SHA-256.",
+        "difficulty": "medium",
+        "tags": [
+          "mots-de-passe"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "À quoi sert le sel dans le hachage de mots de passe ?",
+        "options": [
+          "À chiffrer le mot de passe",
+          "À rendre chaque hash unique même pour des mots de passe identiques, contrant les rainbow tables",
+          "À accélérer le hachage",
+          "Il n’a aucune utilité réelle"
+        ],
+        "correct": 1,
+        "explanation": "Le sel rend les rainbow tables précalculées inefficaces.",
+        "difficulty": "easy",
+        "tags": [
+          "sel"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle propriété d'une fonction de hachage garantit qu'un changement minime de l'entrée modifie radicalement la sortie ?",
+        "options": [
+          "Le déterminisme",
+          "L'effet avalanche",
+          "La résistance aux collisions",
+          "Le sens unique"
+        ],
+        "correct": 1,
+        "explanation": "L'effet avalanche garantit qu'une modification minime de l'entrée change radicalement le hash produit.",
+        "difficulty": "easy",
+        "tags": [
+          "hachage",
+          "avalanche"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi MD5 et SHA-1 sont-ils aujourd'hui considérés comme cassés pour un usage de sécurité ?",
+        "options": [
+          "Ils sont devenus trop lents à calculer",
+          "Des collisions ont été démontrées publiquement, permettant de produire deux fichiers différents avec le même hash",
+          "Ils ne produisent plus de résultat déterministe",
+          "Ils ne sont plus supportés par aucun langage de programmation"
+        ],
+        "correct": 1,
+        "explanation": "Des collisions publiquement démontrées rendent MD5 et SHA-1 inutilisables pour un usage de sécurité fiable.",
+        "difficulty": "medium",
+        "tags": [
+          "md5",
+          "sha1",
+          "collisions"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle commande permet de vérifier qu'un fichier téléchargé n'a pas été altéré par rapport au hash publié par la source ?",
+        "options": [
+          "openssl genrsa",
+          "sha256sum",
+          "docker exec",
+          "gcc -o"
+        ],
+        "correct": 1,
+        "explanation": "sha256sum calcule le hash SHA-256 d'un fichier, à comparer avec le hash publié officiellement pour vérifier son intégrité.",
+        "difficulty": "easy",
+        "tags": [
+          "hachage",
+          "integrite"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Qu'est-ce qui différencie fondamentalement la conception de bcrypt/Argon2 de celle de SHA-256 ?",
+        "options": [
+          "Ils sont conçus pour être délibérément lents et coûteux en calcul",
+          "Ils ne produisent jamais le même résultat pour la même entrée",
+          "Ils n'utilisent aucun sel contrairement à SHA-256",
+          "Ils sont plus rapides que SHA-256 sur GPU"
+        ],
+        "correct": 0,
+        "explanation": "Contrairement à SHA-256 conçu pour être rapide, bcrypt et Argon2 sont volontairement lents pour ralentir les attaques par force brute.",
+        "difficulty": "medium",
+        "tags": [
+          "bcrypt",
+          "argon2"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi Argon2 est-il spécifiquement conçu pour résister au calcul GPU massif, contrairement à SHA-256 ?",
+        "options": [
+          "Parce qu'Argon2 est facilement parallélisable sur GPU comme SHA-256",
+          "Parce qu'Argon2 est conçu pour résister spécifiquement à ce type de calcul, alors que SHA-256 est facilement parallélisable",
+          "Parce qu'Argon2 n'utilise aucun sel",
+          "Parce que SHA-256 n'existe pas sur GPU"
+        ],
+        "correct": 1,
+        "explanation": "Argon2 est spécifiquement conçu pour contrer le calcul GPU massif, un point faible connu de SHA-256 utilisé seul.",
+        "difficulty": "hard",
+        "tags": [
+          "argon2",
+          "gpu"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Sans sel, que se passe-t-il si deux utilisateurs choisissent le même mot de passe ('123456') ?",
+        "options": [
+          "Ils produisent des hashs totalement différents",
+          "Ils produisent exactement le même hash, exploitable via une rainbow table",
+          "Le système refuse automatiquement le second mot de passe",
+          "Le hash devient impossible à calculer"
+        ],
+        "correct": 1,
+        "explanation": "Sans sel, un mot de passe identique produit un hash identique, ce qu'une rainbow table peut exploiter instantanément.",
+        "difficulty": "medium",
+        "tags": [
+          "sel",
+          "rainbow-table"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — PKI et certificats",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que garantit la signature d’un certificat par une autorité de certification ?",
+        "options": [
+          "Que le site est rapide",
+          "Que l’identité du demandeur a été vérifiée avant de lier son identité à sa clé publique",
+          "Que le site n’a jamais de bug",
+          "Rien de vérifiable"
+        ],
+        "correct": 1,
+        "explanation": "La CA agit comme tiers de confiance vérifiant l’identité avant signature.",
+        "difficulty": "medium",
+        "tags": [
+          "pki"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi ignorer un avertissement de certificat invalide est-il risqué ?",
+        "options": [
+          "Cela ralentit la navigation",
+          "Cela désactive la principale protection contre les attaques de l’homme du milieu",
+          "Cela n’a aucune conséquence réelle",
+          "Les navigateurs bloquent toujours ces sites de toute façon"
+        ],
+        "correct": 1,
+        "explanation": "Un certificat invalide accepté à tort ouvre la porte à une interception de trafic.",
+        "difficulty": "medium",
+        "tags": [
+          "mitm"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que signifie l'acronyme CSR dans le processus de délivrance d'un certificat ?",
+        "options": [
+          "Certificate Security Report",
+          "Demande de signature de certificat, envoyée par l'entité à la CA",
+          "Le certificat racine lui-même",
+          "Un protocole de révocation de certificat"
+        ],
+        "correct": 1,
+        "explanation": "La CSR (demande de signature de certificat) contient la clé publique et les informations d'identité envoyées à la CA, jamais la clé privée.",
+        "difficulty": "easy",
+        "tags": [
+          "pki",
+          "csr"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi utilise-t-on une autorité intermédiaire plutôt que de signer tous les certificats directement avec la clé racine ?",
+        "options": [
+          "Pour accélérer la signature des certificats uniquement",
+          "Elle est révocable sans compromettre la racine, en cas de problème",
+          "Parce que la clé racine ne peut signer qu'un seul certificat",
+          "Cela n'a aucune utilité réelle en pratique"
+        ],
+        "correct": 1,
+        "explanation": "Une autorité intermédiaire peut être révoquée sans invalider toute la chaîne dépendant de la racine.",
+        "difficulty": "medium",
+        "tags": [
+          "pki",
+          "chaine-confiance"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que risque un client qui ne vérifie pas la liste de révocation (CRL/OCSP) d'un certificat ?",
+        "options": [
+          "Rien, la vérification n'a aucun intérêt pratique",
+          "Continuer à faire confiance à un certificat déjà révoqué officiellement",
+          "Ralentir uniquement la connexion",
+          "Empêcher tout chiffrement de la session"
+        ],
+        "correct": 1,
+        "explanation": "Sans vérification CRL/OCSP, un client peut continuer à faire confiance à un certificat compromis après sa révocation.",
+        "difficulty": "medium",
+        "tags": [
+          "pki",
+          "revocation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle serait la conséquence d'une compromission d'une autorité de certification, selon ce chapitre ?",
+        "options": [
+          "Aucune conséquence significative",
+          "Un attaquant pourrait émettre de faux certificats valides pour n'importe quel domaine",
+          "Seuls les certificats déjà expirés seraient affectés",
+          "Cela ne concernerait que les autorités racines, jamais les intermédiaires"
+        ],
+        "correct": 1,
+        "explanation": "Une CA compromise permet d'émettre de faux certificats valides pour n'importe quel domaine, un scénario documenté historiquement.",
+        "difficulty": "hard",
+        "tags": [
+          "pki",
+          "compromission-ca"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que doit transmettre une entité à une CA lors d'une demande de certificat, et que ne doit-elle jamais transmettre ?",
+        "options": [
+          "Elle transmet sa clé publique et son identité, jamais sa clé privée",
+          "Elle transmet sa clé privée pour vérification",
+          "Elle transmet uniquement son nom de domaine, sans aucune clé",
+          "Elle transmet les deux clés, publique et privée"
+        ],
+        "correct": 0,
+        "explanation": "L'entité envoie sa clé publique et ses informations d'identité, sa clé privée doit rester strictement secrète.",
+        "difficulty": "easy",
+        "tags": [
+          "pki",
+          "csr"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans la chaîne de confiance X.509, jusqu'où le navigateur remonte-t-il pour vérifier la validité d'un certificat serveur ?",
+        "options": [
+          "Jusqu'à une autorité racine préinstallée et connue de confiance",
+          "Jusqu'au certificat serveur lui-même uniquement",
+          "Il ne vérifie jamais la chaîne, seulement la date d'expiration",
+          "Jusqu'au fournisseur d'accès à internet"
+        ],
+        "correct": 0,
+        "explanation": "Le navigateur vérifie la signature en remontant la chaîne jusqu'à une autorité racine préinstallée à laquelle il fait confiance.",
+        "difficulty": "medium",
+        "tags": [
+          "pki",
+          "x509"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Attaques cryptographiques classiques",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi la force brute contre AES-256 est-elle considérée comme impraticable ?",
+        "options": [
+          "Les ordinateurs sont trop lents pour la tenter",
+          "Le nombre de combinaisons dépasse largement les capacités de calcul actuelles et prévisibles",
+          "AES-256 n’a jamais été testé",
+          "Ce n’est pas vrai, c’est déjà possible"
+        ],
+        "correct": 1,
+        "explanation": "Le temps nécessaire dépasse largement l’âge de l’univers avec les moyens actuels.",
+        "difficulty": "medium",
+        "tags": [
+          "force-brute"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qu’est-ce qu’une attaque par canal auxiliaire ?",
+        "options": [
+          "Une attaque sur les mathématiques de l’algorithme",
+          "Une attaque exploitant la mise en œuvre physique (temps, consommation électrique)",
+          "Une attaque par dictionnaire",
+          "Une attaque de rejeu"
+        ],
+        "correct": 1,
+        "explanation": "Le canal auxiliaire exploite l’implémentation physique, pas l’algorithme lui-même.",
+        "difficulty": "hard",
+        "tags": [
+          "side-channel"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qu'est-ce qu'une attaque par dictionnaire, par opposition à une attaque par force brute ?",
+        "options": [
+          "Elle teste toutes les combinaisons possibles, comme la force brute",
+          "Elle teste une liste de mots de passe probables plutôt que toutes les combinaisons possibles",
+          "Elle ne fonctionne que sur des clés RSA",
+          "Elle nécessite un ordinateur quantique"
+        ],
+        "correct": 1,
+        "explanation": "Contrairement à la force brute exhaustive, l'attaque par dictionnaire se limite à une liste de mots de passe probables.",
+        "difficulty": "easy",
+        "tags": [
+          "dictionnaire",
+          "force-brute"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Qu'est-ce qu'une attaque temporelle (timing attack), l'un des exemples d'attaque par canal auxiliaire ?",
+        "options": [
+          "Une attaque exploitant une faille mathématique de l'algorithme",
+          "Mesurer les variations de temps de calcul selon la clé traitée pour en déduire des informations sur celle-ci",
+          "Une attaque qui ne fonctionne que sur les mots de passe",
+          "Une attaque nécessitant un accès physique à une carte à puce uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Une attaque temporelle mesure les variations infimes de temps de calcul pour déduire progressivement des informations sur la clé.",
+        "difficulty": "medium",
+        "tags": [
+          "timing-attack",
+          "side-channel"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelles contre-mesures permettent de détecter et rejeter un message rejoué (attaque par rejeu) ?",
+        "options": [
+          "Un chiffrement plus fort de la clé de session",
+          "Un horodatage vérifié, un numéro de séquence croissant, ou un nonce",
+          "Une signature numérique du message uniquement",
+          "Un changement d'algorithme de hachage"
+        ],
+        "correct": 1,
+        "explanation": "Horodatage, numéro de séquence ou nonce permettent de détecter qu'un message identique est renvoyé plus tard.",
+        "difficulty": "medium",
+        "tags": [
+          "rejeu",
+          "nonce"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Contre quel type d'équipement l'analyse de consommation électrique (power analysis) est-elle notamment utilisée ?",
+        "options": [
+          "Les cartes à puce",
+          "Les serveurs cloud uniquement",
+          "Les navigateurs web",
+          "Les routeurs Wi-Fi"
+        ],
+        "correct": 0,
+        "explanation": "L'analyse de consommation électrique est utilisée notamment contre des cartes à puce, en analysant les variations de courant.",
+        "difficulty": "hard",
+        "tags": [
+          "power-analysis",
+          "side-channel"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi une attaque par dictionnaire échoue-t-elle totalement si le mot de passe n'est pas présent dans la liste testée ?",
+        "options": [
+          "Parce qu'elle se limite à une liste finie de mots de passe probables, contrairement à la force brute exhaustive",
+          "Parce que le dictionnaire est toujours mis à jour automatiquement",
+          "Parce que le mot de passe change alors automatiquement",
+          "Parce que la force brute et le dictionnaire sont identiques"
+        ],
+        "correct": 0,
+        "explanation": "Contrairement à la force brute, exhaustive mais lente, le dictionnaire échoue si le mot de passe testé n'y figure pas.",
+        "difficulty": "easy",
+        "tags": [
+          "dictionnaire"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Comment une PKI correctement vérifiée protège-t-elle contre une attaque de l'homme du milieu, par rapport à une situation sans PKI ?",
+        "options": [
+          "Elle ralentit simplement la connexion de l'attaquant",
+          "Le certificat signé permet de détecter une clé publique frauduleuse présentée par un attaquant",
+          "Elle chiffre le trafic deux fois pour plus de sécurité",
+          "Elle empêche uniquement les attaques par rejeu"
+        ],
+        "correct": 1,
+        "explanation": "La chaîne de confiance PKI permet de détecter une clé publique frauduleuse, contrairement à une communication sans certificat vérifié.",
+        "difficulty": "medium",
+        "tags": [
+          "mitm",
+          "pki"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — TLS et HTTPS en pratique",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce que le forward secrecy apporte par rapport à RSA seul pour l’échange de clé ?",
+        "options": [
+          "Une connexion plus rapide uniquement",
+          "Empêche qu’une compromission future de la clé privée du serveur déchiffre le trafic passé",
+          "Aucune différence réelle",
+          "Un chiffrement plus fort"
+        ],
+        "correct": 1,
+        "explanation": "ECDHE génère une clé éphémère par session, protégeant les sessions passées.",
+        "difficulty": "hard",
+        "tags": [
+          "forward-secrecy"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi l’absence de HSTS est-elle risquée ?",
+        "options": [
+          "Elle ralentit le site",
+          "Elle permet une attaque de downgrade vers une version non chiffrée du site",
+          "Elle empêche l’indexation par les moteurs de recherche",
+          "Elle n’a aucun impact de sécurité"
+        ],
+        "correct": 1,
+        "explanation": "Sans HSTS, un attaquant peut rediriger vers une version HTTP non protégée.",
+        "difficulty": "medium",
+        "tags": [
+          "hsts"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que propose le client lors de l'étape ClientHello du handshake TLS ?",
+        "options": [
+          "Son certificat X.509",
+          "Les algorithmes cryptographiques (suites de chiffrement) qu'il supporte",
+          "La clé de session finale déjà calculée",
+          "Sa clé privée pour vérification"
+        ],
+        "correct": 1,
+        "explanation": "Le ClientHello propose les suites de chiffrement supportées par le client, avant que le serveur ne réponde avec son certificat.",
+        "difficulty": "easy",
+        "tags": [
+          "tls",
+          "handshake"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Qu'est-ce que TLS 1.3 a supprimé par rapport à TLS 1.2 ?",
+        "options": [
+          "Le support de AES-GCM",
+          "Le support de RSA pour l'échange de clé et de CBC sans AEAD",
+          "Le support du certificat X.509",
+          "Le support de ECDHE"
+        ],
+        "correct": 1,
+        "explanation": "TLS 1.3 a supprimé de nombreux algorithmes obsolètes comme RSA pour l'échange de clé et CBC sans AEAD.",
+        "difficulty": "medium",
+        "tags": [
+          "tls1.3",
+          "obsolete"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel outil public permet d'auditer gratuitement la configuration TLS d'un serveur web ?",
+        "options": [
+          "Le SSL Labs Test de Qualys",
+          "OpenSSL genrsa",
+          "Le scanner Nmap uniquement",
+          "Wireshark en mode hors ligne"
+        ],
+        "correct": 0,
+        "explanation": "Le SSL Labs Test de Qualys permet d'obtenir une note détaillée de la configuration TLS d'un serveur, avec les points faibles à corriger.",
+        "difficulty": "easy",
+        "tags": [
+          "tls",
+          "audit"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi un certificat auto-signé est-il acceptable en environnement de test mais jamais en production ?",
+        "options": [
+          "Parce qu'il est toujours plus rapide à générer",
+          "En production, la chaîne de confiance PKI doit être vérifiable par n'importe quel visiteur",
+          "Parce que les navigateurs bloquent systématiquement les certificats auto-signés",
+          "Parce qu'un certificat auto-signé expire plus vite"
+        ],
+        "correct": 1,
+        "explanation": "En production, la confiance doit reposer sur une chaîne PKI vérifiable par tous, ce qu'un certificat auto-signé ne permet pas.",
+        "difficulty": "hard",
+        "tags": [
+          "tls",
+          "certificat-auto-signe"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel algorithme symétrique rapide chiffre le trafic une fois la clé de session TLS établie ?",
+        "options": [
+          "RSA",
+          "AES-GCM",
+          "SHA-256",
+          "ECDSA"
+        ],
+        "correct": 1,
+        "explanation": "Une fois la clé de session établie via échange asymétrique, tout le trafic est chiffré avec AES-GCM, rapide et authentifié.",
+        "difficulty": "easy",
+        "tags": [
+          "tls",
+          "aes-gcm"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle étape du handshake TLS permet au client de vérifier l'identité réelle du serveur auquel il se connecte ?",
+        "options": [
+          "L'échange de clé ECDHE",
+          "La vérification du certificat via la chaîne de confiance PKI",
+          "Le chiffrement du trafic en AES-GCM",
+          "Le choix de la suite de chiffrement commune"
+        ],
+        "correct": 1,
+        "explanation": "Le client vérifie la chaîne de confiance du certificat X.509 présenté par le serveur avant d'établir la clé de session.",
+        "difficulty": "medium",
+        "tags": [
+          "tls",
+          "pki"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Cryptographie post-quantique",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi l’algorithme de Shor menace-t-il RSA et ECC mais pas AES de la même façon ?",
+        "options": [
+          "Shor ne fonctionne que sur RSA",
+          "Shor résout efficacement la factorisation et le logarithme discret, sur lesquels reposent RSA/ECC, contrairement à AES",
+          "AES est plus récent que RSA",
+          "Aucune différence réelle entre les deux"
+        ],
+        "correct": 1,
+        "explanation": "AES est seulement affaibli par l’algorithme de Grover, pas cassé comme RSA/ECC par Shor.",
+        "difficulty": "hard",
+        "tags": [
+          "post-quantique"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qu’est-ce que la stratégie \"harvest now, decrypt later\" ?",
+        "options": [
+          "Une technique de sauvegarde de données",
+          "Intercepter et stocker du trafic chiffré aujourd’hui pour le déchiffrer plus tard avec un ordinateur quantique",
+          "Une méthode de chiffrement post-quantique",
+          "Une attaque par force brute classique"
+        ],
+        "correct": 1,
+        "explanation": "Cela rend la menace quantique déjà pertinente aujourd’hui pour les données à longue durée de vie.",
+        "difficulty": "hard",
+        "tags": [
+          "harvest-now"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel algorithme quantique affaiblit AES sans le casser complètement ?",
+        "options": [
+          "L'algorithme de Shor",
+          "L'algorithme de Grover",
+          "CRYSTALS-Kyber",
+          "CRYSTALS-Dilithium"
+        ],
+        "correct": 1,
+        "explanation": "L'algorithme de Grover réduit de moitié la sécurité effective d'AES, compensable en doublant la taille de clé.",
+        "difficulty": "medium",
+        "tags": [
+          "grover",
+          "aes"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel algorithme post-quantique le NIST a-t-il standardisé pour l'échange de clé ?",
+        "options": [
+          "CRYSTALS-Dilithium",
+          "CRYSTALS-Kyber",
+          "RSA-4096",
+          "ECDSA"
+        ],
+        "correct": 1,
+        "explanation": "CRYSTALS-Kyber a été standardisé pour l'échange de clé (FIPS 203, sous le nom ML-KEM, août 2024), en remplacement progressif de RSA/ECDHE.",
+        "difficulty": "easy",
+        "tags": [
+          "kyber",
+          "post-quantique"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel algorithme post-quantique le NIST a-t-il standardisé pour les signatures numériques ?",
+        "options": [
+          "CRYSTALS-Kyber",
+          "CRYSTALS-Dilithium",
+          "AES-256",
+          "SHA-256"
+        ],
+        "correct": 1,
+        "explanation": "CRYSTALS-Dilithium a été standardisé pour les signatures numériques (FIPS 204, sous le nom ML-DSA, août 2024), en remplacement progressif de RSA/ECDSA.",
+        "difficulty": "easy",
+        "tags": [
+          "dilithium",
+          "signatures"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Sur quel type de problème mathématique reposent CRYSTALS-Kyber et CRYSTALS-Dilithium ?",
+        "options": [
+          "La factorisation de grands nombres premiers",
+          "Les réseaux euclidiens (lattice-based cryptography)",
+          "Le logarithme discret sur courbes elliptiques",
+          "L'arithmétique modulaire simple"
+        ],
+        "correct": 1,
+        "explanation": "Les deux algorithmes standardisés par le NIST reposent sur les réseaux euclidiens, résistants aux attaques quantiques connues.",
+        "difficulty": "medium",
+        "tags": [
+          "lattice-based",
+          "kyber",
+          "dilithium"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi de nombreuses implémentations déploient-elles actuellement une approche hybride combinant un algorithme classique et un algorithme post-quantique ?",
+        "options": [
+          "Pour des raisons purement esthétiques de compatibilité",
+          "Cela protège contre une éventuelle faiblesse non découverte dans les nouveaux algorithmes, tout en anticipant la menace quantique",
+          "Parce que les algorithmes post-quantiques ne fonctionnent pas seuls",
+          "Parce que le NIST l'exige légalement dans tous les pays"
+        ],
+        "correct": 1,
+        "explanation": "L'approche hybride est une stratégie de transition prudente contre une faiblesse non encore découverte des nouveaux algorithmes.",
+        "difficulty": "hard",
+        "tags": [
+          "hybride",
+          "transition"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que recommande ce chapitre de NE PAS faire face à la menace post-quantique ?",
+        "options": [
+          "Suivre les recommandations mises à jour de l'ANSSI et du NIST",
+          "Migrer précipitamment vers des implémentations expérimentales non standardisées",
+          "Continuer à utiliser AES-256 et SHA-256 à court terme",
+          "Planifier une migration pour les données à très longue durée de vie"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre déconseille de migrer précipitamment vers des implémentations expérimentales non standardisées.",
+        "difficulty": "medium",
+        "tags": [
+          "post-quantique",
+          "migration"
+        ]
+      }
+    ]
+  }
+}

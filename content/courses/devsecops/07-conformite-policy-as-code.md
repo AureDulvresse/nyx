@@ -11,7 +11,7 @@ objectives:
   - Traduire une exigence de conformité (ISO 27001, PCI-DSS) en contrôle automatisé exécuté à chaque déploiement
   - Distinguer l'audit annuel manuel de l'automatisation continue de la conformité
   - Situer la maturité DevSecOps d'une organisation sur une échelle de progression
-  - Écrire des règles dans la syntaxe Rego v1 (OPA 1.0) et les appliquer à trois moments : CI avec conftest, admission avec Gatekeeper, audit continu
+  - "Écrire des règles dans la syntaxe Rego v1 (OPA 1.0) et les appliquer à trois moments : CI avec conftest, admission avec Gatekeeper, audit continu"
   - Relier les contrôles techniques aux exigences ISO 27001:2022, PCI DSS 4.0.1, NIS2 et DORA
 ---
 

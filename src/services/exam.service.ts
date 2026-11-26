@@ -53,11 +53,12 @@ export const ExamService = {
   },
 
   /** Draws the questions of a new attempt and shuffles each question's options. */
-  drawSession(exam: CourseExam, now = new Date()): ExamSessionData {
+  drawSession(exam: CourseExam, userId: string, now = new Date()): ExamSessionData {
     const count = questionCount(exam.questions.length)
     const drawn = QuizService.shuffle(exam.questions).slice(0, count)
     return {
       examId: exam.id,
+      userId,
       questionIds: drawn.map((q) => q.id),
       optionOrders: Object.fromEntries(drawn.map((q) => [q.id, QuizService.shuffle([0, 1, 2, 3])])),
       startedAt: now.toISOString(),

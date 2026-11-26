@@ -1,0 +1,60 @@
+{
+  "2": {
+    "title": "Tester une API pour une vulnérabilité BOLA",
+    "environment": "Kali Linux (terminal Nyx Shell) — cible : lab web-003 (10.10.0.10)",
+    "targets": [
+      {
+        "name": "api-server",
+        "image": "nyx/lab-web-api-fragile",
+        "ip": "10.10.0.10",
+        "hostname": "api.lab"
+      }
+    ],
+    "objectives": [
+      "Authentifier une requête API avec un token valide",
+      "Identifier un identifiant d’objet manipulable dans l’URL",
+      "Confirmer un accès non autorisé à l’objet d’un autre utilisateur"
+    ],
+    "steps": [
+      {
+        "title": "Récupérer sa propre ressource",
+        "description": "Authentifie-toi et récupère l’identifiant de ta propre commande.",
+        "code": "curl -H \"Authorization: Bearer <token>\" http://10.10.0.10/api/commandes/42"
+      },
+      {
+        "title": "Modifier l’identifiant",
+        "description": "Remplace l’identifiant par celui d’un autre utilisateur potentiel.",
+        "code": "curl -H \"Authorization: Bearer <token>\" http://10.10.0.10/api/commandes/43"
+      },
+      {
+        "title": "Confirmer la vulnérabilité",
+        "description": "Si la réponse contient des données d’un autre compte, la BOLA est confirmée — documente la preuve."
+      }
+    ]
+  },
+  "3": {
+    "title": "Décoder et analyser un JWT intercepté",
+    "environment": "Kali Linux (terminal Nyx Shell)",
+    "objectives": [
+      "Décoder les trois parties d’un JWT sans connaître le secret de signature",
+      "Identifier les informations exposées en clair dans la charge utile",
+      "Repérer un en-tête vulnérable annonçant l’algorithme \"none\""
+    ],
+    "steps": [
+      {
+        "title": "Décoder l’en-tête",
+        "description": "Décode la première partie du JWT (avant le premier point).",
+        "code": "echo '<en_tete_base64>' | base64 -d"
+      },
+      {
+        "title": "Décoder la charge utile",
+        "description": "Décode la deuxième partie pour lire les informations exposées.",
+        "code": "echo '<charge_utile_base64>' | base64 -d"
+      },
+      {
+        "title": "Identifier une faiblesse",
+        "description": "Vérifie si l’en-tête décodé indique \"alg\": \"none\", ce qui permettrait de forger un jeton sans signature valide."
+      }
+    ]
+  }
+}

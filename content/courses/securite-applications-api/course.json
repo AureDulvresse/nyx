@@ -1,0 +1,46 @@
+{
+  "title": "Sécurité des Applications et des API",
+  "category": "Offensif",
+  "color": "#eab308",
+  "order": 23,
+  "icon": "ApiIcon",
+  "dependsOn": [
+    "web-security",
+    "fichiers-bdd"
+  ],
+  "description": "Au-delà de l'OWASP Top 10 : cycle de développement sécurisé, sécurité des API REST/GraphQL, microservices, chaîne d'approvisionnement logicielle et DevSecOps.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Cycle de développement sécurisé (SSDLC) et modélisation des menaces"
+    },
+    {
+      "number": 2,
+      "title": "Sécurité des API REST — OWASP API Security Top 10"
+    },
+    {
+      "number": 3,
+      "title": "Authentification et autorisation des API — OAuth 2.0, JWT et clés API"
+    },
+    {
+      "number": 4,
+      "title": "GraphQL et sécurité des API modernes"
+    },
+    {
+      "number": 5,
+      "title": "Sécurité des microservices et communication inter-services"
+    },
+    {
+      "number": 6,
+      "title": "Sécurité de la chaîne d'approvisionnement logicielle"
+    },
+    {
+      "number": 7,
+      "title": "Tests de sécurité automatisés — SAST, DAST et SCA"
+    },
+    {
+      "number": 8,
+      "title": "DevSecOps — intégrer la sécurité dans un pipeline CI/CD"
+    }
+  ]
+}

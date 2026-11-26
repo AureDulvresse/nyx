@@ -1,0 +1,77 @@
+[
+  {
+    "id": "fichiers-bdd-001",
+    "front": "Qu'est-ce que la MFT sur un système NTFS ?",
+    "back": "La Master File Table : un index central recensant chaque fichier du volume et ses métadonnées."
+  },
+  {
+    "id": "fichiers-bdd-002",
+    "front": "Inode (systèmes Unix/Linux)",
+    "back": "Structure stockant les métadonnées d'un fichier séparément de son nom, permettant plusieurs liens (hard links) vers un même contenu."
+  },
+  {
+    "id": "fichiers-bdd-003",
+    "front": "Magic bytes",
+    "back": "Séquence d'octets caractéristique en début de fichier identifiant son vrai type, indépendamment de son extension."
+  },
+  {
+    "id": "fichiers-bdd-004",
+    "front": "Pourquoi renommer un exécutable malveillant en .jpg ne le rend-il pas inoffensif ?",
+    "back": "Sa signature binaire (magic bytes) et son comportement à l'exécution restent inchangés ; seule l'extension affichée change."
+  },
+  {
+    "id": "fichiers-bdd-005",
+    "front": "Clé étrangère (SQL)",
+    "back": "Référence, dans une table, vers la clé primaire d'une autre table, créant une relation entre les deux."
+  },
+  {
+    "id": "fichiers-bdd-006",
+    "front": "Quelles sont les quatre opérations SQL de base ?",
+    "back": "SELECT (lire), INSERT (ajouter), UPDATE (modifier), DELETE (supprimer)."
+  },
+  {
+    "id": "fichiers-bdd-007",
+    "front": "Citer les quatre grandes familles de bases NoSQL.",
+    "back": "Document (ex : MongoDB), clé-valeur (ex : Redis), colonne large (ex : Cassandra), graphe (ex : Neo4j)."
+  },
+  {
+    "id": "fichiers-bdd-008",
+    "front": "Comment fonctionne une injection NoSQL sur MongoDB ?",
+    "back": "Un opérateur comme { \"$ne\": null } injecté dans un champ mal validé rend une condition presque toujours vraie, contournant l'authentification."
+  },
+  {
+    "id": "fichiers-bdd-009",
+    "front": "Principe du moindre privilège appliqué à un compte de base de données",
+    "back": "Le compte applicatif ne doit disposer que des permissions strictement nécessaires, limitant l'impact d'une injection SQL réussie."
+  },
+  {
+    "id": "fichiers-bdd-010",
+    "front": "Différence entre chiffrement au repos et chiffrement en transit ?",
+    "back": "Au repos : protège les données stockées sur disque. En transit : protège les données pendant leur transmission réseau."
+  },
+  {
+    "id": "fichiers-bdd-011",
+    "front": "Injection SQL en aveugle (blind)",
+    "back": "Technique déduisant une information caractère par caractère via un signal indirect (comportement vrai/faux ou délai), sans message d'erreur exploitable."
+  },
+  {
+    "id": "fichiers-bdd-012",
+    "front": "Quelle est la seule défense réellement fiable contre l'injection SQL ?",
+    "back": "Les requêtes préparées (prepared statements), qui séparent structurellement le code SQL des données saisies."
+  },
+  {
+    "id": "fichiers-bdd-013",
+    "front": "Citer une technique d'évasion de filtre blocklist en injection SQL.",
+    "back": "Variation de casse, insertion de commentaires SQL, ou encodage alternatif (hexadécimal, URL) des caractères filtrés."
+  },
+  {
+    "id": "fichiers-bdd-014",
+    "front": "Différence entre sauvegarde à froid et sauvegarde à chaud",
+    "back": "À froid : base arrêtée, cohérence totale garantie. À chaud : base disponible, mais nécessite un mécanisme pour rester cohérente."
+  },
+  {
+    "id": "fichiers-bdd-015",
+    "front": "Que garantit l'atomicité (ACID) d'une transaction ?",
+    "back": "Une transaction s'exécute entièrement ou pas du tout, jamais partiellement en cas d'échec en cours de route."
+  }
+]

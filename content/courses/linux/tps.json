@@ -1,0 +1,97 @@
+{
+  "1": {
+    "title": "Prise en main de Kali Linux",
+    "environment": "Kali Linux (terminal Nyx Shell)",
+    "objectives": [
+      "Naviguer dans le système de fichiers",
+      "Identifier les outils de pentest installés",
+      "Configurer l'environnement réseau"
+    ],
+    "steps": [
+      {
+        "title": "Explorer le système",
+        "description": "Liste les répertoires principaux et identifie leur rôle.",
+        "code": "ls -la / && tree -L 2 /usr/share"
+      },
+      {
+        "title": "Vérifier la configuration réseau",
+        "description": "Affiche ton adresse IP et la table de routage.",
+        "code": "ip a && ip route"
+      },
+      {
+        "title": "Lister les outils de pentest",
+        "description": "Explore les catégories d’outils fournies par Kali.",
+        "code": "ls /usr/share/wordlists"
+      }
+    ]
+  },
+  "2": {
+    "title": "Élévation de privilèges Linux — énumération manuelle et LinPEAS",
+    "environment": "Kali Linux (terminal Nyx Shell) — cible : Metasploitable2 (10.10.0.10)",
+    "targets": [
+      {
+        "name": "target",
+        "image": "tleemcjr/metasploitable2",
+        "ip": "10.10.0.10"
+      }
+    ],
+    "objectives": [
+      "Identifier les binaires SUID exploitables sur une cible",
+      "Repérer une entrée sudo mal configurée et l'exploiter",
+      "Utiliser LinPEAS pour automatiser l’énumération de vecteurs de privesc",
+      "Distinguer un vecteur exploitable d’un faux positif"
+    ],
+    "steps": [
+      {
+        "title": "Lister les binaires SUID",
+        "description": "Recherche tous les binaires disposant du bit SUID sur la cible.",
+        "code": "find / -perm -4000 -type f 2>/dev/null"
+      },
+      {
+        "title": "Vérifier les droits sudo",
+        "description": "Regarde si l’utilisateur courant peut exécuter des commandes en root sans mot de passe.",
+        "code": "sudo -l"
+      },
+      {
+        "title": "Croiser avec GTFOBins",
+        "description": "Pour chaque binaire SUID trouvé, vérifie sur GTFOBins s’il permet une évasion vers un shell root (ex. find, vim, less)."
+      },
+      {
+        "title": "Automatiser avec LinPEAS",
+        "description": "Télécharge et exécute LinPEAS pour une énumération exhaustive (SUID, cron, capabilities, kernel).",
+        "code": "curl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh -o linpeas.sh && bash linpeas.sh"
+      },
+      {
+        "title": "Exploiter le vecteur retenu",
+        "description": "Utilise le binaire SUID ou l’entrée sudo identifiée pour obtenir un shell root, puis confirme avec `id`.",
+        "code": "id && whoami"
+      }
+    ]
+  },
+  "3": {
+    "title": "Audit des processus et services",
+    "environment": "Kali Linux (terminal Nyx Shell)",
+    "objectives": [
+      "Identifier les processus en cours",
+      "Lister les services systemd actifs",
+      "Croiser processus et ports réseau ouverts"
+    ],
+    "steps": [
+      {
+        "title": "Arborescence des processus",
+        "description": "Affiche tous les processus avec leur hiérarchie.",
+        "code": "ps -ef --forest"
+      },
+      {
+        "title": "Services actifs",
+        "description": "Liste les services systemd démarrés.",
+        "code": "systemctl list-units --type=service --state=running"
+      },
+      {
+        "title": "Ports en écoute",
+        "description": "Identifie les processus qui écoutent sur le réseau.",
+        "code": "ss -tulpn"
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Clock01Icon, Award01Icon, Flag03Icon, BookOpen01Icon, TransactionHistoryIcon } from 'hugeicons-react'
+import { Breadcrumb } from '@/components/common/Breadcrumb'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DifficultyBadge } from '@/components/common/DifficultyBadge'
 import { Badge } from '@/components/ui/badge'
@@ -45,6 +46,7 @@ export function LabMissionPage({
 
   return (
     <div className="space-y-8">
+      <Breadcrumb items={[{ label: 'Pratique', href: '/practice' }, { label: lab.title }]} />
       <PageHeader
         title={lab.title}
         description={lab.description}

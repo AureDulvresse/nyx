@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "Cloudflare — Le modèle OSI expliqué",
+      "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-osi-model/",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "Cloudflare — Qu’est-ce qu’un sous-réseau",
+      "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "Cloudflare — TCP/IP expliqué",
+      "url": "https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "MDN — Vue d’ensemble de HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Cisco — VLAN, notions de base",
+      "url": "https://www.cisco.com/c/en/us/tech/lan-switching/vlan/index.html",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "Cloudflare — Qu’est-ce qu’un pare-feu",
+      "url": "https://www.cloudflare.com/learning/security/glossary/what-is-a-firewall/",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "Wireshark — Documentation officielle",
+      "url": "https://www.wireshark.org/docs/",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "OWASP — Catalogue des attaques",
+      "url": "https://owasp.org/www-community/attacks/",
+      "type": "link"
+    }
+  ]
+}

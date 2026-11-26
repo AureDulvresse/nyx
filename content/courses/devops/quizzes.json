@@ -1,0 +1,1106 @@
+{
+  "1": {
+    "title": "Quiz — Culture DevOps et boucle CALMS",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu'est-ce que le mouvement DevOps cherche fondamentalement à supprimer ?",
+        "options": [
+          "Le mur organisationnel entre les équipes de développement et d'exploitation",
+          "Le besoin de tester le code avant la mise en production",
+          "La nécessité d'utiliser un système de contrôle de version",
+          "Le recours à des serveurs cloud plutôt que physiques"
+        ],
+        "correct": 0,
+        "explanation": "DevOps est né pour remplacer le mur organisationnel Dev/Ops, source de mises en production rares et risquées, par une responsabilité partagée de bout en bout.",
+        "difficulty": "easy",
+        "tags": [
+          "devops",
+          "culture"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qui a popularisé le mouvement DevOps via les conférences 'devopsdays' à la fin des années 2000 ?",
+        "options": [
+          "Patrick Debois",
+          "Linus Torvalds",
+          "Kent Beck",
+          "Martin Fowler"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre situe la naissance du mouvement DevOps au tournant 2008-2009, popularisé par les conférences devopsdays initiées par Patrick Debois.",
+        "difficulty": "easy",
+        "tags": [
+          "devops",
+          "histoire"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que signifie le 'S' dans l'acronyme CALMS ?",
+        "options": [
+          "Sharing (partage des connaissances et des responsabilités)",
+          "Security (sécurité intégrée au pipeline)",
+          "Scaling (mise à l'échelle automatique)",
+          "Sprint (cycle de développement agile)"
+        ],
+        "correct": 0,
+        "explanation": "CALMS regroupe Culture, Automation, Lean, Measurement et Sharing — ce dernier désignant le partage des connaissances, outils et responsabilités entre équipes.",
+        "difficulty": "medium",
+        "tags": [
+          "calms"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans la boucle infinie DevOps, quelle étape suit directement 'Release' ?",
+        "options": [
+          "Deploy",
+          "Test",
+          "Monitor",
+          "Plan"
+        ],
+        "correct": 0,
+        "explanation": "La boucle infinie s'enchaîne ainsi : Plan, Code, Build, Test, Release, Deploy, Operate, Monitor, puis retour à Plan.",
+        "difficulty": "medium",
+        "tags": [
+          "boucle-infinie"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon le chapitre, quelle dimension CALMS correspond au 'blameless postmortem' (droit à l'erreur plutôt que recherche de coupable) ?",
+        "options": [
+          "Culture",
+          "Automation",
+          "Measurement",
+          "Sharing"
+        ],
+        "correct": 0,
+        "explanation": "La dimension Culture couvre la confiance mutuelle entre Dev et Ops et le droit à l'erreur via les blameless postmortems.",
+        "difficulty": "medium",
+        "tags": [
+          "culture",
+          "calms"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Laquelle des quatre métriques DORA mesure spécifiquement le temps nécessaire pour restaurer un service après un incident ?",
+        "options": [
+          "MTTR (Mean Time To Recovery)",
+          "Lead Time for Changes",
+          "Deployment Frequency",
+          "Change Failure Rate"
+        ],
+        "correct": 0,
+        "explanation": "Le MTTR mesure le temps moyen nécessaire pour restaurer le service après un incident en production.",
+        "difficulty": "hard",
+        "tags": [
+          "dora"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "D'après le rapport State of DevOps cité dans le chapitre, quel est le taux d'échec de changement (change failure rate) typique d'une équipe 'elite' ?",
+        "options": [
+          "Entre 0 et 15%",
+          "Entre 16 et 30%",
+          "Entre 31 et 45%",
+          "Entre 46 et 60%"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique qu'une équipe elite a un taux d'échec de changement entre 0 et 15%, contre 46 à 60% pour un low performer.",
+        "difficulty": "hard",
+        "tags": [
+          "dora",
+          "metriques"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel constat contre-intuitif le rapport DORA met-il en évidence sur la fréquence de déploiement ?",
+        "options": [
+          "Les équipes qui déploient le plus souvent ont aussi le taux d'échec de changement le plus bas",
+          "Les équipes qui déploient le plus souvent ont un MTTR plus élevé",
+          "La fréquence de déploiement n'a aucun lien avec la stabilité",
+          "Déployer plus souvent augmente systématiquement le taux d'échec"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre souligne que déployer plus souvent ne rend pas moins stable : les changements plus petits sont plus faciles à tester et corriger, ce qui réduit le taux d'échec.",
+        "difficulty": "medium",
+        "tags": [
+          "dora"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Git avancé et workflows collaboratifs",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que crée `git merge` lorsqu'il fusionne deux branches ayant divergé ?",
+        "options": [
+          "Un commit de fusion avec deux parents",
+          "Un historique linéaire sans commit supplémentaire",
+          "Une suppression automatique de la branche source",
+          "Un nouveau tag de version"
+        ],
+        "correct": 0,
+        "explanation": "git merge combine deux branches en créant un nouveau commit de fusion ayant deux parents, préservant tout l'historique.",
+        "difficulty": "easy",
+        "tags": [
+          "git",
+          "merge"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est l'effet principal de `git rebase` sur l'historique ?",
+        "options": [
+          "Il produit un historique linéaire en réécrivant les hashes des commits rejoués",
+          "Il crée systématiquement un commit de fusion",
+          "Il supprime les commits les plus anciens",
+          "Il fusionne automatiquement toutes les branches distantes"
+        ],
+        "correct": 0,
+        "explanation": "git rebase rejoue les commits sur une nouvelle base, produisant un historique linéaire sans commit de fusion, mais avec de nouveaux hashes.",
+        "difficulty": "easy",
+        "tags": [
+          "git",
+          "rebase"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la règle d'or énoncée dans le chapitre concernant le rebase ?",
+        "options": [
+          "Rebase en local, merge en public",
+          "Rebase en public, merge en local",
+          "Ne jamais utiliser rebase, seulement merge",
+          "Toujours rebase avant de pousser sur une branche partagée"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre insiste : ne jamais rebaser une branche déjà partagée et poussée — la règle d'or est de rebaser en local, de fusionner en public.",
+        "difficulty": "medium",
+        "tags": [
+          "git",
+          "rebase",
+          "bonnes-pratiques"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans GitFlow, quelle branche sert de branche d'intégration avant la production ?",
+        "options": [
+          "develop",
+          "main",
+          "hotfix",
+          "release"
+        ],
+        "correct": 0,
+        "explanation": "GitFlow repose sur main (production), develop (intégration), feature/*, release/* et hotfix/* — develop est la branche d'intégration.",
+        "difficulty": "medium",
+        "tags": [
+          "gitflow"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle pratique devient indispensable en trunk-based development pour masquer du code incomplet en production ?",
+        "options": [
+          "Les feature flags",
+          "Les branches release de longue durée",
+          "Le squash systématique des commits",
+          "L'interdiction des pull requests"
+        ],
+        "correct": 0,
+        "explanation": "Le trunk-based development privilégie des branches courtes fusionnées fréquemment sur main, avec des feature flags pour masquer le code incomplet.",
+        "difficulty": "medium",
+        "tags": [
+          "trunk-based"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Selon les bonnes pratiques de revue de code du chapitre, au-delà de combien de lignes modifiées la qualité d'une revue de pull request chute-t-elle fortement ?",
+        "options": [
+          "400 lignes",
+          "100 lignes",
+          "1000 lignes",
+          "50 lignes"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'une PR de moins de 400 lignes modifiées se relit correctement ; au-delà, la qualité de la revue chute fortement.",
+        "difficulty": "hard",
+        "tags": [
+          "pull-request"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un hook `pre-commit` anti-secret ne suffit-il pas si un secret a déjà été commité par le passé ?",
+        "options": [
+          "Parce que le secret reste consultable dans l'historique Git via `git log -p`, ce qui exige une réécriture d'historique et une rotation du secret",
+          "Parce que git hooks ne fonctionnent que sur la branche main",
+          "Parce que le hook s'exécute uniquement une fois par semaine",
+          "Parce que le hook ne peut analyser que les fichiers `.env`"
+        ],
+        "correct": 0,
+        "explanation": "Un secret déjà commité reste retrouvable dans l'historique ; seule une réécriture d'historique (git filter-repo) suivie d'une rotation du secret résout réellement le problème.",
+        "difficulty": "hard",
+        "tags": [
+          "git-hooks",
+          "secrets"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Qu'est-ce que `git bisect` permet de faire ?",
+        "options": [
+          "Localiser par recherche dichotomique le commit exact ayant introduit une régression",
+          "Fusionner automatiquement deux branches divergentes",
+          "Chiffrer l'historique d'un dépôt",
+          "Annuler le dernier commit sans perdre les modifications"
+        ],
+        "correct": 0,
+        "explanation": "git bisect effectue une recherche dichotomique entre un commit 'good' et un commit 'bad' pour localiser précisément la régression.",
+        "difficulty": "medium",
+        "tags": [
+          "git-bisect"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Intégration continue (CI) et pipelines automatisés",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Dans quel ordre un pipeline CI bien conçu enchaîne-t-il ses stages, selon le chapitre ?",
+        "options": [
+          "Lint → Build → Test → Package",
+          "Test → Lint → Build → Package",
+          "Build → Test → Lint → Package",
+          "Package → Build → Lint → Test"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre ordonne les stages du moins coûteux au plus coûteux : Lint, Build, Test, Package.",
+        "difficulty": "easy",
+        "tags": [
+          "ci",
+          "pipeline"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que signifie le principe 'fail-fast' appliqué à un pipeline CI ?",
+        "options": [
+          "Le pipeline s'arrête immédiatement dès qu'une étape échoue",
+          "Le pipeline continue toutes les étapes même en cas d'échec pour tout tester",
+          "Le pipeline s'exécute plus vite si on désactive les tests",
+          "Le pipeline redémarre automatiquement après chaque échec"
+        ],
+        "correct": 0,
+        "explanation": "Le fail-fast interrompt immédiatement le pipeline dès qu'un stage échoue, pour détecter un problème en quelques minutes plutôt qu'en production.",
+        "difficulty": "easy",
+        "tags": [
+          "ci",
+          "fail-fast"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "À quoi sert l'instruction `needs:` dans un fichier GitHub Actions ?",
+        "options": [
+          "À créer une dépendance explicite garantissant qu'un job attend le succès d'un autre avant de s'exécuter",
+          "À définir la version du runner à utiliser",
+          "À indiquer le nombre de tentatives en cas d'échec",
+          "À chiffrer les secrets utilisés dans le job"
+        ],
+        "correct": 0,
+        "explanation": "needs: crée une dépendance explicite entre jobs (ex: build attend lint) ; sans elle, GitHub Actions exécuterait tous les jobs en parallèle.",
+        "difficulty": "medium",
+        "tags": [
+          "github-actions"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle est la différence fonctionnelle entre un cache et un artifact dans un pipeline CI ?",
+        "options": [
+          "Le cache est une optimisation best-effort, l'artifact est un livrable requis par un job en aval",
+          "Le cache et l'artifact sont deux noms pour le même mécanisme",
+          "L'artifact accélère l'installation des dépendances, le cache transporte le code compilé",
+          "Le cache est stocké sur le poste du développeur, l'artifact sur le serveur CI uniquement"
+        ],
+        "correct": 0,
+        "explanation": "Le cache optimise sans être indispensable (sa perte ne fait que ralentir) ; l'artifact transporte un livrable attendu par un job suivant, comme dist/ entre build et package.",
+        "difficulty": "medium",
+        "tags": [
+          "cache",
+          "artifact"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi exécute-t-on les tests unitaires avant les tests d'intégration dans le stage test ?",
+        "options": [
+          "Parce qu'ils sont plus rapides et plus nombreux, donnant un feedback immédiat avant d'investir du temps dans des tests plus coûteux",
+          "Parce que les tests d'intégration ne peuvent s'exécuter qu'après un déploiement",
+          "Parce que les tests unitaires nécessitent une base de données réelle",
+          "Parce que GitHub Actions impose cet ordre par défaut"
+        ],
+        "correct": 0,
+        "explanation": "Les tests unitaires, plus rapides et nombreux, doivent échouer en premier pour donner un feedback immédiat avant d'investir du temps dans les tests d'intégration plus lents.",
+        "difficulty": "medium",
+        "tags": [
+          "tests"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans l'exemple du chapitre, une matrix build sur 3 versions de Node.js (20, 22, 24) combinée à 2 systèmes d'exploitation génère combien de jobs exécutés en parallèle ?",
+        "options": [
+          "6",
+          "3",
+          "2",
+          "5"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que 3 versions de Node.js croisées avec 2 OS génèrent 3 × 2 = 6 jobs exécutés en parallèle.",
+        "difficulty": "hard",
+        "tags": [
+          "matrix-build"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que se passe-t-il concrètement si la protection de branche (branch protection) n'est pas activée sur `main`, même avec un pipeline CI en place ?",
+        "options": [
+          "Un job CI rouge n'affiche qu'un avertissement visuel et ne bloque techniquement aucun merge",
+          "Le pipeline refuse automatiquement tout push sur main",
+          "GitHub désactive automatiquement les pull requests",
+          "Les tests unitaires ne peuvent plus s'exécuter"
+        ],
+        "correct": 0,
+        "explanation": "Sans l'option 'Require status checks to pass before merging' explicitement activée, un job CI rouge n'est qu'un avertissement visuel qui ne bloque techniquement rien.",
+        "difficulty": "hard",
+        "tags": [
+          "branch-protection"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi le déclencheur `on.pull_request` est-il important dans un pipeline CI ?",
+        "options": [
+          "Il garantit que la CI s'exécute avant le merge, permettant de bloquer un code cassé en amont",
+          "Il permet de supprimer automatiquement les branches fusionnées",
+          "Il chiffre les artifacts produits",
+          "Il remplace le besoin d'une revue de code humaine"
+        ],
+        "correct": 0,
+        "explanation": "on.pull_request garantit que la CI tourne avant le merge, pas seulement après — la seule manière de bloquer du code cassé en amont.",
+        "difficulty": "medium",
+        "tags": [
+          "github-actions",
+          "pull-request"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Conteneurisation avec Docker",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle analogie le chapitre utilise-t-il pour expliquer la différence entre une image et un conteneur Docker ?",
+        "options": [
+          "Une classe et une instance en programmation orientée objet",
+          "Un fichier et un dossier",
+          "Un serveur et un client",
+          "Une variable et une constante"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre compare l'image (modèle immuable) à une classe, et le conteneur (instance en cours d'exécution) à un objet de cette classe.",
+        "difficulty": "easy",
+        "tags": [
+          "docker",
+          "image",
+          "conteneur"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence de comportement entre `CMD` et `ENTRYPOINT` quand on passe une commande à `docker run` ?",
+        "options": [
+          "`CMD` est entièrement remplaçable au lancement, `ENTRYPOINT` reste fixe et reçoit les arguments en plus",
+          "`ENTRYPOINT` est remplaçable, `CMD` reste toujours fixe",
+          "Les deux sont strictement identiques dans leur comportement",
+          "`CMD` s'exécute au build, `ENTRYPOINT` ne s'exécute jamais"
+        ],
+        "correct": 0,
+        "explanation": "CMD fournit une commande par défaut entièrement remplaçable au lancement ; ENTRYPOINT fixe le programme principal, les arguments de docker run lui étant ajoutés.",
+        "difficulty": "medium",
+        "tags": [
+          "dockerfile",
+          "cmd",
+          "entrypoint"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi copier `package*.json` avant `COPY . .` dans un Dockerfile améliore-t-il le cache de build ?",
+        "options": [
+          "Parce que le layer d'installation des dépendances n'est réinvalidé que si package.json change, pas à chaque modification du code source",
+          "Parce que Docker exige que les fichiers JSON soient copiés en premier",
+          "Parce que cela réduit automatiquement la taille de l'image finale",
+          "Parce que npm ci ne fonctionne pas si le code source est déjà présent"
+        ],
+        "correct": 0,
+        "explanation": "Isoler package*.json permet à Docker de réutiliser le layer node_modules tant que les dépendances ne changent pas, même si le code source est modifié.",
+        "difficulty": "medium",
+        "tags": [
+          "dockerfile",
+          "cache",
+          "layers"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que permet un multi-stage build que ne permet pas un Dockerfile mono-stage ?",
+        "options": [
+          "Séparer l'environnement de build de l'environnement d'exécution pour ne garder que les artefacts nécessaires dans l'image finale",
+          "Exécuter plusieurs conteneurs simultanément depuis une seule image",
+          "Chiffrer automatiquement les secrets copiés dans l'image",
+          "Éviter d'avoir à utiliser un registry pour distribuer l'image"
+        ],
+        "correct": 0,
+        "explanation": "Le multi-stage build sépare build et exécution, ne copiant dans l'image finale que ce qui est nécessaire au runtime, réduisant poids et surface d'attaque.",
+        "difficulty": "medium",
+        "tags": [
+          "multi-stage"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon le chapitre, sur un projet Node.js typique, un multi-stage build peut faire passer la taille d'une image de plus de 1 Go à environ combien ?",
+        "options": [
+          "Moins de 150 Mo",
+          "Moins de 900 Mo",
+          "Environ 500 Mo",
+          "Environ 2 Go"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre cite une réduction fréquente de plus de 1 Go à moins de 150 Mo grâce au multi-stage build.",
+        "difficulty": "hard",
+        "tags": [
+          "multi-stage",
+          "taille-image"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Lequel de ces éléments n'est PAS cité par le chapitre comme un registry d'images Docker ?",
+        "options": [
+          "Jenkins Hub",
+          "Docker Hub",
+          "Amazon ECR",
+          "GitHub Container Registry (GHCR)"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre cite Docker Hub, Amazon ECR et GHCR comme registries courants ; 'Jenkins Hub' n'existe pas dans ce contexte.",
+        "difficulty": "easy",
+        "tags": [
+          "registry"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi dépendre uniquement du tag `latest` en production complique-t-il un rollback ?",
+        "options": [
+          "Parce que `latest` change de contenu à chaque nouveau build, contrairement à une version sémantique explicite et reproductible",
+          "Parce que `latest` ne peut pas être poussé sur un registry privé",
+          "Parce que Docker interdit d'utiliser `latest` en production",
+          "Parce que `latest` supprime automatiquement les anciennes images"
+        ],
+        "correct": 0,
+        "explanation": "Un tag sémantique explicite (1.4.0) pointe toujours vers une version connue et reproductible, rendant un rollback trivial, contrairement à latest qui change de contenu.",
+        "difficulty": "medium",
+        "tags": [
+          "tagging",
+          "rollback"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que garantit `depends_on` avec `condition: service_healthy` dans un fichier docker-compose ?",
+        "options": [
+          "Que le service dépendant n'accepte du trafic qu'une fois le service requis réellement prêt à répondre, pas seulement démarré",
+          "Que les deux services partagent automatiquement leurs variables d'environnement",
+          "Que le service requis redémarre automatiquement en cas de panne",
+          "Que le réseau Docker est recréé à chaque démarrage"
+        ],
+        "correct": 0,
+        "explanation": "condition: service_healthy garantit que l'API n'accepte du trafic qu'une fois la base réellement prête, pas seulement démarrée.",
+        "difficulty": "hard",
+        "tags": [
+          "docker-compose",
+          "healthcheck"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Orchestration avec Kubernetes",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel composant du control plane Kubernetes stocke l'état complet et unique de vérité du cluster ?",
+        "options": [
+          "etcd",
+          "kubelet",
+          "Scheduler",
+          "Le Pod"
+        ],
+        "correct": 0,
+        "explanation": "etcd est la base de données clé-valeur distribuée qui stocke l'état complet et unique de vérité du cluster.",
+        "difficulty": "medium",
+        "tags": [
+          "kubernetes",
+          "control-plane"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence de rôle entre un Pod et un Deployment ?",
+        "options": [
+          "Le Pod est la plus petite unité déployable, le Deployment gère un ensemble de Pods identiques et leur mise à jour",
+          "Le Pod gère plusieurs Deployments, jamais l'inverse",
+          "Un Deployment ne peut contenir qu'un seul Pod à la fois",
+          "Le Pod et le Deployment désignent exactement le même objet Kubernetes"
+        ],
+        "correct": 0,
+        "explanation": "Le Pod est la plus petite unité déployable ; le Deployment gère un ensemble de Pods identiques, leur mise à jour progressive et leur remplacement automatique.",
+        "difficulty": "easy",
+        "tags": [
+          "pod",
+          "deployment"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "À quoi sert un objet Service dans Kubernetes ?",
+        "options": [
+          "Fournir une adresse réseau stable et répartir la charge vers un groupe de Pods, même quand ils sont recréés",
+          "Stocker les logs des conteneurs",
+          "Isoler logiquement les ressources entre environnements",
+          "Chiffrer les Secrets au repos"
+        ],
+        "correct": 0,
+        "explanation": "Le Service fournit une adresse réseau stable et répartit la charge vers un groupe de Pods, même quand ceux-ci changent d'IP après recréation.",
+        "difficulty": "easy",
+        "tags": [
+          "service"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi un Secret Kubernetes ne doit-il jamais être considéré comme une donnée chiffrée par défaut ?",
+        "options": [
+          "Parce qu'il n'est qu'encodé en base64, ce qui est trivialement réversible",
+          "Parce qu'il est stocké en clair sur le poste du développeur uniquement",
+          "Parce que seuls les ConfigMaps sont chiffrés, jamais les Secrets",
+          "Parce que Kubernetes ne permet pas du tout de stocker des données sensibles"
+        ],
+        "correct": 0,
+        "explanation": "Un Secret n'est encodé en base64 que par défaut, ce qui est trivialement réversible (base64 -d) — ce n'est pas un mécanisme de chiffrement.",
+        "difficulty": "medium",
+        "tags": [
+          "secret",
+          "securite"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que se passe-t-il concrètement quand une `readinessProbe` échoue, par opposition à une `livenessProbe` ?",
+        "options": [
+          "Le Pod reste en vie mais est retiré temporairement du Service et ne reçoit plus de trafic",
+          "Le Pod est immédiatement supprimé du cluster",
+          "Kubernetes redémarre automatiquement le conteneur, exactement comme pour une livenessProbe",
+          "Le Namespace entier est mis en pause"
+        ],
+        "correct": 0,
+        "explanation": "Si la readinessProbe échoue, le Pod reste en vie mais est retiré temporairement du Service ; la livenessProbe, elle, déclenche un redémarrage du conteneur.",
+        "difficulty": "hard",
+        "tags": [
+          "probes"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle commande `kubectl` est le premier réflexe pour comprendre pourquoi un Pod reste bloqué en `Pending` ou `CrashLoopBackOff` ?",
+        "options": [
+          "kubectl describe pod",
+          "kubectl delete pod",
+          "kubectl top pod",
+          "kubectl edit pod"
+        ],
+        "correct": 0,
+        "explanation": "La section Events de kubectl describe pod explique presque toujours pourquoi un Pod reste bloqué.",
+        "difficulty": "medium",
+        "tags": [
+          "kubectl",
+          "debug"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi docker-compose devient-il insuffisant dès qu'une application doit tourner sur plusieurs machines ?",
+        "options": [
+          "Parce qu'il n'a aucune notion de cluster, de nœuds multiples ni de réconciliation automatique de l'état désiré",
+          "Parce qu'il ne peut gérer qu'un seul conteneur à la fois",
+          "Parce qu'il ne supporte pas les variables d'environnement",
+          "Parce qu'il nécessite une licence payante au-delà d'une machine"
+        ],
+        "correct": 0,
+        "explanation": "docker-compose décrit et démarre des conteneurs sur une seule machine ; il n'a aucune notion de cluster multi-nœuds ni de réconciliation automatique.",
+        "difficulty": "easy",
+        "tags": [
+          "docker-compose",
+          "kubernetes"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle commande permet d'augmenter manuellement le nombre de répliques d'un Deployment à 5 ?",
+        "options": [
+          "kubectl scale deployment nyx-api --replicas=5",
+          "kubectl apply --replicas=5",
+          "kubectl get deployment --scale=5",
+          "kubectl edit replicas 5"
+        ],
+        "correct": 0,
+        "explanation": "kubectl scale deployment <nom> --replicas=N augmente ou réduit manuellement le nombre de répliques d'un Deployment.",
+        "difficulty": "medium",
+        "tags": [
+          "scaling",
+          "kubectl"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Infrastructure as Code — Terraform et Ansible",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Parmi les bénéfices suivants, lequel n'est PAS cité par le chapitre comme un bénéfice de l'Infrastructure as Code ?",
+        "options": [
+          "La réduction automatique des coûts cloud de 50%",
+          "La reproductibilité de l'infrastructure",
+          "La revue de code des changements d'infrastructure",
+          "Le disaster recovery en relançant le code IaC"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre cite reproductibilité, revue de code et disaster recovery comme bénéfices — aucun chiffre de réduction de coûts n'est mentionné.",
+        "difficulty": "easy",
+        "tags": [
+          "iac"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence fondamentale entre Terraform et Ansible selon le chapitre ?",
+        "options": [
+          "Terraform est déclaratif (décrit l'état final voulu), Ansible est principalement impératif (décrit une séquence d'étapes)",
+          "Terraform est impératif, Ansible est déclaratif",
+          "Les deux outils sont strictement déclaratifs",
+          "Terraform ne fonctionne que sur AWS, Ansible que sur Azure"
+        ],
+        "correct": 0,
+        "explanation": "Terraform décrit l'état final désiré et calcule le chemin pour l'atteindre ; Ansible décrit une séquence d'étapes exécutées dans l'ordre.",
+        "difficulty": "easy",
+        "tags": [
+          "terraform",
+          "ansible"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que fait concrètement `terraform plan` ?",
+        "options": [
+          "Il affiche un diff des changements qui seraient appliqués, sans rien modifier réellement",
+          "Il applique immédiatement les changements sur l'infrastructure",
+          "Il supprime toutes les ressources gérées par le projet",
+          "Il télécharge les providers nécessaires"
+        ],
+        "correct": 0,
+        "explanation": "terraform plan calcule et affiche un diff exact des changements avant toute action réelle, l'équivalent d'un git diff pour l'infrastructure.",
+        "difficulty": "medium",
+        "tags": [
+          "terraform"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi le fichier `terraform.tfstate` ne doit-il jamais être commité dans un dépôt Git ?",
+        "options": [
+          "Parce qu'il contient souvent des données sensibles en clair, comme des mots de passe générés ou des chaînes de connexion",
+          "Parce que Git ne supporte pas les fichiers au format .tfstate",
+          "Parce que Terraform le régénère automatiquement à chaque apply de toute façon",
+          "Parce que cela ralentirait uniquement la vitesse de clonage du dépôt"
+        ],
+        "correct": 0,
+        "explanation": "Le fichier state contient souvent des secrets en clair ; il doit résider dans un backend distant chiffré avec accès contrôlé, jamais dans Git.",
+        "difficulty": "hard",
+        "tags": [
+          "terraform",
+          "state",
+          "securite"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Qu'est-ce que l'idempotence dans un playbook Ansible ?",
+        "options": [
+          "Exécuter le playbook une fois ou cent fois produit exactement le même résultat final",
+          "Le playbook s'exécute uniquement une seule fois par serveur",
+          "Chaque tâche du playbook doit être écrite en HCL",
+          "Le playbook ne peut cibler qu'un seul hôte à la fois"
+        ],
+        "correct": 0,
+        "explanation": "L'idempotence garantit qu'exécuter un playbook une ou cent fois produit exactement le même résultat final, sans effet de bord répété.",
+        "difficulty": "medium",
+        "tags": [
+          "ansible",
+          "idempotence"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel module Ansible risque de casser l'idempotence s'il est utilisé à la place du module dédié `apt` ?",
+        "options": [
+          "Le module shell/command exécuté brut",
+          "Le module template",
+          "Le module service",
+          "Le module handlers"
+        ],
+        "correct": 0,
+        "explanation": "Une tâche shell/command brute réexécute la commande à chaque run sans vérifier l'état préalable, contrairement aux modules dédiés comme apt.",
+        "difficulty": "medium",
+        "tags": [
+          "ansible"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans un pipeline combinant Terraform et Ansible pour créer puis configurer une VM, quel rôle joue typiquement Terraform ?",
+        "options": [
+          "Il provisionne l'instance et expose son IP en sortie, avant qu'Ansible ne s'y connecte pour la configurer",
+          "Il installe les paquets logiciels sur la VM après sa création",
+          "Il exécute les tests unitaires de l'application déployée",
+          "Il gère exclusivement le monitoring de la VM une fois créée"
+        ],
+        "correct": 0,
+        "explanation": "Terraform provisionne l'instance et expose son IP en sortie ; Ansible s'y connecte ensuite pour la configurer.",
+        "difficulty": "hard",
+        "tags": [
+          "terraform",
+          "ansible",
+          "workflow"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans quel ordre les quatre commandes du workflow Terraform s'exécutent-elles habituellement ?",
+        "options": [
+          "init → plan → apply → destroy",
+          "plan → init → destroy → apply",
+          "apply → plan → init → destroy",
+          "destroy → init → plan → apply"
+        ],
+        "correct": 0,
+        "explanation": "Un projet Terraform suit systématiquement le workflow init, plan, apply, destroy.",
+        "difficulty": "easy",
+        "tags": [
+          "terraform",
+          "workflow"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Observabilité — logs, métriques et alerting",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quels sont les trois piliers classiques de l'observabilité cités dans le chapitre ?",
+        "options": [
+          "Logs, métriques et traces",
+          "Logs, alertes et dashboards",
+          "Métriques, seuils et notifications",
+          "CPU, mémoire et disque"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre présente les logs, les métriques et les traces comme les trois piliers classiques de l'observabilité.",
+        "difficulty": "easy",
+        "tags": [
+          "observabilite"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "En quoi l'observabilité diffère-t-elle du monitoring traditionnel selon le chapitre ?",
+        "options": [
+          "Elle permet de répondre à des questions imprévues, non anticipées lors de l'instrumentation, contrairement aux seuils fixes du monitoring",
+          "Elle ne concerne que les métriques CPU et mémoire",
+          "Elle remplace entièrement le besoin de logs applicatifs",
+          "Elle ne peut fonctionner que sur des architectures monolithiques"
+        ],
+        "correct": 0,
+        "explanation": "Le monitoring répond à des questions pensées à l'avance via des seuils fixes ; l'observabilité permet d'explorer des questions imprévues grâce à des données riches et corrélables.",
+        "difficulty": "medium",
+        "tags": [
+          "observabilite",
+          "monitoring"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Comment Prometheus collecte-t-il ses métriques, selon le chapitre ?",
+        "options": [
+          "En mode pull, en interrogeant lui-même un endpoint /metrics à intervalle régulier (scrape interval)",
+          "En mode push, en recevant passivement les métriques envoyées par les applications",
+          "Uniquement via des fichiers de logs centralisés",
+          "En interrogeant directement la base de données de l'application"
+        ],
+        "correct": 0,
+        "explanation": "Prometheus fonctionne en mode pull : il interroge lui-même un endpoint /metrics à intervalle régulier, appelé scrape interval.",
+        "difficulty": "medium",
+        "tags": [
+          "prometheus"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que permet spécifiquement la fonction `rate()` en PromQL, selon le chapitre ?",
+        "options": [
+          "Gérer correctement les compteurs qui redémarrent (ex: après un redéploiement), contrairement à un simple calcul de différence",
+          "Chiffrer les métriques transmises à Grafana",
+          "Réduire automatiquement le scrape interval",
+          "Convertir des logs en métriques"
+        ],
+        "correct": 0,
+        "explanation": "La fonction rate() gère automatiquement les compteurs qui redémarrent, ce qu'un simple calcul de différence ne ferait pas correctement.",
+        "difficulty": "hard",
+        "tags": [
+          "promql"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pour un SLO de disponibilité de 99.9% sur 30 jours (43 200 minutes), combien de minutes d'indisponibilité l'error budget tolère-t-il ?",
+        "options": [
+          "43,2 minutes",
+          "4,32 minutes",
+          "432 minutes",
+          "0,432 minute"
+        ],
+        "correct": 0,
+        "explanation": "0.1% de 43 200 minutes équivaut à 43,2 minutes d'indisponibilité tolérée sur le mois, comme calculé dans le chapitre.",
+        "difficulty": "hard",
+        "tags": [
+          "slo",
+          "error-budget"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que désigne le phénomène d''alert fatigue' décrit dans le chapitre ?",
+        "options": [
+          "Les opérateurs finissent par ignorer ou couper les notifications à cause d'un trop grand nombre d'alertes peu pertinentes",
+          "Une panne qui dure plus de 24 heures sans être résolue",
+          "Un dashboard Grafana qui met du temps à charger",
+          "Une métrique Prometheus qui ne se met plus à jour"
+        ],
+        "correct": 0,
+        "explanation": "Un service qui envoie de nombreuses notifications sans conséquence réelle produit de l'alert fatigue : les opérateurs finissent par ignorer même l'alerte critique.",
+        "difficulty": "easy",
+        "tags": [
+          "alerting"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que signifient les lettres de l'acronyme ELK dans la stack de centralisation de logs citée dans le chapitre ?",
+        "options": [
+          "Elasticsearch, Logstash, Kibana",
+          "Elastic, Log, Kubernetes",
+          "Event, Log, Kafka",
+          "Elasticsearch, Loki, Kibana"
+        ],
+        "correct": 0,
+        "explanation": "La stack ELK regroupe Elasticsearch, Logstash et Kibana ; sa variante EFK remplace Logstash par Fluentd/Fluent Bit.",
+        "difficulty": "medium",
+        "tags": [
+          "elk"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi logger des mots de passe ou tokens en clair dans une stack ELK/EFK est-il particulièrement risqué selon le chapitre ?",
+        "options": [
+          "Parce que cela concentre en un seul endroit ce qu'un attaquant chercherait autrement dans plusieurs bases",
+          "Parce qu'Elasticsearch chiffre automatiquement tous les champs sensibles, rendant l'opération inutile",
+          "Parce que Kibana ne peut pas afficher de champs texte",
+          "Parce que Fluent Bit refuse de transporter des données sensibles"
+        ],
+        "correct": 0,
+        "explanation": "Une stack centralisée de logs devient une cible de choix si elle contient des secrets en clair, concentrant ce qu'un attaquant chercherait ailleurs.",
+        "difficulty": "medium",
+        "tags": [
+          "logs",
+          "securite"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Déploiement continu (CD) et stratégies cloud",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence exacte entre continuous delivery et continuous deployment selon le chapitre ?",
+        "options": [
+          "Le déploiement continu supprime toute intervention humaine entre le merge et la production, contrairement à la livraison continue qui garde une approbation manuelle",
+          "La livraison continue déploie automatiquement, le déploiement continu nécessite toujours une validation humaine",
+          "Les deux termes désignent exactement la même pratique",
+          "La livraison continue ne concerne que les environnements de test"
+        ],
+        "correct": 0,
+        "explanation": "En continuous delivery, le déploiement reste une action humaine ; en continuous deployment, aucune intervention humaine n'a lieu entre le merge et la production.",
+        "difficulty": "easy",
+        "tags": [
+          "cd"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est le principal risque d'un rolling update selon le chapitre ?",
+        "options": [
+          "Les deux versions de l'application cohabitent pendant la transition, ce qui nécessite une compatibilité ascendante du schéma de données et de l'API",
+          "Il double systématiquement le coût de l'infrastructure",
+          "Il expose immédiatement 100% du trafic à un éventuel bug",
+          "Il ne peut pas être utilisé avec Kubernetes"
+        ],
+        "correct": 0,
+        "explanation": "Pendant un rolling update, ancienne et nouvelle version cohabitent, ce qui exige une compatibilité ascendante du schéma de données et de l'API.",
+        "difficulty": "medium",
+        "tags": [
+          "rolling-update"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel est l'avantage principal d'une stratégie blue-green selon le chapitre ?",
+        "options": [
+          "Un rollback instantané, en rebasculant simplement le trafic vers l'environnement précédent",
+          "Un coût d'infrastructure réduit de moitié",
+          "Une exposition automatiquement limitée à 5% du trafic",
+          "L'absence de besoin de health checks"
+        ],
+        "correct": 0,
+        "explanation": "Le blue-green permet un rollback instantané en rebasculant le trafic vers l'environnement bleu, au prix d'un coût d'infrastructure double pendant la transition.",
+        "difficulty": "medium",
+        "tags": [
+          "blue-green"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "En quoi consiste une stratégie de déploiement canary ?",
+        "options": [
+          "La nouvelle version ne reçoit d'abord qu'un faible pourcentage du trafic réel, augmenté progressivement si aucun signal d'alerte n'apparaît",
+          "Deux environnements complets tournent en parallèle avec bascule immédiate de 100% du trafic",
+          "Toutes les instances sont remplacées simultanément d'un seul coup",
+          "Le déploiement est annulé automatiquement après 24 heures"
+        ],
+        "correct": 0,
+        "explanation": "Le canary expose d'abord un faible pourcentage du trafic réel à la nouvelle version, puis augmente progressivement cette proportion si aucun signal d'alerte n'apparaît.",
+        "difficulty": "easy",
+        "tags": [
+          "canary"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans le modèle PaaS (Platform as a Service), que gère le fournisseur en plus de ce qu'il gère en IaaS ?",
+        "options": [
+          "L'OS et le runtime applicatif",
+          "Uniquement le matériel physique",
+          "L'application entière, y compris le code métier",
+          "Rien de plus qu'en IaaS"
+        ],
+        "correct": 0,
+        "explanation": "En PaaS, le fournisseur gère en plus l'OS et le runtime applicatif ; l'équipe se concentre sur le code et sa configuration.",
+        "difficulty": "medium",
+        "tags": [
+          "paas",
+          "iaas"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que fait la commande `kubectl rollout undo deployment/api-app` ?",
+        "options": [
+          "Elle ramène le Deployment à sa révision précédente",
+          "Elle supprime définitivement le Deployment",
+          "Elle met à l'échelle le Deployment à zéro réplique",
+          "Elle force un rolling update vers la dernière image disponible"
+        ],
+        "correct": 0,
+        "explanation": "kubectl rollout undo ramène un Deployment à la révision précédente ; on peut aussi cibler une révision précise avec --to-revision.",
+        "difficulty": "medium",
+        "tags": [
+          "rollback",
+          "kubectl"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi une procédure de rollback jamais testée ne peut-elle pas être considérée comme un plan fiable selon le chapitre ?",
+        "options": [
+          "Parce qu'elle reste une hypothèse tant qu'elle n'a pas été exécutée au moins une fois en conditions réalistes",
+          "Parce que Kubernetes interdit les rollbacks non planifiés à l'avance",
+          "Parce qu'un rollback non testé prend toujours plus de 24 heures",
+          "Parce que la procédure doit obligatoirement être automatisée pour exister"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre affirme qu'un rollback n'est fiable que s'il a déjà été testé en conditions réalistes ; sinon ce n'est qu'une hypothèse.",
+        "difficulty": "hard",
+        "tags": [
+          "rollback"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "À quoi servent les feature flags selon les bonnes pratiques du chapitre ?",
+        "options": [
+          "À découpler le déploiement du code de l'activation d'une fonctionnalité, pour déployer sans exposer immédiatement un changement risqué",
+          "À remplacer entièrement le besoin de tests automatisés",
+          "À chiffrer les artefacts déployés en production",
+          "À déterminer automatiquement le fournisseur cloud à utiliser"
+        ],
+        "correct": 0,
+        "explanation": "Les feature flags découplent le déploiement du code de l'activation d'une fonctionnalité, permettant de déployer sans exposer immédiatement un changement risqué.",
+        "difficulty": "medium",
+        "tags": [
+          "feature-flags"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "1": [
+    {
+      "title": "CISA — Social Engineering",
+      "url": "https://www.cisa.gov/topics/cyber-threats-and-advisories/social-engineering",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "Cialdini — Principes d’influence (résumé académique)",
+      "url": "https://fr.wikipedia.org/wiki/Influence_et_manipulation",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "ANSSI — Hameçonnage (phishing)",
+      "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/hameconnage-phishing",
+      "type": "link"
+    }
+  ],
+  "4": [
+    {
+      "title": "CISA — Physical Security Guidance",
+      "url": "https://www.cisa.gov/topics/physical-security",
+      "type": "link"
+    }
+  ],
+  "5": [
+    {
+      "title": "ANSSI — MOOC SecNumacadémie (sensibilisation)",
+      "url": "https://secnumacademie.gouv.fr/",
+      "type": "tool"
+    }
+  ],
+  "6": [
+    {
+      "title": "ANSSI — Cadre légal et réglementaire",
+      "url": "https://www.ssi.gouv.fr/",
+      "type": "link"
+    }
+  ]
+}

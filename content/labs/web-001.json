@@ -1,0 +1,37 @@
+{
+  "title": "La Boutique Piratée",
+  "category": "web",
+  "difficulty": "beginner",
+  "estimatedTime": 45,
+  "totalPoints": 500,
+  "description": "Compromets une boutique en ligne vulnérable : injection SQL, upload de web shell puis élévation de privilèges.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "webserver",
+      "image": "vulnerables/web-dvwa",
+      "ip": "10.10.0.10",
+      "hostname": "shop.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Le premier flag est dans /var/www/html/secret/",
+      "value": "FLAG{sql_injection_master}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Uploade un web shell — le flag est dans /root/",
+      "value": "FLAG{web_shell_uploaded}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-3",
+      "hint": "Escalade vers root et lis /etc/shadow",
+      "value": "FLAG{privilege_escalated}",
+      "points": 150
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Active Directory & Windows",
+  "category": "Offensif",
+  "color": "#2dd4bf",
+  "order": 5,
+  "icon": "UserGroupIcon",
+  "dependsOn": [
+    "reseaux",
+    "linux",
+    "administration-si"
+  ],
+  "description": "Énumération, Kerberoasting, mouvement latéral et élévation de privilèges dans un environnement Active Directory d'entreprise.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction à Active Directory et Windows Server"
+    },
+    {
+      "number": 2,
+      "title": "Énumération AD — LDAP, BloodHound et PowerView"
+    },
+    {
+      "number": 3,
+      "title": "Kerberos et ses faiblesses — Kerberoasting et AS-REP Roasting"
+    },
+    {
+      "number": 4,
+      "title": "Mouvement latéral — Pass-the-Hash, Pass-the-Ticket et exécution distante"
+    },
+    {
+      "number": 5,
+      "title": "Élévation de privilèges Windows locale"
+    },
+    {
+      "number": 6,
+      "title": "Abus de délégation Kerberos et de GPO"
+    },
+    {
+      "number": 7,
+      "title": "Persistence — Golden Ticket, Silver Ticket et DCSync"
+    },
+    {
+      "number": 8,
+      "title": "Méthodologie d'audit AD et durcissement — le modèle de tiering"
+    }
+  ]
+}

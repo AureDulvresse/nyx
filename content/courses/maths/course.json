@@ -1,0 +1,43 @@
+{
+  "title": "Mathématiques Appliquées",
+  "category": "Fondamentaux",
+  "color": "#06b6d4",
+  "order": 8,
+  "icon": "Calculator01Icon",
+  "dependsOn": [],
+  "description": "Les bases mathématiques (arithmétique modulaire, probabilités, logique) indispensables pour comprendre crypto et data science.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Arithmétique modulaire"
+    },
+    {
+      "number": 2,
+      "title": "Nombres premiers, PGCD et algorithme d'Euclide"
+    },
+    {
+      "number": 3,
+      "title": "Logique booléenne"
+    },
+    {
+      "number": 4,
+      "title": "Probabilités — fondamentaux"
+    },
+    {
+      "number": 5,
+      "title": "Théorie de l'information et entropie"
+    },
+    {
+      "number": 6,
+      "title": "Statistiques descriptives"
+    },
+    {
+      "number": 7,
+      "title": "Théorie des graphes appliquée à la sécurité"
+    },
+    {
+      "number": 8,
+      "title": "Synthèse — les mathématiques au service de la cybersécurité"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "1": [
+    {
+      "title": "scikit-learn — Reinforcement learning (ressources externes)",
+      "url": "https://scikit-learn.org/stable/related_projects.html",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "scikit-learn — Linear Models",
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "scikit-learn — Ensemble methods",
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "scikit-learn — Support Vector Machines",
+      "url": "https://scikit-learn.org/stable/modules/svm.html",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "scikit-learn — Clustering",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "scikit-learn — Decomposition (PCA)",
+      "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "scikit-learn — Cross-validation",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "type": "article"
+    }
+  ]
+}

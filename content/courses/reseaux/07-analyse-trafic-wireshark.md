@@ -9,7 +9,7 @@ ceh_modules: ["Module 03 - Scanning Networks", "Module 08 - Sniffing"]
 objectives:
   - Choisir un point de capture (hôte, port miroir, TAP) et capturer proprement avec tcpdump
   - Écrire des filtres de capture BPF et des filtres d'affichage Wireshark, et savoir lequel utiliser
-  - Analyser une capture avec Wireshark et tshark : suivi de flux, statistiques, extraction de champs
+  - "Analyser une capture avec Wireshark et tshark : suivi de flux, statistiques, extraction de champs"
   - Reconnaître dans une capture les motifs d'un balayage, d'un trafic en clair, d'une anomalie ARP ou DNS et d'un beaconing
   - Situer l'analyse de paquets par rapport aux journaux de flux et aux outils de détection (Zeek, Suricata)
 ---

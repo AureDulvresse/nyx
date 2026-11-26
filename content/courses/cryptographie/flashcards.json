@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cryptographie-001",
+    "front": "Quelle est la taille d’un hash SHA-256 ?",
+    "back": "256 bits (32 octets)"
+  },
+  {
+    "id": "cryptographie-002",
+    "front": "Quels sont les quatre objectifs fondamentaux de la cryptographie ?",
+    "back": "Confidentialité, intégrité, authentification, non-répudiation."
+  },
+  {
+    "id": "cryptographie-003",
+    "front": "Principe de Kerckhoffs",
+    "back": "Un système cryptographique doit rester sûr même si tout son fonctionnement est public, à condition que la clé reste secrète."
+  },
+  {
+    "id": "cryptographie-004",
+    "front": "Pourquoi le mode ECB est-il dangereux ?",
+    "back": "Des blocs de données identiques produisent des blocs chiffrés identiques, révélant les motifs visuels du fichier original malgré le chiffrement."
+  },
+  {
+    "id": "cryptographie-005",
+    "front": "Qu'est-ce qu'un mode AEAD comme GCM ?",
+    "back": "Un mode combinant chiffrement et authentification en une seule opération, garantissant confidentialité et intégrité simultanément."
+  },
+  {
+    "id": "cryptographie-006",
+    "front": "Sur quel problème mathématique repose la sécurité de RSA ?",
+    "back": "La difficulté de factoriser un très grand nombre produit de deux nombres premiers."
+  },
+  {
+    "id": "cryptographie-007",
+    "front": "Taille de clé ECC équivalente à RSA 3072 bits (128 bits de sécurité) ?",
+    "back": "256 bits — ECC offre une sécurité équivalente avec des clés bien plus petites que RSA."
+  },
+  {
+    "id": "cryptographie-008",
+    "front": "Pourquoi SHA-256 seul est-il dangereux pour stocker des mots de passe ?",
+    "back": "Il est trop rapide à calculer : un attaquant peut tester des milliards de mots de passe par seconde sur GPU."
+  },
+  {
+    "id": "cryptographie-009",
+    "front": "Rôle du sel (salt) dans le hachage de mots de passe",
+    "back": "Rendre le hash unique par utilisateur même avec un mot de passe identique, neutralisant les rainbow tables. N'a pas besoin d'être secret."
+  },
+  {
+    "id": "cryptographie-010",
+    "front": "Rôle d'une autorité de certification (CA) ?",
+    "back": "Tiers de confiance qui vérifie une identité avant de signer numériquement un certificat liant cette identité à une clé publique."
+  },
+  {
+    "id": "cryptographie-011",
+    "front": "Pourquoi une autorité racine (Root CA) est-elle gardée hors ligne ?",
+    "back": "Révoquer sa clé invaliderait instantanément toute la chaîne de certificats qui en dépend, contrairement à une intermédiaire."
+  },
+  {
+    "id": "cryptographie-012",
+    "front": "Différence entre force brute et attaque par dictionnaire",
+    "back": "La force brute teste toutes les combinaisons possibles ; l'attaque par dictionnaire teste une liste de mots de passe probables."
+  },
+  {
+    "id": "cryptographie-013",
+    "front": "Qu'est-ce qu'une attaque par canal auxiliaire (side-channel) ?",
+    "back": "Une attaque exploitant l'implémentation physique (temps de calcul, consommation électrique) plutôt que les mathématiques de l'algorithme."
+  },
+  {
+    "id": "cryptographie-014",
+    "front": "Qu'est-ce que le forward secrecy (confidentialité persistante) ?",
+    "back": "Une propriété garantissant qu'une compromission future de la clé privée du serveur ne permet pas de déchiffrer les sessions passées."
+  },
+  {
+    "id": "cryptographie-015",
+    "front": "Quel échange de clé TLS 1.3 apporte le forward secrecy ?",
+    "back": "ECDHE (Diffie-Hellman éphémère sur courbes elliptiques), qui génère une nouvelle paire de clés pour chaque session."
+  },
+  {
+    "id": "cryptographie-016",
+    "front": "Pourquoi l'algorithme de Shor menace-t-il RSA/ECC mais pas AES de la même façon ?",
+    "back": "Shor casse la factorisation et le logarithme discret (RSA/ECC) ; AES est seulement affaibli de moitié par l'algorithme de Grover."
+  }
+]

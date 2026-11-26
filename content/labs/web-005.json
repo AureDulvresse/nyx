@@ -1,0 +1,37 @@
+{
+  "title": "La Requête Détournée",
+  "category": "web",
+  "difficulty": "advanced",
+  "estimatedTime": 55,
+  "totalPoints": 600,
+  "description": "Détourne une fonctionnalité d'import d'image côté serveur (SSRF) pour atteindre un service d'administration interne autrement inaccessible.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "shop-api",
+      "image": "bkimminich/juice-shop",
+      "ip": "10.10.0.10",
+      "hostname": "shop-api.lab"
+    },
+    {
+      "name": "internal-admin",
+      "image": "vulnerables/web-dvwa",
+      "ip": "10.10.0.11",
+      "hostname": "internal-admin.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Le champ d’URL d’import n’est pas limité aux domaines externes",
+      "value": "FLAG{ssrf_confirmee}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Pivote via la SSRF pour atteindre internal-admin.lab et récupère ses identifiants exposés",
+      "value": "FLAG{acces_interne_via_ssrf}",
+      "points": 400
+    }
+  ]
+}

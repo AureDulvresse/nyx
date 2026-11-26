@@ -1,0 +1,799 @@
+{
+  "title": "Examen final — Machine Learning",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "renforcement"
+      ],
+      "correct": 2,
+      "options": [
+        "Supervisé",
+        "Non supervisé",
+        "Par renforcement",
+        "Auto-supervisé"
+      ],
+      "question": "Quel paradigme d'apprentissage n'utilise ni exemples étiquetés ni motifs à découvrir, mais une boucle récompense/pénalité ?",
+      "difficulty": "easy",
+      "explanation": "L'apprentissage par renforcement repose sur une boucle d'essai-erreur avec récompense, sans étiquettes fournies à l'avance."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "paradigmes"
+      ],
+      "correct": 1,
+      "options": [
+        "Apprentissage par renforcement",
+        "Apprentissage supervisé",
+        "Apprentissage non supervisé",
+        "Apprentissage sans données"
+      ],
+      "question": "Classer un email en phishing/légitime à partir d'exemples déjà étiquetés relève de quel paradigme ?",
+      "difficulty": "easy",
+      "explanation": "L'apprentissage supervisé apprend à partir d'exemples déjà étiquetés."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "prerequis"
+      ],
+      "correct": 0,
+      "options": [
+        "Data Science Complète",
+        "Cryptographie Avancée",
+        "Réseaux Informatiques",
+        "Psychologie & Ingénierie Sociale"
+      ],
+      "question": "Quel cours du parcours Nyx fournit le cadre méthodologique général (cycle de vie, évaluation) dans lequel s'insèrent les algorithmes de ce cours ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 1 identifie Data Science Complète comme fournissant ce cadre méthodologique."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "methodologie"
+      ],
+      "correct": 1,
+      "options": [
+        "De se passer complètement de bibliothèques comme scikit-learn",
+        "D'ajuster finement le modèle à un problème spécifique",
+        "D'éviter toute phase d'évaluation",
+        "De transformer un problème supervisé en problème non supervisé"
+      ],
+      "question": "Selon le chapitre 1, que permet de faire la compréhension du détail mathématique d'un algorithme, au-delà de son usage via .fit()/.predict() ?",
+      "difficulty": "medium",
+      "explanation": "Comprendre le fonctionnement mathématique permet un ajustement fin, au-delà de l'usage par défaut."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "regression"
+      ],
+      "correct": 1,
+      "options": [
+        "Le nombre de variables du modèle",
+        "L'erreur quadratique moyenne (MSE) entre valeurs prédites et réelles",
+        "Le taux d'apprentissage",
+        "Le nombre d'itérations de la descente de gradient"
+      ],
+      "question": "Que minimise l'entraînement d'une régression linéaire ?",
+      "difficulty": "easy",
+      "explanation": "La régression linéaire cherche les paramètres qui minimisent la MSE."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "gradient"
+      ],
+      "correct": 1,
+      "options": [
+        "k-means",
+        "La descente de gradient",
+        "DBSCAN",
+        "L'ACP"
+      ],
+      "question": "Quel algorithme ajuste progressivement les paramètres d'un modèle en suivant la direction qui réduit le plus l'erreur ?",
+      "difficulty": "medium",
+      "explanation": "La descente de gradient ajuste les paramètres dans la direction de plus forte réduction de l'erreur."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "regression-logistique"
+      ],
+      "correct": 0,
+      "options": [
+        "La fonction sigmoïde",
+        "La fonction d'entropie",
+        "La fonction de covariance",
+        "La fonction de noyau RBF"
+      ],
+      "question": "Quelle fonction la régression logistique applique-t-elle au résultat d'une régression linéaire pour obtenir une probabilité ?",
+      "difficulty": "medium",
+      "explanation": "La sigmoïde transforme le résultat linéaire en probabilité comprise entre 0 et 1."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "gradient"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'il ralentit excessivement chaque itération",
+        "Parce que le modèle peut \"sauter\" au-delà du minimum de la fonction de coût à chaque étape",
+        "Parce qu'il transforme automatiquement le problème en classification",
+        "Parce qu'il empêche le calcul de la sigmoïde"
+      ],
+      "question": "Pourquoi un taux d'apprentissage trop élevé peut-il empêcher la convergence d'un modèle entraîné par descente de gradient ?",
+      "difficulty": "hard",
+      "explanation": "Un pas trop grand peut faire dépasser le minimum de la fonction de coût, empêchant la convergence."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "arbres-decision"
+      ],
+      "correct": 1,
+      "options": [
+        "L'ordre alphabétique des variables",
+        "La réduction maximale de l'entropie (maximiser la pureté des groupes résultants)",
+        "Le nombre d'exemples disponibles uniquement",
+        "La rapidité de calcul de chaque variable"
+      ],
+      "question": "Selon quel critère un arbre de décision choisit-il la question posée à chaque nœud ?",
+      "difficulty": "easy",
+      "explanation": "L'arbre choisit la question qui réduit le plus l'entropie, maximisant la pureté des groupes."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "bagging"
+      ],
+      "correct": 1,
+      "options": [
+        "L'entraînement séquentiel d'arbres qui corrigent les erreurs précédentes",
+        "L'entraînement indépendant de nombreux arbres sur des sous-échantillons aléatoires, puis la combinaison de leurs prédictions",
+        "La suppression des arbres qui surapprennent",
+        "Le remplacement des arbres par une régression linéaire"
+      ],
+      "question": "Qu'est-ce que le bagging (bootstrap aggregating), illustré par Random Forest ?",
+      "difficulty": "medium",
+      "explanation": "Le bagging entraîne des arbres indépendamment sur des sous-échantillons aléatoires puis combine leurs prédictions."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "boosting"
+      ],
+      "correct": 1,
+      "options": [
+        "Random Forest",
+        "Gradient Boosting",
+        "k-means",
+        "DBSCAN"
+      ],
+      "question": "Quelle méthode d'ensemble entraîne les arbres séquentiellement, chacun corrigeant les erreurs du précédent ?",
+      "difficulty": "medium",
+      "explanation": "Le boosting, illustré par Gradient Boosting, entraîne les arbres séquentiellement pour corriger les erreurs précédentes."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "surapprentissage"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'il ne peut traiter que des variables numériques",
+        "Parce qu'il mémorise les particularités du jeu d'entraînement plutôt qu'une règle générale (surapprentissage)",
+        "Parce qu'il nécessite toujours un noyau RBF",
+        "Parce qu'il ne peut jamais atteindre une pureté suffisante"
+      ],
+      "question": "Pourquoi un arbre de décision unique, poussé trop en profondeur, généralise-t-il souvent mal à de nouvelles données ?",
+      "difficulty": "hard",
+      "explanation": "Un arbre trop profond surapprend en mémorisant les particularités des données d'entraînement."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "svm"
+      ],
+      "correct": 1,
+      "options": [
+        "Le nombre de vecteurs de support",
+        "La marge entre l'hyperplan et les points les plus proches de chaque classe",
+        "Le nombre de dimensions de l'espace des données",
+        "La vitesse de convergence de l'entraînement"
+      ],
+      "question": "Que cherche à maximiser une SVM lorsqu'elle sépare deux classes par un hyperplan ?",
+      "difficulty": "easy",
+      "explanation": "La SVM maximise la marge entre l'hyperplan et les points les plus proches de chaque classe."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "kernel"
+      ],
+      "correct": 1,
+      "options": [
+        "À réduire le nombre de vecteurs de support nécessaires",
+        "À projeter implicitement les données dans un espace de dimension supérieure où elles deviennent linéairement séparables",
+        "À accélérer uniquement l'affichage des résultats",
+        "À remplacer le calcul de la marge par une moyenne"
+      ],
+      "question": "À quoi sert le kernel trick (astuce du noyau) dans une SVM ?",
+      "difficulty": "medium",
+      "explanation": "Le kernel trick permet de séparer des données non linéairement séparables sans calcul explicite coûteux."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "knn"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'il nécessite beaucoup de temps de calcul à l'entraînement",
+        "Parce qu'il ne construit aucun modèle à l'entraînement, se contentant de mémoriser les données",
+        "Parce qu'il ne peut traiter qu'un seul voisin à la fois",
+        "Parce qu'il n'est jamais utilisé en pratique"
+      ],
+      "question": "Pourquoi qualifie-t-on k-NN d'algorithme d'apprentissage \"paresseux\" ?",
+      "difficulty": "medium",
+      "explanation": "k-NN ne construit aucun modèle pendant l'entraînement, il mémorise simplement les données."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "knn"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'un k grand ignore complètement les données bruitées",
+        "Parce qu'un k plus grand lisse la frontière de décision et réduit l'influence d'un unique exemple aberrant proche",
+        "Parce qu'un k grand transforme le problème en régression",
+        "Parce qu'un k grand élimine le besoin de calculer une distance"
+      ],
+      "question": "Sur un jeu de données bruité contenant quelques exemples mal étiquetés, pourquoi un k plus grand est-il généralement préférable en k-NN ?",
+      "difficulty": "hard",
+      "explanation": "Un k plus grand réduit la sensibilité au bruit en lissant la frontière de décision."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "kmeans"
+      ],
+      "correct": 2,
+      "options": [
+        "DBSCAN",
+        "Le clustering hiérarchique",
+        "k-means",
+        "Aucun des trois"
+      ],
+      "question": "Quel algorithme de clustering nécessite de fixer le nombre de groupes k à l'avance ?",
+      "difficulty": "easy",
+      "explanation": "k-means nécessite de choisir k avant l'exécution, contrairement à DBSCAN et au clustering hiérarchique."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "dbscan"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'il force chaque point dans l'un des k groupes prédéfinis",
+        "Parce qu'il identifie explicitement les points isolés (faible densité) comme du bruit, potentiellement des anomalies",
+        "Parce qu'il nécessite toujours plus de données que k-means",
+        "Parce qu'il ne peut être utilisé que sur des données étiquetées"
+      ],
+      "question": "Pourquoi DBSCAN est-il particulièrement utile pour la détection d'anomalies réseau ?",
+      "difficulty": "medium",
+      "explanation": "DBSCAN identifie les points isolés comme du bruit, une capacité utile pour la détection d'anomalies."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "hierarchique"
+      ],
+      "correct": 0,
+      "options": [
+        "Le niveau de similarité auquel chaque paire de groupes fusionne",
+        "La distance euclidienne exacte entre deux points quelconques",
+        "Le nombre optimal de composantes principales à conserver",
+        "La courbe de la fonction de coût pendant l'entraînement"
+      ],
+      "question": "Que permet de visualiser un dendrogramme issu du clustering hiérarchique ?",
+      "difficulty": "medium",
+      "explanation": "Le dendrogramme montre à quel niveau de similarité chaque paire de groupes fusionne."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "kmeans"
+      ],
+      "correct": 1,
+      "options": [
+        "k-means ne peut traiter que des données textuelles",
+        "k-means assigne chaque point à un groupe même s'il ne ressemble à aucun d'entre eux, sans notion de bruit",
+        "k-means nécessite un dendrogramme pour fonctionner",
+        "k-means ne peut jamais converger"
+      ],
+      "question": "Quelle limite partagent k-means et le fait de forcer chaque point dans un groupe, contrairement à DBSCAN ?",
+      "difficulty": "hard",
+      "explanation": "Contrairement à DBSCAN, k-means force chaque point dans l'un des k groupes, sans notion de bruit."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "fleau-dimension"
+      ],
+      "correct": 1,
+      "options": [
+        "Le surapprentissage",
+        "Le fléau de la dimension",
+        "La dérive de concept",
+        "La fuite de données"
+      ],
+      "question": "Comment se nomme le phénomène par lequel les données deviennent de plus en plus clairsemées quand le nombre de variables augmente ?",
+      "difficulty": "easy",
+      "explanation": "Le fléau de la dimension décrit la raréfaction des données quand le nombre de variables augmente."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "pca"
+      ],
+      "correct": 1,
+      "options": [
+        "Elle les supprime sans les remplacer",
+        "Elle les transforme en un nouvel ensemble de variables non corrélées, ordonnées par variance expliquée",
+        "Elle les trie uniquement par ordre croissant de valeur",
+        "Elle les remplace par les clusters obtenus via k-means"
+      ],
+      "question": "Que fait l'ACP (Analyse en Composantes Principales) aux variables originales d'un jeu de données ?",
+      "difficulty": "medium",
+      "explanation": "L'ACP transforme les variables originales en composantes principales non corrélées, ordonnées par variance expliquée."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "feature-selection"
+      ],
+      "correct": 1,
+      "options": [
+        "L'ACP conserve les variables originales, contrairement à la sélection",
+        "L'ACP crée de nouvelles variables combinées, tandis que la sélection conserve un sous-ensemble des variables originales",
+        "La sélection de caractéristiques nécessite toujours plus de calcul que l'ACP",
+        "Elles produisent systématiquement des résultats identiques"
+      ],
+      "question": "Quelle différence essentielle distingue l'ACP de la sélection de caractéristiques ?",
+      "difficulty": "medium",
+      "explanation": "L'ACP crée des variables combinées alors que la sélection conserve des variables originales interprétables."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "fleau-dimension"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que k-NN ne peut traiter que 20 variables au maximum",
+        "Parce que le fléau de la dimension dégrade le pouvoir discriminant de la distance utilisée par k-NN",
+        "Parce que 500 caractéristiques imposent obligatoirement un noyau RBF",
+        "Parce que k-NN devient alors un algorithme supervisé"
+      ],
+      "question": "Pourquoi un modèle k-NN entraîné sur 500 caractéristiques réseau pourrait-il moins bien fonctionner qu'un modèle entraîné sur les 20 caractéristiques les plus pertinentes ?",
+      "difficulty": "hard",
+      "explanation": "Trop de dimensions dégradent le pouvoir discriminant de la distance, affectant des algorithmes comme k-NN."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "validation-croisee"
+      ],
+      "correct": 1,
+      "options": [
+        "Le split train/test unique",
+        "La validation croisée en k-plis",
+        "L'ACP",
+        "Le bagging"
+      ],
+      "question": "Quelle technique d'évaluation divise les données en k parties, entraîne et évalue k fois, puis moyenne les résultats ?",
+      "difficulty": "easy",
+      "explanation": "La validation croisée en k-plis répète l'entraînement et l'évaluation k fois avant de moyenner les résultats."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "data-leakage"
+      ],
+      "correct": 1,
+      "options": [
+        "Une sous-estimation systématique de la performance du modèle",
+        "Une performance surestimée à l'évaluation, dégradée en production",
+        "Une accélération de l'entraînement sans autre conséquence",
+        "Une réduction automatique du nombre de variables"
+      ],
+      "question": "Que provoque une fuite de données (data leakage), par exemple normaliser l'ensemble des données avant de les diviser en train/test ?",
+      "difficulty": "medium",
+      "explanation": "La fuite de données donne une performance apparente surestimée qui se dégrade une fois en production."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "metriques"
+      ],
+      "correct": 1,
+      "options": [
+        "La variance et l'écart-type",
+        "La précision et le rappel",
+        "Le nombre de clusters et l'entropie",
+        "Le taux d'apprentissage et le nombre d'itérations"
+      ],
+      "question": "Sur un jeu de données déséquilibré typique en cybersécurité, quelles métriques doivent être examinées ensemble plutôt que la seule exactitude ?",
+      "difficulty": "medium",
+      "explanation": "Sur un jeu déséquilibré, précision et rappel doivent être examinés ensemble, l'exactitude seule étant trompeuse."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "concept-drift"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que le modèle cesse totalement de fonctionner dès son déploiement",
+        "Parce que les techniques d'attaque évoluent, un modèle figé pouvant manquer des variantes plus récentes",
+        "Parce qu'elle n'affecte que les modèles non supervisés",
+        "Parce qu'elle est résolue automatiquement par la validation croisée"
+      ],
+      "question": "Pourquoi la dérive de concept (concept drift) est-elle particulièrement critique pour un modèle de détection d'intrusion en production ?",
+      "difficulty": "hard",
+      "explanation": "Les techniques d'attaque évoluent constamment, rendant la dérive de concept particulièrement critique pour la détection d'intrusion."
+    },
+    {
+      "id": "e29",
+      "question": "Selon le chapitre 1, quel cours du parcours Nyx a précédemment présenté la boucle observation-décision-action mobilisée pour illustrer l'apprentissage par renforcement ?",
+      "options": [
+        "Data Science Complète",
+        "Analyse SOC",
+        "Python pour la Data Science",
+        "IA & Agents en Cybersécurité"
+      ],
+      "correct": 3,
+      "explanation": "Le chapitre 1 rappelle explicitement le cours IA & Agents en Cybersécurité (chapitre 4), où un agent explorant un environnement et ajustant sa stratégie via récompenses/pénalités a déjà été étudié.",
+      "difficulty": "easy",
+      "tags": [
+        "renforcement",
+        "paradigmes"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Dans le lab du chapitre 1, quelle métrique est utilisée pour comparer l'accord entre les groupes trouvés par le clustering non supervisé et les étiquettes réelles connues ?",
+      "options": [
+        "accuracy_score",
+        "silhouette_score",
+        "adjusted_rand_score",
+        "f1_score"
+      ],
+      "correct": 2,
+      "explanation": "Le lab utilise adjusted_rand_score (ARI) pour mesurer l'accord entre les groupes découverts par KMeans (sans étiquettes) et les étiquettes réelles y, contrairement à accuracy_score utilisé pour le modèle supervisé.",
+      "difficulty": "medium",
+      "tags": [
+        "clustering",
+        "evaluation",
+        "paradigmes"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Dans le modèle de régression linéaire simple y = a*x + b, que représente le coefficient a ?",
+      "options": [
+        "L'ordonnée à l'origine du modèle",
+        "La pente, c'est-à-dire l'influence de x sur y",
+        "Le taux d'apprentissage utilisé pendant l'entraînement",
+        "Le terme d'erreur résiduelle du modèle"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 définit a comme la pente de la droite, mesurant l'influence de x sur y, tandis que b est l'ordonnée à l'origine.",
+      "difficulty": "easy",
+      "tags": [
+        "regression-lineaire"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Quel est l'effet d'un taux d'apprentissage trop petit sur la descente de gradient ?",
+      "options": [
+        "Le modèle risque de dépasser le minimum sans jamais converger",
+        "L'entraînement devient extrêmement lent, mais finit par converger",
+        "Le modèle diverge systématiquement dès la première étape",
+        "Cela n'a aucun effet sur la vitesse de convergence"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 précise qu'un taux d'apprentissage trop petit ralentit considérablement l'entraînement, à l'inverse d'un taux trop élevé qui empêche la convergence en faisant « sauter » le modèle au-delà du minimum.",
+      "difficulty": "medium",
+      "tags": [
+        "gradient",
+        "regression-lineaire"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Concernant la fonction sigmoïde et le seuil de décision de la régression logistique, lesquelles de ces affirmations sont vraies ? (2 réponses)",
+      "options": [
+        "La fonction sigmoïde produit une valeur comprise entre 0 et 1",
+        "Le seuil de décision est généralement fixé à 0,5",
+        "La régression logistique prédit directement une valeur continue non bornée",
+        "Le seuil de décision est toujours fixé à 1"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "La sigmoïde transforme le résultat d'une régression linéaire en probabilité entre 0 et 1, et cette probabilité est ensuite comparée à un seuil généralement fixé à 0,5 pour décider de la classe.",
+      "difficulty": "medium",
+      "tags": [
+        "regression-logistique"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Qu'est-ce qui caractérise un nœud d'arbre de décision dont l'entropie est nulle ?",
+      "options": [
+        "Le nœud contient des exemples de toutes les classes en proportions égales",
+        "Le nœud ne contient des exemples que d'une seule classe (groupe parfaitement pur)",
+        "Le nœud a atteint la profondeur maximale autorisée de l'arbre",
+        "Le nœud nécessite obligatoirement une division supplémentaire"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 rappelle qu'un groupe parfaitement pur, contenant une seule classe, a une entropie nulle — l'algorithme choisit à chaque nœud la question qui réduit le plus l'entropie.",
+      "difficulty": "easy",
+      "tags": [
+        "arbres-decision",
+        "entropie"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Par rapport à un arbre de décision unique poussé en profondeur, qu'une Random Forest réduit-elle principalement ?",
+      "options": [
+        "Le biais (sous-apprentissage)",
+        "La variance (le surapprentissage)",
+        "Le temps d'entraînement global",
+        "L'interprétabilité du modèle final"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 précise que le bagging (Random Forest) réduit principalement la variance, c'est-à-dire le surapprentissage, en combinant des arbres divers entraînés indépendamment.",
+      "difficulty": "medium",
+      "tags": [
+        "random-forest",
+        "bagging"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Concernant les sources de diversité entre les arbres d'une Random Forest, lesquelles de ces affirmations sont correctes ? (2 réponses)",
+      "options": [
+        "Chaque arbre est entraîné sur un sous-échantillon aléatoire tiré avec remise (bootstrap)",
+        "Chaque arbre a accès à toutes les variables disponibles à chaque nœud de division",
+        "Chaque arbre ne considère qu'un sous-ensemble aléatoire des variables à chaque division",
+        "Chaque arbre est entraîné séquentiellement pour corriger les erreurs du précédent"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le bagging repose sur deux sources de diversité : un sous-échantillonnage aléatoire des données (bootstrap) et une limitation aléatoire des variables considérées à chaque division — l'entraînement séquentiel correcteur d'erreurs décrit plutôt le boosting.",
+      "difficulty": "hard",
+      "tags": [
+        "random-forest",
+        "bagging"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Qu'est-ce qu'un vecteur de support dans une SVM, et pourquoi ces points déterminent-ils seuls la position de l'hyperplan ?",
+      "options": [
+        "N'importe quel point situé loin de la frontière de décision",
+        "Le ou les points les plus proches de l'hyperplan, dont dépend directement la marge maximale",
+        "Le centroïde calculé pour chaque classe séparée",
+        "Le point ayant reçu le poids le plus élevé dans un ensemble de modèles"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 explique que seuls les points les plus proches de la frontière (les vecteurs de support) déterminent la position de l'hyperplan ; les points plus éloignés n'influencent pas le résultat final.",
+      "difficulty": "medium",
+      "tags": [
+        "svm",
+        "hyperplan"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Parmi les noyaux présentés au chapitre 4, lequel est décrit comme le plus utilisé en pratique pour obtenir des frontières de décision très flexibles ?",
+      "options": [
+        "Linéaire",
+        "Polynomial",
+        "RBF (Radial Basis Function)",
+        "Sigmoïde"
+      ],
+      "correct": 2,
+      "explanation": "Le tableau comparatif du chapitre 4 indique que le noyau RBF permet des frontières de décision très flexibles et qu'il s'agit du noyau le plus utilisé en pratique.",
+      "difficulty": "easy",
+      "tags": [
+        "svm",
+        "kernel-trick"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Quel type de distance k-NN utilise-t-il généralement pour identifier les voisins les plus proches d'un nouveau point ?",
+      "options": [
+        "La distance de Manhattan, héritée du cours Data Science Complète",
+        "La distance euclidienne, rappel du cours Algèbre Linéaire",
+        "La similarité cosinus, héritée du cours Cryptographie Avancée",
+        "La distance de Mahalanobis, héritée du cours Mathématiques Appliquées"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 précise que k-NN calcule généralement une distance euclidienne, un rappel direct du cours Algèbre Linéaire.",
+      "difficulty": "easy",
+      "tags": [
+        "knn"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "À l'étape « recalculer les centroïdes » de k-means, que fait précisément l'algorithme ?",
+      "options": [
+        "Il choisit aléatoirement de nouveaux centroïdes à chaque itération",
+        "Il repositionne chaque centroïde à la moyenne des points de son groupe",
+        "Il supprime les points considérés comme aberrants",
+        "Il fusionne deux groupes existants en un seul"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 décrit que chaque centroïde est repositionné à la moyenne des points actuellement rattachés à son groupe, avant de répéter l'assignation jusqu'à stabilisation.",
+      "difficulty": "easy",
+      "tags": [
+        "kmeans",
+        "clustering"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Quelle hypothèse sur la forme des groupes limite k-means face à un jeu de données en croissants imbriqués comme make_moons ?",
+      "options": [
+        "Les groupes doivent se succéder dans un ordre précis",
+        "Les groupes sont supposés de forme sphérique et de taille comparable",
+        "Les groupes doivent tous porter la même étiquette d'origine",
+        "Les groupes ne doivent jamais se chevaucher, même partiellement"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 indique que k-means suppose des groupes de forme sphérique et de taille comparable, une hypothèse mise en défaut par des formes irrégulières comme les croissants imbriqués.",
+      "difficulty": "medium",
+      "tags": [
+        "kmeans",
+        "clustering"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Concernant DBSCAN, lesquelles de ces affirmations sont vraies ? (2 réponses)",
+      "options": [
+        "DBSCAN nécessite de fixer le nombre de clusters k à l'avance",
+        "DBSCAN ne nécessite pas de fixer le nombre de clusters k à l'avance",
+        "DBSCAN marque les points isolés comme du bruit",
+        "DBSCAN suppose que les clusters ont une forme sphérique"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "DBSCAN ne requiert pas de fixer k à l'avance et marque explicitement les points isolés comme du bruit, ce qui le distingue de k-means qui force chaque point dans un groupe sphérique prédéfini.",
+      "difficulty": "medium",
+      "tags": [
+        "dbscan",
+        "clustering"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Mathématiquement, à quoi correspondent les composantes principales calculées par l'ACP ?",
+      "options": [
+        "Aux moyennes de chaque variable originale du jeu de données",
+        "Aux vecteurs propres de la matrice de covariance, ordonnés par variance expliquée décroissante",
+        "Aux médianes calculées sur l'ensemble des observations",
+        "À des projections purement aléatoires des variables originales"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 6 rappelle, en lien avec le cours Algèbre Linéaire, que les composantes principales sont les vecteurs propres de la matrice de covariance des données, ordonnés par variance expliquée décroissante.",
+      "difficulty": "hard",
+      "tags": [
+        "pca",
+        "reduction-dimension"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Pourquoi faut-il centrer et normaliser les variables avant de calculer une ACP ?",
+      "options": [
+        "Pour supprimer entièrement toute corrélation entre les variables",
+        "Pour éviter qu'une variable mesurée à grande échelle ne domine artificiellement l'analyse",
+        "Pour augmenter artificiellement le nombre de dimensions du jeu de données",
+        "Pour transformer les variables continues en catégories discrètes"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 6 précise que sans centrage ni normalisation préalables, une variable à grande échelle dominerait artificiellement le calcul des composantes principales.",
+      "difficulty": "medium",
+      "tags": [
+        "pca",
+        "reduction-dimension"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Au-delà de l'accélération de l'entraînement, quel autre bénéfice le chapitre 6 attribue-t-il à l'application de l'ACP sur des données à haute dimension ?",
+      "options": [
+        "Une garantie d'exactitude supérieure dans tous les cas de figure",
+        "Une réduction du risque de surapprentissage et la possibilité de visualiser les données en 2 ou 3 dimensions",
+        "La suppression totale du besoin de diviser les données en train/test",
+        "La suppression du besoin de validation croisée"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 6 indique que réduire les dimensions via l'ACP accélère l'entraînement, réduit le risque de surapprentissage, et permet parfois de visualiser les données en 2 ou 3 dimensions.",
+      "difficulty": "medium",
+      "tags": [
+        "pca",
+        "reduction-dimension"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Selon le tableau des pièges d'évaluation du chapitre 7, que révèle une évaluation menée uniquement sur les données d'entraînement ?",
+      "options": [
+        "Une estimation fiable de la performance attendue en production",
+        "Aucune indication de la capacité de généralisation du modèle à de nouvelles données",
+        "Une détection automatique de toute fuite de données éventuelle",
+        "Une amélioration garantie des scores en validation croisée"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 7 liste ce piège explicitement : évaluer uniquement sur les données d'entraînement ne donne aucune indication de la capacité de généralisation du modèle.",
+      "difficulty": "easy",
+      "tags": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Dans le lab du chapitre 7, quel est l'effet d'abaisser le seuil de décision (par exemple de 0,5 à 0,2) pour un modèle de détection d'intrusion ?",
+      "options": [
+        "Il augmente la précision tout en diminuant le rappel",
+        "Il augmente le rappel (davantage d'attaques réelles détectées) au prix de plus de fausses alertes (précision plus faible)",
+        "Il n'a aucun effet ni sur le rappel ni sur la précision",
+        "Il affecte uniquement le temps d'entraînement du modèle"
+      ],
+      "correct": 1,
+      "explanation": "Le lab montre qu'abaisser le seuil de décision permet de capturer davantage d'attaques réelles (rappel plus élevé) au prix d'un nombre accru de fausses alertes, donc d'une précision plus faible.",
+      "difficulty": "medium",
+      "tags": [
+        "evaluation",
+        "mise-en-production"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Quel est l'ordre correct des étapes décrites au chapitre 7 pour mettre un modèle de machine learning en production ?",
+      "options": [
+        "Sérialiser le modèle, l'exposer via une interface stable, surveiller la dérive, puis réentraîner périodiquement",
+        "Réentraîner le modèle, le sérialiser, surveiller la dérive, puis l'exposer",
+        "Exposer le modèle, le sérialiser, réentraîner, puis surveiller la dérive",
+        "Surveiller la dérive, exposer le modèle, le sérialiser, puis réentraîner"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 7 décrit l'ordre : sérialiser le modèle entraîné, l'exposer via une interface stable, surveiller la dérive de concept, puis réentraîner périodiquement sur des données récentes.",
+      "difficulty": "hard",
+      "tags": [
+        "mise-en-production"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

@@ -16,24 +16,22 @@ export function TPDetailPage({
 }): React.JSX.Element {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      {course && chapter && (
-        <Breadcrumb
-          items={[
-            { label: 'Cours', href: '/courses' },
-            { label: course.title, href: `/courses/${course.slug}` },
-            { label: chapter.title, href: `/courses/${course.slug}/${chapter.number}` },
-          ]}
-        />
-      )}
+      <Breadcrumb
+        items={[
+          { label: 'Pratique', href: '/practice' },
+          ...(course && chapter ? [{ label: `${course.title} · ch. ${chapter.number}`, href: `/courses/${course.slug}/${chapter.number}` }] : []),
+          { label: tp.title },
+        ]}
+      />
       <PageHeader
         title={tp.title}
         description={tp.environment}
         actions={<TPCompleteButton tpId={tp.id} initiallyCompleted={Boolean(tp.completedAt)} />}
       />
 
-      <div>
-        <h2 className="mb-3 text-lg font-semibold text-text-primary">Objectifs</h2>
-        <ul className="list-inside list-disc space-y-1 text-text-secondary">
+      <div className="rounded-2xl bg-lavender p-5">
+        <h2 className="mb-3 font-display text-base text-purple">Objectifs</h2>
+        <ul className="list-inside list-disc space-y-1 text-sm text-text-secondary">
           {tp.objectives.map((o, i) => (
             <li key={i}>{o}</li>
           ))}
@@ -41,12 +39,12 @@ export function TPDetailPage({
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold text-text-primary">Terminal</h2>
+        <h2 className="mb-3 font-display text-lg">Terminal</h2>
         <TPShell tpId={tp.id} />
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold text-text-primary">Étapes</h2>
+        <h2 className="mb-3 font-display text-lg">Étapes</h2>
         <div className="space-y-2">
           {tp.steps.map((step, i) => (
             <StepItem key={i} tpId={tp.id} step={step} index={i} />

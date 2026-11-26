@@ -1,0 +1,31 @@
+{
+  "title": "Le Gestionnaire de Fichiers",
+  "category": "web",
+  "difficulty": "intermediate",
+  "estimatedTime": 45,
+  "totalPoints": 500,
+  "description": "Exploite une inclusion de fichier local (LFI) puis empoisonne les journaux du serveur pour obtenir l'exécution de commandes.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "webserver",
+      "image": "vulnerables/web-dvwa",
+      "ip": "10.10.0.10",
+      "hostname": "filemanager.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Le paramètre page accepte des chemins relatifs sans filtrage sérieux",
+      "value": "FLAG{lfi_confirmee}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Empoisonne un journal accessible via le User-Agent puis inclus-le",
+      "value": "FLAG{log_poisoning_rce}",
+      "points": 350
+    }
+  ]
+}

@@ -1,0 +1,948 @@
+{
+  "1": {
+    "title": "Quiz — Fondamentaux du DevSecOps et shift-left",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Selon le chapitre, qu'est-ce qui définit fondamentalement le DevSecOps au-delà du slogan « la sécurité est l'affaire de tous » ?",
+        "options": [
+          "Un modèle opérationnel intégrant des contrôles de sécurité automatisés à chaque étape, avec une responsabilité explicitement répartie",
+          "Un outil de scan installé sur le pipeline CI",
+          "Une équipe sécurité dédiée qui valide chaque déploiement en fin de cycle",
+          "Un poste dédié combinant développement et sécurité"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre définit le DevSecOps comme un modèle opérationnel avec responsabilité explicitement répartie entre développeurs, plateforme et sécurité, plutôt qu'un contrôle final unique.",
+        "difficulty": "easy",
+        "tags": [
+          "devsecops",
+          "definition"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "D'après l'étude citée (IBM Systems Sciences Institute), quel est l'ordre de grandeur du coût de correction d'un défaut découvert en production par rapport à la conception ?",
+        "options": [
+          "Environ 6 fois",
+          "Environ 15 fois",
+          "Environ 30 fois ou plus",
+          "Environ 2 fois"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre cite un facteur x30 (voire plus de x100 avec incident de sécurité) pour une découverte en production, contre x1 en conception.",
+        "difficulty": "easy",
+        "tags": [
+          "shift-left",
+          "cout"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel indicateur le chapitre présente-t-il comme mesure de maturité DevSecOps plutôt que le nombre d'outils de scan installés ?",
+        "options": [
+          "Le MTTR (Mean Time To Remediate)",
+          "Le nombre de CVE détectées par semaine",
+          "Le taux de couverture de tests unitaires",
+          "Le nombre de pull requests fusionnées par jour"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que le DevSecOps mature se mesure à la clarté de la chaîne de responsabilité et à la vitesse de remédiation, souvent mesurée en MTTR.",
+        "difficulty": "medium",
+        "tags": [
+          "mttr",
+          "maturite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le framework STRIDE appliqué au pipeline CI/CD, à quelle catégorie appartient « un secret CI exposé dans les logs de build » ?",
+        "options": [
+          "Tampering",
+          "Information disclosure",
+          "Spoofing",
+          "Denial of Service"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre classe l'exposition d'un secret CI dans les logs de build sous la catégorie Information disclosure (divulgation).",
+        "difficulty": "medium",
+        "tags": [
+          "stride"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quels sont les trois éléments principaux de la surface d'attaque d'un pipeline CI/CD identifiés dans ce chapitre ?",
+        "options": [
+          "Les runners, les secrets, le registry d'images",
+          "Le code source, les tests, la documentation",
+          "Les développeurs, les managers, les auditeurs",
+          "Le cloud, le réseau, la base de données"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre identifie les runners CI/CD, les secrets et le registry d'images comme les trois éléments de la surface d'attaque d'un pipeline.",
+        "difficulty": "medium",
+        "tags": [
+          "attack-surface"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans le tableau STRIDE du chapitre, quelle défense est proposée contre la menace « Tampering » visant le fichier de définition du pipeline (.gitlab-ci.yml, workflow GitHub Actions) ?",
+        "options": [
+          "Masquage systématique des secrets dans les logs",
+          "Quotas de ressources et de durée par job",
+          "Protection de branche sur les fichiers de pipeline et revue obligatoire par CODEOWNERS",
+          "Authentification mutuelle entre runners et orchestrateur"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre associe à la menace Tampering sur le fichier de pipeline la défense : protection de branche et revue obligatoire par CODEOWNERS, ainsi que la signature des commits.",
+        "difficulty": "hard",
+        "tags": [
+          "stride",
+          "tampering"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que risque un contrôle shift-left purement bloquant qui ne fournit aucun retour rapide et actionnable aux développeurs ?",
+        "options": [
+          "Il ralentit légèrement le pipeline sans autre conséquence",
+          "Il finit par être contourné (--force, exceptions manuelles)",
+          "Il augmente automatiquement et durablement le MTTR de l'organisation",
+          "Il déclenche systématiquement une alerte STRIDE de type spoofing"
+        ],
+        "correct": 1,
+        "explanation": "Le TipCallout du chapitre prévient qu'un contrôle bloquant sans moyen de comprendre ou corriger rapidement finit par être contourné.",
+        "difficulty": "hard",
+        "tags": [
+          "shift-left"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Comment ce cours (DevSecOps Avancé) se positionne-t-il par rapport au cours Sécurité des Applications et des API selon le chapitre ?",
+        "options": [
+          "Il couvre exactement la même chose avec plus de détails techniques",
+          "Il remplace entièrement ce cours pour tous les publics",
+          "Il descend d'un niveau pour couvrir l'infrastructure et la machinerie du pipeline plutôt que la couche applicative",
+          "Il se concentre uniquement sur l'OWASP API Top 10"
+        ],
+        "correct": 2,
+        "explanation": "L'AuditCallout de fin de chapitre précise que ce cours couvre la sécurité de l'infrastructure et de la machinerie du pipeline, alors que Sécurité des Applications et des API couvre la couche applicative.",
+        "difficulty": "hard",
+        "tags": [
+          "positionnement"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Sécurisation de la chaîne CI/CD",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel type de runner CI élimine la persistance d'une compromission et la contamination croisée entre projets ?",
+        "options": [
+          "Le runner persistant self-hosted",
+          "Le runner éphémère",
+          "Le runner partagé multi-tenant sans isolation",
+          "Le runner avec accès root permanent"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre indique que le runner éphémère, détruit après chaque job, élimine la persistance d'une compromission et la contamination croisée entre projets.",
+        "difficulty": "easy",
+        "tags": [
+          "runners"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle règle ne souffre aucune exception selon le chapitre concernant les secrets en pipeline ?",
+        "options": [
+          "Un secret ne doit jamais apparaître en clair dans un fichier versionné",
+          "Un secret doit toujours être stocké dans une variable d'environnement locale non chiffrée",
+          "Un secret doit être changé chaque semaine, quel que soit le contexte",
+          "Un secret peut être committé s'il est supprimé au commit suivant"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre pose comme règle sans exception qu'un secret ne doit jamais apparaître en clair dans un fichier versionné.",
+        "difficulty": "easy",
+        "tags": [
+          "secrets"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que permet concrètement l'authentification OIDC entre un pipeline CI et un fournisseur cloud ?",
+        "options": [
+          "De stocker une clé API permanente de façon chiffrée",
+          "D'éliminer le besoin de clés d'accès statiques en émettant un jeton temporaire valable le temps du job",
+          "De contourner les règles IAM configurées côté cloud",
+          "De partager un compte root entre tous les pipelines de l'organisation"
+        ],
+        "correct": 1,
+        "explanation": "L'OIDC élimine le besoin de clés statiques : le fournisseur cloud fait confiance à l'identité du pipeline et émet un jeton temporaire valable le temps du job.",
+        "difficulty": "medium",
+        "tags": [
+          "oidc"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Parmi les trois approches de gestion des secrets présentées, laquelle apporte nativement rotation automatique et audit trail complet, répondant au contrôle ISO 27001 A.8.24 ?",
+        "options": [
+          "Les variables chiffrées natives GitHub/GitLab",
+          "HashiCorp Vault",
+          "Les sealed-secrets Kubernetes",
+          "Un fichier .env committé et chiffré manuellement"
+        ],
+        "correct": 1,
+        "explanation": "L'AuditCallout précise que Vault répond nativement à l'exigence ISO 27001 A.8.24 grâce à son audit log, contrairement aux variables chiffrées natives.",
+        "difficulty": "medium",
+        "tags": [
+          "vault",
+          "iso27001"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel ensemble de règles de protection de branche le chapitre recommande-t-il d'activer sur main/production ?",
+        "options": [
+          "Pull request obligatoire, revue humaine approuvée, statut CI vert requis, interdiction du force-push",
+          "Autoriser le push direct pour les seuls administrateurs",
+          "Exiger uniquement une signature GPG, sans revue humaine",
+          "Bloquer uniquement les commits dont le message ne suit pas une convention"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre liste ces quatre règles de protection de branche comme standard sur main/production.",
+        "difficulty": "medium",
+        "tags": [
+          "branch-protection"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi supprimer un fichier contenant un secret dans un commit ultérieur ne protège-t-il pas ce secret ?",
+        "options": [
+          "Parce que Git chiffre automatiquement l'historique après suppression",
+          "Parce que Git conserve l'intégralité de l'historique, la clé restant récupérable via git log -p ou un simple clone",
+          "Parce que le secret est automatiquement révoqué par la plateforme Git",
+          "Parce que la suppression déclenche une alerte de sécurité qui expose davantage la clé"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre insiste : Git conserve l'historique complet, la clé restant récupérable des mois après sa suppression apparente du code actuel.",
+        "difficulty": "hard",
+        "tags": [
+          "git-history"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle est la seule remédiation valable une fois qu'un secret cloud (ex: AWS_SECRET_ACCESS_KEY) a été committé en clair ?",
+        "options": [
+          "Réécrire l'historique Git avec un rebase interactif uniquement",
+          "Révoquer immédiatement la clé côté fournisseur cloud (IAM) et en émettre une nouvelle à scope minimal",
+          "Rendre le dépôt privé sans autre action",
+          "Ajouter simplement le fichier concerné à .gitignore"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre est explicite : la seule remédiation valable est de considérer la clé comme compromise et de la révoquer immédiatement, jamais de la 'nettoyer' du code.",
+        "difficulty": "hard",
+        "tags": [
+          "remediation"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel outil mentionné dans le chapitre scanne l'intégralité de l'historique Git à la recherche de secrets à haute entropie ?",
+        "options": [
+          "git-secrets",
+          "trufflehog",
+          "grype",
+          "conftest"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre présente trufflehog comme l'outil qui scanne tout l'historique Git à la recherche de secrets à haute entropie, tandis que git-secrets bloque des motifs connus en pre-commit.",
+        "difficulty": "hard",
+        "tags": [
+          "trufflehog"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — SAST, DAST et SCA en intégration continue",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que se passe-t-il si un scan SAST se contente d'afficher un rapport dans les logs CI sans faire échouer le job ?",
+        "options": [
+          "Il bloque quand même automatiquement le merge",
+          "Il devient un pipeline décoratif que personne ne traite réellement",
+          "Il déclenche automatiquement une baseline",
+          "Il remplace le besoin d'un DAST nocturne"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre qualifie de « décoratif » un pipeline dont le scan de sécurité ne fait qu'afficher un rapport sans jamais bloquer le build.",
+        "difficulty": "easy",
+        "tags": [
+          "quality-gate"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel mécanisme technique transforme un scan Semgrep de simple rapport en véritable gate bloquant ?",
+        "options": [
+          "L'utilisation de l'option --json --output",
+          "Le code de sortie non nul propagé via --error et un seuil de --severity",
+          "L'ajout d'un commentaire nosemgrep",
+          "La programmation d'un cron nocturne"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre explique que c'est le code de sortie non nul, propagé par le flag --error, que GitHub Actions traduit en échec de job, qui transforme le scan en gate.",
+        "difficulty": "easy",
+        "tags": [
+          "semgrep",
+          "exit-code"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans la politique de sévérité graduée du chapitre, quelle action est associée à une découverte de sévérité Medium ?",
+        "options": [
+          "Bloque le build immédiatement sans possibilité d'override",
+          "Bloque le build avec une exception documentée possible",
+          "N'échoue pas le build ; loguée et remontée dans un backlog de sécurité priorisé",
+          "N'apparaît dans aucun rapport, même complet"
+        ],
+        "correct": 2,
+        "explanation": "Selon le tableau du chapitre, Medium n'échoue pas le build mais est logué et remonté dans un backlog de sécurité pour traitement priorisé.",
+        "difficulty": "medium",
+        "tags": [
+          "severity-policy"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Qu'est-ce qu'une baseline dans le contexte d'un quality gate de sécurité ?",
+        "options": [
+          "Un instantané des findings existants au moment de l'activation du gate, contre lequel les scans suivants sont comparés",
+          "La liste officielle des règles OWASP utilisées par Semgrep",
+          "Le rapport JSON final destiné à la direction",
+          "Le seuil minimal de sévérité configuré une seule fois pour toutes les équipes"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre définit la baseline comme un instantané des findings existants, permettant au gate de ne bloquer que les nouveaux findings.",
+        "difficulty": "medium",
+        "tags": [
+          "baseline"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Comment doit être traitée la suppression d'un faux positif individuel selon le chapitre ?",
+        "options": [
+          "En relevant globalement le seuil de sévérité de l'outil pour tout le projet",
+          "Par une suppression explicite et commentée, avec justification écrite (ex: nosemgrep justifié)",
+          "En désactivant complètement la règle SAST concernée pour l'ensemble du projet",
+          "En ignorant silencieusement le finding, sans laisser de trace"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre exige une suppression individuelle, explicite et commentée, jamais un ajustement global du seuil.",
+        "difficulty": "medium",
+        "tags": [
+          "faux-positifs"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi un DAST « full scan » avec OWASP ZAP n'est-il généralement pas exécuté à chaque commit ?",
+        "options": [
+          "Parce qu'il ne détecte aucune vulnérabilité critique",
+          "Parce qu'il peut durer plusieurs heures et bloquerait toute l'équipe pour chaque pull request",
+          "Parce qu'il nécessite une clé GPG valide pour s'exécuter",
+          "Parce qu'il n'est compatible qu'avec les scans SCA"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre explique qu'un DAST complet peut durer plusieurs heures, ce qui le réserve à un scan nocturne planifié plutôt qu'à chaque commit.",
+        "difficulty": "hard",
+        "tags": [
+          "dast",
+          "cadence"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans l'exemple de rapport SCA du chapitre, pourquoi le finding CRITICAL sur minimist bloque-t-il le build alors que le HIGH sur lodash pourrait faire l'objet d'une exception ?",
+        "options": [
+          "Parce que minimist est un package plus ancien que lodash",
+          "Parce que la politique de sévérité ne laisse aucun override pour un Critical, contrairement à un High qui permet une exception documentée et limitée dans le temps",
+          "Parce que lodash n'a aucune CVE associée dans le rapport",
+          "Parce que minimist n'a pas de version corrigée disponible"
+        ],
+        "correct": 1,
+        "explanation": "La décision découle directement de la politique de sévérité : Critical bloque sans override, High peut faire l'objet d'une exception documentée et limitée dans le temps.",
+        "difficulty": "hard",
+        "tags": [
+          "quality-gate",
+          "sca"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi une exception de quality gate sans date d'expiration explicite est-elle considérée comme un signal d'alerte lors d'un audit de sécurité ?",
+        "options": [
+          "Parce qu'elle indique que le processus de gate a probablement été vidé de sa substance",
+          "Parce qu'elle viole automatiquement une exigence RGPD",
+          "Parce qu'elle empêche la génération du SBOM",
+          "Parce qu'elle bloque tous les futurs déploiements de l'équipe"
+        ],
+        "correct": 0,
+        "explanation": "L'AuditCallout du chapitre indique que des dizaines d'exceptions permanentes sans date de fin signalent un gate vidé de sa substance.",
+        "difficulty": "hard",
+        "tags": [
+          "audit",
+          "exceptions"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Sécurité des conteneurs et des images",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Dans un rapport Trivy, quelle colonne est la plus actionnable pour la remédiation d'une vulnérabilité ?",
+        "options": [
+          "Severity",
+          "Fixed Version",
+          "Installed Version",
+          "CVE"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre indique que la colonne Fixed Version est la plus actionnable : si elle est renseignée, il suffit de mettre à jour le paquet ou la base d'image.",
+        "difficulty": "easy",
+        "tags": [
+          "trivy"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qu'est-ce qu'une image distroless supprime par rapport à une image complète comme ubuntu:22.04 ?",
+        "options": [
+          "Le runtime applicatif lui-même",
+          "Le shell et le gestionnaire de paquets",
+          "Les capacités réseau du conteneur",
+          "Le système de fichiers en lecture seule"
+        ],
+        "correct": 1,
+        "explanation": "Une image distroless ne contient que le runtime strictement nécessaire, sans shell ni gestionnaire de paquets.",
+        "difficulty": "easy",
+        "tags": [
+          "distroless"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Où doit être placée la directive USER dans un Dockerfile ?",
+        "options": [
+          "Immédiatement après FROM, avant toute autre instruction",
+          "Après toutes les instructions nécessitant des privilèges élevés, et avant le CMD/ENTRYPOINT final",
+          "Uniquement dans le stage de build d'un build multi-stage",
+          "Son emplacement n'a aucune importance tant qu'elle est présente"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise que USER doit apparaître après les instructions nécessitant des privilèges élevés et avant le CMD/ENTRYPOINT, car c'est l'utilisateur actif à ce moment qui s'applique ensuite.",
+        "difficulty": "medium",
+        "tags": [
+          "dockerfile",
+          "user"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel est le risque principal d'utiliser ADD avec une URL distante plutôt que COPY avec un fichier local vérifié ?",
+        "options": [
+          "ADD est simplement plus lent à exécuter que COPY",
+          "Aucune intégrité vérifiée du contenu récupéré, et non-reproductibilité du build",
+          "ADD ne fonctionne pas avec les images distroless",
+          "COPY nécessite une connexion internet alors qu'ADD non"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre liste l'absence d'intégrité vérifiée et la non-reproductibilité comme risques concrets d'un ADD distant.",
+        "difficulty": "medium",
+        "tags": [
+          "add-vs-copy"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que permet la combinaison --cap-drop=ALL --cap-add=NET_BIND_SERVICE par rapport à --privileged ?",
+        "options": [
+          "Un contrôle beaucoup plus fin des privilèges Linux réellement nécessaires, plutôt qu'un accès total à l'hôte",
+          "Un accès total et illimité aux périphériques de l'hôte",
+          "La désactivation complète du réseau du conteneur",
+          "Un accès root implicite limité au seul conteneur"
+        ],
+        "correct": 0,
+        "explanation": "Les capabilities Linux découpent les privilèges root en unités indépendantes, offrant un contrôle fin plutôt que le tout-ou-rien de --privileged.",
+        "difficulty": "medium",
+        "tags": [
+          "capabilities"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi monter /var/run/docker.sock dans un conteneur est-il presque équivalent à lancer ce conteneur en --privileged ?",
+        "options": [
+          "Parce que ce socket ralentit fortement le conteneur",
+          "Parce que ce socket donne un accès complet à l'API Docker de l'hôte, permettant de créer un conteneur monté sur / et d'en sortir trivialement",
+          "Parce que ce socket chiffre automatiquement les images du registre",
+          "Parce que ce socket désactive automatiquement le scan Trivy"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre avertit que ce socket permet de créer un nouveau conteneur monté sur / de l'hôte, un accès équivalent à --privileged.",
+        "difficulty": "hard",
+        "tags": [
+          "docker-sock"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelles deux propriétés la signature cosign d'une image apporte-t-elle qu'un simple scan de vulnérabilités ne garantit pas ?",
+        "options": [
+          "La taille réduite de l'image et l'absence de shell",
+          "L'intégrité (non-modification après signature) et la provenance (origine du pipeline de build attendu)",
+          "L'absence de CVE critiques et la conformité PCI-DSS",
+          "La compatibilité multi-architecture et le chiffrement au repos"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre indique que cosign garantit intégrité et provenance, deux propriétés qu'un scan de vulnérabilités ne peut pas fournir.",
+        "difficulty": "hard",
+        "tags": [
+          "cosign"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel contrôle CIS Docker Benchmark est cité comme l'un des plus fréquemment échoués en audit, concernant l'utilisateur d'exécution d'un conteneur ?",
+        "options": [
+          "CIS Docker Benchmark 1.1",
+          "CIS Docker Benchmark 4.1 (garantir qu'un utilisateur non-root est défini pour le conteneur)",
+          "CIS Docker Benchmark 2.5",
+          "CIS Docker Benchmark 5.9"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre cite le contrôle CIS Docker Benchmark 4.1 comme fréquemment échoué, de nombreuses images publiques tournant encore root par défaut.",
+        "difficulty": "hard",
+        "tags": [
+          "cis-benchmark"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Sécurité de Kubernetes",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence fondamentale entre un Role et un ClusterRole en RBAC Kubernetes ?",
+        "options": [
+          "Un Role s'applique uniquement aux ServiceAccounts, un ClusterRole aux utilisateurs humains",
+          "Un Role est limité à un namespace, un ClusterRole s'applique à l'échelle du cluster entier",
+          "Un Role ne peut définir que des permissions en lecture, un ClusterRole des permissions en écriture",
+          "Un Role expire automatiquement après 24h, un ClusterRole est permanent"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre définit le Role comme limité à un namespace et le ClusterRole comme s'appliquant à l'échelle du cluster (ou aux ressources non namespacées).",
+        "difficulty": "easy",
+        "tags": [
+          "rbac"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que se passe-t-il par défaut sur le trafic pod-à-pod tant qu'aucune NetworkPolicy n'a été appliquée à un namespace ?",
+        "options": [
+          "Tout le trafic est bloqué par défaut",
+          "Tous les pods peuvent communiquer librement entre eux, quel que soit leur namespace",
+          "Seul le trafic HTTPS est autorisé par défaut",
+          "Le trafic est limité au namespace courant uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise que sans NetworkPolicy, le réseau est plat par défaut : tous les pods peuvent communiquer librement.",
+        "difficulty": "easy",
+        "tags": [
+          "networkpolicy"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle commande permet de vérifier concrètement le rayon d'action réel d'un token de compte de service récupéré après compromission d'un pod ?",
+        "options": [
+          "kubectl get secrets --all-namespaces",
+          "kubectl auth can-i --list --as=system:serviceaccount:<ns>:<sa>",
+          "kubectl describe serviceaccount",
+          "kubectl auth whoami"
+        ],
+        "correct": 1,
+        "explanation": "Le CehCallout du chapitre présente cette commande comme la première à lancer une fois un token de ServiceAccount récupéré.",
+        "difficulty": "medium",
+        "tags": [
+          "rbac",
+          "pentest"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Parmi les trois niveaux de Pod Security Standards, lequel est recommandé pour toute charge applicative standard ?",
+        "options": [
+          "privileged",
+          "baseline",
+          "restricted",
+          "permissive"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre indique que le niveau restricted applique les meilleures pratiques de durcissement et est recommandé pour toute charge applicative.",
+        "difficulty": "medium",
+        "tags": [
+          "pod-security-standards"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle combinaison de réglages du securityContext est présentée comme l'une des configurations les plus dangereuses qu'un cluster puisse héberger ?",
+        "options": [
+          "readOnlyRootFilesystem: true + runAsNonRoot: true",
+          "privileged: true + runAsUser: 0 + hostNetwork: true",
+          "allowPrivilegeEscalation: false + capabilities.drop: ALL",
+          "runAsUser: 10001 + privileged: false"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre présente cette combinaison précise comme donnant un accès quasi total à l'hôte et contournant les NetworkPolicies.",
+        "difficulty": "medium",
+        "tags": [
+          "securitycontext"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle est la différence fondamentale entre une NetworkPolicy et un admission controller comme OPA Gatekeeper, en termes de moment où la politique s'applique ?",
+        "options": [
+          "La NetworkPolicy s'applique au runtime réseau ; l'admission controller agit au moment du déploiement, avant même que l'objet soit créé",
+          "Les deux s'appliquent exactement au même moment du cycle de vie",
+          "L'admission controller s'applique uniquement après le déploiement, via un scan périodique",
+          "La NetworkPolicy s'applique uniquement aux ClusterRoles"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre distingue explicitement le moment d'application : NetworkPolicy au runtime réseau, admission controller au moment de la création de l'objet.",
+        "difficulty": "hard",
+        "tags": [
+          "admission-controller"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un objet Secret Kubernetes ne doit-il jamais être considéré comme suffisamment sécurisé par lui-même ?",
+        "options": [
+          "Parce qu'il est automatiquement répliqué dans tous les namespaces",
+          "Parce qu'il n'est encodé qu'en base64 par défaut, pas chiffré, et décodable instantanément avec un accès RBAC suffisant",
+          "Parce qu'il expire automatiquement après 30 jours",
+          "Parce qu'il ne peut être lu que via un ClusterRoleBinding"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre insiste : un Secret Kubernetes est simplement encodé en base64, pas chiffré, la vraie protection venant du RBAC et du chiffrement au repos.",
+        "difficulty": "hard",
+        "tags": [
+          "secrets"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "En OPA Gatekeeper, quel objet définit la règle elle-même en Rego, avant qu'une Constraint ne l'applique à un périmètre précis ?",
+        "options": [
+          "Un RoleBinding",
+          "Une ConstraintTemplate",
+          "Un PodSecurityPolicy",
+          "Un NetworkPolicySelector"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre décrit la ConstraintTemplate comme définissant la règle en Rego, appliquée ensuite via une Constraint à un périmètre précis.",
+        "difficulty": "hard",
+        "tags": [
+          "opa-gatekeeper"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Supply Chain Security — SBOM et Signature",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu'est-ce qu'un SBOM (Software Bill of Materials) ?",
+        "options": [
+          "Un scanner de vulnérabilités en temps réel",
+          "Une liste structurée, lisible par une machine, de tous les composants entrant dans la fabrication d'un artefact",
+          "Un registre de conteneurs sécurisé",
+          "Une politique Rego appliquée en admission"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre définit le SBOM comme une liste structurée et lisible par une machine des composants d'un artefact logiciel.",
+        "difficulty": "easy",
+        "tags": [
+          "sbom"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle faille critique de décembre 2021 illustre l'intérêt d'un SBOM à jour pour réagir en minutes plutôt qu'en jours ?",
+        "options": [
+          "Heartbleed",
+          "Log4Shell (CVE-2021-44228)",
+          "Shellshock",
+          "EternalBlue"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre cite Log4Shell (9 décembre 2021, CVE-2021-44228) comme cas d'école de l'intérêt du SBOM.",
+        "difficulty": "easy",
+        "tags": [
+          "log4shell"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle organisation porte le format CycloneDX, orienté sécurité applicative ?",
+        "options": [
+          "La Linux Foundation",
+          "L'OWASP",
+          "Le CNCF",
+          "L'ISO"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre indique que CycloneDX est porté par l'OWASP, tandis que SPDX est porté par la Linux Foundation.",
+        "difficulty": "medium",
+        "tags": [
+          "cyclonedx"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que fait précisément un attaquant dans une attaque de dependency confusion ?",
+        "options": [
+          "Il publie un paquet dont le nom est une faute de frappe d'un paquet populaire",
+          "Il publie sur un registre public un paquet portant le même nom qu'un paquet interne, avec un numéro de version supérieur",
+          "Il compromet directement le compte du mainteneur légitime du paquet",
+          "Il modifie le lockfile du projet cible à distance"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre définit la dependency confusion comme la publication d'un paquet public homonyme d'un paquet interne, avec une version supérieure.",
+        "difficulty": "medium",
+        "tags": [
+          "dependency-confusion"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel outil de génération de SBOM est utilisé dans les exemples du chapitre ?",
+        "options": [
+          "Trivy",
+          "Syft",
+          "Grype",
+          "cosign"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre utilise Syft pour générer un SBOM à partir du code source ou d'une image Docker.",
+        "difficulty": "medium",
+        "tags": [
+          "syft"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Qu'apporte le keyless signing de Sigstore par rapport à une signature classique basée sur une clé privée à vie longue ?",
+        "options": [
+          "Une clé privée statique stockée de façon plus sécurisée dans un HSM",
+          "Une clé éphémère certifiée via OIDC, journalisée dans un log de transparence public (Rekor), jamais stockée donc invulnérable au vol",
+          "Une rotation automatique de la clé privée toutes les 24 heures",
+          "Un chiffrement supplémentaire par mot de passe utilisateur"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre explique que le keyless signing utilise une clé éphémère certifiée via OIDC et journalisée dans Rekor, sans jamais être stockée.",
+        "difficulty": "hard",
+        "tags": [
+          "sigstore",
+          "keyless"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que garantit une attestation produite par cosign attest (--predicate sbom.json --type cyclonedx) que le SBOM seul n'apporte pas ?",
+        "options": [
+          "Une compression automatique du fichier SBOM",
+          "Un lien cryptographique signé entre le SBOM et le hash exact de l'image, vérifiable au déploiement",
+          "Une traduction automatique du SBOM vers le format SPDX",
+          "Une analyse de vulnérabilités intégrée au SBOM"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise que cosign attest produit une attestation signée liant le SBOM à un hash d'image précis.",
+        "difficulty": "hard",
+        "tags": [
+          "cosign-attest"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pour atteindre le niveau SLSA 3, que faut-il en plus d'une simple signature cosign en fin de pipeline ?",
+        "options": [
+          "Rien de plus, la signature suffit à elle seule",
+          "Une plateforme de build qui génère elle-même une provenance isolée des étapes de build, non falsifiable par le code du projet (SLSA v1.0 Build L3)",
+          "Un SBOM exclusivement au format SPDX",
+          "Une revue manuelle de code par au moins deux personnes"
+        ],
+        "correct": 1,
+        "explanation": "L'AuditCallout précise qu'un simple cosign sign en fin de pipeline ne suffit pas à lui seul à atteindre SLSA 3.",
+        "difficulty": "hard",
+        "tags": [
+          "slsa"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Conformité, policy as code et synthèse DevSecOps",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "En Rego, quel mot-clé est utilisé pour définir une règle qui rejette une ressource non conforme ?",
+        "options": [
+          "reject",
+          "deny",
+          "block",
+          "forbid"
+        ],
+        "correct": 1,
+        "explanation": "Les exemples Rego du chapitre utilisent le mot-clé deny[msg] pour exprimer les conditions de non-conformité.",
+        "difficulty": "easy",
+        "tags": [
+          "rego"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel outil applique des règles Rego à des fichiers de configuration (Kubernetes, Terraform, Dockerfile) directement en pipeline, avant tout déploiement ?",
+        "options": [
+          "conftest",
+          "trivy",
+          "cosign",
+          "syft"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre présente conftest comme l'outil qui applique des règles Rego à des fichiers de configuration en pipeline.",
+        "difficulty": "easy",
+        "tags": [
+          "conftest"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans la règle Rego du chapitre visant les pods, quelle condition manquante déclenche le refus du déploiement ?",
+        "options": [
+          "L'absence d'une image versionnée (tag figé plutôt que latest)",
+          "L'absence de resources.limits (mémoire et CPU) définies sur un conteneur",
+          "L'absence d'un ServiceAccount dédié",
+          "L'absence d'une NetworkPolicy associée au namespace"
+        ],
+        "correct": 1,
+        "explanation": "La règle Rego présentée refuse tout déploiement dont un conteneur n'a pas de resources.limits défini.",
+        "difficulty": "medium",
+        "tags": [
+          "rego",
+          "resources-limits"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon le chapitre, comment l'exigence ISO 27001 A.8.24 (chiffrement des données au repos) peut-elle être traduite en contrôle automatisé ?",
+        "options": [
+          "Par une revue manuelle trimestrielle des buckets de stockage",
+          "Par une règle Rego rejetant tout bucket ou volume créé sans chiffrement activé",
+          "Par un rapport PDF signé par le RSSI une fois par an",
+          "Par une formation obligatoire des développeurs"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau du chapitre associe cette exigence ISO 27001 à une règle Rego rejetant tout bucket sans chiffrement au repos activé.",
+        "difficulty": "medium",
+        "tags": [
+          "compliance-as-code"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi un contrôle de conformité exécuté uniquement via conftest en pipeline CI/CD ne suffit-il pas seul ?",
+        "options": [
+          "Parce que conftest ne supporte pas le langage Rego",
+          "Parce qu'il ne protège pas contre une modification directe des ressources en cluster (ex: kubectl edit)",
+          "Parce qu'il est plus lent qu'un admission controller",
+          "Parce qu'il ne génère aucun rapport archivable"
+        ],
+        "correct": 1,
+        "explanation": "Le WarningCallout du chapitre précise que conftest en pipeline ne protège pas contre une modification directe en cluster, contrairement à l'admission controller.",
+        "difficulty": "medium",
+        "tags": [
+          "conftest",
+          "admission-controller"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle est la différence essentielle entre le niveau 2 (contrôles automatisés mais cloisonnés) et le niveau 3 (sécurité intégrée) de maturité DevSecOps ?",
+        "options": [
+          "Le niveau 3 n'utilise aucun scanner automatisé, contrairement au niveau 2",
+          "Au niveau 3, les résultats des scanners sont priorisés et contextualisés, remontant directement dans le flux de travail des développeurs",
+          "Le niveau 2 est réservé aux organisations sans pipeline CI",
+          "Le niveau 3 supprime toute automatisation au profit d'audits manuels"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre distingue le niveau 2 (alertes isolées et ignorées) du niveau 3 (résultats priorisés et intégrés au flux de travail).",
+        "difficulty": "hard",
+        "tags": [
+          "maturite-devsecops"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Qu'est-ce qui caractérise le niveau 4 de maturité DevSecOps (sécurité continue et automatisée) ?",
+        "options": [
+          "Un audit externe annuel renforcé et plus fréquent",
+          "La conformité elle-même est codifiée et vérifiée à chaque déploiement, sans attendre un audit annuel pour détecter un écart",
+          "L'externalisation complète de la sécurité à un prestataire tiers",
+          "L'absence totale de policy as code, remplacée par des check-lists manuelles"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre définit le niveau 4 comme celui où la conformité est codifiée et vérifiée en continu à chaque déploiement.",
+        "difficulty": "hard",
+        "tags": [
+          "maturite-devsecops"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi dit-on que la conformité as code applique le principe du shift-left à la conformité elle-même ?",
+        "options": [
+          "Parce qu'elle déplace la vérification de conformité vers l'amont (au déploiement, voire en pipeline), plutôt qu'un audit annuel a posteriori",
+          "Parce qu'elle remplace complètement le besoin de RBAC dans le cluster",
+          "Parce qu'elle ne concerne que le code source applicatif",
+          "Parce qu'elle élimine le besoin de générer un SBOM"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre conclut que la conformité as code déplace la vérification vers l'amont du cycle, exactement comme le shift-left appliqué à la sécurité applicative.",
+        "difficulty": "hard",
+        "tags": [
+          "shift-left",
+          "compliance-as-code"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "soc-analysis-001",
+    "front": "Que signifie SOC en cybersécurité ?",
+    "back": "Security Operations Center : équipe et infrastructure surveillant en continu (souvent 24h/24) le système d'information pour détecter, analyser et répondre aux incidents."
+  },
+  {
+    "id": "soc-analysis-002",
+    "front": "Quelle est la différence de rôle entre un analyste N1 et un analyste N3 ?",
+    "back": "Le N1 applique des procédures documentées de triage ; le N3 mène une recherche proactive de menaces (threat hunting) et améliore les règles de détection."
+  },
+  {
+    "id": "soc-analysis-003",
+    "front": "Quels sont les deux axes utilisés pour prioriser une alerte SOC ?",
+    "back": "La criticité (impact potentiel si l'alerte s'avère vraie) et la confiance (fiabilité de la règle de détection à l'origine de l'alerte)."
+  },
+  {
+    "id": "soc-analysis-004",
+    "front": "Fatigue d'alerte",
+    "back": "Dégradation de la vigilance des analystes causée par un volume excessif d'alertes à faible valeur, menant à des clôtures machinales sans examen suffisant."
+  },
+  {
+    "id": "soc-analysis-005",
+    "front": "Quelle est la valeur principale d'un SIEM au-delà du simple stockage de logs ?",
+    "back": "La corrélation : relier des événements de sources différentes qui, pris isolément, semblent anodins mais révèlent ensemble une attaque en cours."
+  },
+  {
+    "id": "soc-analysis-006",
+    "front": "Décris une règle de corrélation SIEM détectant un bruteforce réussi.",
+    "back": "5 échecs de connexion (Event ID 4625) sur le même compte en 5 minutes, suivis d'un succès (Event ID 4624)."
+  },
+  {
+    "id": "soc-analysis-007",
+    "front": "Pourquoi les règles de corrélation classiques et le machine learning sont-ils complémentaires ?",
+    "back": "Les règles détectent efficacement des motifs déjà connus, tandis que la détection d'anomalies par ML repère des écarts inédits qu'aucune règle n'a anticipés."
+  },
+  {
+    "id": "soc-analysis-008",
+    "front": "Combien de phases compte la Cyber Kill Chain ?",
+    "back": "Sept : reconnaissance, armement, livraison, exploitation, installation, commande et contrôle, actions sur objectifs."
+  },
+  {
+    "id": "soc-analysis-009",
+    "front": "Quelle est la principale différence entre la Cyber Kill Chain et MITRE ATT&CK ?",
+    "back": "La Kill Chain offre une vue séquentielle en 7 phases générales ; ATT&CK détaille 15 tactiques avec de nombreuses techniques précises et combinables."
+  },
+  {
+    "id": "soc-analysis-010",
+    "front": "À quelle tactique MITRE ATT&CK appartient le Kerberoasting ?",
+    "back": "Credential Access (accès aux identifiants)."
+  },
+  {
+    "id": "soc-analysis-011",
+    "front": "Quel principe guide l'ordre d'examen des preuves lors d'une investigation SOC ?",
+    "back": "L'ordre de volatilité : examiner d'abord les sources les plus éphémères (mémoire, connexions actives) avant les plus stables (logs archivés, disque)."
+  },
+  {
+    "id": "soc-analysis-012",
+    "front": "Que doit toujours distinguer une conclusion d'investigation rigoureuse ?",
+    "back": "Les faits établis et vérifiés des simples hypothèses, même sous la pression du temps propre au travail SOC."
+  },
+  {
+    "id": "soc-analysis-013",
+    "front": "Quelle est la différence de rôle entre un SIEM et un SOAR ?",
+    "back": "Le SIEM détecte et génère des alertes ('que se passe-t-il ?') ; le SOAR orchestre et automatise les actions de réponse une fois l'alerte générée."
+  },
+  {
+    "id": "soc-analysis-014",
+    "front": "Quel type d'action de réponse à incident doit rester soumis à validation humaine ?",
+    "back": "Les actions irréversibles ou à fort impact métier, comme l'arrêt d'un serveur de production ou la suppression définitive d'un compte."
+  },
+  {
+    "id": "soc-analysis-015",
+    "front": "Qu'est-ce qui distingue le threat hunting de la détection réactive ?",
+    "back": "Le threat hunting cherche activement des signes de compromission sans attendre qu'une règle de détection existante se déclenche, à l'inverse de l'approche réactive."
+  }
+]

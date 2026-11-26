@@ -8,5 +8,5 @@ export default function TerminalInner({ wsUrl }: { wsUrl: string | null }): Reac
   const containerRef = useRef<HTMLDivElement>(null)
   useTerminal(containerRef, wsUrl)
 
-  return <div ref={containerRef} className="h-full w-full overflow-hidden rounded-lg border border-border bg-background p-2" />
+  return <div ref={containerRef} className="h-full w-full overflow-hidden rounded-2xl bg-code-bg p-3" />
 }

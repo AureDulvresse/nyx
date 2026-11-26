@@ -1,0 +1,51 @@
+{
+  "1": [
+    {
+      "title": "NIST — Secure Software Development Framework (SSDF)",
+      "url": "https://csrc.nist.gov/Projects/ssdf",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "OWASP Top 10 CI/CD Security Risks",
+      "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "OWASP — Component Analysis (SCA)",
+      "url": "https://owasp.org/www-community/Component_Analysis",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "Docker — Security",
+      "url": "https://docs.docker.com/engine/security/",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Kubernetes — Security Overview",
+      "url": "https://kubernetes.io/docs/concepts/security/overview/",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "SLSA — Supply-chain Levels for Software Artifacts",
+      "url": "https://slsa.dev/",
+      "type": "link"
+    }
+  ],
+  "7": [
+    {
+      "title": "Open Policy Agent — Documentation",
+      "url": "https://www.openpolicyagent.org/docs/latest/",
+      "type": "link"
+    }
+  ]
+}

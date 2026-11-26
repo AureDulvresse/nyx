@@ -1,0 +1,44 @@
+{
+  "1": [
+    {
+      "title": "ANSSI — Cadre légal et réglementaire",
+      "url": "https://www.ssi.gouv.fr/",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "CNIL — Le RGPD",
+      "url": "https://www.cnil.fr/fr/reglement-europeen-protection-donnees",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "ISO/IEC 27001 — Présentation officielle",
+      "url": "https://www.iso.org/isoiec-27001-information-security.html",
+      "type": "link"
+    }
+  ],
+  "4": [
+    {
+      "title": "CNIL — Sous-traitance et RGPD",
+      "url": "https://www.cnil.fr/fr/les-obligations-des-sous-traitants",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "SWGDE — Bonnes pratiques de preuve numérique",
+      "url": "https://www.swgde.org/documents/published",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "ENISA — NIS2 Directive",
+      "url": "https://www.enisa.europa.eu/topics/nis-directive",
+      "type": "link"
+    }
+  ]
+}

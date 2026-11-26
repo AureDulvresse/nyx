@@ -1,0 +1,46 @@
+{
+  "title": "Administration Systèmes et Réseaux d'Entreprise",
+  "category": "Fondamentaux",
+  "color": "#64748b",
+  "order": 19,
+  "icon": "ServerStack01Icon",
+  "dependsOn": [
+    "linux",
+    "reseaux"
+  ],
+  "description": "Administrer un système d'information d'entreprise : Windows Server, Linux en production, virtualisation, sauvegarde et supervision.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Architecture d'un système d'information d'entreprise"
+    },
+    {
+      "number": 2,
+      "title": "Administration Windows Server et Active Directory"
+    },
+    {
+      "number": 3,
+      "title": "Administration Linux en production"
+    },
+    {
+      "number": 4,
+      "title": "Virtualisation et conteneurs"
+    },
+    {
+      "number": 5,
+      "title": "Sauvegarde, PRA et PCA"
+    },
+    {
+      "number": 6,
+      "title": "Supervision et monitoring"
+    },
+    {
+      "number": 7,
+      "title": "Gestion des identités et des accès (IAM)"
+    },
+    {
+      "number": 8,
+      "title": "Durcissement et maintenance en conditions réelles"
+    }
+  ]
+}

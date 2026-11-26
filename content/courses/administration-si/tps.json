@@ -1,0 +1,28 @@
+{
+  "3": {
+    "title": "Diagnostiquer un service en panne avec systemd",
+    "environment": "Kali Linux (terminal Nyx Shell)",
+    "objectives": [
+      "Identifier l’état d’un service systemd en échec",
+      "Consulter les logs détaillés du service via journalctl",
+      "Redémarrer le service et vérifier sa bonne reprise"
+    ],
+    "steps": [
+      {
+        "title": "Vérifier l’état du service",
+        "description": "Affiche le statut détaillé d’un service en échec.",
+        "code": "systemctl status nginx"
+      },
+      {
+        "title": "Consulter les logs du service",
+        "description": "Affiche les 50 dernières lignes de log du service concerné.",
+        "code": "journalctl -u nginx -n 50 --no-pager"
+      },
+      {
+        "title": "Redémarrer et vérifier",
+        "description": "Redémarre le service puis confirme qu’il est bien actif.",
+        "code": "systemctl restart nginx && systemctl is-active nginx"
+      }
+    ]
+  }
+}

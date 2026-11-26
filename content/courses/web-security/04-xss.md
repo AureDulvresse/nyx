@@ -9,7 +9,7 @@ ceh_modules: ["Module 14 - Hacking Web Applications"]
 objectives:
   - Comprendre le mécanisme du Cross-Site Scripting et ses trois variantes
   - Reconnaître dans le code les contextes d'injection où une sortie n'est pas encodée
-  - Appliquer les défenses fiables : encodage de sortie contextuel, HttpOnly, Content Security Policy
+  - "Appliquer les défenses fiables : encodage de sortie contextuel, HttpOnly, Content Security Policy"
   - Détecter et vérifier la correction d'un XSS
 ---
 

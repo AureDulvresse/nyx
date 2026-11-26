@@ -1,0 +1,851 @@
+{
+  "title": "Examen final — Cybersécurité Offensive",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "methodologie"
+      ],
+      "correct": 1,
+      "options": [
+        "Le mouvement latéral",
+        "L'exploitation",
+        "Le rapport final",
+        "La reconnaissance"
+      ],
+      "question": "Dans le cycle de pentest professionnel de ce cours, quelle phase suit directement le scan et l'énumération ?",
+      "difficulty": "easy",
+      "explanation": "Le schéma du chapitre 1 place l'exploitation directement après le scan et l'énumération, avant l'élévation de privilèges."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "methodologie",
+        "privesc"
+      ],
+      "correct": 2,
+      "options": [
+        "Data Science Complète",
+        "Cryptographie Avancée",
+        "Linux (TP privesc) et lab Élévation Silencieuse",
+        "Psychologie & Ingénierie Sociale"
+      ],
+      "question": "Quel cours Nyx est associé à la phase d'élévation de privilèges selon le panorama des prérequis du chapitre 1 ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau du chapitre 1 associe explicitement l'élévation de privilèges au cours Linux et à son TP privesc / lab Élévation Silencieuse."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "ceh",
+        "oscp"
+      ],
+      "correct": 1,
+      "options": [
+        "Ignorer totalement la pratique en laboratoire au profit de la théorie",
+        "Couvrir chaque domaine largement, façon CEH, tout en pratiquant intensivement en labs façon OSCP",
+        "Se concentrer uniquement sur le format QCM du CEH",
+        "Remplacer l'OSCP par une certification uniquement théorique"
+      ],
+      "question": "En quoi consiste la préparation combinée CEH + OSCP visée par ce cours ?",
+      "difficulty": "hard",
+      "explanation": "Le TipCallout du chapitre 1 précise que le cours combine la largeur de couverture façon CEH avec la pratique intensive en labs façon OSCP."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "reconnaissance"
+      ],
+      "correct": 1,
+      "options": [
+        "L'envoi de requêtes HTTP directes vers la cible",
+        "L'absence totale d'interaction directe avec la cible",
+        "Le scan actif des ports ouverts",
+        "La génération systématique de logs détectables"
+      ],
+      "question": "Quelle est la caractéristique principale de la reconnaissance passive, selon le chapitre 2 ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau comparatif du chapitre 2 définit la reconnaissance passive par l'absence d'interaction directe avec la cible."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "osint"
+      ],
+      "correct": 1,
+      "options": [
+        "Le fichier /etc/passwd de la cible",
+        "Les réseaux sociaux professionnels",
+        "Le pare-feu périmétrique",
+        "Le certificat SSL uniquement"
+      ],
+      "question": "Quelle source OSINT peut révéler l'organigramme et les technologies utilisées par une organisation, selon le chapitre 2 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 2 indique que les réseaux sociaux professionnels révèlent l'organigramme, les technologies utilisées et les projets en cours."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "legal",
+        "ethique"
+      ],
+      "correct": 1,
+      "options": [
+        "Cela reste toujours totalement légal sans aucune restriction",
+        "Cela peut poser un problème éthique et légal malgré le caractère public de l'information",
+        "Cela n'a aucun impact sur le périmètre autorisé de la mission",
+        "Cela accélère automatiquement la phase de scan suivante"
+      ],
+      "question": "Pourquoi collecter des informations personnelles sur des employés au-delà du strict nécessaire pose-t-il un problème même en reconnaissance passive ?",
+      "difficulty": "hard",
+      "explanation": "Le WarningCallout du chapitre 2 précise que collecter des informations personnelles au-delà du nécessaire peut poser un problème éthique et légal, même si l'information est publique."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "scan",
+        "nmap"
+      ],
+      "correct": 1,
+      "options": [
+        "Réaliser directement l'énumération SMB détaillée",
+        "Identifier les machines actives sur le périmètre autorisé",
+        "Générer le rapport final de la mission",
+        "Exploiter immédiatement les vulnérabilités trouvées"
+      ],
+      "question": "Quel est l'objectif du scan de découverte d'hôtes, première étape de la stratégie de scan en plusieurs passes du chapitre 3 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 3 décrit le scan de découverte d'hôtes comme visant à identifier les machines actives avant de s'intéresser au détail de chacune."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "ftp",
+        "enumeration"
+      ],
+      "correct": 0,
+      "options": [
+        "La version du serveur et un accès éventuellement possible sans authentification",
+        "Le chiffrement automatique de tous les échanges",
+        "Le blocage systématique de tout scan ultérieur",
+        "Une information réservée aux seuls serveurs Windows"
+      ],
+      "question": "Selon le tableau d'énumération du chapitre 3, que peut révéler un accès anonyme sur un service FTP ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau d'énumération précise que le FTP peut révéler un accès anonyme éventuellement autorisé, ainsi que la version du serveur."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "priorisation"
+      ],
+      "correct": 2,
+      "options": [
+        "Traiter les trois cibles simultanément sans aucun ordre particulier",
+        "Ignorer Apache car jugé trop ancien pour être pertinent",
+        "Prioriser d'abord la vulnérabilité documentée (Apache), puis la configuration par défaut (SMB), puis la cible la plus incertaine (SSH)",
+        "Toujours commencer par SSH quel que soit le contexte rencontré"
+      ],
+      "question": "Face à un Apache 2.4.49 vulnérable, un SMB en énumération anonyme active et un SSH à jour, quel ordre de priorisation la logique du chapitre 3 recommande-t-elle ?",
+      "difficulty": "hard",
+      "explanation": "Le WarningCallout du chapitre 3 recommande de prioriser d'abord les vulnérabilités documentées, puis les configurations par défaut, avant les cibles plus incertaines."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "exploitation-web"
+      ],
+      "correct": 1,
+      "options": [
+        "Une application ne présente jamais plus d'une seule faille exploitable",
+        "Une application réelle combine souvent plusieurs vulnérabilités à enchaîner intelligemment",
+        "Le XSS stocké est une vulnérabilité impossible à exploiter en pratique",
+        "L'IDOR n'existe que côté client, jamais côté serveur"
+      ],
+      "question": "Que met en évidence le rappel du lab web-002 au chapitre 4 ?",
+      "difficulty": "easy",
+      "explanation": "Le CehCallout du chapitre 4 rappelle qu'une application réelle présente souvent plusieurs vulnérabilités combinées, à enchaîner plutôt qu'à traiter isolément."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "hydra",
+        "bruteforce"
+      ],
+      "correct": 2,
+      "options": [
+        "BloodHound",
+        "WinPEAS",
+        "Hydra",
+        "Nmap"
+      ],
+      "question": "Quel outil est rappelé au chapitre 4 pour un bruteforce ciblé d'authentification, uniquement dans le périmètre autorisé ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 4 rappelle le TP Hydra du cours Sécurité Web pour un bruteforce ciblé d'authentification, à utiliser uniquement dans le périmètre autorisé."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "automatisation",
+        "idor"
+      ],
+      "correct": 1,
+      "options": [
+        "Les scanners automatisés remplacent totalement l'analyse manuelle experte",
+        "De nombreuses vulnérabilités de logique métier comme l'IDOR échappent systématiquement aux outils automatisés",
+        "Les scanners automatisés ne fonctionnent que sur des applications obsolètes",
+        "Les scanners détectent 100% des failles connues et inconnues"
+      ],
+      "question": "Pourquoi s'appuyer uniquement sur des scanners automatisés donne-t-il une fausse impression de couverture complète, selon le chapitre 4 ?",
+      "difficulty": "hard",
+      "explanation": "Le WarningCallout du chapitre 4 précise que les vulnérabilités de logique métier comme l'IDOR échappent systématiquement aux outils automatisés."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "metasploit"
+      ],
+      "correct": 1,
+      "options": [
+        "Migrer une session Meterpreter existante",
+        "Rechercher des modules d'exploitation Metasploit liés au service FTP",
+        "Lister les sessions Meterpreter actives",
+        "Générer un payload autonome avec msfvenom"
+      ],
+      "question": "Que permet de faire la commande 'search type:exploit ftp' dans msfconsole, selon le chapitre 5 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 5 montre 'search type:exploit ftp' comme moyen de rechercher des modules d'exploitation liés au service FTP."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "meterpreter"
+      ],
+      "correct": 2,
+      "options": [
+        "sysinfo",
+        "getuid",
+        "hashdump",
+        "background"
+      ],
+      "question": "Quelle commande Meterpreter permet d'extraire les hashs de mots de passe locaux si les privilèges sont suffisants ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 5 présente 'hashdump' comme la commande permettant d'extraire les hashs de mots de passe locaux si les privilèges le permettent."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "payload",
+        "pare-feu"
+      ],
+      "correct": 1,
+      "options": [
+        "Le bind est systématiquement plus rapide à établir qu'un reverse",
+        "La cible se connecte vers l'attaquant, contournant les pare-feux sortants non filtrés",
+        "Le reverse nécessite un port entrant ouvert sur la machine cible",
+        "Il n'existe aucune différence pratique entre bind et reverse face à un pare-feu"
+      ],
+      "question": "Pourquoi un payload reverse est-il souvent préféré à un payload bind face à un pare-feu d'entreprise, selon le chapitre 5 ?",
+      "difficulty": "hard",
+      "explanation": "Le tableau des payloads du chapitre 5 précise que le reverse fait se connecter la cible vers l'attaquant, contournant la plupart des pare-feux sortants non filtrés."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "linux",
+        "sudo"
+      ],
+      "correct": 1,
+      "options": [
+        "find / -perm -4000",
+        "sudo -l",
+        "hashdump",
+        "sysinfo"
+      ],
+      "question": "Quelle commande Linux, rappelée au chapitre 6, permet de lister les commandes sudo exécutables sans mot de passe par l'utilisateur courant ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau du chapitre 6 rappelle 'sudo -l' pour lister les commandes exécutables sans mot de passe via sudo."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "windows",
+        "winpeas"
+      ],
+      "correct": 2,
+      "options": [
+        "Hydra",
+        "BloodHound",
+        "WinPEAS",
+        "Metasploit"
+      ],
+      "question": "Quel est l'équivalent Windows de LinPEAS pour l'énumération automatisée de vecteurs de privesc, selon le chapitre 6 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 6 présente WinPEAS comme l'équivalent Windows de LinPEAS pour l'énumération automatisée des vecteurs d'élévation."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "windows",
+        "privesc"
+      ],
+      "correct": 1,
+      "options": [
+        "Il désactive uniquement le pare-feu local de la machine Windows",
+        "Il permet à tout utilisateur d'installer un package MSI avec des privilèges administrateur",
+        "Il ne concerne que des comptes déjà administrateurs",
+        "Il chiffre automatiquement le disque système entier"
+      ],
+      "question": "Pourquoi le paramètre AlwaysInstallElevated est-il dangereux s'il est mal configuré, selon le chapitre 6 ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 6 décrit AlwaysInstallElevated comme permettant à tout utilisateur d'installer un MSI avec des privilèges administrateur si mal configuré."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "bloodhound"
+      ],
+      "correct": 1,
+      "options": [
+        "sqlmap",
+        "BloodHound",
+        "Hydra",
+        "LinPEAS"
+      ],
+      "question": "Quel outil, selon le chapitre 7, modélise un domaine Active Directory comme un graphe de relations de privilège ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 7 présente BloodHound comme l'outil modélisant le domaine sous forme de graphe de relations de privilège."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "active-directory",
+        "chaine-attaque"
+      ],
+      "correct": 1,
+      "options": [
+        "Générer immédiatement un Golden Ticket sans autre étape",
+        "Collecter les données du domaine avec BloodHound",
+        "Rédiger directement le rapport final de la mission",
+        "Lancer un scan de ports complet sans lien avec l'objectif"
+      ],
+      "question": "Une fois un premier compte utilisateur standard obtenu en environnement Active Directory, quelle est l'étape suivante typique décrite au chapitre 7 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 7 décrit la collecte de données via BloodHound comme étape suivant l'obtention d'un premier compte standard."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "tiering"
+      ],
+      "correct": 1,
+      "options": [
+        "Il empêche techniquement l'installation de BloodHound sur le réseau",
+        "Il limite les relations de privilège exploitables entre comptes et systèmes, réduisant les chemins d'attaque",
+        "Il chiffre les tickets Kerberos, rendant tout Kerberoasting impossible",
+        "Il supprime automatiquement tous les comptes utilisateurs du domaine"
+      ],
+      "question": "En quoi le modèle de tiering réduit-il l'efficacité d'une analyse BloodHound pour l'attaquant, selon le chapitre 7 ?",
+      "difficulty": "hard",
+      "explanation": "Le WarningCallout du chapitre 7 explique qu'un domaine durci selon le tiering réduit drastiquement les chemins d'attaque exploitables identifiés par BloodHound."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "persistance"
+      ],
+      "correct": 1,
+      "options": [
+        "Un rapport CVSS détaillé",
+        "Une tâche planifiée ou cron",
+        "Un scan Nmap complet du réseau",
+        "Une campagne de phishing simulé"
+      ],
+      "question": "Lequel de ces éléments est un mécanisme de persistance courant décrit au chapitre 8 ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau du chapitre 8 cite la tâche planifiée ou cron comme mécanisme de persistance courant."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "post-exploitation"
+      ],
+      "correct": 1,
+      "options": [
+        "Chiffrer les fichiers de la machine compromise",
+        "Identifier d'autres systèmes, données ou comptes accessibles depuis la position actuelle",
+        "Publier les résultats obtenus sur les réseaux sociaux",
+        "Supprimer tous les journaux système de la cible"
+      ],
+      "question": "Que signifie 'étendre la visibilité' parmi les objectifs de la post-exploitation décrits au chapitre 8 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 8 définit 'étendre la visibilité' comme l'identification d'autres systèmes, données ou comptes accessibles depuis la position actuelle."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "risque-operationnel"
+      ],
+      "correct": 1,
+      "options": [
+        "Les mécanismes de persistance disparaissent automatiquement après 24 heures",
+        "Un mécanisme oublié peut devenir une vulnérabilité exploitable par un véritable attaquant",
+        "Le client n'a jamais besoin d'être informé de leur existence",
+        "Cela n'a aucun impact sur la sécurité du système après le test"
+      ],
+      "question": "Pourquoi chaque mécanisme de persistance établi en pentest autorisé doit-il être documenté et retiré avant la fin de la mission, selon le chapitre 8 ?",
+      "difficulty": "hard",
+      "explanation": "Le WarningCallout du chapitre 8 précise qu'un mécanisme oublié ou mal documenté peut devenir lui-même une vulnérabilité exploitable après la mission."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "ingenierie-sociale"
+      ],
+      "correct": 1,
+      "options": [
+        "Une erreur de configuration DNS",
+        "L'ingénierie sociale",
+        "Un déni de service",
+        "Une faille cryptographique avancée"
+      ],
+      "question": "Selon le chapitre 9, quel est souvent le vecteur d'accès initial le plus efficace en pentest réel ?",
+      "difficulty": "easy",
+      "explanation": "Le CehCallout du chapitre 9 rappelle que l'humain reste le vecteur le plus exploité et souvent le plus réaliste comme accès initial."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "phishing",
+        "ethique"
+      ],
+      "correct": 1,
+      "options": [
+        "En le communiquant uniquement en privé aux employés concernés",
+        "De façon globale, sans jamais nommer les individus",
+        "En listant nominativement chaque employé ayant cliqué",
+        "En l'omettant complètement du rapport final"
+      ],
+      "question": "Comment le taux de clic d'une campagne de phishing simulé doit-il être communiqué dans le rapport, selon le chapitre 9 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 9 précise que le taux de clic global informe la posture de l'organisation, jamais un blâme individuel."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "spear-phishing",
+        "osint"
+      ],
+      "correct": 1,
+      "options": [
+        "Le nom de l'antivirus utilisé par la cible",
+        "Une information tirée de la reconnaissance OSINT, comme un projet mentionné sur LinkedIn",
+        "Une liste d'identifiants divulgués sur le dark web",
+        "Un générateur aléatoire de sujets d'email"
+      ],
+      "question": "Dans le scénario combiné du chapitre 9, qu'est-ce qui permet de personnaliser l'email de spear phishing pour le rendre crédible ?",
+      "difficulty": "hard",
+      "explanation": "Le scénario du chapitre 9 illustre l'utilisation d'un projet mentionné publiquement par un employé sur LinkedIn pour personnaliser l'email de spear phishing."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "rapport",
+        "perimetre"
+      ],
+      "correct": 1,
+      "options": [
+        "Le CV complet des testeurs ayant réalisé la mission",
+        "Ce qui a été testé, ce qui ne l'a pas été, les dates et le type de test",
+        "La liste des mots de passe testés durant la mission",
+        "Le code source complet des exploits utilisés"
+      ],
+      "question": "Que doit contenir la section 'méthodologie et périmètre' du rapport final, selon le chapitre 10 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 10 précise que cette section rappelle le cadrage : ce qui a été testé, ce qui ne l'a pas été, les dates et le type de test."
+    },
+    {
+      "id": "e29",
+      "tags": [
+        "rapport",
+        "narration"
+      ],
+      "correct": 1,
+      "options": [
+        "Elle sert uniquement à justifier le temps facturé au client",
+        "Elle montre comment un accès initial modeste a pu mener à un objectif critique par enchaînement de techniques",
+        "Elle remplace entièrement la synthèse exécutive du rapport",
+        "Elle est optionnelle et rarement consultée par les lecteurs"
+      ],
+      "question": "Pourquoi la chronologie de la mission a-t-elle une valeur narrative particulière dans le rapport final, selon le chapitre 10 ?",
+      "difficulty": "medium",
+      "explanation": "Le CehCallout du chapitre 10 précise que cette narration montre comment un accès initial modeste a pu, par enchaînement, mener à un objectif critique."
+    },
+    {
+      "id": "e30",
+      "tags": [
+        "ethique",
+        "debrief"
+      ],
+      "correct": 1,
+      "options": [
+        "Facturer une pénalité aux employés ayant cliqué",
+        "Ne jamais nommer ou blâmer publiquement les employés ayant cliqué",
+        "Exclure systématiquement la direction du debrief",
+        "Nommer chaque employé individuellement pour le former"
+      ],
+      "question": "Quelle règle éthique du cours Psychologie & Ingénierie Sociale s'applique impérativement lors du debrief si la mission incluait du phishing simulé, selon le chapitre 10 ?",
+      "difficulty": "hard",
+      "explanation": "Le WarningCallout du chapitre 10 rappelle que le debrief ne doit jamais nommer ou blâmer publiquement les employés concernés par une campagne de phishing simulé."
+    },
+    {
+      "id": "e31",
+      "question": "Dans le diagramme mermaid des grandes phases d'un pentest professionnel présenté au chapitre 1, quelle phase suit immédiatement l'élévation de privilèges ?",
+      "options": [
+        "Le mouvement latéral",
+        "La post-exploitation",
+        "La rédaction du rapport final",
+        "La reconnaissance"
+      ],
+      "correct": 0,
+      "explanation": "Le diagramme du chapitre 1 enchaîne : cadrage, reconnaissance, scan/énumération, exploitation, élévation de privilèges, mouvement latéral, post-exploitation, puis rapport final.",
+      "difficulty": "easy",
+      "tags": [
+        "pentest",
+        "methodologie"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Selon le tableau des prérequis du chapitre 1, quels cours Nyx sont mobilisés pour la phase 'Scan et énumération' de ce cours ?",
+      "options": [
+        "Réseaux (TP Nmap) et Linux",
+        "Sécurité Web et Cryptographie",
+        "Active Directory et DFIR",
+        "Psychologie et Droit et Réglementation"
+      ],
+      "correct": 0,
+      "explanation": "Le tableau comparatif du chapitre 1 associe la phase 'Scan et énumération (ch.3)' aux cours Réseaux (TP Nmap) et Linux.",
+      "difficulty": "medium",
+      "tags": [
+        "pentest",
+        "methodologie"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Selon le chapitre 2, que peuvent typiquement révéler des requêtes de recherche avancées (dorking) ?",
+      "options": [
+        "Des documents ou pages non destinés à être publics mais indexés par erreur",
+        "Uniquement les adresses IP publiques d'une organisation",
+        "La liste exhaustive des employés issue du registre WHOIS",
+        "Les mots de passe en clair stockés sur le réseau interne"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 2 précise que des requêtes de recherche avancées (dorking) peuvent révéler des documents ou pages non destinés à être publics mais indexés par erreur.",
+      "difficulty": "easy",
+      "tags": [
+        "reconnaissance",
+        "osint"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Parmi les éléments suivants cités au chapitre 2, lesquels relèvent de la reconnaissance passive ? (2 réponses)",
+      "options": [
+        "Les registres WHOIS et DNS",
+        "Un scan de ports actif avec Nmap",
+        "Les réseaux sociaux professionnels",
+        "Une requête HTTP directe vers le serveur de la cible"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le chapitre 2 range WHOIS/DNS et les réseaux sociaux professionnels parmi les sources de reconnaissance passive, tandis que le scan actif ou la requête HTTP directe relèvent de la reconnaissance active.",
+      "difficulty": "medium",
+      "tags": [
+        "reconnaissance",
+        "osint"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Dans la stratégie de scan en plusieurs passes du chapitre 3, quel est l'objectif du scan de ports large et rapide (deuxième passe) ?",
+      "options": [
+        "Réaliser un premier passage large sur tous les ports, sans détection de version, pour ne rien manquer",
+        "Détecter les versions exactes des services avec des scripts NSE",
+        "Identifier uniquement les machines actives du sous-réseau",
+        "Rechercher directement des exploits connus via searchsploit"
+      ],
+      "correct": 0,
+      "explanation": "La deuxième passe de la stratégie du chapitre 3 est un scan de ports large et rapide sur tous les ports, sans détection de version, afin de ne rien manquer avant le scan approfondi ciblé.",
+      "difficulty": "medium",
+      "tags": [
+        "scan",
+        "nmap"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "D'après le tableau d'énumération du chapitre 3, que révèle typiquement une énumération approfondie du service SMB ?",
+      "options": [
+        "Les partages accessibles, la version du protocole et les utilisateurs/groupes énumérables sans authentification",
+        "Uniquement l'adresse MAC du serveur cible",
+        "Le score CVSS de la vulnérabilité découverte",
+        "La liste des profils LinkedIn des employés IT"
+      ],
+      "correct": 0,
+      "explanation": "Le tableau du chapitre 3 indique que l'énumération SMB révèle les partages accessibles, la version du protocole et les utilisateurs/groupes énumérables sans authentification.",
+      "difficulty": "easy",
+      "tags": [
+        "scan",
+        "enumeration"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Selon le chapitre 4, quel outil est rappelé pour automatiser la détection initiale d'une injection SQL ?",
+      "options": [
+        "sqlmap",
+        "Hydra",
+        "BloodHound",
+        "LinPEAS"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 4 rappelle le TP sqlmap (cours Sécurité Web, chapitre 3) pour automatiser la détection initiale d'injection SQL.",
+      "difficulty": "easy",
+      "tags": [
+        "exploitation",
+        "web"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "D'après le diagramme du chapitre 4, qu'est-ce qui permet typiquement d'obtenir un accès initial ou un vol de session, avant d'exploiter une IDOR ?",
+      "options": [
+        "Une injection SQL ou un XSS",
+        "Un Golden Ticket",
+        "Un Kerberoasting",
+        "Une exploitation d'AlwaysInstallElevated"
+      ],
+      "correct": 0,
+      "explanation": "Le diagramme du chapitre 4 enchaîne reconnaissance web, injection SQL ou XSS, vol de session ou accès initial, puis IDOR ou contrôle d'accès cassé.",
+      "difficulty": "medium",
+      "tags": [
+        "exploitation",
+        "web"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Que permet de faire la commande 'check' dans msfconsole avant d'utiliser 'exploit', selon le chapitre 5 ?",
+      "options": [
+        "Confirmer la présence de la vulnérabilité sans déclencher l'exploitation",
+        "Générer automatiquement un rapport CVSS complet",
+        "Migrer la session vers un processus plus stable",
+        "Lister toutes les sessions Meterpreter actives"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 5 précise que certains modules Metasploit exposent la commande 'check', qui confirme la présence de la vulnérabilité sans déclencher l'exploitation.",
+      "difficulty": "medium",
+      "tags": [
+        "exploitation",
+        "metasploit"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Selon le chapitre 5, lesquels de ces types de modules Metasploit exposent les mêmes commandes de configuration (show options, set, run) ? (2 réponses)",
+      "options": [
+        "exploit",
+        "auxiliary",
+        "middleware",
+        "firewall"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le chapitre 5 indique que chaque module (exploit, auxiliary, post, payload) expose les mêmes commandes de configuration ; 'middleware' et 'firewall' ne sont pas des types de modules Metasploit.",
+      "difficulty": "medium",
+      "tags": [
+        "exploitation",
+        "metasploit"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Selon le chapitre 5, à quoi sert la commande 'migrate <PID>' au sein d'une session Meterpreter ?",
+      "options": [
+        "Déplacer le processus Meterpreter vers un processus plus stable, pour ne pas perdre l'accès si le processus initial se termine",
+        "Extraire les hashs de mots de passe locaux",
+        "Lister les modules auxiliaires disponibles",
+        "Changer le payload utilisé en cours de session"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 5 explique que 'migrate' déplace le processus Meterpreter vers un processus plus stable, évitant de perdre l'accès si le processus initial (par exemple un service qui crashe) se termine.",
+      "difficulty": "easy",
+      "tags": [
+        "exploitation",
+        "metasploit"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Selon le chapitre 6, qu'est-ce qui rend l'exploitation de SeImpersonatePrivilege particulièrement fréquente en environnement d'entreprise ?",
+      "options": [
+        "Ce privilège est souvent accordé par défaut à des comptes de service IIS ou SQL Server",
+        "Il permet de contourner tous les pare-feux sortants sans exception",
+        "Il n'est activé que sur les postes utilisateurs standards",
+        "Il ne nécessite aucun accès initial préalable au système"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 6 précise que SeImpersonatePrivilege est souvent accordé par défaut à des comptes de service IIS ou SQL Server, ce qui en fait un vecteur très documenté.",
+      "difficulty": "medium",
+      "tags": [
+        "privesc",
+        "windows"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "D'après le chapitre 6, quel vecteur d'élévation de privilèges Windows repose sur un service dont le binaire ou le chemin est modifiable par un utilisateur standard, alors qu'il s'exécute avec des privilèges élevés ?",
+      "options": [
+        "Un service Windows mal configuré",
+        "AlwaysInstallElevated",
+        "Un Golden Ticket",
+        "Un jeton SeImpersonatePrivilege"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 6 décrit ce vecteur comme un service Windows mal configuré : si son binaire ou son chemin est modifiable par un utilisateur standard, cela permet d'exécuter du code arbitraire avec les privilèges du service.",
+      "difficulty": "easy",
+      "tags": [
+        "privesc",
+        "windows"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Selon la chaîne d'attaque Active Directory rappelée au chapitre 7, lesquelles de ces techniques permettent de progresser d'un compte standard vers un compte à privilèges ? (2 réponses)",
+      "options": [
+        "Le Kerberoasting",
+        "Le Pass-the-Hash",
+        "L'exploitation d'AlwaysInstallElevated",
+        "Le Golden Ticket"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le chapitre 7 cite Kerberoasting et Pass-the-Hash comme techniques permettant de compromettre un compte à privilèges depuis un accès standard ; AlwaysInstallElevated est un vecteur Windows local (chapitre 6) et le Golden Ticket est un mécanisme de persistance une fois le domaine déjà compromis (chapitre 8).",
+      "difficulty": "hard",
+      "tags": [
+        "mouvement-lateral",
+        "active-directory"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Selon le chapitre 7, pourquoi une énumération manuelle exhaustive des relations de privilège serait-elle impraticable sur un domaine Active Directory de taille réelle ?",
+      "options": [
+        "Car un domaine réel comporte souvent plusieurs milliers d'objets, rendant l'analyse humaine du graphe de privilèges beaucoup trop longue",
+        "Car BloodHound est le seul outil légalement autorisé en mission de pentest",
+        "Car les logs du SOC bloquent automatiquement toute énumération manuelle",
+        "Car le Kerberoasting exige obligatoirement une énumération automatisée préalable"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 7 explique qu'un domaine de taille réelle comporte souvent plusieurs milliers d'objets, rendant une énumération manuelle exhaustive humainement impraticable dans le temps imparti à une mission, d'où l'adoption de BloodHound.",
+      "difficulty": "easy",
+      "tags": [
+        "mouvement-lateral",
+        "bloodhound"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Selon le chapitre 8, quel est le troisième objectif de la post-exploitation, après consolider l'accès et étendre la visibilité ?",
+      "options": [
+        "Atteindre l'objectif défini dans l'autorisation de test",
+        "Générer un rapport CVSS complet pour chaque système",
+        "Supprimer tous les journaux du système compromis",
+        "Créer un nouveau compte administrateur permanent"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 8 liste trois objectifs de la post-exploitation : consolider l'accès, étendre la visibilité, et atteindre l'objectif défini dans l'autorisation de test, sans jamais aller au-delà.",
+      "difficulty": "easy",
+      "tags": [
+        "post-exploitation"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Pourquoi un Golden Ticket est-il présenté comme un mécanisme de persistance particulièrement puissant au chapitre 8 ?",
+      "options": [
+        "Il assure une persistance au niveau du domaine entier, et non d'une seule machine",
+        "Il ne nécessite aucun privilège préalable pour être créé",
+        "Il se limite à une simple tâche planifiée locale",
+        "Il est automatiquement supprimé au redémarrage du système"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 8 présente le Golden Ticket comme un mécanisme de persistance au niveau du domaine entier, bien plus étendu qu'une tâche planifiée ou une clé de registre locale.",
+      "difficulty": "medium",
+      "tags": [
+        "post-exploitation",
+        "persistance"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Selon le scénario combiné du chapitre 9, que se passe-t-il typiquement juste après l'ouverture réussie d'une pièce jointe piégée lors d'un spear phishing ?",
+      "options": [
+        "Un accès initial est obtenu sur le poste utilisateur, suivi d'une élévation de privilèges locale",
+        "Le rapport final est immédiatement rédigé",
+        "Un Golden Ticket est automatiquement généré",
+        "La mission de pentest se clôture aussitôt"
+      ],
+      "correct": 0,
+      "explanation": "Le scénario combiné du chapitre 9 enchaîne : ouverture de la pièce jointe, accès initial au poste utilisateur, puis élévation de privilèges locale (chapitre 6).",
+      "difficulty": "easy",
+      "tags": [
+        "ingenierie-sociale",
+        "phishing"
+      ]
+    },
+    {
+      "id": "e49",
+      "question": "Selon le chapitre 9, au-delà des techniques autorisées, quel autre élément doit être défini avec précision dans l'autorisation écrite d'une campagne de phishing simulé ?",
+      "options": [
+        "Les employés concernés par le test",
+        "Le budget marketing de l'entreprise cliente",
+        "Le nombre d'abonnés du compte LinkedIn corporate",
+        "La configuration du pare-feu du datacenter"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 9 rappelle que l'autorisation doit préciser quelles techniques sont autorisées et quels employés sont concernés par le test.",
+      "difficulty": "medium",
+      "tags": [
+        "ingenierie-sociale",
+        "phishing"
+      ]
+    },
+    {
+      "id": "e50",
+      "question": "Selon le chapitre 10, en quoi un rapport de mission complète se distingue-t-il d'un rapport de vulnérabilité isolée ?",
+      "options": [
+        "Il raconte une histoire cohérente montrant comment un accès initial modeste a mené, par enchaînement de techniques, à un objectif critique",
+        "Il se limite à une liste de scores CVSS sans aucun contexte",
+        "Il omet volontairement la chronologie de la mission",
+        "Il ne mentionne jamais de recommandations structurelles"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 10 souligne qu'un rapport de mission complète raconte une histoire cohérente, de l'accès initial modeste jusqu'à l'objectif critique atteint, plus impactante qu'une liste de vulnérabilités déconnectées.",
+      "difficulty": "medium",
+      "tags": [
+        "rapport",
+        "synthese"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

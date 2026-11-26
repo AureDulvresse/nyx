@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { CheckmarkCircle02Icon } from 'hugeicons-react'
 import { FlashCard } from './FlashCard'
 import { Button, buttonVariants } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { useFlashcardReview } from '@/hooks/useFlashcardReview'
 import { useKeydown } from '@/hooks/useKeydown'
@@ -16,19 +15,19 @@ const QUALITY_BUTTONS: {
   quality: SM2Quality
   label: string
   hint: string
-  variant: 'destructive' | 'secondary' | 'outline' | 'success'
+  tone: string
 }[] = [
-  { key: '1', quality: 0, label: 'Encore', hint: 'Oublié', variant: 'destructive' },
-  { key: '2', quality: 3, label: 'Difficile', hint: 'Avec effort', variant: 'secondary' },
-  { key: '3', quality: 4, label: 'Bien', hint: 'Après réflexion', variant: 'outline' },
-  { key: '4', quality: 5, label: 'Facile', hint: 'Immédiat', variant: 'success' },
+  { key: '1', quality: 0, label: 'Oublié', hint: 'revient tout de suite', tone: 'text-red' },
+  { key: '2', quality: 3, label: 'Difficile', hint: 'avec effort', tone: 'text-orange' },
+  { key: '3', quality: 4, label: 'Bien', hint: 'après réflexion', tone: 'text-text-primary' },
+  { key: '4', quality: 5, label: 'Facile', hint: 'immédiat', tone: 'text-green' },
 ]
 
 function Kbd({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return <kbd className="rounded border border-border bg-background px-1.5 font-mono text-[11px]">{children}</kbd>
+  return <kbd className="rounded border border-border px-1.5 font-mono text-[11px]">{children}</kbd>
 }
 
-export function ReviewSession({ cards }: { cards: Flashcard[] }): React.JSX.Element {
+export function ReviewSession({ cards, deckTitles }: { cards: Flashcard[]; deckTitles: Record<string, string> }): React.JSX.Element {
   const { current, total, reviewed, flipped, flip, grade, isPending, error } = useFlashcardReview(cards)
 
   useKeydown((e) => {
@@ -53,20 +52,20 @@ export function ReviewSession({ cards }: { cards: Flashcard[] }): React.JSX.Elem
 
   if (!current) {
     return (
-      <Card className="flex flex-col items-center gap-3 p-10 text-center">
-        <CheckmarkCircle02Icon size={36} className="text-green" aria-hidden />
-        <p className="text-xl font-semibold text-text-primary" role="status">
+      <div className="flex flex-col items-center gap-3 rounded-3xl border border-border bg-surface p-12 text-center">
+        <CheckmarkCircle02Icon size={32} className="text-green" aria-hidden />
+        <p className="font-display text-3xl text-text-primary" role="status">
           {total > 0 ? 'Session terminée !' : 'Aucune carte à réviser'}
         </p>
         <p className="text-text-secondary">
           {total > 0
-            ? `${total} carte${total > 1 ? 's' : ''} révisée${total > 1 ? 's' : ''} — reviens quand les prochaines seront dues.`
-            : 'Toutes les cartes de ce deck sont à jour.'}
+            ? 'Les prochaines cartes reviendront juste avant que tu ne les oublies.'
+            : 'Toutes les cartes sont à jour.'}
         </p>
-        <Link href="/flashcards" className={buttonVariants({ variant: 'secondary', className: 'mt-2' })}>
-          Retour aux decks
+        <Link href="/" className={buttonVariants({ variant: 'secondary', className: 'mt-4' })}>
+          Retour à Aujourd&apos;hui
         </Link>
-      </Card>
+      </div>
     )
   }
 
@@ -74,8 +73,8 @@ export function ReviewSession({ cards }: { cards: Flashcard[] }): React.JSX.Elem
 
   return (
     <div className="flex flex-col items-center gap-6">
-      <div className="w-full max-w-xl">
-        <div className="mb-1.5 flex justify-between text-sm text-text-secondary">
+      <div className="w-full">
+        <div className="mb-2 flex justify-between text-sm text-text-muted">
           <span>
             Carte <span className="font-medium text-text-primary">{reviewed + 1}</span> / {total}
           </span>
@@ -92,29 +91,29 @@ export function ReviewSession({ cards }: { cards: Flashcard[] }): React.JSX.Elem
         </div>
       </div>
 
-      <FlashCard card={current} flipped={flipped} onFlip={flip} />
+      <FlashCard card={current} deckTitle={deckTitles[current.deck] ?? current.deck} flipped={flipped} onFlip={flip} />
 
       {flipped ? (
-        <div className="grid w-full max-w-xl grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Évalue ta réponse">
+        <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Évalue ta réponse">
           {QUALITY_BUTTONS.map((b) => (
-            <Button
+            <button
               key={b.quality}
-              variant={b.variant}
+              type="button"
               disabled={isPending}
               onClick={() => grade(b.quality)}
               aria-keyshortcuts={b.key}
-              className="h-auto flex-col gap-0.5 py-2"
+              className="flex flex-col items-center gap-1 rounded-2xl border border-border bg-surface px-3 py-3 transition-colors hover:border-border-strong disabled:opacity-50"
             >
-              <span className="flex items-center gap-1.5">
-                <Kbd>{b.key}</Kbd> {b.label}
+              <span className={`text-sm font-medium ${b.tone}`}>{b.label}</span>
+              <span className="text-[11px] text-text-muted">
+                <Kbd>{b.key}</Kbd> {b.hint}
               </span>
-              <span className="text-[11px] font-normal opacity-80">{b.hint}</span>
-            </Button>
+            </button>
           ))}
         </div>
       ) : (
-        <Button onClick={flip} aria-keyshortcuts="Space Enter">
-          Afficher la réponse
+        <Button size="lg" onClick={flip} aria-keyshortcuts="Space Enter">
+          Voir la réponse
         </Button>
       )}
 
@@ -124,7 +123,7 @@ export function ReviewSession({ cards }: { cards: Flashcard[] }): React.JSX.Elem
         </p>
       )}
 
-      <p className="hidden items-center gap-2 text-xs text-text-secondary sm:flex">
+      <p className="hidden items-center gap-2 text-xs text-text-muted sm:flex">
         <Kbd>Espace</Kbd> / <Kbd>Entrée</Kbd> retourner · <Kbd>1</Kbd>–<Kbd>4</Kbd> noter
       </p>
     </div>

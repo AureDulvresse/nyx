@@ -1,0 +1,1103 @@
+{
+  "1": {
+    "title": "Quiz — Modèle OSI et TCP/IP",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Combien de couches compte le modèle OSI ?",
+        "options": [
+          "4",
+          "5",
+          "7",
+          "9"
+        ],
+        "correct": 2,
+        "explanation": "Le modèle OSI compte 7 couches, du physique à l’application.",
+        "difficulty": "easy",
+        "tags": [
+          "osi"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "À quelle couche OSI se situe une attaque ARP spoofing ?",
+        "options": [
+          "Couche 1 - Physique",
+          "Couche 2 - Liaison de données",
+          "Couche 3 - Réseau",
+          "Couche 7 - Application"
+        ],
+        "correct": 1,
+        "explanation": "ARP opère en couche 2, entre adresses MAC.",
+        "difficulty": "medium",
+        "tags": [
+          "osi",
+          "arp"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel moyen mnémotechnique permet de retenir l'ordre des couches OSI de la couche 7 à la couche 1 ?",
+        "options": [
+          "All People Seem To Need Data Processing",
+          "Please Do Not Throw Sausage Pizza Away",
+          "All Networks See The Data Path",
+          "People Need Data To See Applications"
+        ],
+        "correct": 0,
+        "explanation": "\"All People Seem To Need Data Processing\" est le moyen mnémotechnique classique cité dans le chapitre pour retenir Application, Présentation, Session, Transport, Réseau, Liaison, Physique.",
+        "difficulty": "easy",
+        "tags": [
+          "osi",
+          "mnémotechnique"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le modèle TCP/IP à 4 couches, la couche 'Application' regroupe quelles couches du modèle OSI ?",
+        "options": [
+          "Application, Présentation et Session (couches 7, 6, 5)",
+          "Application et Présentation uniquement (couches 7 et 6)",
+          "Application, Transport et Réseau (couches 7, 4 et 3)",
+          "Uniquement la couche Application (couche 7)"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau comparatif du chapitre montre que la couche Application du modèle TCP/IP fusionne les couches Application, Présentation et Session (7, 6, 5) du modèle OSI.",
+        "difficulty": "easy",
+        "tags": [
+          "tcpip",
+          "osi"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans une trame Ethernet capturée avec tcpdump -XX, quel champ EtherType indique que la charge utile est un paquet IPv4 ?",
+        "options": [
+          "0800",
+          "0806",
+          "86DD",
+          "0021"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que le champ EtherType 0800 (hexadécimal) indique IPv4, 86DD indique IPv6 et 0806 indique ARP.",
+        "difficulty": "medium",
+        "tags": [
+          "ethernet",
+          "encapsulation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que décrit le modèle hybride à 5 couches utilisé par certaines certifications comme le CEH ?",
+        "options": [
+          "Une couche Application unique regroupant les 3 couches hautes OSI, avec Transport, Réseau, Liaison et Physique détaillées séparément",
+          "Une fusion des couches Transport et Réseau en une seule couche 'Communication'",
+          "Un ajout d'une couche 'Sécurité' entre Transport et Réseau",
+          "Une suppression pure et simple de la couche Physique, jugée non pertinente en cybersécurité"
+        ],
+        "correct": 0,
+        "explanation": "Le modèle hybride à 5 couches simplifie les 3 couches hautes OSI en une seule couche Application, tout en gardant Transport, Réseau, Liaison et Physique séparées.",
+        "difficulty": "medium",
+        "tags": [
+          "osi",
+          "tcpip"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "D'après la correspondance outil/couche présentée dans le chapitre, à quelle couche OSI opèrent principalement des outils comme arp-scan ou ettercap ?",
+        "options": [
+          "Couche 2 - Liaison de données",
+          "Couche 3 - Réseau",
+          "Couche 4 - Transport",
+          "Couche 7 - Application"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre associe arp-scan et ettercap à la couche 2 (Liaison de données), car ce sont des attaques/outils ARP/MAC.",
+        "difficulty": "medium",
+        "tags": [
+          "outils",
+          "osi"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Lors de l'encapsulation d'une requête HTTP envoyée par un navigateur, dans quel ordre les en-têtes sont-ils ajoutés en descendant les couches ?",
+        "options": [
+          "En-tête TCP, puis en-tête IP, puis en-tête Ethernet",
+          "En-tête IP, puis en-tête TCP, puis en-tête Ethernet",
+          "En-tête Ethernet, puis en-tête IP, puis en-tête TCP",
+          "En-tête TCP, puis en-tête Ethernet, puis en-tête IP"
+        ],
+        "correct": 0,
+        "explanation": "Les étapes du chapitre montrent que l'en-tête TCP est ajouté en couche Transport, puis l'en-tête IP en couche Internet, puis l'en-tête Ethernet en couche Accès réseau.",
+        "difficulty": "hard",
+        "tags": [
+          "encapsulation",
+          "tcpip"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Adressage IP et sous-réseaux",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Combien d’hôtes utilisables contient un réseau en /24 ?",
+        "options": [
+          "24",
+          "254",
+          "256",
+          "512"
+        ],
+        "correct": 1,
+        "explanation": "2^8 - 2 = 254 hôtes utilisables (on soustrait l’adresse réseau et le broadcast).",
+        "difficulty": "medium",
+        "tags": [
+          "subnetting"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Laquelle de ces plages est une plage IP privée (RFC 1918) ?",
+        "options": [
+          "8.8.8.0/24",
+          "192.168.0.0/16",
+          "1.1.1.0/24",
+          "203.0.113.0/24"
+        ],
+        "correct": 1,
+        "explanation": "192.168.0.0/16 fait partie des plages RFC 1918 non routées sur Internet public.",
+        "difficulty": "easy",
+        "tags": [
+          "ip"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel masque décimal correspond à la notation CIDR /24 ?",
+        "options": [
+          "255.255.255.0",
+          "255.255.255.128",
+          "255.255.255.192",
+          "255.255.255.252"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que /24 correspond au masque 255.255.255.0, avec 254 hôtes utilisables.",
+        "difficulty": "easy",
+        "tags": [
+          "cidr",
+          "subnetting"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle formule permet de calculer le nombre d'hôtes utilisables d'un sous-réseau IPv4 ?",
+        "options": [
+          "2^(32 - préfixe) - 2",
+          "2^préfixe - 2",
+          "2^(32 - préfixe) + 2",
+          "32 - préfixe"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre donne la formule 2^(32 - préfixe) - 2, en soustrayant l'adresse réseau et l'adresse de broadcast.",
+        "difficulty": "easy",
+        "tags": [
+          "subnetting",
+          "cidr"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans l'exemple de VLSM du chapitre, pourquoi le Service C (10 serveurs) reçoit-il un /28 plutôt qu'un /25 comme le Service A ?",
+        "options": [
+          "Pour adapter la taille du sous-réseau au besoin réel et éviter de gaspiller des adresses",
+          "Parce que les serveurs nécessitent toujours un masque plus large que les postes utilisateurs",
+          "Parce qu'un /28 est obligatoire pour tout segment contenant des serveurs",
+          "Parce que le VLSM impose un préfixe croissant à chaque nouveau sous-réseau"
+        ],
+        "correct": 0,
+        "explanation": "Le VLSM permet d'adapter la taille de chaque sous-réseau à son besoin réel, sans gaspiller d'adresses sur les petits segments.",
+        "difficulty": "medium",
+        "tags": [
+          "vlsm",
+          "subnetting"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle est la forme compressée correcte de l'adresse IPv6 2001:0db8:0000:0000:0000:ff00:0042:8329 ?",
+        "options": [
+          "2001:db8::ff00:42:8329",
+          "2001:0db8::ff00:0042:8329:0000",
+          "2001:db8:0:ff00:42:8329::",
+          "2001::db8:ff00:42:8329"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre donne cet exemple exact : la forme compressée remplace la série de zéros consécutifs par '::' et retire les zéros non significatifs.",
+        "difficulty": "medium",
+        "tags": [
+          "ipv6"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que représente la plage d'adresses IPv6 fe80::/10 ?",
+        "options": [
+          "Des adresses link-local, auto-configurées et non routées",
+          "Des adresses publiques routables sur Internet",
+          "L'équivalent IPv6 des adresses RFC 1918 mais routables en interne uniquement via NAT",
+          "La route par défaut IPv6, équivalente à 0.0.0.0/0"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre précise que fe80::/10 correspond aux adresses link-local, auto-configurées et non routées.",
+        "difficulty": "medium",
+        "tags": [
+          "ipv6"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "La commande `nmap -sn 192.168.1.0/24` permet de :",
+        "options": [
+          "Découvrir les hôtes actifs sur tout le sous-réseau sans scanner leurs ports",
+          "Scanner tous les ports TCP de chaque hôte du sous-réseau",
+          "Calculer automatiquement l'adresse de broadcast du sous-réseau",
+          "Découper le sous-réseau en 24 segments VLSM égaux"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre présente cette commande comme un moyen de scanner tout un sous-réseau /24 pour découvrir les hôtes actifs, sans scanner leurs ports.",
+        "difficulty": "hard",
+        "tags": [
+          "nmap",
+          "cidr"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Protocoles de la couche transport (TCP/UDP)",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelles sont les 3 étapes du three-way handshake TCP ?",
+        "options": [
+          "SYN, ACK, FIN",
+          "SYN, SYN-ACK, ACK",
+          "ACK, SYN, RST",
+          "SYN, RST, ACK"
+        ],
+        "correct": 1,
+        "explanation": "Le handshake TCP se déroule en SYN, SYN-ACK, puis ACK.",
+        "difficulty": "easy",
+        "tags": [
+          "tcp"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi le scan UDP est-il plus lent que le scan TCP ?",
+        "options": [
+          "UDP est plus récent",
+          "L’absence de réponse UDP est ambiguë (port ouvert ou filtré)",
+          "UDP nécessite un handshake",
+          "Nmap ne supporte pas bien UDP"
+        ],
+        "correct": 1,
+        "explanation": "Sans réponse applicative, Nmap ne peut pas distinguer un port ouvert d’un port filtré, d’où des ré-essais.",
+        "difficulty": "medium",
+        "tags": [
+          "udp",
+          "nmap"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle affirmation décrit correctement TCP ?",
+        "options": [
+          "Protocole orienté connexion garantissant une livraison ordonnée",
+          "Protocole sans connexion privilégiant la rapidité",
+          "Protocole utilisé principalement par DNS et le streaming vidéo",
+          "Protocole qui n'utilise jamais de numéros de séquence"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre définit TCP comme un protocole orienté connexion garantissant la livraison ordonnée et sans perte des données.",
+        "difficulty": "easy",
+        "tags": [
+          "tcp"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Sur quel port standard tourne le service RDP (Bureau à distance Windows) ?",
+        "options": [
+          "3389",
+          "445",
+          "1433",
+          "5985"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des ports courants du chapitre indique que RDP utilise le port TCP 3389.",
+        "difficulty": "easy",
+        "tags": [
+          "ports"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi un scan Nmap `-sT` (Connect scan) laisse-t-il une trace plus visible qu'un scan `-sS` (SYN scan) ?",
+        "options": [
+          "Il établit une connexion TCP complète, visible dans les journaux applicatifs",
+          "Il nécessite obligatoirement les privilèges root, ce qui génère des alertes systèmes",
+          "Il envoie systématiquement plus de paquets SYN que le scan -sS",
+          "Il cible uniquement les ports UDP, plus surveillés par les IDS"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que le Connect scan complète le handshake TCP, ce qui laisse une trace bien plus visible dans les logs applicatifs qu'un SYN scan half-open.",
+        "difficulty": "medium",
+        "tags": [
+          "nmap",
+          "scan"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "À quoi sert principalement le scan ACK (`nmap -sA`) ?",
+        "options": [
+          "Détecter la présence d'un filtrage (pare-feu) plutôt que l'état ouvert/fermé d'un port",
+          "Compléter le three-way handshake pour confirmer qu'un port est ouvert",
+          "Envoyer un paquet FIN afin de contourner les IDS basiques",
+          "Mesurer précisément le RTT (round trip time) vers la cible"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que le scan ACK ne détecte pas l'état du port mais la présence d'un filtrage (pare-feu stateful ou non).",
+        "difficulty": "medium",
+        "tags": [
+          "nmap",
+          "scan"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans quel contexte privilégier un timing `-T1` plutôt que `-T4` avec Nmap ?",
+        "options": [
+          "Quand la discrétion face à une surveillance active prime sur la vitesse du scan",
+          "Quand le réseau local est fiable et qu'aucune détection n'est à craindre",
+          "Quand on scanne uniquement les ports UDP les plus courants",
+          "Quand on veut forcer un scan Connect complet plutôt qu'un SYN scan"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre recommande de réserver les timings lents (-T1/-T2) aux contextes où la discrétion prime réellement sur la vitesse, par exemple un test en boîte noire avec surveillance active.",
+        "difficulty": "medium",
+        "tags": [
+          "nmap",
+          "timing"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi le scan FIN (`-sF`) peut-il parfois contourner des pare-feu basiques que le SYN scan ne contourne pas ?",
+        "options": [
+          "Certains pare-feu ne filtrent que les paquets marqués SYN et laissent passer les paquets FIN isolés",
+          "Le scan FIN établit toujours une connexion complète, ce qui semble légitime au pare-feu",
+          "Le scan FIN n'utilise jamais TCP, il passe donc sous la couche 4",
+          "Le scan FIN chiffre systématiquement ses paquets via TLS"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que le scan FIN envoie un paquet FIN seul, utile pour contourner des pare-feu basiques qui ne surveillent que l'établissement de connexions via SYN.",
+        "difficulty": "hard",
+        "tags": [
+          "nmap",
+          "scan"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Protocoles applicatifs courants",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que signifie le code HTTP 403 ?",
+        "options": [
+          "Ressource introuvable",
+          "Accès refusé",
+          "Erreur serveur",
+          "Redirection"
+        ],
+        "correct": 1,
+        "explanation": "403 Forbidden signifie que l’accès à la ressource est refusé.",
+        "difficulty": "easy",
+        "tags": [
+          "http"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel enregistrement DNS indique le serveur de messagerie d’un domaine ?",
+        "options": [
+          "A",
+          "NS",
+          "MX",
+          "TXT"
+        ],
+        "correct": 2,
+        "explanation": "L’enregistrement MX pointe vers le ou les serveurs de messagerie du domaine.",
+        "difficulty": "easy",
+        "tags": [
+          "dns"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que signifie un code de statut HTTP 301 ?",
+        "options": [
+          "Redirection permanente",
+          "Redirection temporaire",
+          "Accès refusé",
+          "Ressource introuvable"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre associe 301 à une redirection permanente et 302 à une redirection temporaire.",
+        "difficulty": "easy",
+        "tags": [
+          "http"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle est la 2ᵉ étape de l'échange DHCP (DORA) ?",
+        "options": [
+          "Offer",
+          "Discover",
+          "Request",
+          "Ack"
+        ],
+        "correct": 0,
+        "explanation": "Le diagramme de séquence du chapitre montre l'ordre Discover, Offer, Request, Ack : Offer est bien la 2ᵉ étape.",
+        "difficulty": "easy",
+        "tags": [
+          "dhcp"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "À quoi sert un enregistrement DNS de type CNAME ?",
+        "options": [
+          "Créer un alias vers un autre nom de domaine",
+          "Associer un domaine à une adresse IPv6",
+          "Indiquer le serveur de messagerie du domaine",
+          "Lister les serveurs faisant autorité sur le domaine"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des enregistrements DNS du chapitre précise que CNAME crée un alias vers un autre nom de domaine.",
+        "difficulty": "medium",
+        "tags": [
+          "dns"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel est l'apport principal de DNSSEC par rapport au DNS classique ?",
+        "options": [
+          "Il ajoute une signature cryptographique permettant de vérifier l'authenticité d'une réponse DNS",
+          "Il chiffre intégralement le contenu des requêtes DNS pour les rendre confidentielles",
+          "Il remplace les enregistrements A par des enregistrements AAAA obligatoires",
+          "Il empêche toute résolution de sous-domaines non déclarés publiquement"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique que DNSSEC ajoute une signature cryptographique permettant au client de vérifier qu'une réponse provient bien du serveur légitime.",
+        "difficulty": "medium",
+        "tags": [
+          "dns",
+          "dnssec"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un transfert de zone DNS (AXFR) non restreint est-il considéré comme une mauvaise configuration critique ?",
+        "options": [
+          "Il peut révéler d'un coup l'intégralité des enregistrements DNS internes d'un domaine",
+          "Il permet de modifier à distance les enregistrements DNS d'un domaine",
+          "Il désactive automatiquement DNSSEC sur le serveur concerné",
+          "Il force le serveur à utiliser uniquement le protocole UDP"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'un AXFR ouvert révèle d'un coup l'intégralité des enregistrements d'un domaine, un test classique en reconnaissance DNS active.",
+        "difficulty": "medium",
+        "tags": [
+          "dns",
+          "reconnaissance"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle mesure permet de détecter un serveur DHCP non autorisé (rogue DHCP) sur un réseau d'entreprise ?",
+        "options": [
+          "Le DHCP snooping, une fonctionnalité standard des switches d'entreprise",
+          "Le filtrage des ports HTTP et HTTPS sur le pare-feu périmétrique",
+          "La désactivation totale du protocole ARP sur le réseau",
+          "L'activation de DNSSEC sur tous les domaines internes"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique que la détection de serveurs DHCP non autorisés (DHCP snooping) est une fonctionnalité standard des switches d'entreprise.",
+        "difficulty": "hard",
+        "tags": [
+          "dhcp",
+          "rogue-dhcp"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Équipements réseau et VLANs",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "À quelle couche OSI opère un switch classique ?",
+        "options": [
+          "Couche 1",
+          "Couche 2",
+          "Couche 3",
+          "Couche 4"
+        ],
+        "correct": 1,
+        "explanation": "Un switch opère en couche 2, sur la base des adresses MAC.",
+        "difficulty": "easy",
+        "tags": [
+          "switch"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qu’est-ce que le VLAN hopping ?",
+        "options": [
+          "Un VLAN qui redémarre",
+          "Une attaque exploitant une mauvaise config de trunk pour sauter de VLAN",
+          "Un protocole de routage",
+          "Une panne matérielle de switch"
+        ],
+        "correct": 1,
+        "explanation": "Le VLAN hopping exploite le double tagging 802.1Q ou une mauvaise configuration de trunk.",
+        "difficulty": "hard",
+        "tags": [
+          "vlan"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel est le rôle d'une DMZ (zone démilitarisée) dans une architecture réseau ?",
+        "options": [
+          "Héberger les services exposés publiquement, séparés du reste du système d'information",
+          "Isoler exclusivement le trafic Wi-Fi invité du réseau filaire",
+          "Remplacer entièrement le besoin de VLANs dans une PME",
+          "Servir de zone de test pour les mises à jour de sécurité"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre définit la DMZ comme la zone hébergeant les services exposés publiquement (site web, mail), séparée des zones utilisateurs et serveurs.",
+        "difficulty": "easy",
+        "tags": [
+          "vlan",
+          "zonage"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que déclenche la violation 'shutdown' configurée par port security sur un switch ?",
+        "options": [
+          "La désactivation automatique du port dès qu'une adresse MAC non autorisée apparaît",
+          "Un simple avertissement dans les journaux, sans action sur le port",
+          "Le basculement automatique du port vers le VLAN invité",
+          "Un redémarrage complet du switch"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que la violation 'shutdown' désactive automatiquement le port dès qu'une adresse MAC non autorisée apparaît.",
+        "difficulty": "easy",
+        "tags": [
+          "switch",
+          "port-security"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Combien de bits sont réservés à l'identifiant de VLAN (VLAN ID) dans un tag 802.1Q ?",
+        "options": [
+          "12 bits (1 à 4094)",
+          "8 bits (1 à 254)",
+          "16 bits (1 à 65534)",
+          "4 bits (1 à 14)"
+        ],
+        "correct": 0,
+        "explanation": "Le schéma du chapitre montre que le tag 802.1Q réserve 12 bits au VLAN ID, soit une plage de 1 à 4094.",
+        "difficulty": "medium",
+        "tags": [
+          "vlan",
+          "802.1q"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Comment fonctionne le VLAN hopping par double tagging ?",
+        "options": [
+          "Le switch d'entrée retire le tag externe attendu et transmet la trame avec un second tag interne intact vers un autre VLAN",
+          "L'attaquant usurpe directement l'adresse MAC du switch pour reconfigurer les VLANs",
+          "L'attaquant sature la table CAM du switch pour le faire basculer en mode hub",
+          "L'attaquant modifie le firmware du switch pour désactiver le tagging 802.1Q"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique que le double tagging empile deux tags 802.1Q : le switch retire le tag externe et transmet la trame avec le tag interne intact vers un autre VLAN.",
+        "difficulty": "medium",
+        "tags": [
+          "vlan",
+          "vlan-hopping"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans un Wi-Fi d'entreprise en WPA2/WPA3-Enterprise, contre quel type de serveur l'authentification 802.1X est-elle vérifiée ?",
+        "options": [
+          "Un serveur RADIUS",
+          "Un serveur DHCP",
+          "Un serveur DNS faisant autorité",
+          "Un contrôleur de VLAN natif"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que l'authentification 802.1X en WPA2/WPA3-Enterprise se fait contre un serveur RADIUS plutôt qu'une simple clé partagée.",
+        "difficulty": "medium",
+        "tags": [
+          "wifi",
+          "radius"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi désactiver le trunking automatique (DTP) sur les ports non nécessaires réduit-il le risque de VLAN hopping ?",
+        "options": [
+          "Cela empêche un attaquant de négocier automatiquement un port en mode trunk pour accéder à plusieurs VLANs",
+          "Cela bloque toute communication ARP sur le port concerné",
+          "Cela force le port à fonctionner uniquement en couche 3",
+          "Cela désactive complètement le protocole 802.1Q sur le switch"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau attaque/défense du chapitre indique que désactiver le trunking automatique (DTP) empêche l'exploitation d'une mauvaise configuration de trunk pour sauter d'un VLAN à un autre.",
+        "difficulty": "hard",
+        "tags": [
+          "vlan",
+          "vlan-hopping"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Pare-feu, NAT et VPN",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence entre un pare-feu stateless et stateful ?",
+        "options": [
+          "Aucune différence",
+          "Le stateful suit l’état des connexions, le stateless filtre chaque paquet isolément",
+          "Le stateless est plus récent",
+          "Le stateful ne filtre rien"
+        ],
+        "correct": 1,
+        "explanation": "Un pare-feu stateful suit l’état des connexions établies pour autoriser le trafic retour légitime automatiquement.",
+        "difficulty": "medium",
+        "tags": [
+          "firewall"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Le NAT est-il à lui seul une mesure de sécurité suffisante ?",
+        "options": [
+          "Oui, il bloque toutes les attaques",
+          "Non, il masque l’adressage mais ne filtre rien par lui-même",
+          "Oui, car il chiffre le trafic",
+          "Non, car il ralentit le réseau"
+        ],
+        "correct": 1,
+        "explanation": "Le NAT traduit des adresses mais ne remplace pas un pare-feu — un port forwarding mal configuré expose directement une machine interne.",
+        "difficulty": "medium",
+        "tags": [
+          "nat"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que permet une règle de pare-feu stateful basée sur 'ESTABLISHED,RELATED' ?",
+        "options": [
+          "Autoriser automatiquement le trafic retour d'une connexion déjà initiée",
+          "Bloquer systématiquement tout trafic entrant, même légitime",
+          "Filtrer le contenu applicatif des requêtes HTTP",
+          "Traduire les adresses privées en adresses publiques"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que cette règle stateful autorise automatiquement le trafic retour légitime d'une connexion déjà initiée, sans règle explicite dans les deux sens.",
+        "difficulty": "easy",
+        "tags": [
+          "firewall",
+          "stateful"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle est la particularité du PAT (NAT overload) par rapport au NAT statique ?",
+        "options": [
+          "Plusieurs adresses IP privées partagent une seule IP publique, distinguées par les ports",
+          "Chaque adresse privée est traduite vers une IP publique dédiée et fixe",
+          "Il ne fonctionne qu'avec des adresses IPv6",
+          "Il chiffre systématiquement le trafic traduit"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que le PAT/NAT overload permet à plusieurs IP privées de partager une IP publique, distinguées par les ports.",
+        "difficulty": "easy",
+        "tags": [
+          "nat"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel est le principal risque de sécurité lié au split tunneling en VPN ?",
+        "options": [
+          "Un poste compromis via son trafic direct peut ensuite pivoter vers le réseau d'entreprise via le tunnel",
+          "Il ralentit systématiquement tout le trafic professionnel de l'utilisateur",
+          "Il empêche toute connexion à des sites publics pendant la session VPN",
+          "Il désactive automatiquement le chiffrement du tunnel VPN"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique qu'un poste compromis via son trafic direct (non tunnelisé) peut ensuite pivoter vers le réseau d'entreprise via le tunnel VPN.",
+        "difficulty": "medium",
+        "tags": [
+          "vpn",
+          "split-tunneling"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Comment un défenseur peut-il détecter un DNS tunneling utilisé pour contourner un pare-feu ?",
+        "options": [
+          "En surveillant un volume anormalement élevé de requêtes DNS de type TXT",
+          "En bloquant tout le trafic sortant sur le port 443",
+          "En désactivant totalement le protocole DNS sur le réseau",
+          "En vérifiant uniquement les certificats TLS présentés par le serveur"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'un défenseur peut configurer son IDS pour détecter un volume anormal de requêtes DNS TXT, signature classique du DNS tunneling.",
+        "difficulty": "medium",
+        "tags": [
+          "evasion",
+          "dns"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "En quoi consiste la technique de manipulation du port source évoquée dans ce chapitre ?",
+        "options": [
+          "Utiliser un port source réputé fiable, comme le port 53, pour passer des règles de pare-feu trop permissives",
+          "Modifier l'adresse MAC source du paquet pour tromper le switch",
+          "Chiffrer le port source afin qu'il soit illisible par l'IDS",
+          "Envoyer systématiquement les paquets depuis le port 0"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre illustre cette technique avec `nmap --source-port 53`, utilisant un port source connu comme fiable pour contourner des règles de pare-feu trop permissives.",
+        "difficulty": "medium",
+        "tags": [
+          "evasion",
+          "firewall"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel principe fondamental distingue l'approche Zero Trust du modèle périmétrique traditionnel ?",
+        "options": [
+          "Chaque requête, même interne, est authentifiée et autorisée individuellement, sans confiance implicite",
+          "Le pare-feu périmétrique devient inutile et peut être supprimé",
+          "Seul le trafic externe est vérifié, le trafic interne reste toujours de confiance",
+          "Le VPN devient obligatoire pour tout accès, y compris local"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre définit le Zero Trust comme le principe 'ne jamais faire confiance, toujours vérifier', chaque requête étant authentifiée individuellement quelle que soit sa position réseau.",
+        "difficulty": "hard",
+        "tags": [
+          "zero-trust"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Analyse de trafic avec Wireshark et tcpdump",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle option tcpdump sauvegarde une capture au format pcap ?",
+        "options": [
+          "-X",
+          "-A",
+          "-w fichier.pcap",
+          "-c 10"
+        ],
+        "correct": 2,
+        "explanation": "L’option -w permet d’écrire la capture dans un fichier pcap réutilisable dans Wireshark.",
+        "difficulty": "easy",
+        "tags": [
+          "tcpdump"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel filtre Wireshark isole les paquets SYN ?",
+        "options": [
+          "http.request",
+          "dns",
+          "tcp.flags.syn == 1 && tcp.flags.ack == 0",
+          "ip.addr == 10.0.0.1"
+        ],
+        "correct": 2,
+        "explanation": "Ce filtre isole les paquets marqués SYN sans ACK, correspondant au début d’une connexion TCP.",
+        "difficulty": "medium",
+        "tags": [
+          "wireshark"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle option tcpdump permet d'enregistrer une capture dans un fichier au format pcap ?",
+        "options": [
+          "-w fichier.pcap",
+          "-c 20",
+          "-X",
+          "-A"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que -w enregistre la capture dans un fichier pcap, réutilisable ensuite dans Wireshark.",
+        "difficulty": "easy",
+        "tags": [
+          "tcpdump"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle est la différence entre les options tcpdump -X et -A ?",
+        "options": [
+          "-X affiche le contenu en hexadécimal et ASCII, -A affiche uniquement l'ASCII lisible",
+          "-X limite le nombre de paquets capturés, -A les enregistre dans un fichier",
+          "-X capture uniquement le trafic HTTP, -A capture tout le trafic",
+          "-X et -A sont strictement identiques"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre distingue -X (hexadécimal et ASCII) de -A (ASCII lisible uniquement, utile pour du texte clair comme HTTP).",
+        "difficulty": "easy",
+        "tags": [
+          "tcpdump"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est la différence entre un filtre de capture (BPF) et un filtre d'affichage Wireshark ?",
+        "options": [
+          "Le filtre de capture s'applique avant l'enregistrement des paquets, le filtre d'affichage après, sur une capture déjà faite",
+          "Le filtre de capture ne fonctionne qu'avec tcpdump, jamais avec Wireshark",
+          "Le filtre d'affichage réduit la taille du fichier capturé, contrairement au filtre de capture",
+          "Les deux filtres utilisent exactement la même syntaxe"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre distingue clairement le filtre de capture BPF (appliqué avant, syntaxe tcpdump) du filtre d'affichage Wireshark (appliqué après, syntaxe tcp.port==80).",
+        "difficulty": "medium",
+        "tags": [
+          "wireshark",
+          "filtres"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que sélectionne le filtre Wireshark `tcp.flags.syn == 1 && tcp.flags.ack == 0` ?",
+        "options": [
+          "Uniquement les paquets marquant le début d'une connexion TCP (SYN initial)",
+          "Uniquement les paquets de fin de connexion TCP (FIN)",
+          "L'ensemble du trafic HTTP en clair",
+          "Les paquets ACK confirmant la réception de données"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que ce filtre isole uniquement les paquets SYN, marquant le début d'une connexion.",
+        "difficulty": "medium",
+        "tags": [
+          "wireshark",
+          "filtres"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "À quoi sert la fonctionnalité 'Follow TCP Stream' de Wireshark ?",
+        "options": [
+          "Reconstituer l'intégralité d'une conversation TCP dans l'ordre, plus lisible que paquet par paquet",
+          "Bloquer automatiquement un flux TCP jugé suspect",
+          "Convertir une capture live en fichier pcap",
+          "Filtrer uniquement les paquets DNS d'une capture"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit 'Follow TCP Stream' comme la méthode standard pour reconstituer une conversation TCP complète et en extraire rapidement des identifiants en clair.",
+        "difficulty": "medium",
+        "tags": [
+          "wireshark"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Face à une capture de plusieurs milliers de paquets, quel menu Wireshark permet d'obtenir rapidement une vue d'ensemble (protocoles dominants, machines les plus actives, pics de trafic) ?",
+        "options": [
+          "Statistics (Protocol Hierarchy, Conversations, I/O Graph)",
+          "Follow TCP Stream",
+          "Capture Filters",
+          "Edit Preferences"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que le menu Statistics (Protocol Hierarchy, Conversations, I/O Graph) donne une vue d'ensemble immédiate d'une capture volumineuse.",
+        "difficulty": "hard",
+        "tags": [
+          "wireshark",
+          "statistics"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Attaques réseau courantes et contre-mesures",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi l’ARP spoofing ne nécessite-t-il aucune vulnérabilité logicielle ?",
+        "options": [
+          "Il exploite un bug Windows",
+          "ARP n’a aucun mécanisme d’authentification intégré",
+          "Il nécessite un accès physique",
+          "Il cible uniquement les serveurs Linux"
+        ],
+        "correct": 1,
+        "explanation": "ARP ne vérifie pas l’authenticité des réponses, ce qui permet à quiconque sur le segment de répondre à la place d’une autre machine.",
+        "difficulty": "medium",
+        "tags": [
+          "arp"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence entre DoS et DDoS ?",
+        "options": [
+          "Aucune différence",
+          "Le DDoS est distribué, mené depuis de multiples sources simultanément",
+          "Le DoS est plus dangereux",
+          "Le DDoS ne vise que les sites web"
+        ],
+        "correct": 1,
+        "explanation": "Un DDoS est mené depuis de nombreuses sources distribuées, rendant le blocage plus difficile qu’un DoS depuis une seule source.",
+        "difficulty": "easy",
+        "tags": [
+          "ddos"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi l'ARP spoofing ne nécessite-t-il qu'un accès au même segment réseau que la victime ?",
+        "options": [
+          "Le protocole ARP ne comporte aucune authentification des réponses",
+          "ARP utilise systématiquement un chiffrement faible facile à casser",
+          "ARP nécessite des identifiants administrateur pour fonctionner",
+          "ARP ne peut être exploité qu'à distance, via Internet"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique que ARP associe IP et MAC sans aucune authentification, ce qui permet à un attaquant du même segment de répondre à la place de la vraie machine.",
+        "difficulty": "easy",
+        "tags": [
+          "arp-spoofing"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pour fonctionner correctement, sur quelle fonctionnalité préalable repose le Dynamic ARP Inspection (DAI) ?",
+        "options": [
+          "Le DHCP Snooping, qui construit la table de confiance IP/MAC utilisée par le DAI",
+          "Le VLAN hopping, qui isole les VLANs sensibles",
+          "Le NAT overload, qui masque les adresses internes",
+          "Le port forwarding, qui redirige les ports critiques"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que DHCP Snooping construit la table de confiance IP/MAC que le DAI utilise ensuite pour filtrer les réponses ARP illégitimes.",
+        "difficulty": "easy",
+        "tags": [
+          "arp-spoofing",
+          "dai"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi une attaque par amplification via memcached est-elle documentée comme bien plus redoutable qu'une amplification DNS classique ?",
+        "options": [
+          "Son facteur d'amplification peut atteindre ×10 000 à ×50 000, très supérieur à celui du DNS (×28 à ×54)",
+          "Memcached ne peut être bloqué par aucun pare-feu, contrairement au DNS",
+          "Memcached usurpe systématiquement l'adresse MAC de la victime",
+          "Memcached est le seul protocole UDP utilisable pour l'amplification"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique un facteur d'amplification memcached de ×10 000 à ×50 000, contre ×28 à ×54 pour le DNS.",
+        "difficulty": "medium",
+        "tags": [
+          "ddos",
+          "amplification"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Sur quel principe repose l'attaque Slowloris contre un serveur web ?",
+        "options": [
+          "Ouvrir de nombreuses connexions HTTP et les maintenir artificiellement ouvertes en envoyant les en-têtes très lentement",
+          "Envoyer un volume massif de paquets UDP vers des ports aléatoires",
+          "Usurper l'adresse IP de la victime pour rediriger des réponses DNS amplifiées vers elle",
+          "Compléter rapidement des milliers de handshakes TCP légitimes"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit Slowloris comme une technique qui maintient de nombreuses connexions HTTP ouvertes en envoyant les en-têtes très lentement, épuisant le pool de connexions du serveur.",
+        "difficulty": "medium",
+        "tags": [
+          "ddos",
+          "couche7"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que fait un mécanisme de mitigation RTBH (Remotely Triggered Black Hole) ?",
+        "options": [
+          "Il redirige délibérément tout le trafic vers une IP ciblée vers le néant, sacrifiant sa disponibilité pour protéger le reste de l'infrastructure",
+          "Il chiffre tout le trafic entrant vers l'IP ciblée",
+          "Il répartit automatiquement le trafic entre plusieurs data centers via Anycast",
+          "Il redirige le trafic vers un centre de nettoyage (scrubbing center)"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit le RTBH comme une annonce BGP qui redirige tout le trafic vers l'IP ciblée vers le néant, sacrifiant sa disponibilité pour préserver le reste de l'infrastructure.",
+        "difficulty": "medium",
+        "tags": [
+          "ddos",
+          "mitigation"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi les labs Nyx n'incluent-ils volontairement aucun exercice pratique de déni de service, contrairement aux autres techniques du cours ?",
+        "options": [
+          "Un DoS mal maîtrisé peut affecter des systèmes tiers ou une infrastructure partagée, même en environnement de lab",
+          "Le déni de service est une technique jugée obsolète et sans intérêt pédagogique",
+          "Les labs Nyx ne disposent pas des ressources techniques nécessaires pour héberger ce type d'exercice",
+          "Le déni de service ne fait partie d'aucun référentiel de certification comme le CEH"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre insiste sur le fait qu'un DoS mal maîtrisé peut affecter des systèmes tiers ou une infrastructure partagée, raison pour laquelle les labs Nyx excluent volontairement ce type d'exercice.",
+        "difficulty": "hard",
+        "tags": [
+          "ddos",
+          "ethique"
+        ]
+      }
+    ]
+  }
+}

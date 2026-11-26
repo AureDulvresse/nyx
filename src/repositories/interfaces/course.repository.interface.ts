@@ -1,11 +1,11 @@
-import type { Chapter, ChapterStatus, Course, CourseProgress, ResumePoint } from '@/domain'
+import type { Chapter, Course, CourseProgress, ResumePoint } from '@/domain'
 
 export interface ICourseRepository {
   findAll(): Promise<Course[]>
   findById(id: string): Promise<Course | null>
   findBySlug(slug: string): Promise<Course | null>
-  findWithChapters(slug: string): Promise<(Course & { chapters: Chapter[] }) | null>
-  updateCoverImage(id: string, coverImage: string): Promise<Course>
+  /** The course with its chapters, each carrying this learner's progress. */
+  findWithChapters(slug: string, userId: string): Promise<(Course & { chapters: Chapter[] }) | null>
 }
 
 export interface GlobalProgress {
@@ -15,15 +15,16 @@ export interface GlobalProgress {
 }
 
 export interface IChapterRepository {
+  /** Content only (status = not_started): for titles/numbers, not progress. */
   findById(id: string): Promise<Chapter | null>
-  findByCourse(courseId: string): Promise<Chapter[]>
-  updateStatus(id: string, status: ChapterStatus): Promise<Chapter>
+  /** Marks a chapter completed (quiz passed). Returns true if it was not already completed. */
+  markCompleted(userId: string, chapterId: string): Promise<boolean>
   /** Moves a chapter from not_started to in_progress; no-op otherwise. Returns true if it changed. */
-  markStarted(id: string): Promise<boolean>
-  updateNotes(id: string, notes: string): Promise<Chapter>
-  markReviewed(id: string): Promise<Chapter>
-  getGlobalProgress(): Promise<GlobalProgress>
-  getProgressByCourse(courseId: string): Promise<CourseProgress>
-  getAllCourseProgress(): Promise<CourseProgress[]>
-  findResumePoint(): Promise<ResumePoint | null>
+  markStarted(userId: string, chapterId: string): Promise<boolean>
+  updateNotes(userId: string, chapterId: string, notes: string): Promise<void>
+  getGlobalProgress(userId: string): Promise<GlobalProgress>
+  getProgressByCourse(userId: string, courseId: string): Promise<CourseProgress>
+  getAllCourseProgress(userId: string): Promise<CourseProgress[]>
+  findResumePoint(userId: string): Promise<ResumePoint | null>
+  invalidateCourse(userId: string, courseId: string): Promise<void>
 }

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "python-datasci-001",
+    "front": "Pourquoi Python domine-t-il la data science malgré ne pas être le langage le plus rapide ?",
+    "back": "Grâce à un écosystème de bibliothèques optimisées (NumPy, Pandas) qui délèguent les calculs lourds à du code C/Fortran, avec une syntaxe simple."
+  },
+  {
+    "id": "python-datasci-002",
+    "front": "ndarray",
+    "back": "Structure de tableau NumPy stockée de façon contiguë en mémoire, avec un type unique, permettant un calcul vectorisé bien plus rapide qu'une boucle Python."
+  },
+  {
+    "id": "python-datasci-003",
+    "front": "Que fait `connexions[connexions > 200]` en NumPy ?",
+    "back": "Un filtrage booléen vectorisé qui isole les connexions dont la durée dépasse 200 secondes, sans écrire de boucle explicite."
+  },
+  {
+    "id": "python-datasci-004",
+    "front": "groupby (Pandas)",
+    "back": "Opération qui agrège des données par catégorie, comme la somme des octets par IP source, en une seule ligne de code."
+  },
+  {
+    "id": "python-datasci-005",
+    "front": "Pourquoi utiliser `&` et `|` plutôt que `and`/`or` pour filtrer un DataFrame Pandas ?",
+    "back": "Parce que `and`/`or` ne fonctionnent pas correctement sur des séries de valeurs entières et provoquent une erreur lors du filtrage de colonnes."
+  },
+  {
+    "id": "python-datasci-006",
+    "front": "Que révèle `df.isnull().mean()` ?",
+    "back": "La proportion de valeurs manquantes par colonne, un réflexe à vérifier avant de choisir entre suppression (`dropna`) et imputation."
+  },
+  {
+    "id": "python-datasci-007",
+    "front": "pd.to_datetime()",
+    "back": "Fonction Pandas qui convertit une colonne texte, souvent chargée ainsi depuis un CSV, en type date — indispensable pour tout tri chronologique."
+  },
+  {
+    "id": "python-datasci-008",
+    "front": "Quelle est la différence de niveau d'abstraction entre Matplotlib et Seaborn ?",
+    "back": "Matplotlib offre un contrôle fin mais verbeux ; Seaborn, construit dessus, simplifie les graphiques statistiques (boxplots, heatmaps) en une ligne."
+  },
+  {
+    "id": "python-datasci-009",
+    "front": "resample (Pandas)",
+    "back": "Regroupe des événements temporels par intervalle (heure, jour...), étape indispensable avant de visualiser un volume de trafic dans le temps."
+  },
+  {
+    "id": "python-datasci-010",
+    "front": "Quelles sont les quatre premières commandes à exécuter face à un nouveau jeu de données ?",
+    "back": "`df.shape`, `df.head()`, `df.dtypes` et `df.isnull().sum()`, pour comprendre rapidement à quoi on a affaire."
+  },
+  {
+    "id": "python-datasci-011",
+    "front": "Pourquoi \"les données ont été analysées\" n'est-elle pas une observation exploitable en EDA ?",
+    "back": "Une observation utile doit être spécifique et vérifiable, comme un chiffre précis sur une anomalie détectée, pas un constat vague."
+  },
+  {
+    "id": "python-datasci-012",
+    "front": "train_test_split",
+    "back": "Fonction scikit-learn qui sépare les données en jeu d'entraînement et de test, pour évaluer un modèle sur des données jamais vues pendant l'entraînement."
+  },
+  {
+    "id": "python-datasci-013",
+    "front": "Quelles sont les deux méthodes communes à presque tous les modèles scikit-learn ?",
+    "back": "`.fit(X, y)` pour entraîner le modèle et `.predict(X)` pour générer des prédictions sur de nouvelles données."
+  },
+  {
+    "id": "python-datasci-014",
+    "front": "Pourquoi un rapport de classification est-il plus informatif que la seule accuracy sur un jeu déséquilibré ?",
+    "back": "Il révèle par exemple un rappel faible sur la classe minoritaire (phishing), masqué par une accuracy globale trompeusement élevée."
+  },
+  {
+    "id": "python-datasci-015",
+    "front": "Pourquoi structurer un pipeline en fonctions distinctes (charger, nettoyer, explorer, entraîner) ?",
+    "back": "Cela rend chaque étape testable et réutilisable indépendamment, plutôt qu'un long script linéaire difficile à maintenir."
+  }
+]

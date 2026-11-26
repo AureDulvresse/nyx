@@ -1,0 +1,37 @@
+{
+  "1": [
+    {
+      "title": "Documentation officielle Kali Linux",
+      "url": "https://www.kali.org/docs/",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "Linux Journey — Permissions",
+      "url": "https://linuxjourney.com/lesson/file-permissions",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "systemd — documentation officielle",
+      "url": "https://www.freedesktop.org/software/systemd/man/systemd.html",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "GNU Bash Reference Manual",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "CIS Benchmarks (durcissement système)",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "type": "link"
+    }
+  ]
+}

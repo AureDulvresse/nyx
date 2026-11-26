@@ -1,0 +1,37 @@
+{
+  "title": "Psychologie & Ingénierie Sociale",
+  "category": "Transversal",
+  "color": "#d946ef",
+  "order": 14,
+  "icon": "BrainIcon",
+  "dependsOn": [
+    "intro-cyber"
+  ],
+  "description": "Comprendre les biais cognitifs exploités en phishing et social engineering pour mieux former et protéger les utilisateurs.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction à l'ingénierie sociale et à la psychologie de la manipulation"
+    },
+    {
+      "number": 2,
+      "title": "Les biais cognitifs exploités en ingénierie sociale"
+    },
+    {
+      "number": 3,
+      "title": "Le phishing et ses variantes"
+    },
+    {
+      "number": 4,
+      "title": "Le prétexting et l'usurpation d'identité"
+    },
+    {
+      "number": 5,
+      "title": "Former et protéger les utilisateurs — sensibilisation efficace"
+    },
+    {
+      "number": 6,
+      "title": "Synthèse — éthique du social engineering en test d’intrusion"
+    }
+  ]
+}

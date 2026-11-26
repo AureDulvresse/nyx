@@ -27,7 +27,7 @@ export function useLabSession(labId: string): LabSessionState {
   const startLab = useCallback(() => {
     setState('loading')
     start(async () => {
-      const result = await startLabSession({ labId, userId: 'local-user' })
+      const result = await startLabSession({ labId })
       if (result.success) {
         setSession(result.data.session)
         setWsUrl(result.data.wsUrl)
@@ -42,7 +42,7 @@ export function useLabSession(labId: string): LabSessionState {
   const stopLab = useCallback(() => {
     if (!session) return
     start(async () => {
-      await stopLabSession(session.id)
+      await stopLabSession({ sessionId: session.id })
       setSession(null)
       setWsUrl(null)
       setState('idle')

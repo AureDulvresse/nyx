@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "Khan Academy — Arithmétique modulaire",
+      "url": "https://fr.khanacademy.org/computing/computer-science/cryptography",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "Khan Academy — Théorie des nombres",
+      "url": "https://fr.khanacademy.org/computing/computer-science/cryptography/modarithmetic",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "Khan Algo — Logique booléenne",
+      "url": "https://fr.khanacademy.org/computing/computer-science/algorithms",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "Khan Academy — Probabilités",
+      "url": "https://fr.khanacademy.org/math/statistics-probability",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Shannon (1948) — A Mathematical Theory of Communication",
+      "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+      "type": "pdf"
+    }
+  ],
+  "6": [
+    {
+      "title": "Khan Academy — Statistiques descriptives",
+      "url": "https://fr.khanacademy.org/math/statistics-probability/summarizing-quantitative-data",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "BloodHound — Documentation officielle",
+      "url": "https://bloodhound.specterops.io/",
+      "type": "tool"
+    }
+  ],
+  "8": [
+    {
+      "title": "NIST — Digital Identity Guidelines (SP 800-63)",
+      "url": "https://pages.nist.gov/800-63-3/",
+      "type": "article"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "La Boîte à Souvenirs",
+  "category": "dfir",
+  "difficulty": "intermediate",
+  "estimatedTime": 50,
+  "totalPoints": 550,
+  "description": "Un poste de travail compromis doit être analysé après incident : reconstruis la chronologie de l'attaque à partir des artefacts disponibles (processus, prefetch, fichiers récents) pour identifier le vecteur d'entrée et l'action malveillante finale.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "workstation",
+      "image": "nyx/lab-dfir-workstation",
+      "ip": "10.10.0.10",
+      "hostname": "victim-ws.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Un fichier récemment exécuté figure dans les artefacts de prefetch",
+      "value": "FLAG{vecteur_entree_identifie}",
+      "points": 250
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Reconstruis la chronologie complète pour identifier l’action finale de l’attaquant",
+      "value": "FLAG{chronologie_reconstruite}",
+      "points": 300
+    }
+  ]
+}

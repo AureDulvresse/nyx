@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "SANS — SOC Survey et ressources",
+      "url": "https://www.sans.org/security-resources/",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "NIST SP 800-61r3 — Incident Response Recommendations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "type": "pdf"
+    }
+  ],
+  "3": [
+    {
+      "title": "Elastic Security — Documentation SIEM",
+      "url": "https://www.elastic.co/guide/en/security/current/index.html",
+      "type": "tool"
+    }
+  ],
+  "4": [
+    {
+      "title": "MITRE ATT&CK — Framework complet",
+      "url": "https://attack.mitre.org/",
+      "type": "link"
+    }
+  ],
+  "5": [
+    {
+      "title": "SANS — Digital Forensics posters et guides",
+      "url": "https://www.sans.org/posters/",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "MITRE — D3FEND (contre-mesures et playbooks)",
+      "url": "https://d3fend.mitre.org/",
+      "type": "link"
+    }
+  ],
+  "7": [
+    {
+      "title": "MITRE ATT&CK — Threat hunting resources",
+      "url": "https://attack.mitre.org/resources/",
+      "type": "link"
+    }
+  ],
+  "8": [
+    {
+      "title": "SANS — Cyber Security Career Roadmap",
+      "url": "https://www.sans.org/cyber-security-career-roadmap/",
+      "type": "link"
+    }
+  ]
+}

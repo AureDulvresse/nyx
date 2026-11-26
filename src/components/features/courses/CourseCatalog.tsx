@@ -6,10 +6,19 @@ import { FilterChip } from '@/components/common/FilterChip'
 import { NoResults } from '@/components/common/NoResults'
 import { CourseGrid } from './CourseGrid'
 import type { Course, CourseCategory, CourseProgress } from '@/domain'
+import type { CourseAccess } from '@/services'
 
 const CATEGORY_ORDER: CourseCategory[] = ['Fondamentaux', 'Offensif', 'Défensif', 'Data', 'IA / Cyber', 'Transversal']
 
-export function CourseCatalog({ courses, progresses }: { courses: Course[]; progresses: CourseProgress[] }): React.JSX.Element {
+export function CourseCatalog({
+  courses,
+  progresses,
+  access,
+}: {
+  courses: Course[]
+  progresses: CourseProgress[]
+  access: Record<string, CourseAccess>
+}): React.JSX.Element {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<CourseCategory | null>(null)
 
@@ -34,16 +43,22 @@ export function CourseCatalog({ courses, progresses }: { courses: Course[]; prog
   const isFiltering = query.trim().length > 0 || category !== null
 
   return (
-    <div className="space-y-8">
+    <section className="space-y-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="font-display text-2xl">Catalogue</h2>
+          <p className="mt-1 text-sm text-text-secondary">Un cours verrouillé s’ouvre dès que ses prérequis sont terminés.</p>
+        </div>
+      </div>
       <div className="space-y-3">
         <SearchInput value={query} onChange={setQuery} placeholder="Rechercher un cours..." className="max-w-md" />
         <div className="flex flex-wrap gap-2">
           <FilterChip active={!category} onClick={() => setCategory(null)}>
-            Toutes catégories
+            Tout <span className="ml-1 opacity-60">{courses.length}</span>
           </FilterChip>
           {categoriesPresent.map((c) => (
             <FilterChip key={c} active={category === c} onClick={() => setCategory(c)}>
-              {c}
+              {c} <span className="ml-1 opacity-60">{courses.filter((course) => course.category === c).length}</span>
             </FilterChip>
           ))}
         </div>
@@ -52,20 +67,20 @@ export function CourseCatalog({ courses, progresses }: { courses: Course[]; prog
       {filtered.length === 0 ? (
         <NoResults>Aucun cours ne correspond à ta recherche.</NoResults>
       ) : isFiltering ? (
-        <CourseGrid courses={filtered} progresses={progresses} />
+        <CourseGrid courses={filtered} progresses={progresses} access={access} />
       ) : (
-        <div className="space-y-10">
+        <div className="space-y-12">
           {byCategory.map(({ category: cat, courses: categoryCourses }) => (
             <section key={cat}>
               <div className="mb-4 flex items-baseline gap-3">
-                <h2 className="text-lg font-semibold text-text-primary">{cat}</h2>
-                <span className="text-sm text-text-secondary">{categoryCourses.length} cours</span>
+                <h3 className="font-display text-lg">{cat}</h3>
+                <span className="text-sm text-text-muted">{categoryCourses.length} cours</span>
               </div>
-              <CourseGrid courses={categoryCourses} progresses={progresses} />
+              <CourseGrid courses={categoryCourses} progresses={progresses} access={access} />
             </section>
           ))}
         </div>
       )}
-    </div>
+    </section>
   )
 }

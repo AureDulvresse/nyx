@@ -1,0 +1,853 @@
+{
+  "title": "Examen final — Cybersécurité Défensive",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "defense-profondeur"
+      ],
+      "correct": 0,
+      "options": [
+        "Périmètre, réseau, système, application, données, humain",
+        "Périmètre, cloud, mobile, IoT, API, humain",
+        "Réseau, système, cryptographie, IA, cloud, humain",
+        "Périmètre, réseau, base de données, frontend, backend, humain"
+      ],
+      "question": "Quelles sont les six couches de la défense en profondeur illustrées dans le schéma du chapitre 1 ?",
+      "difficulty": "easy",
+      "explanation": "Le schéma du chapitre 1 ordonne les six couches suivantes : périmètre, réseau, système, application, données, humain."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "defense-profondeur"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'une seule couche robuste coûte toujours plus cher que plusieurs couches faibles",
+        "Parce qu'une attaque combinant plusieurs techniques enchaînées doit pouvoir être stoppée à n'importe quelle étape de la chaîne",
+        "Parce que les couches indépendantes s'annulent mutuellement en cas de conflit",
+        "Parce que la réglementation impose un minimum de six couches distinctes"
+      ],
+      "question": "Pourquoi le modèle de défense en profondeur repose-t-il sur des couches indépendantes plutôt que sur le renforcement d'une seule couche ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 1 explique qu'une attaque combinant plusieurs techniques enchaînées doit pouvoir être stoppée à n'importe quelle étape, d'où la nécessité de couches indépendantes."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "defense-profondeur",
+        "swiss-cheese"
+      ],
+      "correct": 2,
+      "options": [
+        "Toutes les couches de défense doivent être identiques pour fonctionner",
+        "Une seule couche suffit si elle est correctement configurée",
+        "Il est statistiquement improbable que les failles de plusieurs couches indépendantes s'alignent parfaitement pour laisser passer une attaque de bout en bout",
+        "Les couches de défense doivent se chevaucher entièrement sans aucune spécialisation"
+      ],
+      "question": "Le modèle du « Swiss cheese » appliqué à la cybersécurité illustre quel principe ?",
+      "difficulty": "hard",
+      "explanation": "Le modèle du Swiss cheese du chapitre 1 illustre l'improbabilité statistique que les failles de plusieurs couches indépendantes s'alignent parfaitement."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "durcissement",
+        "suid"
+      ],
+      "correct": 3,
+      "options": [
+        "netstat -tulpn",
+        "iptables -L",
+        "crontab -l",
+        "find / -perm -4000 -type f 2>/dev/null"
+      ],
+      "question": "Quelle commande permet d'auditer les binaires SUID d'un système Linux, comme rappelé au chapitre 2 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 2 rappelle la commande find / -perm -4000 -type f 2>/dev/null pour auditer les binaires SUID."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "durcissement",
+        "smb"
+      ],
+      "correct": 0,
+      "options": [
+        "Désactiver l'accès anonyme et restreindre l'énumération",
+        "Activer l'authentification par mot de passe sur SSH",
+        "Chiffrer les sauvegardes",
+        "Appliquer le modèle Zero Trust"
+      ],
+      "question": "Quelle mesure de durcissement contre directement l'énumération SMB anonyme étudiée côté offensif ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau du chapitre 2 relie directement l'énumération SMB anonyme à la désactivation de l'accès anonyme et à la restriction de l'énumération."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "durcissement",
+        "priorisation"
+      ],
+      "correct": 3,
+      "options": [
+        "Un traitement uniforme est toujours plus rapide à réaliser",
+        "Les référentiels comme les CIS Benchmarks imposent cet ordre de priorité",
+        "La priorisation par risque n'a aucun impact sur la sécurité réelle",
+        "Un traitement uniforme peut consommer un temps précieux sur des systèmes à faible risque pendant qu'un système critique exposé reste vulnérable plus longtemps"
+      ],
+      "question": "Pourquoi le chapitre 2 recommande-t-il de prioriser le durcissement selon l'exposition réelle et la probabilité des vecteurs d'attaque, plutôt qu'un traitement uniforme ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 2 explique qu'un durcissement uniforme peut laisser un système critique exposé vulnérable plus longtemps que nécessaire."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "zero-trust"
+      ],
+      "correct": 3,
+      "options": [
+        "Faire confiance à tout appareil ayant franchi le pare-feu périmétrique",
+        "Autoriser un accès permanent après la première authentification réussie",
+        "Se reposer uniquement sur le chiffrement des données pour toute la sécurité",
+        "Ne jamais faire confiance implicitement à un utilisateur ou un appareil du seul fait qu'il se trouve à l'intérieur du réseau"
+      ],
+      "question": "Quel principe fondamental caractérise le modèle Zero Trust ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 3 définit le Zero Trust par l'absence de confiance implicite, indépendamment de la localisation réseau."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "segmentation",
+        "vlan"
+      ],
+      "correct": 3,
+      "options": [
+        "Elle supprime totalement le besoin de pare-feu périmétrique",
+        "Elle empêche toute communication entre les VLAN, y compris légitime",
+        "Elle remplace entièrement le Zero Trust",
+        "Elle restreint l'accès d'un attaquant au seul VLAN du poste compromis, réduisant fortement la surface accessible"
+      ],
+      "question": "En quoi une segmentation VLAN fine par fonction métier limite-t-elle mieux la propagation d'une compromission qu'un zonage large de type DMZ/LAN ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 3 explique qu'une segmentation fine limite l'accès d'un attaquant au VLAN du poste compromis, réduisant la surface accessible."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "zero-trust",
+        "mouvement-lateral"
+      ],
+      "correct": 0,
+      "options": [
+        "Il exige une nouvelle vérification à chaque tentative d'accès à une ressource différente, même après une compromission initiale",
+        "Il bloque toute connexion provenant de l'extérieur du réseau uniquement",
+        "Il remplace la nécessité de segmenter le réseau en VLAN",
+        "Il ne s'applique qu'aux comptes administrateurs, jamais aux comptes standards"
+      ],
+      "question": "Pourquoi le Zero Trust complique-t-il directement le mouvement latéral étudié dans le cours Cybersécurité Offensive ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 3 explique que le Zero Trust exige une nouvelle vérification à chaque accès, rendant le mouvement latéral bien plus difficile après une compromission initiale."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "pam",
+        "just-in-time"
+      ],
+      "correct": 0,
+      "options": [
+        "Un privilège élevé accordé uniquement pour la durée d'une tâche précise",
+        "Un accès administrateur permanent accordé dès la création du compte",
+        "Une authentification biométrique instantanée",
+        "Un audit de sécurité effectué en temps réel"
+      ],
+      "question": "Que signifie l'élévation de privilège dite « Just-In-Time » (JIT) ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 4 définit le Just-In-Time comme un privilège élevé accordé uniquement pour la durée d'une tâche précise."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "pam",
+        "laps"
+      ],
+      "correct": 2,
+      "options": [
+        "En chiffrant intégralement le trafic réseau interne",
+        "En remplaçant totalement le besoin de MFA",
+        "En automatisant la rotation régulière des mots de passe administrateur locaux, limitant la réutilisation d'un hash volé",
+        "En isolant physiquement les serveurs de domaine"
+      ],
+      "question": "Comment LAPS (Local Administrator Password Solution) contre-t-il directement le Pass-the-Hash étudié au cours Active Directory & Windows ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 4 explique que LAPS automatise la rotation des mots de passe administrateur locaux, limitant la réutilisation d'un hash volé lors d'un Pass-the-Hash."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "mfa",
+        "zero-trust"
+      ],
+      "correct": 0,
+      "options": [
+        "Un attaquant ayant compromis une session déjà authentifiée pourrait exploiter une fenêtre non protégée lors d'une action sensible",
+        "Le MFA à la connexion initiale seul est toujours suffisant pour sécuriser toute la session",
+        "Les actions sensibles ne concernent jamais les comptes à privilèges",
+        "Réappliquer le MFA ralentit la détection SIEM"
+      ],
+      "question": "Pourquoi le chapitre 4 recommande-t-il d'appliquer le MFA non seulement à la connexion initiale mais aussi aux actions sensibles ultérieures ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 4 explique qu'un attaquant ayant compromis une session authentifiée pourrait exploiter une fenêtre non protégée lors d'une action sensible, d'où le MFA répété."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "siem",
+        "edr"
+      ],
+      "correct": 0,
+      "options": [
+        "Le SIEM corrèle des logs à l'échelle du système d'information, l'EDR surveille en détail le comportement d'un poste individuel",
+        "Le SIEM et l'EDR observent exactement les mêmes données",
+        "Le SIEM ne fonctionne que sur les postes Windows, l'EDR uniquement sur Linux",
+        "L'EDR remplace entièrement le besoin de logs centralisés"
+      ],
+      "question": "Quelle est la principale différence de niveau d'observation entre un SIEM et un EDR, selon le chapitre 5 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 5 distingue le SIEM, qui corrèle des logs à l'échelle du SI, de l'EDR, qui surveille en détail le comportement d'un poste individuel."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "edr",
+        "linpeas"
+      ],
+      "correct": 1,
+      "options": [
+        "Le SIEM seul, via la corrélation de logs réseau",
+        "L'EDR, car il détecte un comportement d'énumération intensive de fichiers au niveau du poste",
+        "Un pare-feu périmétrique",
+        "Un outil de sauvegarde régulière"
+      ],
+      "question": "Quel outil de détection serait le plus adapté pour repérer l'exécution de LinPEAS sur un poste compromis ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 5 relie l'exécution de LinPEAS à un comportement détectable au niveau du poste par un EDR comportemental."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "siem",
+        "edr",
+        "angle-mort"
+      ],
+      "correct": 3,
+      "options": [
+        "Le SIEM détecte toujours mieux qu'un EDR toutes les menaces sans exception",
+        "Un SIEM seul suffit à détecter toute injection de processus mémoire",
+        "Le SIEM et l'EDR sont interchangeables sans aucune différence fonctionnelle",
+        "Le SIEM dépend de la qualité des logs remontés et ne voit pas le comportement mémoire détaillé d'un poste individuel, contrairement à l'EDR"
+      ],
+      "question": "Pourquoi une organisation disposant d'un SIEM mais d'aucun EDR présente-t-elle un angle mort de détection, selon le chapitre 5 ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 5 explique que le SIEM dépend des logs remontés et ne voit pas le comportement mémoire détaillé d'un poste, d'où l'angle mort sans EDR."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "reponse-incident"
+      ],
+      "correct": 3,
+      "options": [
+        "Le confinement et l'éradication sont des synonymes stricts",
+        "L'éradication précède toujours le confinement",
+        "Le confinement concerne uniquement la communication externe",
+        "Le confinement stoppe la propagation immédiatement, l'éradication supprime la cause de l'incident"
+      ],
+      "question": "Quelle est la différence entre confinement et éradication dans une réponse à incident ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 6 distingue le confinement, qui stoppe la propagation immédiatement, de l'éradication, qui supprime la cause de l'incident."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "reponse-incident",
+        "rgpd"
+      ],
+      "correct": 0,
+      "options": [
+        "72 heures",
+        "24 heures",
+        "7 jours",
+        "15 jours"
+      ],
+      "question": "Sous quel délai une violation de données personnelles doit-elle être notifiée à l'autorité de contrôle, selon le rappel réglementaire du chapitre 6 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 6 rappelle l'obligation de notification RGPD sous 72 heures en cas de violation de données personnelles."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "reponse-incident",
+        "juridique"
+      ],
+      "correct": 1,
+      "options": [
+        "Le juridique n'a aucun rôle avant la clôture technique complète",
+        "Une décision de communication ou de notification prise sans consultation juridique préalable peut aggraver l'exposition légale de l'organisation",
+        "Le juridique remplace le rôle du SOC dans le confinement",
+        "L'implication précoce du juridique retarde systématiquement la détection technique"
+      ],
+      "question": "Pourquoi le chapitre affirme-t-il que le juridique doit être impliqué dès le début d'une réponse à incident plutôt qu'à la fin ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 6 prévient qu'une décision de communication sans consultation juridique préalable peut aggraver l'exposition légale de l'organisation."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "sauvegarde"
+      ],
+      "correct": 3,
+      "options": [
+        "3 sauvegardes quotidiennes, 2 validations, 1 responsable",
+        "3 fournisseurs cloud, 2 régions, 1 mot de passe",
+        "3 ans de rétention, 2 formats, 1 site unique",
+        "3 copies, 2 supports différents, 1 copie hors site"
+      ],
+      "question": "Que signifie la règle « 3-2-1 » en matière de sauvegarde ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 7 rappelle la règle 3-2-1 : trois copies, deux supports différents, une copie hors site."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "sauvegarde",
+        "ransomware"
+      ],
+      "correct": 3,
+      "options": [
+        "Les sauvegardes air-gapped se restaurent automatiquement sans aucune intervention",
+        "L'immuabilité empêche toute compromission du réseau de production",
+        "Un ransomware ne peut techniquement jamais atteindre un NAS interne",
+        "Un ransomware moderne cible spécifiquement les sauvegardes accessibles depuis le réseau compromis avant de chiffrer les données de production"
+      ],
+      "question": "Pourquoi une sauvegarde immuable ou air-gapped est-elle la seule protection réellement fiable contre un ransomware moderne ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 7 explique qu'un ransomware moderne cible d'abord les sauvegardes accessibles, rendant l'immuabilité ou l'isolation air-gapped nécessaire."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "continuite",
+        "pra-pca"
+      ],
+      "correct": 3,
+      "options": [
+        "Le PRA et le PCA désignent la même chose sous deux appellations",
+        "Le PCA ne concerne que la communication de crise externe",
+        "Le PRA s'applique uniquement en cas d'incident non ransomware",
+        "Le PRA reconstruit l'infrastructure technique, le PCA définit comment l'activité métier continue pendant la restauration"
+      ],
+      "question": "Quelle est la différence entre le PRA et le PCA face à un incident de ransomware paralysant les systèmes de facturation ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 7 distingue le PRA, qui reconstruit l'infrastructure technique, du PCA, qui assure la continuité de l'activité métier pendant la restauration."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "threat-intelligence"
+      ],
+      "correct": 3,
+      "options": [
+        "Stratégique",
+        "Opérationnel",
+        "Aucun de ces niveaux",
+        "Tactique"
+      ],
+      "question": "Quel niveau de threat intelligence répond à la question « quelles techniques les groupes de menace pertinents utilisent-ils actuellement » ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 8 associe le niveau tactique aux techniques utilisées par les groupes de menace pertinents."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "threat-intelligence",
+        "ioc"
+      ],
+      "correct": 3,
+      "options": [
+        "En supprimant automatiquement les traces de l'attaquant",
+        "En bloquant instantanément tout trafic futur de l'organisation",
+        "En remplaçant le besoin de SIEM",
+        "En permettant de rechercher dans des captures ou logs archivés une communication passée avec l'infrastructure malveillante documentée"
+      ],
+      "question": "Comment un IOC réseau documenté permet-il une détection rétrospective d'une compromission passée ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 8 explique qu'un IOC réseau documenté permet une recherche rétrospective dans des logs archivés."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "threat-intelligence",
+        "ioc"
+      ],
+      "correct": 3,
+      "options": [
+        "Les IOC opérationnels sont toujours erronés dès leur publication",
+        "La threat intelligence tactique ne concerne jamais les indicateurs réseau",
+        "Les techniques MITRE ATT&CK changent plus vite que les adresses IP des attaquants",
+        "Les attaquants changent régulièrement leur infrastructure alors que les techniques comportementales restent plus stables dans le temps"
+      ],
+      "question": "Pourquoi un IOC opérationnel (une IP précise) devient-il rapidement obsolète, contrairement à une information tactique (une technique MITRE ATT&CK) ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 8 explique que les attaquants changent régulièrement leur infrastructure, rendant les IOC opérationnels rapidement obsolètes contrairement aux techniques."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "red-team"
+      ],
+      "correct": 0,
+      "options": [
+        "La Red Team",
+        "La Blue Team",
+        "La Purple Team",
+        "L'équipe de threat intelligence"
+      ],
+      "question": "Quelle équipe simule une attaque réelle sans que l'équipe défensive ne soit prévenue à l'avance ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 9 décrit la Red Team comme celle qui simule une attaque réelle sans prévenir l'équipe défensive."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "purple-team"
+      ],
+      "correct": 3,
+      "options": [
+        "L'absence totale de scénario d'attaque prédéfini",
+        "Le fait que seule la Blue Team y participe activement",
+        "Le recours exclusif à des outils entièrement automatisés",
+        "La collaboration explicite entre Red et Blue en temps réel, avec partage immédiat des observations des deux côtés"
+      ],
+      "question": "Qu'est-ce qui distingue fondamentalement un exercice Purple Team d'un exercice Red Team classique ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 9 définit le Purple Team par la collaboration explicite en temps réel entre les équipes Red et Blue."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "purple-team"
+      ],
+      "correct": 3,
+      "options": [
+        "Le rapport Red Team classique est toujours plus détaillé techniquement",
+        "La Blue Team n'apprend jamais rien d'un exercice Purple Team",
+        "Le Purple Team supprime totalement le besoin de documentation",
+        "Le délai entre l'action et le retour d'expérience réduit l'efficacité pédagogique immédiate d'un rapport final produit des semaines après l'exercice"
+      ],
+      "question": "Pourquoi le cycle d'ajustement immédiat d'un exercice Purple Team accélère-t-il l'amélioration de la détection par rapport à un rapport Red Team classique produit après coup ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 9 explique que le délai d'un rapport classique réduit son efficacité pédagogique par rapport à l'ajustement immédiat du Purple Team."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "maturite"
+      ],
+      "correct": 3,
+      "options": [
+        "Débutant, Intermédiaire, Expert",
+        "Faible, Moyen, Élevé",
+        "Local, National, International",
+        "Réactif, Géré, Proactif"
+      ],
+      "question": "Quels sont les trois niveaux de maturité de sécurité présentés dans le chapitre final ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 10 présente les trois niveaux de maturité de sécurité : Réactif, Géré, Proactif."
+    },
+    {
+      "id": "e29",
+      "tags": [
+        "post-mortem"
+      ],
+      "correct": 3,
+      "options": [
+        "Le correctif immédiat est toujours suffisant pour éviter toute récidive future",
+        "Le post-mortem concerne uniquement les aspects juridiques d'un incident",
+        "La faille technique exploitée n'a jamais d'importance réelle",
+        "Il doit aussi interroger pourquoi la détection a été tardive et quelles couches de la défense en profondeur ont failli"
+      ],
+      "question": "Pourquoi un post-mortem constructif ne doit-il jamais se limiter au correctif immédiat de la faille exploitée ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 10 rappelle qu'un post-mortem doit interroger les défaillances structurelles, pas seulement corriger le correctif immédiat."
+    },
+    {
+      "id": "e30",
+      "tags": [
+        "synthese",
+        "parcours-nyx"
+      ],
+      "correct": 1,
+      "options": [
+        "La compétence défensive est devenue inutile face aux menaces modernes",
+        "La compétence offensive permet de comprendre précisément ce qu'il faut défendre, rendant la protection défensive réellement efficace face à des menaces bien comprises",
+        "Seule la compétence offensive a une utilité professionnelle reconnue",
+        "Les deux compétences s'excluent mutuellement chez un même professionnel"
+      ],
+      "question": "Pourquoi la cybersécurité moderne exige-t-elle, selon la conclusion du parcours Nyx, une double compétence offensive et défensive plutôt qu'une spécialisation unique ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 10 conclut que la double compétence offensive et défensive permet une protection réellement efficace face à des menaces bien comprises."
+    },
+    {
+      "id": "e31",
+      "question": "Dans le schéma du chapitre 1, quelle couche de la défense en profondeur se situe juste après le périmètre ?",
+      "options": [
+        "Le réseau (segmentation, VLAN)",
+        "Le système (durcissement, EDR)",
+        "L'application (validation, requêtes préparées)",
+        "Les données (chiffrement, contrôle d'accès)"
+      ],
+      "correct": 0,
+      "explanation": "Le schéma du chapitre 1 enchaîne Périmètre → Réseau → Système → Application → Données → Humain.",
+      "difficulty": "easy",
+      "tags": [
+        "defense-profondeur",
+        "architecture"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Selon le tableau de correspondance du chapitre 1, quel cours Nyx correspond directement à la couche « Données » de la défense en profondeur ?",
+      "options": [
+        "Cryptographie Avancée",
+        "Sécurité Web",
+        "Administration Systèmes et Réseaux",
+        "Psychologie & Ingénierie Sociale"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre relie explicitement la couche Données au chiffrement étudié dans le cours Cryptographie Avancée.",
+      "difficulty": "medium",
+      "tags": [
+        "defense-profondeur",
+        "cryptographie"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Quelle commande, rappelée dans le lab du chapitre 2, permet d'auditer les binaires SUID d'un système Linux ?",
+      "options": [
+        "find / -perm -4000 -type f 2>/dev/null",
+        "find / -perm -2000 -type d",
+        "chmod -R 4000 /usr/bin",
+        "ls -la /etc/passwd"
+      ],
+      "correct": 0,
+      "explanation": "Le lab du chapitre 2 rappelle cette commande issue du TP privesc du cours Linux pour lister les binaires SUID.",
+      "difficulty": "easy",
+      "tags": [
+        "durcissement",
+        "linux"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Selon le chapitre 2, quel critère doit prioritairement déterminer l'ordre dans lequel les mesures de durcissement sont appliquées ?",
+      "options": [
+        "L'exposition réelle et la probabilité du vecteur d'attaque",
+        "L'ordre alphabétique des systèmes concernés",
+        "Le coût financier de chaque mesure uniquement",
+        "L'ancienneté du système dans l'inventaire"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 2 insiste sur une priorisation par exposition réelle et probabilité, plutôt qu'un traitement uniforme.",
+      "difficulty": "medium",
+      "tags": [
+        "durcissement",
+        "priorisation"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Dans un modèle Zero Trust, que doit faire un utilisateur déjà authentifié lorsqu'il tente d'accéder à une nouvelle ressource située dans un autre segment ?",
+      "options": [
+        "Être vérifié à nouveau explicitement, indépendamment de sa localisation réseau",
+        "Accéder directement, la confiance initiale suffisant pour tout le réseau",
+        "Attendre la fin de sa session pour être revérifié",
+        "Contacter uniquement l'administrateur réseau pour information"
+      ],
+      "correct": 0,
+      "explanation": "Le Zero Trust exige une vérification explicite à chaque accès, quelle que soit la localisation réseau de l'utilisateur.",
+      "difficulty": "medium",
+      "tags": [
+        "zero-trust",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Lesquelles de ces caractéristiques appartiennent au modèle Zero Trust ? (2 réponses)",
+      "options": [
+        "Vérification explicite à chaque accès, indépendamment de la localisation réseau",
+        "Confiance implicite accordée automatiquement une fois à l'intérieur du réseau",
+        "Micro-segmentation avec vérification à chaque frontière",
+        "Périmètre unique fortement défendu, sans contrôle interne supplémentaire"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le Zero Trust combine vérification explicite systématique et micro-segmentation, contrairement au modèle « château fort ».",
+      "difficulty": "hard",
+      "tags": [
+        "zero-trust",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Que vise principalement à empêcher le modèle de tiering des postes d'administration, rappelé au chapitre 4 ?",
+      "options": [
+        "Qu'un administrateur utilise le même poste pour naviguer sur Internet et administrer des systèmes critiques",
+        "Que deux administrateurs partagent le même mot de passe",
+        "Que les comptes de service soient créés sans documentation",
+        "Que les postes utilisateurs reçoivent des mises à jour automatiques"
+      ],
+      "correct": 0,
+      "explanation": "Le tiering isole les postes d'administration des usages courants pour réduire l'exposition aux vecteurs comme le Pass-the-Hash.",
+      "difficulty": "medium",
+      "tags": [
+        "iam",
+        "pam"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Un compte de service dispose des droits d'Administrateur du domaine pour une tâche de sauvegarde qui ne nécessite qu'un accès en lecture à un dossier partagé. Quel principe défensif ce cas viole-t-il directement ?",
+      "options": [
+        "Le principe du moindre privilège",
+        "La règle 3-2-1 de sauvegarde",
+        "Le modèle du Swiss cheese",
+        "La séparation stratégique/tactique/opérationnelle de la threat intelligence"
+      ],
+      "correct": 0,
+      "explanation": "Un compte disposant de bien plus de droits que nécessaire viole le moindre privilège, ciblé notamment par le Kerberoasting.",
+      "difficulty": "hard",
+      "tags": [
+        "iam",
+        "pam"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Selon le rappel du cours Analyse SOC cité au chapitre 5, quelle corrélation d'Event ID Windows permet à un SIEM de détecter un bruteforce réussi ?",
+      "options": [
+        "Des Event ID 4625 répétés suivis d'un 4624 sur le même compte",
+        "Un seul Event ID 4698 isolé",
+        "Des Event ID 4624 répétés sur des comptes différents",
+        "Un Event ID 4698 suivi d'un 4625 unique"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 5 rappelle que des échecs de connexion (4625) répétés suivis d'un succès (4624) sur le même compte signalent un bruteforce réussi.",
+      "difficulty": "medium",
+      "tags": [
+        "siem",
+        "detection"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Lesquelles de ces détections relèvent typiquement de l'EDR plutôt que du SIEM, selon le chapitre 5 ? (2 réponses)",
+      "options": [
+        "Une injection de processus en mémoire sur un poste",
+        "Une corrélation de logs provenant de sources multiples à l'échelle du SI",
+        "Un comportement suspect détecté au niveau processus sur un poste individuel",
+        "Des événements de connexion agrégés entre plusieurs serveurs"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "L'EDR observe en profondeur le comportement d'un poste individuel, comme l'injection de processus, contrairement au SIEM qui corrèle des logs à l'échelle du SI.",
+      "difficulty": "hard",
+      "tags": [
+        "edr",
+        "detection"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Dans le schéma du chapitre 6, quelle étape suit immédiatement le triage SOC dans la méthodologie de réponse à incident ?",
+      "options": [
+        "Le confinement immédiat",
+        "L'investigation approfondie DFIR",
+        "L'éradication et la remédiation",
+        "Le retour d'expérience post-mortem"
+      ],
+      "correct": 0,
+      "explanation": "Le schéma du chapitre 6 place le confinement immédiat juste après le triage SOC, avant l'investigation DFIR.",
+      "difficulty": "easy",
+      "tags": [
+        "reponse-incident",
+        "methodologie"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Selon le rappel réglementaire du chapitre 6, quel élément déclenche le début du délai légal de notification à l'autorité de contrôle ?",
+      "options": [
+        "L'évaluation qu'une violation de données personnelles est concernée",
+        "La fin complète de l'investigation technique",
+        "La décision de communication publique de l'incident",
+        "La clôture du post-mortem"
+      ],
+      "correct": 0,
+      "explanation": "L'horloge des 72 heures démarre dès que l'on établit qu'une violation de données personnelles est en jeu, pas après l'investigation complète.",
+      "difficulty": "medium",
+      "tags": [
+        "reponse-incident",
+        "rgpd"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Que garantit spécifiquement une copie de sauvegarde air-gapped que ne garantit pas une copie sur un support différent mais toujours connecté au réseau ?",
+      "options": [
+        "Une déconnexion totale empêchant un ransomware actif sur le réseau de l'atteindre",
+        "Un coût de stockage réduit",
+        "Une vitesse de restauration plus rapide",
+        "Une compression automatique des données"
+      ],
+      "correct": 0,
+      "explanation": "L'air-gapping isole physiquement ou logiquement la copie, la rendant inatteignable par un ransomware présent sur le réseau de production.",
+      "difficulty": "medium",
+      "tags": [
+        "sauvegarde",
+        "ransomware"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Dans la règle 3-2-1 de sauvegarde rappelée au chapitre 7, que représente le chiffre « 1 » ?",
+      "options": [
+        "Une copie conservée hors site",
+        "Un seul support de stockage utilisé",
+        "Une sauvegarde réalisée une fois par semaine",
+        "Un seul responsable de la sauvegarde"
+      ],
+      "correct": 0,
+      "explanation": "La règle 3-2-1 signifie 3 copies, 2 supports différents, 1 copie hors site.",
+      "difficulty": "easy",
+      "tags": [
+        "sauvegarde",
+        "continuite"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "A quel niveau de threat intelligence appartient l'affirmation « le secteur bancaire est de plus en plus ciblé par le ransomware », selon la classification du chapitre 8 ?",
+      "options": [
+        "Stratégique",
+        "Tactique",
+        "Opérationnel",
+        "Technique"
+      ],
+      "correct": 0,
+      "explanation": "Cette tendance générale de long terme relève du niveau stratégique de la threat intelligence.",
+      "difficulty": "easy",
+      "tags": [
+        "threat-intelligence"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Selon le rappel du chapitre 8, comment la threat intelligence tactique alimente-t-elle concrètement le threat hunting du cours Analyse SOC ?",
+      "options": [
+        "Une nouvelle technique documentée devient une hypothèse concrète à vérifier dans son propre système d'information",
+        "Elle remplace entièrement le besoin de threat hunting manuel",
+        "Elle fournit uniquement des adresses IP à bloquer au pare-feu",
+        "Elle sert exclusivement à alimenter les rapports destinés à la direction"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 8 précise que la threat intelligence tactique et opérationnelle transforme une technique documentée en hypothèse de chasse concrète.",
+      "difficulty": "medium",
+      "tags": [
+        "threat-intelligence",
+        "threat-hunting"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Dans un exercice Purple Team, que se passe-t-il immédiatement lorsque la Blue Team ne détecte pas une technique exécutée par la Red Team ?",
+      "options": [
+        "Les deux équipes collaborent pour ajuster la règle de détection sur-le-champ",
+        "L'exercice est arrêté et reporté à une date ultérieure",
+        "La Red Team documente seule l'échec dans un rapport final",
+        "La Blue Team est exclue du reste de l'exercice"
+      ],
+      "correct": 0,
+      "explanation": "Le Purple Team permet un ajustement immédiat et collaboratif de la règle SIEM/EDR, sans attendre un rapport final.",
+      "difficulty": "medium",
+      "tags": [
+        "purple-team",
+        "detection"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Lesquelles de ces affirmations décrivent correctement un exercice Blue Team classique, selon le chapitre 9 ? (2 réponses)",
+      "options": [
+        "L'équipe défensive détecte et répond sans connaître le scénario d'attaque à l'avance",
+        "Elle s'appuie sur des compétences proches des cours Analyse SOC et Forensics & DFIR",
+        "Elle simule elle-même une attaque réelle contre l'organisation",
+        "Elle collabore en temps réel avec l'attaquant pour partager ses observations"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "La Blue Team défend sans connaître le scénario à l'avance, en s'appuyant sur les compétences SOC et DFIR ; simuler l'attaque relève du Red Team, la collaboration en temps réel relève du Purple Team.",
+      "difficulty": "hard",
+      "tags": [
+        "blue-team",
+        "red-team"
+      ]
+    },
+    {
+      "id": "e49",
+      "question": "A quel niveau de maturité de sécurité correspond une organisation disposant de playbooks documentés et d'une défense en profondeur de base, mais ne pratiquant pas encore de threat hunting régulier ?",
+      "options": [
+        "Géré",
+        "Réactif",
+        "Proactif",
+        "Optimisé"
+      ],
+      "correct": 0,
+      "explanation": "Le niveau « Géré » se caractérise par des processus documentés et une défense de base, avant le threat hunting régulier propre au niveau Proactif.",
+      "difficulty": "medium",
+      "tags": [
+        "maturite-securite"
+      ]
+    },
+    {
+      "id": "e50",
+      "question": "Selon le chapitre 10, pourquoi un post-mortem ne doit-il jamais blâmer un individu en particulier ?",
+      "options": [
+        "Parce que cela décourage la transparence nécessaire à l'amélioration collective",
+        "Parce que la loi l'interdit systématiquement",
+        "Parce que cela ralentit la rédaction du rapport final",
+        "Parce que l'individu pourrait quitter l'organisation"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre rappelle qu'un post-mortem qui blâme un individu décourage la transparence, essentielle à l'amélioration collective.",
+      "difficulty": "easy",
+      "tags": [
+        "amelioration-continue",
+        "post-mortem"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

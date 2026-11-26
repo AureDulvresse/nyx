@@ -1,0 +1,30 @@
+{
+  "title": "Premier Contact",
+  "category": "network",
+  "difficulty": "beginner",
+  "estimatedTime": 30,
+  "totalPoints": 400,
+  "description": "Reconnaissance réseau et exploitation d'un service FTP vulnérable sur une machine Metasploitable.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "target",
+      "image": "tleemcjr/metasploitable2",
+      "ip": "10.10.0.10"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Trouve tous les services ouverts avec Nmap",
+      "value": "FLAG{nmap_master_scanner}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Exploite le service FTP vulnérable",
+      "value": "FLAG{ftp_backdoor_pwned}",
+      "points": 250
+    }
+  ]
+}

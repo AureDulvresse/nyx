@@ -1,0 +1,817 @@
+{
+  "title": "Examen final — Sécurité des Applications et des API",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "ssdlc"
+      ],
+      "correct": 0,
+      "options": [
+        "Intégrer la sécurité à chaque étape du développement plutôt qu'en test final",
+        "Remplacer entièrement les tests fonctionnels de l'application",
+        "Éliminer le besoin de threat modeling",
+        "Se concentrer uniquement sur la phase de déploiement"
+      ],
+      "question": "Quel est l'objectif principal du SSDLC (Secure Software Development Life Cycle) ?",
+      "difficulty": "easy",
+      "explanation": "Le SSDLC intègre la sécurité dès la conception et à chaque étape, car une faille détectée tard coûte plus cher à corriger."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "threat-modeling",
+        "frontiere-confiance"
+      ],
+      "correct": 0,
+      "options": [
+        "Un point où les données traversent une zone où le niveau de confiance change (ex : d'Internet vers le serveur)",
+        "La limite maximale de requêtes autorisées par seconde",
+        "La durée de vie maximale d'un jeton d'authentification",
+        "Le nombre de microservices déployés"
+      ],
+      "question": "Que signifie une 'frontière de confiance' dans un diagramme de flux de données ?",
+      "difficulty": "medium",
+      "explanation": "Une frontière de confiance marque un point où les données passent d'une zone à une autre avec un niveau de confiance différent, nécessitant une vérification."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "threat-modeling",
+        "api"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'une API expose une frontière de confiance nette entre un client non maîtrisé et le système d'information",
+        "Parce que les API ne contiennent jamais de données sensibles",
+        "Parce que ces trois éléments ne concernent que les applications web classiques",
+        "Parce que le modèle STRIDE ne s'applique pas aux API"
+      ],
+      "question": "Pourquoi le threat modeling d'une API doit-il porter une attention particulière à l'authentification, à la validation des entrées et au contrôle d'accès ?",
+      "difficulty": "hard",
+      "explanation": "Une API expose une frontière de confiance nette entre client et système, d'où l'importance de l'authentification (spoofing), la validation des entrées (tampering) et le contrôle d'accès (élévation de privilège)."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "bola",
+        "owasp-api"
+      ],
+      "correct": 0,
+      "options": [
+        "BOLA (Broken Object Level Authorization)",
+        "Le typosquatting de paquet",
+        "L'algorithme 'none' des JWT",
+        "L'introspection GraphQL"
+      ],
+      "question": "Quelle est la vulnérabilité la plus critique de l'OWASP API Security Top 10 ?",
+      "difficulty": "easy",
+      "explanation": "BOLA (API1:2023) est reconnue comme la vulnérabilité API la plus critique et la plus répandue."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "owasp-api"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce que chaque endpoint correspond souvent à une action précise sur une ressource précise",
+        "Parce que les API n'utilisent jamais d'authentification",
+        "Parce que les API sont toujours plus lentes que les applications web",
+        "Parce que les API ne peuvent pas être testées automatiquement"
+      ],
+      "question": "Pourquoi les API déplacent-elles le centre de gravité des vulnérabilités vers le contrôle d'accès au niveau de chaque objet ?",
+      "difficulty": "medium",
+      "explanation": "La structure orientée ressources des API expose plus directement et plus granulairement le contrôle d'accès à chaque objet."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "data-exposure",
+        "moindre-privilege"
+      ],
+      "correct": 0,
+      "options": [
+        "Le principe de moindre privilège appliqué au filtrage côté serveur",
+        "Le principe de non-répudiation",
+        "Le principe de disponibilité",
+        "Le principe de segmentation réseau"
+      ],
+      "question": "Quel principe une API viole-t-elle lorsqu'elle renvoie l'intégralité d'un objet interne en comptant sur le client pour filtrer les champs sensibles ?",
+      "difficulty": "medium",
+      "explanation": "Une API doit filtrer explicitement les champs sensibles côté serveur, sans jamais faire confiance au client pour ne pas les afficher."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "api5",
+        "bola"
+      ],
+      "correct": 0,
+      "options": [
+        "API5 concerne l'accès à des fonctions ou endpoints entiers réservés à un rôle, alors que BOLA concerne l'accès à un objet précis appartenant à un autre utilisateur",
+        "Ce sont deux noms identiques pour la même vulnérabilité",
+        "API5 ne concerne que les API GraphQL",
+        "BOLA ne peut jamais toucher un endpoint administrateur"
+      ],
+      "question": "En quoi API5 (Broken Function Level Authorization) diffère-t-elle de BOLA ?",
+      "difficulty": "hard",
+      "explanation": "API5 porte sur l'accès non autorisé à des fonctions réservées (ex : endpoints admin), tandis que BOLA porte sur l'accès à un objet précis d'un autre utilisateur."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "oauth2"
+      ],
+      "correct": 0,
+      "options": [
+        "Déléguer l'accès à une application tierce via un jeton limité en portée et en durée",
+        "Chiffrer intégralement toutes les communications HTTP",
+        "Remplacer complètement le besoin de HTTPS",
+        "Générer automatiquement un SBOM"
+      ],
+      "question": "Que permet OAuth 2.0 sans jamais partager le mot de passe de l'utilisateur ?",
+      "difficulty": "easy",
+      "explanation": "OAuth 2.0 permet à une application tierce d'accéder à des ressources pour le compte d'un utilisateur via un token, sans jamais partager son mot de passe."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "jwt"
+      ],
+      "correct": 0,
+      "options": [
+        "Il contient lui-même, signé, les informations nécessaires à sa vérification, sans interroger une base de données à chaque requête",
+        "Il doit systématiquement être stocké côté serveur",
+        "Il est automatiquement révoqué après chaque requête",
+        "Il ne peut être utilisé qu'une seule fois"
+      ],
+      "question": "Pourquoi un JWT est-il qualifié d'auto-porteur (self-contained) ?",
+      "difficulty": "medium",
+      "explanation": "Un JWT contient encodées et signées les informations nécessaires à sa vérification, évitant une interrogation systématique de la base de données."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "jwt",
+        "expiration"
+      ],
+      "correct": 0,
+      "options": [
+        "Un jeton expiré reste accepté",
+        "Le jeton devient automatiquement chiffré",
+        "L'utilisateur ne peut plus jamais se reconnecter",
+        "Le serveur bloque toutes les requêtes suivantes"
+      ],
+      "question": "Quel est le risque si un serveur ne vérifie pas correctement le claim 'exp' d'un JWT ?",
+      "difficulty": "medium",
+      "explanation": "Sans vérification correcte du claim d'expiration, un jeton expiré peut être accepté à tort par le serveur."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "api-key",
+        "oauth2"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle est souvent statique, sans portée limitée ni expiration automatique par défaut",
+        "Parce qu'elle est toujours plus longue qu'un JWT",
+        "Parce qu'elle nécessite systématiquement un serveur d'autorisation",
+        "Parce qu'elle ne peut authentifier que des utilisateurs individuels"
+      ],
+      "question": "Pourquoi une clé API offre-t-elle généralement moins de granularité qu'un token OAuth 2.0 ?",
+      "difficulty": "hard",
+      "explanation": "Une clé API est souvent statique et ne dispose pas nativement d'une portée limitée ou d'une expiration automatique, contrairement à OAuth 2.0/JWT."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "graphql"
+      ],
+      "correct": 0,
+      "options": [
+        "Un unique point d'entrée où le client précise les données qu'il souhaite récupérer",
+        "L'obligation d'utiliser exclusivement des clés API",
+        "L'absence totale de mutations possibles",
+        "Un nombre d'endpoints toujours supérieur à REST"
+      ],
+      "question": "Qu'est-ce qui caractérise principalement une API GraphQL par rapport à une API REST ?",
+      "difficulty": "easy",
+      "explanation": "GraphQL expose généralement un seul point d'entrée, le client composant lui-même la structure exacte de sa requête."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "graphql",
+        "introspection"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle évite de révéler instantanément toute la surface d'attaque de l'API à un attaquant",
+        "Parce qu'elle accélère automatiquement toutes les requêtes",
+        "Parce qu'elle remplace le besoin d'authentification",
+        "Parce qu'elle empêche toute utilisation de mutations"
+      ],
+      "question": "Pourquoi désactiver l'introspection GraphQL en production est-elle une mesure de durcissement à fort impact ?",
+      "difficulty": "medium",
+      "explanation": "L'introspection active en production équivaut à offrir gratuitement à un attaquant le résultat d'une phase de reconnaissance complète."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "graphql",
+        "dos"
+      ],
+      "correct": 0,
+      "options": [
+        "Limiter la profondeur des requêtes, limiter la complexité calculée, et appliquer un rate limiting",
+        "Désactiver uniquement les requêtes de lecture",
+        "Augmenter indéfiniment les ressources serveur",
+        "Supprimer toute possibilité de relation entre objets"
+      ],
+      "question": "Quelles mesures combinées permettent de limiter le risque de déni de service via GraphQL ?",
+      "difficulty": "medium",
+      "explanation": "La combinaison de la limite de profondeur, de la limite de complexité et du rate limiting protège contre les requêtes GraphQL abusives."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "microservices"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle doit être sécurisée exactement comme une API exposée publiquement",
+        "Parce qu'elle est automatiquement chiffrée par défaut",
+        "Parce qu'elle ne transporte jamais de données sensibles",
+        "Parce qu'elle ne concerne que les architectures monolithiques"
+      ],
+      "question": "Pourquoi chaque communication inter-services dans une architecture microservices doit-elle être considérée comme une frontière de confiance ?",
+      "difficulty": "easy",
+      "explanation": "Chaque communication interne entre microservices constitue une frontière de confiance potentielle qui doit être sécurisée comme une API publique."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "mtls"
+      ],
+      "correct": 0,
+      "options": [
+        "Que chaque service prouve son identité à l'autre, empêchant qu'un service compromis ou non autorisé s'insère dans la communication",
+        "Un chiffrement plus rapide des données",
+        "L'absence totale de besoin de certificats",
+        "Une compression automatique des messages échangés"
+      ],
+      "question": "Que garantit le mTLS que ne garantit pas un TLS classique à sens unique ?",
+      "difficulty": "medium",
+      "explanation": "Le mTLS exige une authentification mutuelle : les deux parties présentent un certificat, contrairement au TLS classique où seul le serveur s'authentifie."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "microservices",
+        "zero-trust"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'un service compromis peut alors pivoter librement vers des services plus sensibles sans authentification rigoureuse",
+        "Parce qu'elle empêche systématiquement toute communication entre services",
+        "Parce qu'elle ralentit uniquement les performances réseau",
+        "Parce qu'elle ne concerne que les services exposés publiquement"
+      ],
+      "question": "Pourquoi la confiance réseau interne implicite est-elle dangereuse dans une architecture microservices ?",
+      "difficulty": "hard",
+      "explanation": "Sans vérification systématique, un service périphérique compromis peut servir de pivot vers des services critiques, comme un mouvement latéral en environnement Active Directory."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "sbom"
+      ],
+      "correct": 0,
+      "options": [
+        "Un inventaire structuré et exhaustif de tous les composants logiciels d'une application, avec leurs versions précises",
+        "Un outil de test dynamique de sécurité",
+        "Un protocole d'authentification déléguée",
+        "Un langage de requête pour API"
+      ],
+      "question": "Qu'est-ce qu'un SBOM ?",
+      "difficulty": "easy",
+      "explanation": "Le SBOM (Software Bill of Materials) liste exhaustivement les composants et versions d'une application, comme la liste des ingrédients d'un produit."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "supply-chain"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce que de nombreuses applications réutilisent la même bibliothèque tierce compromise",
+        "Parce que toutes les applications partagent le même serveur de production",
+        "Parce que le SBOM propage automatiquement le code malveillant",
+        "Parce que les applications n'ont jamais de dépendances propres"
+      ],
+      "question": "Pourquoi une dépendance tierce compromise peut-elle affecter des milliers d'applications sans jamais toucher leur code directement ?",
+      "difficulty": "medium",
+      "explanation": "Une dépendance malveillante ou compromise peut être intégrée par des milliers d'applications qui l'utilisent, sans que leur propre code source ne soit modifié."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "typosquatting",
+        "supply-chain"
+      ],
+      "correct": 0,
+      "options": [
+        "Le typosquatting",
+        "Le batching",
+        "L'algorithme 'none'",
+        "Le BOLA"
+      ],
+      "question": "Quel type d'attaque consiste à publier un paquet malveillant sous un nom très proche d'un paquet légitime ?",
+      "difficulty": "medium",
+      "explanation": "Le typosquatting espère qu'une erreur de frappe lors de l'installation profite au paquet malveillant plutôt qu'au paquet légitime."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "sast"
+      ],
+      "correct": 0,
+      "options": [
+        "Le SAST",
+        "Le DAST",
+        "Le SCA uniquement pour les dépendances internes",
+        "Le mTLS"
+      ],
+      "question": "Quelle approche de test de sécurité analyse le code source sans jamais l'exécuter ?",
+      "difficulty": "easy",
+      "explanation": "Le SAST (Static Application Security Testing) analyse le code source sans exécution."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "sast",
+        "dast",
+        "sca"
+      ],
+      "correct": 0,
+      "options": [
+        "Ni le SAST ni le DAST ne ciblent spécifiquement les vulnérabilités connues des dépendances tierces",
+        "Le SAST et le DAST sont deux noms pour le même outil",
+        "Le SAST et le DAST ne peuvent jamais être automatisés",
+        "Le SAST et le DAST remplacent totalement le besoin d'authentification"
+      ],
+      "question": "Quelle est la principale limite commune au SAST et au DAST, qui justifie l'usage complémentaire du SCA ?",
+      "difficulty": "medium",
+      "explanation": "Ni le SAST (code propre) ni le DAST (exécution) ne recherchent spécifiquement les CVE connues dans les dépendances, rôle assuré par le SCA."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "dast"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'il teste l'application en cours d'exécution de l'extérieur en envoyant des requêtes malveillantes, sans accès au code source",
+        "Parce qu'il analyse directement les fichiers source ligne par ligne",
+        "Parce qu'il ne peut détecter que des vulnérabilités de dépendances",
+        "Parce qu'il nécessite un accès complet au code source pour fonctionner"
+      ],
+      "question": "Pourquoi le DAST se rapproche-t-il d'un pentest automatisé plutôt que d'une relecture de code ?",
+      "difficulty": "hard",
+      "explanation": "Le DAST envoie des requêtes malveillantes à une application en cours d'exécution et observe ses réponses, sans jamais accéder au code source, comme un pentest."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "sast",
+        "limite"
+      ],
+      "correct": 0,
+      "options": [
+        "Il génère souvent de nombreux faux positifs",
+        "Il ne peut jamais analyser de code en JavaScript",
+        "Il bloque systématiquement tous les déploiements",
+        "Il ne fonctionne que sur des applications GraphQL"
+      ],
+      "question": "Quelle limite du SAST nécessite un tri manuel des résultats ?",
+      "difficulty": "medium",
+      "explanation": "Le SAST génère souvent de nombreux faux positifs, ce qui impose un tri manuel des résultats détectés."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "devsecops"
+      ],
+      "correct": 0,
+      "options": [
+        "Il la partage entre toute l'équipe et l'automatise à chaque étape du pipeline, plutôt que de la confier uniquement à une équipe sécurité séparée",
+        "Il la retire entièrement des équipes de développement",
+        "Il la limite exclusivement à la phase de test finale",
+        "Il l'ignore complètement dans un contexte CI/CD"
+      ],
+      "question": "Que fait le DevSecOps de la responsabilité de la sécurité par rapport à une approche traditionnelle ?",
+      "difficulty": "easy",
+      "explanation": "DevSecOps fait de la sécurité une responsabilité partagée, automatisée à chaque étape, prolongeant le principe du SSDLC."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "devsecops",
+        "pipeline"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'il n'a besoin que du fichier de dépendances résolu, alors que le DAST nécessite une application réellement déployée",
+        "Parce que le SCA ne nécessite aucune donnée pour fonctionner",
+        "Parce que le DAST s'exécute toujours avant le commit du code",
+        "Parce que le SCA remplace totalement le besoin du DAST"
+      ],
+      "question": "Dans un pipeline CI/CD, pourquoi le SCA peut-il s'exécuter plus tôt que le DAST ?",
+      "difficulty": "medium",
+      "explanation": "Le SCA peut s'exécuter dès que les dépendances sont connues, tandis que le DAST nécessite une application en cours d'exécution en environnement de test."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "devsecops",
+        "criticite"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle évite que les équipes sous pression de livraison ne contournent un pipeline devenu trop strict",
+        "Parce qu'elle supprime totalement le besoin de SAST et DAST",
+        "Parce qu'elle ne s'applique qu'aux vulnérabilités mineures uniquement",
+        "Parce qu'elle empêche toute alerte de sécurité d'être générée"
+      ],
+      "question": "Pourquoi une politique de criticité graduée est-elle préférable à un blocage systématique au moindre avertissement ?",
+      "difficulty": "medium",
+      "explanation": "Seules les vulnérabilités réellement critiques doivent bloquer le déploiement, sous peine de voir le pipeline contourné par les équipes."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "synthese",
+        "devsecops",
+        "ssdlc"
+      ],
+      "correct": 0,
+      "options": [
+        "Les deux répondent au même constat qu'une sécurité intégrée tôt coûte moins cher qu'une sécurité ajoutée tardivement",
+        "Le threat modeling remplace entièrement les pipelines CI/CD",
+        "Le DevSecOps ne concerne que les API GraphQL",
+        "Le threat modeling n'a aucun lien avec l'automatisation en pipeline"
+      ],
+      "question": "En synthèse du cours, quelle affirmation relie correctement le threat modeling (chapitre 1) et le DevSecOps (chapitre 8) ?",
+      "difficulty": "hard",
+      "explanation": "Le DevSecOps prolonge directement le principe du SSDLC et du threat modeling vus au chapitre 1 : intégrer la sécurité au plus tôt coûte moins cher qu'une correction tardive."
+    },
+    {
+      "id": "e29",
+      "question": "Dans le modèle STRIDE, quelle catégorie de menace correspond au fait de nier avoir réalisé une action, faute de journalisation suffisante ?",
+      "options": [
+        "Spoofing (usurpation)",
+        "Repudiation (répudiation)",
+        "Tampering (altération)",
+        "Information disclosure (divulgation)"
+      ],
+      "correct": 1,
+      "explanation": "La répudiation (Repudiation) désigne le fait de nier avoir réalisé une action ; une journalisation insuffisante empêche de prouver le contraire. Le spoofing usurpe une identité, le tampering altère des données, et l'information disclosure expose des données à des utilisateurs non autorisés.",
+      "difficulty": "easy",
+      "tags": [
+        "stride",
+        "threat-modeling"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Parmi les étapes suivantes, lesquelles font partie de la démarche de modélisation des menaces décrite dans ce cours ? (2 réponses)",
+      "options": [
+        "Modéliser l'architecture via un diagramme de flux de données",
+        "Réaliser un pentest complet de l'application déjà déployée",
+        "Identifier les frontières de confiance",
+        "Générer un rapport DAST automatisé"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le threat modeling commence par modéliser l'architecture (souvent via un DFD) puis identifier les frontières de confiance, avant d'énumérer les menaces avec STRIDE. C'est une démarche proactive menée à la conception, à l'opposé du pentest ou du DAST qui testent une application déjà construite et en cours d'exécution.",
+      "difficulty": "medium",
+      "tags": [
+        "threat-modeling",
+        "ssdlc"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Quelle vulnérabilité de l'OWASP API Security Top 10 correspond au cas où un utilisateur accède bien à l'objet attendu, mais peut lire ou modifier des propriétés qu'il ne devrait pas voir, comme le champ 'role' d'un profil ?",
+      "options": [
+        "Broken Object Level Authorization (API1)",
+        "Broken Object Property Level Authorization (API3)",
+        "Broken Function Level Authorization (API5)",
+        "Server Side Request Forgery (API7)"
+      ],
+      "correct": 1,
+      "explanation": "API3 (Broken Object Property Level Authorization) survient quand l'accès à l'objet lui-même est correctement contrôlé, mais que certaines de ses propriétés (comme un champ 'role') restent lisibles ou modifiables sans vérification adéquate — à distinguer de BOLA (API1), qui porte sur l'accès à l'objet entier.",
+      "difficulty": "medium",
+      "tags": [
+        "owasp-api",
+        "api-rest"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Quelle vulnérabilité de l'OWASP API Security Top 10 correspond à l'absence de limitation de débit, pouvant entraîner un abus de ressources ou un déni de service applicatif ?",
+      "options": [
+        "Unrestricted Resource Consumption (API4)",
+        "Broken Authentication (API2)",
+        "Broken Object Level Authorization (API1)",
+        "Server Side Request Forgery (API7)"
+      ],
+      "correct": 0,
+      "explanation": "API4 (Unrestricted Resource Consumption) désigne l'absence de limitation de débit (rate limiting), qui permet un abus de ressources ou un déni de service applicatif, contrairement à API2 (authentification faible) ou API1 (contrôle d'accès aux objets).",
+      "difficulty": "easy",
+      "tags": [
+        "owasp-api",
+        "api-rest"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Une API qui récupère une ressource depuis une URL fournie par le client, sans validation, expose un risque déjà étudié dans le cours Sécurité Web. Lequel ?",
+      "options": [
+        "Cross-Site Request Forgery (CSRF)",
+        "Server Side Request Forgery (SSRF)",
+        "Injection XML externe (XXE)",
+        "Clickjacking"
+      ],
+      "correct": 1,
+      "explanation": "API7 du référentiel OWASP API correspond au SSRF : une API qui récupère une ressource depuis une URL fournie par le client sans validation permet à un attaquant de forcer le serveur à effectuer des requêtes vers des cibles internes normalement inaccessibles.",
+      "difficulty": "medium",
+      "tags": [
+        "owasp-api",
+        "ssrf"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Dans le schéma OAuth 2.0 présenté dans ce cours, que reçoit l'application tierce après avoir échangé le code d'autorisation auprès du serveur d'autorisation ?",
+      "options": [
+        "Le mot de passe de l'utilisateur",
+        "Un jeton d'accès (access token)",
+        "Un certificat client mTLS",
+        "Une clé API statique"
+      ],
+      "correct": 1,
+      "explanation": "L'application tierce échange le code d'autorisation contre un jeton d'accès (access token), limité en portée et en durée, sans jamais recevoir le mot de passe de l'utilisateur — c'est tout le principe de la délégation d'accès d'OAuth 2.0.",
+      "difficulty": "medium",
+      "tags": [
+        "oauth2"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Parmi les vulnérabilités JWT suivantes, lesquelles sont mentionnées dans ce cours ? (2 réponses)",
+      "options": [
+        "Acceptation de l'algorithme 'none' sans signature",
+        "Confusion d'algorithme (RS256 vers HS256)",
+        "Injection SQL dans la charge utile",
+        "Cross-Site Scripting via le claim 'exp'"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le cours mentionne l'acceptation de l'algorithme 'none' par des implémentations mal configurées, ainsi que la confusion d'algorithme où un attaquant force le serveur à vérifier avec une clé symétrique qu'il connaît au lieu de la clé publique attendue. L'injection SQL et le XSS ne sont pas des vulnérabilités propres au format JWT.",
+      "difficulty": "medium",
+      "tags": [
+        "jwt"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Que contient précisément l'en-tête (header) d'un JWT, selon la structure décrite dans ce cours ?",
+      "options": [
+        "L'algorithme de signature utilisé",
+        "L'identité de l'utilisateur et son rôle",
+        "La date d'expiration du jeton",
+        "Le secret de signature en clair"
+      ],
+      "correct": 0,
+      "explanation": "L'en-tête d'un JWT précise l'algorithme de signature utilisé. L'identité, le rôle et la date d'expiration figurent dans la charge utile (payload), tandis que le secret de signature n'est jamais inclus dans le jeton lui-même.",
+      "difficulty": "easy",
+      "tags": [
+        "jwt"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Pourquoi une vulnérabilité de type BOLA peut-elle être plus difficile à repérer en GraphQL qu'en REST, selon ce cours ?",
+      "options": [
+        "Parce que GraphQL chiffre systématiquement toutes ses réponses",
+        "Parce qu'un attaquant peut composer une requête traversant plusieurs relations imbriquées, sans passer par un endpoint isolé et facilement identifiable",
+        "Parce que GraphQL n'expose jamais d'identifiants d'objets dans ses requêtes",
+        "Parce que l'introspection GraphQL est toujours désactivée par défaut"
+      ],
+      "correct": 1,
+      "explanation": "En GraphQL, un attaquant peut composer une requête qui traverse plusieurs relations imbriquées pour atteindre des données non autorisées, sans jamais toucher un endpoint 'sensible' isolé comme en REST — ce qui rend la même vulnérabilité de contrôle d'accès plus subtile à détecter.",
+      "difficulty": "hard",
+      "tags": [
+        "graphql",
+        "bola"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Que permet le 'batching' dans une requête GraphQL, mentionné dans ce cours comme un vecteur potentiel de surcharge côté serveur ?",
+      "options": [
+        "Regrouper de nombreuses requêtes en une seule",
+        "Chiffrer automatiquement toutes les réponses de l'API",
+        "Désactiver l'introspection en production",
+        "Limiter la profondeur des relations imbriquées"
+      ],
+      "correct": 0,
+      "explanation": "Le batching permet à un client de regrouper de nombreuses requêtes en une seule — sans limite de complexité imposée côté serveur, cela peut générer une charge de calcul disproportionnée, un vecteur de déni de service applicatif.",
+      "difficulty": "easy",
+      "tags": [
+        "graphql",
+        "batching"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Dans une architecture microservices à grande échelle, qu'est-ce qui permet généralement d'appliquer le mTLS de façon cohérente entre tous les services, sans dépendre de la rigueur de chaque équipe de développement ?",
+      "options": [
+        "Un pare-feu applicatif (WAF)",
+        "Un service mesh",
+        "Un SBOM centralisé",
+        "Un outil SAST"
+      ],
+      "correct": 1,
+      "explanation": "Le mTLS est souvent géré automatiquement par un service mesh, une couche d'infrastructure dédiée, ce qui garantit une application cohérente du chiffrement mutuel sans dépendre de la rigueur de chaque équipe.",
+      "difficulty": "medium",
+      "tags": [
+        "microservices",
+        "mtls"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Selon ce cours, quel principe justifie qu'un service de notification n'ait besoin d'aucun accès aux données de paiement ?",
+      "options": [
+        "Le principe de moindre privilège",
+        "Le principe de non-répudiation",
+        "Le principe de séparation des tâches (SoD)",
+        "Le principe de défense en profondeur uniquement"
+      ],
+      "correct": 0,
+      "explanation": "Le cours rappelle le principe de moindre privilège : chaque service ne devrait disposer que des accès strictement nécessaires à sa fonction, un service de notification n'ayant aucun besoin légitime d'accéder aux données de paiement.",
+      "difficulty": "easy",
+      "tags": [
+        "microservices",
+        "zero-trust"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Qu'est-ce qui distingue spécifiquement une dépendance abandonnée (non maintenue) d'une dépendance simplement vulnérable, selon ce cours ?",
+      "options": [
+        "Aucune correction de sécurité future n'est à attendre pour une dépendance abandonnée",
+        "Une dépendance abandonnée s'exécute toujours plus rapidement",
+        "Une dépendance abandonnée ne peut jamais contenir de CVE publiée",
+        "Une dépendance abandonnée est automatiquement remplacée par le gestionnaire de paquets"
+      ],
+      "correct": 0,
+      "explanation": "Une dépendance abandonnée n'est plus maintenue : aucune correction de sécurité future n'est à attendre, même si de nouvelles vulnérabilités y sont découvertes — un risque distinct d'une dépendance vulnérable mais encore activement maintenue et corrigée.",
+      "difficulty": "medium",
+      "tags": [
+        "supply-chain",
+        "dependances"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Parmi les scénarios suivants, lesquels correspondent à des risques de la chaîne d'approvisionnement logicielle décrits dans ce cours ? (2 réponses)",
+      "options": [
+        "Le compte d'un mainteneur légitime est compromis et publie une version malveillante",
+        "Un attaquant publie un paquet au nom très proche d'un paquet légitime (typosquatting)",
+        "Un outil DAST génère un faux positif sur une fonctionnalité rarement testée",
+        "Un JWT est signé avec l'algorithme 'none'"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le cours décrit la compromission d'un compte mainteneur légitime et le typosquatting de paquet comme deux risques classiques de la chaîne d'approvisionnement logicielle. Le faux positif DAST et la vulnérabilité JWT relèvent respectivement des tests de sécurité (chapitre 7) et de l'authentification (chapitre 3).",
+      "difficulty": "medium",
+      "tags": [
+        "supply-chain",
+        "dependances"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Quelle est une limite du SAST concernant les vulnérabilités qui n'apparaissent qu'à l'exécution, comme une mauvaise configuration serveur ?",
+      "options": [
+        "Le SAST ne peut pas les détecter, puisqu'il analyse le code source sans jamais l'exécuter",
+        "Le SAST les détecte systématiquement avant même l'écriture du code",
+        "Le SAST nécessite un environnement de production actif pour fonctionner",
+        "Le SAST ne peut analyser que des applications déjà compromises"
+      ],
+      "correct": 0,
+      "explanation": "Le SAST analyse le code source sans jamais l'exécuter : il ne peut donc pas détecter les vulnérabilités qui n'apparaissent qu'à l'exécution, comme une mauvaise configuration serveur — c'est précisément ce que le DAST permet de couvrir en complément.",
+      "difficulty": "medium",
+      "tags": [
+        "sast"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Que compare précisément un outil SCA pour identifier des vulnérabilités connues dans les dépendances tierces d'une application ?",
+      "options": [
+        "La liste des dépendances utilisées, avec leurs versions précises, à des bases de données de CVE publiques",
+        "Le code source de l'application ligne par ligne",
+        "Les requêtes échangées avec l'application en cours d'exécution",
+        "Les schémas d'architecture produits lors du threat modeling"
+      ],
+      "correct": 0,
+      "explanation": "Un outil SCA compare la liste des dépendances utilisées, avec leurs versions précises, à des bases de données de vulnérabilités publiques (CVE) — contrairement au SAST (code propre) ou au DAST (application en cours d'exécution).",
+      "difficulty": "medium",
+      "tags": [
+        "sca",
+        "supply-chain"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Pourquoi une fonctionnalité rarement utilisée d'une application peut-elle dissimuler une vulnérabilité indétectable par un outil DAST ?",
+      "options": [
+        "Parce que le DAST ne détecte que ce qui est réellement accessible et exercé pendant le test",
+        "Parce que le DAST analyse uniquement le code source de l'application",
+        "Parce que le DAST nécessite un accès administrateur pour scanner ces fonctionnalités",
+        "Parce que le DAST ignore systématiquement les fonctionnalités publiées depuis moins d'un an"
+      ],
+      "correct": 0,
+      "explanation": "Le DAST teste une application en cours d'exécution en observant ses réponses aux requêtes envoyées : il ne peut détecter que ce qui est réellement exercé pendant le test, une fonctionnalité rarement couverte par les scénarios de test peut donc dissimuler une vulnérabilité jamais révélée.",
+      "difficulty": "medium",
+      "tags": [
+        "dast"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Dans le pipeline CI/CD décrit dans ce cours, à quel moment le SAST peut-il intervenir ?",
+      "options": [
+        "Dès le commit ou la pull request, car le code source est disponible sans besoin d'exécuter l'application",
+        "Uniquement après le déploiement en production",
+        "Seulement après l'exécution complète du DAST",
+        "Uniquement lors de la génération du SBOM"
+      ],
+      "correct": 0,
+      "explanation": "Le SAST peut intervenir dès le commit ou la pull request, puisqu'il n'a besoin que du code source disponible, sans nécessiter d'environnement d'exécution — contrairement au DAST qui nécessite une application déployée.",
+      "difficulty": "easy",
+      "tags": [
+        "cicd",
+        "sast"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Selon la synthèse de ce cours, le DevSecOps prolonge directement quel principe vu au chapitre 1 ?",
+      "options": [
+        "Le SSDLC",
+        "Le protocole OAuth 2.0",
+        "Le modèle STRIDE seul",
+        "Le mTLS"
+      ],
+      "correct": 0,
+      "explanation": "Le DevSecOps est présenté comme un prolongement direct du principe SSDLC (chapitre 1) : automatiser la sécurité à chaque étape du pipeline plutôt que de la confier à un contrôle final tardif et bloquant.",
+      "difficulty": "easy",
+      "tags": [
+        "devsecops",
+        "ssdlc",
+        "synthese"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Dans la synthèse finale du cours, quel chapitre traite spécifiquement des risques liés aux dépendances tierces via un SBOM ?",
+      "options": [
+        "Chapitre 5 — Microservices",
+        "Chapitre 6 — Chaîne d'approvisionnement logicielle",
+        "Chapitre 3 — OAuth 2.0 et JWT",
+        "Chapitre 4 — GraphQL"
+      ],
+      "correct": 1,
+      "explanation": "Le tableau de synthèse du chapitre 8 associe le chapitre 6 (Chaîne d'approvisionnement logicielle) à la maîtrise des risques des dépendances tierces avec un SBOM.",
+      "difficulty": "easy",
+      "tags": [
+        "synthese",
+        "sbom"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

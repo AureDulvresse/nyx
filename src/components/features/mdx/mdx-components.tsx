@@ -16,13 +16,13 @@ function Callout({
   label: string
 }): React.JSX.Element {
   return (
-    <div className={cn('my-6 rounded-lg border-l-4 bg-surface p-4', colorClass)}>
-      <div className="flex items-center gap-2 text-sm font-semibold">
-        <Icon size={18} />
+    <aside className={cn('not-prose my-8 rounded-2xl border border-l-4 bg-surface py-4 pl-5 pr-5 shadow-card', colorClass)}>
+      <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em]">
+        <Icon size={15} />
         {label}
       </div>
-      <div className="mt-2 text-sm text-text-secondary [&>p]:m-0">{children}</div>
-    </div>
+      <div className="mt-2 text-[0.95rem] leading-relaxed text-text-secondary [&>p]:m-0 [&>p+p]:mt-2">{children}</div>
+    </aside>
   )
 }
 
@@ -71,10 +71,10 @@ export function Figure({
 }): React.JSX.Element {
   return (
     <figure className="my-6">
-      <div className="overflow-hidden rounded-lg border border-border">
+      <div className="overflow-hidden rounded-xl border border-border">
         <Image src={src} alt={alt} width={width} height={height} className="h-auto w-full" />
       </div>
-      {caption && <figcaption className="mt-2 text-center text-sm text-text-secondary">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-center text-sm italic text-text-muted">{caption}</figcaption>}
     </figure>
   )
 }
@@ -89,12 +89,12 @@ export function CompareTable({
   rows: { a: string; b: string }[]
 }): React.JSX.Element {
   return (
-    <div className="my-6 overflow-x-auto rounded-lg border border-border">
+    <div className="not-prose my-8 overflow-x-auto rounded-xl border border-border bg-surface">
       <table className="w-full text-sm">
         <thead>
           <tr>
-            <th className="border-b border-border bg-blue/10 p-3 text-left text-blue">{titleA}</th>
-            <th className="border-b border-border bg-red/10 p-3 text-left text-red">{titleB}</th>
+            <th className="border-b border-border bg-surface-raised p-3 text-left font-medium text-blue">{titleA}</th>
+            <th className="border-b border-border bg-surface-raised p-3 text-left font-medium text-red">{titleB}</th>
           </tr>
         </thead>
         <tbody>
@@ -116,17 +116,18 @@ export function Steps({
   steps: { title: string; description: string; code?: string }[]
 }): React.JSX.Element {
   return (
-    <ol className="my-6 space-y-4">
+    <ol className="not-prose my-8 space-y-5">
       {steps.map((step, i) => (
         <li key={i} className="flex gap-4">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-nyx text-sm font-semibold text-white">
+          <span className="w-6 shrink-0 font-display text-2xl leading-none text-purple">
             {i + 1}
           </span>
-          <div className="flex-1">
+          {/* min-w-0: a long command must scroll inside its block, not widen the page. */}
+          <div className="min-w-0 flex-1">
             <p className="font-medium text-text-primary">{step.title}</p>
-            <p className="mt-1 text-sm text-text-secondary">{step.description}</p>
+            <p className="mt-1 text-[0.95rem] leading-relaxed text-text-secondary">{step.description}</p>
             {step.code && (
-              <pre className="mt-2 overflow-x-auto rounded-md bg-background p-3 text-sm text-green">
+              <pre className="mt-3 overflow-x-auto rounded-xl bg-code-bg p-4 font-mono text-sm text-code-text">
                 <code>{step.code}</code>
               </pre>
             )}
@@ -143,13 +144,13 @@ export function AttackDefenseTable({
   rows: { phase: string; attack: string; defense: string }[]
 }): React.JSX.Element {
   return (
-    <div className="my-6 overflow-x-auto rounded-lg border border-border">
+    <div className="not-prose my-8 overflow-x-auto rounded-xl border border-border bg-surface">
       <table className="w-full text-sm">
         <thead>
           <tr>
-            <th className="border-b border-border bg-surface p-3 text-left text-text-primary">Phase</th>
-            <th className="border-b border-border bg-red/10 p-3 text-left text-red">Attaque</th>
-            <th className="border-b border-border bg-green/10 p-3 text-left text-green">Défense</th>
+            <th className="border-b border-border bg-surface-raised p-3 text-left font-medium text-text-primary">Phase</th>
+            <th className="border-b border-border bg-surface-raised p-3 text-left font-medium text-red">Attaque</th>
+            <th className="border-b border-border bg-surface-raised p-3 text-left font-medium text-green">Défense</th>
           </tr>
         </thead>
         <tbody>
@@ -197,7 +198,7 @@ export const MDX_COMPONENTS = {
   AttackDefenseTable,
   pre: CodeBlock,
   table: ({ children }: { children: ReactNode }) => (
-    <div className="my-6 overflow-x-auto rounded-lg border border-border">
+    <div className="my-8 overflow-x-auto">
       <table className="w-full text-sm">{children}</table>
     </div>
   ),

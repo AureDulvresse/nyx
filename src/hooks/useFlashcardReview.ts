@@ -19,7 +19,7 @@ export interface FlashcardReviewState {
 }
 
 export function useFlashcardReview(initialCards: Flashcard[]): FlashcardReviewState {
-  const [total] = useState(initialCards.length)
+  const [total, setTotal] = useState(initialCards.length)
   const [queue, setQueue] = useState(initialCards)
   const [flipped, setFlipped] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -40,7 +40,10 @@ export function useFlashcardReview(initialCards: Flashcard[]): FlashcardReviewSt
           return
         }
         setError(null)
-        setQueue((q) => q.slice(1))
+        // A forgotten card comes back at the end of the session, until it is recalled.
+        const again = quality < 3
+        setQueue((q) => (again ? [...q.slice(1), current] : q.slice(1)))
+        if (again) setTotal((t) => t + 1)
         setFlipped(false)
       })
     },

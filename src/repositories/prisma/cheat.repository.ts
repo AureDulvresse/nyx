@@ -2,8 +2,19 @@ import { prisma } from '@/lib/prisma'
 import type { ICheatRepository } from '../interfaces'
 import type { CheatEntry } from '@/domain'
 
+const ENTRY_SELECT = {
+  id: true,
+  category: true,
+  subcategory: true,
+  title: true,
+  command: true,
+  description: true,
+  example: true,
+  tags: true,
+} as const
+
 export class PrismaCheatRepository implements ICheatRepository {
-  async search(query?: string, category?: string): Promise<CheatEntry[]> {
+  async search(userId: string, query?: string, category?: string): Promise<CheatEntry[]> {
     const entries = await prisma.cheatEntry.findMany({
       where: {
         ...(category ? { category } : {}),
@@ -17,9 +28,10 @@ export class PrismaCheatRepository implements ICheatRepository {
             }
           : {}),
       },
+      select: { ...ENTRY_SELECT, favorites: { where: { userId }, select: { userId: true } } },
       orderBy: { title: 'asc' },
     })
-    return entries as unknown as CheatEntry[]
+    return entries.map(({ favorites, ...e }) => ({ ...(e as unknown as Omit<CheatEntry, 'isFavorite'>), isFavorite: favorites.length > 0 }))
   }
 
   async listCategories(): Promise<string[]> {
@@ -27,9 +39,15 @@ export class PrismaCheatRepository implements ICheatRepository {
     return rows.map((r) => r.category)
   }
 
-  async toggleFavorite(id: string): Promise<CheatEntry> {
-    const entry = await prisma.cheatEntry.findUniqueOrThrow({ where: { id } })
-    const updated = await prisma.cheatEntry.update({ where: { id }, data: { isFavorite: !entry.isFavorite } })
-    return updated as unknown as CheatEntry
+  /** Returns the new favorite state. */
+  async toggleFavorite(userId: string, cheatEntryId: string): Promise<boolean> {
+    const key = { userId_cheatEntryId: { userId, cheatEntryId } }
+    const existing = await prisma.cheatFavorite.findUnique({ where: key })
+    if (existing) {
+      await prisma.cheatFavorite.delete({ where: key })
+      return false
+    }
+    await prisma.cheatFavorite.create({ data: { userId, cheatEntryId } })
+    return true
   }
 }

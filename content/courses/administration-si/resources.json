@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "CIS Benchmarks",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "Microsoft Learn — Active Directory Domain Services",
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "systemd — documentation officielle",
+      "url": "https://www.freedesktop.org/software/systemd/man/systemd.html",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "Docker — Documentation de sécurité",
+      "url": "https://docs.docker.com/engine/security/",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Veeam — La règle 3-2-1 de sauvegarde",
+      "url": "https://www.veeam.com/blog/321-backup-rule.html",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "Prometheus — Documentation officielle",
+      "url": "https://prometheus.io/docs/introduction/overview/",
+      "type": "tool"
+    }
+  ],
+  "7": [
+    {
+      "title": "NIST — Digital Identity Guidelines (SP 800-63)",
+      "url": "https://pages.nist.gov/800-63-3/",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "CIS Benchmarks",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "type": "link"
+    }
+  ]
+}

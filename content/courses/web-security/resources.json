@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "PortSwigger Web Security Academy",
+      "url": "https://portswigger.net/web-security",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "OWASP — SQL Injection",
+      "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "OWASP — Cross-Site Scripting (XSS)",
+      "url": "https://owasp.org/www-community/attacks/xss/",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "OWASP Cheat Sheet — Authentication",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "OWASP Cheat Sheet — IDOR Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "OWASP Cheat Sheet — SSRF Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "FIRST — Calculateur CVSS 4.0",
+      "url": "https://www.first.org/cvss/calculator/4.0",
+      "type": "tool"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "L'Oracle de Bourrage",
+  "category": "crypto",
+  "difficulty": "advanced",
+  "estimatedTime": 55,
+  "totalPoints": 600,
+  "description": "Un cookie de session chiffré en AES-CBC révèle un oracle de bourrage via ses messages d'erreur : de quoi déchiffrer le cookie puis en forger un nouveau sans jamais connaître la clé.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "vault-cookie",
+      "image": "kalilinux/kali-rolling",
+      "ip": "10.10.0.10",
+      "hostname": "session.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Déchiffre le cookie de session octet par octet via l’oracle de bourrage",
+      "value": "FLAG{padding_oracle_dechiffrement_reussi}",
+      "points": 250
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Forge un cookie avec role=admin accepté par le serveur",
+      "value": "FLAG{padding_oracle_cookie_admin_forge}",
+      "points": 350
+    }
+  ]
+}

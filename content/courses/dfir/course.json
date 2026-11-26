@@ -1,0 +1,46 @@
+{
+  "title": "Forensics & DFIR",
+  "category": "Défensif",
+  "color": "#e3b341",
+  "order": 6,
+  "icon": "Search01Icon",
+  "dependsOn": [
+    "linux",
+    "reseaux"
+  ],
+  "description": "Investigation numérique après incident : acquisition de preuves, analyse mémoire et disque, reconstruction d'une chronologie d'attaque.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction au DFIR et méthodologie d'investigation"
+    },
+    {
+      "number": 2,
+      "title": "Acquisition de preuves numériques"
+    },
+    {
+      "number": 3,
+      "title": "Analyse de la mémoire vive avec Volatility"
+    },
+    {
+      "number": 4,
+      "title": "Analyse forensique de disque"
+    },
+    {
+      "number": 5,
+      "title": "Analyse des logs et reconstruction de timeline"
+    },
+    {
+      "number": 6,
+      "title": "Forensique réseau — capture et analyse de trafic"
+    },
+    {
+      "number": 7,
+      "title": "Détection de malware et analyse statique/dynamique de base"
+    },
+    {
+      "number": 8,
+      "title": "Rédiger un rapport DFIR et clôturer une investigation"
+    }
+  ]
+}

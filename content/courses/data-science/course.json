@@ -1,0 +1,50 @@
+{
+  "title": "Data Science Complète",
+  "category": "Data",
+  "color": "#ec4899",
+  "order": 10,
+  "icon": "ChartBarLineIcon",
+  "dependsOn": [
+    "maths",
+    "algebre-lineaire"
+  ],
+  "description": "Du nettoyage de données à la visualisation : le cycle complet de la data science appliqué à des cas concrets de sécurité.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Le cycle de vie d'un projet de data science"
+    },
+    {
+      "number": 2,
+      "title": "Collecte et nettoyage de données"
+    },
+    {
+      "number": 3,
+      "title": "Exploration et visualisation de données (EDA)"
+    },
+    {
+      "number": 4,
+      "title": "Statistiques appliquées à la data science"
+    },
+    {
+      "number": 5,
+      "title": "Introduction au machine learning supervisé"
+    },
+    {
+      "number": 6,
+      "title": "Machine learning non supervisé et détection d'anomalies"
+    },
+    {
+      "number": 7,
+      "title": "Évaluation de modèles — métriques et pièges"
+    },
+    {
+      "number": 8,
+      "title": "Data science appliquée à la cybersécurité — cas concrets"
+    },
+    {
+      "number": 9,
+      "title": "Synthèse et éthique des données"
+    }
+  ]
+}

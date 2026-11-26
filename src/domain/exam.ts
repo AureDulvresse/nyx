@@ -31,6 +31,8 @@ export interface ExamQuestionPublic {
 /** Server-side record of one attempt: which questions were drawn and how options were shuffled. */
 export interface ExamSessionData {
   examId: string
+  /** Owner of the attempt: a token can only be submitted by the learner who started it. */
+  userId: string
   questionIds: string[]
   /** For each question, optionOrder[presentedIndex] = original index in the bank. */
   optionOrders: Record<string, number[]>

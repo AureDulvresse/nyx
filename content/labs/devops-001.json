@@ -1,0 +1,24 @@
+{
+  "title": "Le Pipeline Compromis",
+  "category": "devops",
+  "difficulty": "intermediate",
+  "estimatedTime": 45,
+  "totalPoints": 500,
+  "description": "Audite un pipeline CI/CD et des manifests Kubernetes committés en urgence pour retrouver un secret cloud en clair et un conteneur tournant en mode privilégié.",
+  "kaliImage": "nyx/lab-devops-toolkit",
+  "targets": [],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "grep -r \"SECRET|AKIA\" data/pipeline/ isole la variable contenant le secret en clair",
+      "value": "FLAG{secret_en_clair_dans_le_pipeline}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Compare les deux blocs securityContext du manifest Kubernetes — un seul a privileged: true",
+      "value": "FLAG{conteneur_privilegie_detecte}",
+      "points": 300
+    }
+  ]
+}

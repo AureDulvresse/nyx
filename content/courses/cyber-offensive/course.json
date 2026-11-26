@@ -1,0 +1,56 @@
+{
+  "title": "Cybersécurité Offensive",
+  "category": "Offensif",
+  "color": "#ef4444",
+  "order": 15,
+  "icon": "IncognitoIcon",
+  "dependsOn": [
+    "linux",
+    "reseaux",
+    "web-security",
+    "active-directory"
+  ],
+  "description": "Le parcours pentest complet, de la reconnaissance à la rédaction du rapport, aligné sur les référentiels CEH/OSCP.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Méthodologie de pentest complète — cadre CEH/OSCP"
+    },
+    {
+      "number": 2,
+      "title": "Reconnaissance et OSINT"
+    },
+    {
+      "number": 3,
+      "title": "Scan et énumération des services"
+    },
+    {
+      "number": 4,
+      "title": "Exploitation de vulnérabilités web (synthèse pratique)"
+    },
+    {
+      "number": 5,
+      "title": "Exploitation réseau et services"
+    },
+    {
+      "number": 6,
+      "title": "Élévation de privilèges (Linux et Windows)"
+    },
+    {
+      "number": 7,
+      "title": "Mouvement latéral et Active Directory (synthèse pratique)"
+    },
+    {
+      "number": 8,
+      "title": "Post-exploitation et persistance"
+    },
+    {
+      "number": 9,
+      "title": "Ingénierie sociale en pentest (application pratique)"
+    },
+    {
+      "number": 10,
+      "title": "Rédaction du rapport final et debrief client — synthèse complète"
+    }
+  ]
+}

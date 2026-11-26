@@ -1,0 +1,1107 @@
+{
+  "1": {
+    "title": "Quiz — Introduction à la sécurité web et l’OWASP Top 10",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi une application web ne peut-elle pas être protégée uniquement par un pare-feu réseau ?",
+        "options": [
+          "Les pare-feu sont obsolètes",
+          "Elle doit rester accessible en continu sur le port 443, la sécurité se joue donc dans le code",
+          "Les applications web n’utilisent pas TCP",
+          "Un pare-feu bloque tout le trafic HTTPS"
+        ],
+        "correct": 1,
+        "explanation": "Le port 443 doit rester ouvert pour que le service fonctionne, la sécurité doit donc être assurée par le code et la configuration applicative.",
+        "difficulty": "medium",
+        "tags": [
+          "owasp"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel outil sert de proxy d’interception pour analyser le trafic HTTP ?",
+        "options": [
+          "Nmap",
+          "Burp Suite",
+          "Hydra",
+          "John the Ripper"
+        ],
+        "correct": 1,
+        "explanation": "Burp Suite s’interpose entre le navigateur et l’application pour observer et modifier chaque requête.",
+        "difficulty": "easy",
+        "tags": [
+          "burp"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon l'OWASP Top 10 2021, à quelle catégorie appartient le contournement des restrictions d'accès comme l'IDOR ?",
+        "options": [
+          "A01 - Broken Access Control",
+          "A02 - Cryptographic Failures",
+          "A05 - Security Misconfiguration",
+          "A07 - Identification and Authentication Failures"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau comparatif du chapitre associe explicitement A01 - Broken Access Control au contournement des restrictions d'accès, incluant l'IDOR et l'élévation de privilèges.",
+        "difficulty": "easy",
+        "tags": [
+          "owasp-top10",
+          "access-control"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Sur quelle adresse le proxy Burp Suite écoute-t-il par défaut, selon l'environnement de test décrit dans ce chapitre ?",
+        "options": [
+          "127.0.0.1:8080",
+          "127.0.0.1:443",
+          "0.0.0.0:80",
+          "127.0.0.1:3000"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que le navigateur doit pointer son proxy HTTP/HTTPS vers 127.0.0.1:8080, l'adresse par défaut de Burp Suite.",
+        "difficulty": "easy",
+        "tags": [
+          "proxy",
+          "burp-suite"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel est le rôle de DVWA dans l'environnement de test décrit dans ce chapitre ?",
+        "options": [
+          "Servir de cible volontairement vulnérable pour s'entraîner légalement",
+          "Scanner automatiquement les ports ouverts d'une cible",
+          "Remplacer Burp Suite comme proxy d'interception",
+          "Générer un rapport de pentest automatique"
+        ],
+        "correct": 0,
+        "explanation": "DVWA (Damn Vulnerable Web Application) est présentée comme une cible délibérément vulnérable, conçue spécifiquement pour l'apprentissage.",
+        "difficulty": "medium",
+        "tags": [
+          "dvwa",
+          "lab-environment"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans la commande `gobuster dir -u http://10.10.0.10 -w /usr/share/wordlists/dirb/common.txt` du lab, à quoi sert l'option `-w` ?",
+        "options": [
+          "Spécifier la wordlist utilisée pour le brute-force des répertoires",
+          "Définir le nombre de threads utilisés",
+          "Filtrer les extensions de fichiers testées",
+          "Indiquer le user-agent utilisé pour la requête"
+        ],
+        "correct": 0,
+        "explanation": "L'option -w de gobuster désigne la wordlist servant à brute-forcer les répertoires et fichiers accessibles.",
+        "difficulty": "medium",
+        "tags": [
+          "gobuster",
+          "wordlist"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un pare-feu réseau classique ne peut-il pas, à lui seul, sécuriser une application web publique ?",
+        "options": [
+          "Parce que le port 443 doit rester ouvert pour que le service fonctionne, la sécurité doit donc se jouer dans le code et la configuration",
+          "Parce que les pare-feux ne filtrent jamais le trafic HTTPS",
+          "Parce qu'un pare-feu ralentit trop les temps de réponse de l'application",
+          "Parce que les pare-feux ne fonctionnent que sur les réseaux internes"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique qu'un pare-feu ne peut pas filtrer le port 443 sans casser le service — la sécurité doit donc se jouer dans le code et la configuration de l'application.",
+        "difficulty": "medium",
+        "tags": [
+          "fondamentaux",
+          "firewall"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon la répartition suivie par ce cours (et par des certifications comme eJPT, OSCP, PNPT), quelles catégories de l'OWASP Top 10 bénéficient d'un chapitre dédié entier plutôt que d'être regroupées dans un chapitre de synthèse ?",
+        "options": [
+          "A01, A03 et A07",
+          "A02, A05 et A06",
+          "A04, A08 et A09",
+          "A02 et A10 uniquement"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout du chapitre précise que le cours consacre un chapitre entier aux catégories les plus fréquemment exploitées en pratique : A01, A03 et A07.",
+        "difficulty": "hard",
+        "tags": [
+          "owasp-top10",
+          "methodologie"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Reconnaissance web",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "À quoi sert l’option -x de gobuster ?",
+        "options": [
+          "Limiter le nombre de threads",
+          "Spécifier les extensions de fichiers à tester",
+          "Activer le mode verbeux",
+          "Changer le user-agent"
+        ],
+        "correct": 1,
+        "explanation": "L’option -x teste des extensions comme php, txt, bak en plus des noms de base.",
+        "difficulty": "easy",
+        "tags": [
+          "gobuster"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que permet l’onglet Repeater de Burp Suite ?",
+        "options": [
+          "Scanner automatiquement les vulnérabilités",
+          "Modifier et rejouer une requête HTTP à volonté",
+          "Générer des rapports PDF",
+          "Bruteforcer un mot de passe"
+        ],
+        "correct": 1,
+        "explanation": "Repeater permet de modifier une requête interceptée et de la renvoyer autant de fois que nécessaire.",
+        "difficulty": "easy",
+        "tags": [
+          "burp"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que permet de découvrir la commande `gobuster dns -d example.com -w wordlist.txt` ?",
+        "options": [
+          "Des sous-domaines valides de example.com",
+          "Des répertoires cachés sur le serveur",
+          "Des paramètres GET cachés d'une page",
+          "La version exacte du serveur web"
+        ],
+        "correct": 0,
+        "explanation": "Le mode `dns` de gobuster est dédié à la découverte de sous-domaines par brute-force de wordlist.",
+        "difficulty": "easy",
+        "tags": [
+          "gobuster",
+          "dns"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel outil, présenté dans ce chapitre, sert spécifiquement à identifier les technologies utilisées par une cible web ?",
+        "options": [
+          "whatweb",
+          "hydra",
+          "sqlmap",
+          "searchsploit"
+        ],
+        "correct": 0,
+        "explanation": "whatweb est présenté comme l'outil dédié à l'identification de technologies web (serveur, framework, CMS).",
+        "difficulty": "easy",
+        "tags": [
+          "whatweb",
+          "reconnaissance"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans Burp Suite, que permet de faire l'option 'Send to Repeater' sur une requête interceptée ?",
+        "options": [
+          "Modifier la requête et la renvoyer à volonté pour observer la réponse",
+          "Bloquer définitivement cette requête",
+          "Générer automatiquement un rapport de vulnérabilité",
+          "Lancer un bruteforce sur les paramètres de la requête"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit Repeater comme l'outil permettant de modifier une requête interceptée et de la rejouer à volonté.",
+        "difficulty": "medium",
+        "tags": [
+          "burp-suite",
+          "repeater"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi ce chapitre recommande-t-il d'inclure les extensions .bak, .old et ~ dans une découverte de contenu avec gobuster ?",
+        "options": [
+          "Ces fichiers de sauvegarde oubliés peuvent contenir le code source complet, y compris des identifiants codés en dur",
+          "Ces extensions accélèrent toujours le scan gobuster",
+          "Ce sont les seules extensions acceptées par la wordlist dirb/common.txt",
+          "Ces fichiers indiquent systématiquement une faille XSS"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout précise que les fichiers de sauvegarde oubliés contiennent parfois le code source complet, y compris des identifiants de connexion codés en dur.",
+        "difficulty": "medium",
+        "tags": [
+          "gobuster",
+          "backup-files"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Un cookie nommé PHPSESSID observé dans les réponses HTTP d'une cible est un indice de quoi ?",
+        "options": [
+          "La technologie de session utilisée, révélant probablement un backend PHP",
+          "Une vulnérabilité XSS confirmée",
+          "La présence d'un WAF actif",
+          "Un identifiant de session forcément prévisible"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que des cookies comme PHPSESSID révèlent la technologie de session, donc souvent le framework/langage utilisé.",
+        "difficulty": "medium",
+        "tags": [
+          "cookies",
+          "stack-identification"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi un message d'erreur détaillé (stack trace complète) affiché en production est-il considéré comme une fuite d'information critique par ce chapitre ?",
+        "options": [
+          "Il révèle souvent la version exacte du framework, facilitant la recherche d'exploits publics (CVE) connus",
+          "Il ralentit systématiquement le serveur cible",
+          "Il empêche gobuster de fonctionner correctement",
+          "Il chiffre automatiquement les données transmises"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise qu'un message d'erreur détaillé révèle souvent la version exacte du framework, facilitant la recherche de CVE.",
+        "difficulty": "hard",
+        "tags": [
+          "error-messages",
+          "information-leak"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Injection SQL",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel type d’injection SQL utilise un délai de réponse pour déduire une information ?",
+        "options": [
+          "Union-based",
+          "Error-based",
+          "Time-blind",
+          "Boolean-blind"
+        ],
+        "correct": 2,
+        "explanation": "L’injection time-blind utilise une fonction comme SLEEP() pour déduire une information selon le temps de réponse.",
+        "difficulty": "medium",
+        "tags": [
+          "sqlmap"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la seule protection réellement fiable contre l’injection SQL ?",
+        "options": [
+          "Un WAF",
+          "La validation côté client (JavaScript)",
+          "Les requêtes préparées (prepared statements)",
+          "Masquer les messages d’erreur"
+        ],
+        "correct": 2,
+        "explanation": "Les requêtes préparées séparent structurellement le code SQL des données, empêchant toute injection.",
+        "difficulty": "medium",
+        "tags": [
+          "sql-injection"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel type d'injection SQL utilise l'opérateur UNION pour combiner les résultats d'une requête légitime avec ceux d'une requête arbitraire ?",
+        "options": [
+          "Union-based",
+          "Boolean-blind",
+          "Time-blind",
+          "Error-based"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre définit l'injection union-based comme celle qui utilise l'opérateur SQL UNION.",
+        "difficulty": "easy",
+        "tags": [
+          "sqli",
+          "union-based"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que fait l'option `--dbs` de sqlmap ?",
+        "options": [
+          "Lister les bases de données accessibles",
+          "Extraire le contenu d'une table précise",
+          "Lister les tampers disponibles",
+          "Obtenir un shell système"
+        ],
+        "correct": 0,
+        "explanation": "La commande `sqlmap ... --dbs` liste les bases de données accessibles, comme illustré dans les exemples du chapitre.",
+        "difficulty": "easy",
+        "tags": [
+          "sqlmap"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans une injection time-blind comme `' AND IF(1=1, SLEEP(5), 0)-- -`, comment l'attaquant déduit-il une information alors que la page ne renvoie aucune donnée visible ?",
+        "options": [
+          "En mesurant le délai de réponse du serveur",
+          "En lisant directement le message d'erreur SQL renvoyé",
+          "En comparant le nombre de colonnes retournées",
+          "En observant les cookies de session modifiés"
+        ],
+        "correct": 0,
+        "explanation": "Le principe du time-blind est d'utiliser une fonction de délai (SLEEP) pour déduire une information selon le temps de réponse observé.",
+        "difficulty": "medium",
+        "tags": [
+          "sqli",
+          "time-blind"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi une injection en stacked queries (requêtes empilées avec `;`) peut-elle échouer même si l'injection SQL de base est confirmée ?",
+        "options": [
+          "Parce que de nombreux drivers de connexion (notamment PHP/MySQL) n'autorisent pas l'exécution de plusieurs requêtes séparées par un point-virgule",
+          "Parce que MySQL ne supporte jamais l'opérateur UNION",
+          "Parce que le WAF bloque systématiquement toute requête contenant une apostrophe",
+          "Parce que les stacked queries nécessitent obligatoirement les privilèges FILE"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise que les stacked queries ne fonctionnent que si le driver de connexion les autorise explicitement, ce qui n'est pas le cas par défaut pour de nombreux connecteurs PHP/MySQL.",
+        "difficulty": "medium",
+        "tags": [
+          "sqli",
+          "stacked-queries"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "À quoi servent les tamper scripts de sqlmap (ex: `--tamper=space2comment,randomcase`) ?",
+        "options": [
+          "Réécrire la charge d'injection pour contourner un WAF sans changer son effet",
+          "Chiffrer automatiquement la connexion à la base de données",
+          "Générer un rapport de pentest à partir des résultats",
+          "Accélérer le temps de réponse du serveur cible"
+        ],
+        "correct": 0,
+        "explanation": "Les tamper scripts réécrivent la charge d'injection pour contourner le filtrage d'un WAF, sans en changer l'effet.",
+        "difficulty": "medium",
+        "tags": [
+          "sqlmap",
+          "waf"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi les requêtes préparées (prepared statements) sont-elles présentées comme la seule contre-mesure réellement fiable contre l'injection SQL, contrairement à un WAF ?",
+        "options": [
+          "Parce qu'elles séparent structurellement le code SQL des données, empêchant toute interprétation de l'entrée comme du code, alors qu'un WAF ne fait que filtrer des motifs contournables",
+          "Parce qu'un WAF ralentit trop les requêtes légitimes",
+          "Parce que les requêtes préparées suppriment automatiquement les privilèges d'administration du compte SQL",
+          "Parce qu'un WAF ne peut être installé que sur des bases de données MySQL"
+        ],
+        "correct": 0,
+        "explanation": "La table des contre-mesures du chapitre identifie les requêtes préparées comme la seule protection réellement fiable, un WAF n'étant qu'une défense en profondeur contournable.",
+        "difficulty": "hard",
+        "tags": [
+          "sqli",
+          "defense",
+          "prepared-statements"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Cross-Site Scripting (XSS)",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi le XSS stocké est-il considéré comme le plus dangereux ?",
+        "options": [
+          "Il est plus facile à coder",
+          "Il touche automatiquement tout visiteur de la page, sans ingénierie sociale",
+          "Il ne fonctionne que sur Chrome",
+          "Il ne peut pas voler de cookies"
+        ],
+        "correct": 1,
+        "explanation": "Contrairement au réfléchi, le stocké ne nécessite pas de piéger la victime via un lien : tout visiteur est touché.",
+        "difficulty": "medium",
+        "tags": [
+          "xss"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "À quoi sert l’attribut HttpOnly sur un cookie ?",
+        "options": [
+          "Chiffrer le cookie",
+          "Le rendre inaccessible à JavaScript (document.cookie)",
+          "Le rendre visible uniquement en HTTPS",
+          "Le supprimer automatiquement après 24h"
+        ],
+        "correct": 1,
+        "explanation": "HttpOnly empêche JavaScript d’accéder au cookie, limitant l’impact d’un XSS réussi.",
+        "difficulty": "medium",
+        "tags": [
+          "xss"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel type de XSS n'atteint jamais le serveur, le payload étant exécuté entièrement côté client via une manipulation du DOM ?",
+        "options": [
+          "XSS DOM-based",
+          "XSS Stocké",
+          "XSS Réfléchi",
+          "XSS Second-order"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre définit le XSS DOM-based comme celui dont le payload n'atteint jamais le serveur.",
+        "difficulty": "easy",
+        "tags": [
+          "xss",
+          "dom-based"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel payload est adapté quand la balise <script> est filtrée mais qu'un gestionnaire d'événement HTML reste possible ?",
+        "options": [
+          "<img src=x onerror=\"alert(document.cookie)\">",
+          "<script>alert(document.cookie)</script>",
+          "' OR '1'='1",
+          "'; DROP TABLE users;-- -"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre présente ce payload basé sur onerror comme alternative quand la balise script est filtrée.",
+        "difficulty": "easy",
+        "tags": [
+          "xss",
+          "payload"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi le XSS stocké est-il considéré comme la variante la plus dangereuse dans ce chapitre ?",
+        "options": [
+          "Parce qu'il touche automatiquement tout visiteur de la page compromise, sans nécessiter d'ingénierie sociale",
+          "Parce qu'il est le seul type capable de voler un cookie de session",
+          "Parce qu'il ne peut être corrigé qu'en désactivant JavaScript côté client",
+          "Parce qu'il nécessite toujours un accès administrateur préalable"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise que le XSS stocké ne nécessite aucune ingénierie sociale : n'importe quel visiteur de la page compromise est automatiquement touché.",
+        "difficulty": "medium",
+        "tags": [
+          "xss",
+          "stored"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que rend inaccessible l'attribut HttpOnly sur un cookie de session ?",
+        "options": [
+          "L'accès au cookie via JavaScript (document.cookie)",
+          "L'accès au cookie via les en-têtes HTTP",
+          "La transmission du cookie en HTTPS",
+          "La lecture du cookie par le serveur lui-même"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique que HttpOnly rend le cookie inaccessible à JavaScript, empêchant son vol via document.cookie.",
+        "difficulty": "medium",
+        "tags": [
+          "httponly",
+          "cookies"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que permet de restreindre une Content Security Policy (CSP) telle que `script-src 'self'` ?",
+        "options": [
+          "Les sources autorisées à fournir du script exécutable sur la page",
+          "Les adresses IP autorisées à se connecter au serveur",
+          "Les méthodes HTTP acceptées par l'application",
+          "Les extensions de fichiers acceptées en upload"
+        ],
+        "correct": 0,
+        "explanation": "L'AuditCallout précise qu'une CSP comme script-src 'self' restreint les sources de script autorisées.",
+        "difficulty": "medium",
+        "tags": [
+          "csp"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans le contexte d'injection `\"><script>alert(1)</script>` illustré dans ce chapitre, pourquoi le `\">` initial est-il nécessaire ?",
+        "options": [
+          "Pour fermer l'attribut HTML et la balise en cours avant d'injecter une nouvelle balise <script> interprétée",
+          "Pour échapper les caractères Unicode du payload",
+          "Pour empêcher le navigateur de mettre le payload en cache",
+          "Pour transformer l'injection en attaque SQL au lieu d'un XSS"
+        ],
+        "correct": 0,
+        "explanation": "Ce payload cible une injection dans un attribut HTML : il faut d'abord fermer l'attribut et la balise avant d'injecter une nouvelle balise script interprétée.",
+        "difficulty": "hard",
+        "tags": [
+          "xss",
+          "context"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Authentification et gestion de sessions",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi des messages d’erreur différenciés à la connexion sont-ils un risque ?",
+        "options": [
+          "Ils ralentissent le serveur",
+          "Ils permettent d’énumérer les comptes valides",
+          "Ils sont illisibles",
+          "Ils cassent le CSS de la page"
+        ],
+        "correct": 1,
+        "explanation": "\"Utilisateur inconnu\" vs \"mot de passe incorrect\" permet de distinguer les comptes existants.",
+        "difficulty": "easy",
+        "tags": [
+          "authentification"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Un JWT est-il chiffré par défaut ?",
+        "options": [
+          "Oui, toujours",
+          "Non, seulement signé — son payload est lisible en Base64",
+          "Oui, mais seulement le header",
+          "Cela dépend du navigateur"
+        ],
+        "correct": 1,
+        "explanation": "Un JWT est signé pour garantir l’intégrité, mais son contenu reste lisible par quiconque le décode en Base64.",
+        "difficulty": "medium",
+        "tags": [
+          "jwt"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel outil ce chapitre présente-t-il pour automatiser un bruteforce contre un formulaire de connexion web ?",
+        "options": [
+          "Hydra",
+          "sqlmap",
+          "gobuster",
+          "searchsploit"
+        ],
+        "correct": 0,
+        "explanation": "Hydra est présenté comme l'outil automatisant les attaques par dictionnaire contre SSH, FTP et formulaires web.",
+        "difficulty": "easy",
+        "tags": [
+          "hydra",
+          "bruteforce"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Combien de parties séparées par des points compose un JWT ?",
+        "options": [
+          "Trois : header, payload, signature",
+          "Deux : header et signature",
+          "Quatre : header, payload, signature, clé",
+          "Une seule chaîne encodée en Base64"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit la structure d'un JWT en trois parties séparées par des points : header, payload et signature.",
+        "difficulty": "easy",
+        "tags": [
+          "jwt",
+          "structure"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "En quoi consiste l'attaque par 'algorithme none' sur un JWT ?",
+        "options": [
+          "Modifier le header pour indiquer alg:none et supprimer la signature, dans l'espoir que le serveur accepte le token sans la vérifier",
+          "Deviner le mot de passe en clair stocké dans le payload",
+          "Forcer le serveur à révéler sa clé secrète via une erreur",
+          "Rejouer indéfiniment le même token expiré"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre décrit cette faille comme la modification du header pour indiquer alg:none, certaines implémentations l'acceptant sans vérifier la signature.",
+        "difficulty": "medium",
+        "tags": [
+          "jwt",
+          "none-algorithm"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Qu'est-ce que l'attaque de confusion d'algorithme (RS256 vers HS256) sur un JWT ?",
+        "options": [
+          "Utiliser la clé publique RSA connue comme secret HMAC pour forger une signature valide",
+          "Remplacer purement et simplement HS256 par MD5 dans le header",
+          "Exploiter une absence totale de signature sur le token",
+          "Deviner un secret HMAC par bruteforce hors ligne avec rockyou.txt"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit cette faille comme l'utilisation de la clé publique RSA connue comme secret HMAC pour forger une signature valide.",
+        "difficulty": "medium",
+        "tags": [
+          "jwt",
+          "algorithm-confusion"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans la syntaxe Hydra `http-post-form \"/login.php:username=^USER^&password=^PASS^:Invalid credentials\"`, à quoi correspond la troisième partie (\"Invalid credentials\") ?",
+        "options": [
+          "La condition d'échec permettant à Hydra de distinguer une tentative réussie d'un échec",
+          "Le mot de passe par défaut à tester en premier",
+          "Le nom d'utilisateur cible",
+          "L'algorithme de hachage du mot de passe"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout précise que la syntaxe suit chemin:paramètres:condition_d_échec, et que ce message identifie les tentatives échouées.",
+        "difficulty": "medium",
+        "tags": [
+          "hydra",
+          "syntax"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi un JWT n'est-il PAS considéré comme un moyen sûr de stocker des données sensibles, même s'il est signé ?",
+        "options": [
+          "Parce qu'il n'est pas chiffré par défaut : son payload reste lisible par quiconque le décode en Base64",
+          "Parce que la signature du JWT expire automatiquement après quelques secondes",
+          "Parce que les serveurs modernes refusent systématiquement les JWT contenant des données personnelles",
+          "Parce qu'un JWT ne peut contenir que des nombres entiers"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise qu'un JWT est signé mais pas chiffré : son payload est lisible en Base64 par quiconque l'intercepte.",
+        "difficulty": "hard",
+        "tags": [
+          "jwt",
+          "security"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Contrôle d’accès cassé et IDOR",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce qu’une élévation de privilèges horizontale ?",
+        "options": [
+          "Accéder aux données d’un autre utilisateur de même niveau",
+          "Devenir administrateur",
+          "Modifier son propre profil",
+          "Se déconnecter puis se reconnecter"
+        ],
+        "correct": 0,
+        "explanation": "L’horizontale touche un utilisateur de même niveau de privilège, contrairement à la verticale qui vise un niveau supérieur.",
+        "difficulty": "medium",
+        "tags": [
+          "idor"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi masquer un bouton admin côté frontend n’est-il pas suffisant ?",
+        "options": [
+          "Le CSS peut être désactivé",
+          "Le contrôle doit être vérifié côté serveur, pas seulement dans l’interface",
+          "Les boutons cachés ralentissent la page",
+          "Ce n’est jamais un problème"
+        ],
+        "correct": 1,
+        "explanation": "Un attaquant peut appeler directement l’endpoint sans passer par l’interface — le contrôle doit être serveur.",
+        "difficulty": "medium",
+        "tags": [
+          "controle-acces"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que signifie l'acronyme IDOR ?",
+        "options": [
+          "Insecure Direct Object Reference",
+          "Internal Data Object Retrieval",
+          "Identity and Data Object Restriction",
+          "Indirect Denial of Resource"
+        ],
+        "correct": 0,
+        "explanation": "IDOR signifie Insecure Direct Object Reference, tel que défini dans le chapitre.",
+        "difficulty": "easy",
+        "tags": [
+          "idor"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Un utilisateur standard qui accède aux données d'un AUTRE utilisateur de même niveau de privilège illustre quel type d'élévation ?",
+        "options": [
+          "Horizontale",
+          "Verticale",
+          "Transversale",
+          "Cryptographique"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre définit l'élévation horizontale comme l'accès aux données d'un autre utilisateur de même niveau.",
+        "difficulty": "easy",
+        "tags": [
+          "privilege-escalation"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi masquer un bouton ou un lien admin côté frontend n'est-il pas, selon ce chapitre, un contrôle d'accès valide ?",
+        "options": [
+          "Parce que c'est de la sécurité par l'obscurité : le contrôle doit être appliqué côté serveur à chaque requête",
+          "Parce que les navigateurs modernes affichent toujours les éléments masqués via CSS",
+          "Parce que masquer un bouton ralentit le chargement de la page",
+          "Parce que cela empêche uniquement les attaques SQL, pas les IDOR"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise que masquer un élément côté frontend est de la sécurité par l'obscurité ; le contrôle doit être appliqué côté serveur.",
+        "difficulty": "medium",
+        "tags": [
+          "access-control",
+          "frontend"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans la méthodologie de test croisé décrite (matrice rôles × endpoints), pourquoi faut-il disposer d'au moins deux comptes de même niveau de privilège ?",
+        "options": [
+          "Pour tester le contrôle d'accès horizontal entre deux utilisateurs équivalents",
+          "Pour doubler la vitesse du bruteforce Hydra",
+          "Parce qu'un seul compte ne peut pas se connecter deux fois de suite",
+          "Pour tester uniquement l'élévation verticale vers l'administrateur"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'il faut disposer d'au moins deux comptes de même niveau pour tester le contrôle d'accès horizontal.",
+        "difficulty": "medium",
+        "tags": [
+          "methodologie",
+          "idor"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "`GET /admin/users` accessible directement même sans rôle admin, alors que seul un bouton était caché côté interface, illustre quel type de faille ?",
+        "options": [
+          "Une élévation de privilèges verticale",
+          "Une élévation de privilèges horizontale",
+          "Une injection SQL",
+          "Une faille SSRF"
+        ],
+        "correct": 0,
+        "explanation": "Cet exemple du chapitre illustre l'élévation verticale : un utilisateur accède à des fonctionnalités réservées à un niveau supérieur.",
+        "difficulty": "medium",
+        "tags": [
+          "vertical-escalation"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi le contrôle d'accès cassé est-il considéré comme particulièrement difficile à couvrir exhaustivement en test, selon l'introduction de ce chapitre ?",
+        "options": [
+          "Parce qu'il dépend entièrement de la logique métier propre à chaque application, contrairement à des vulnérabilités plus génériques",
+          "Parce qu'aucun outil automatisé n'existe pour le détecter",
+          "Parce qu'il ne concerne que les applications utilisant des JWT",
+          "Parce qu'il nécessite systématiquement un accès physique au serveur"
+        ],
+        "correct": 0,
+        "explanation": "L'introduction précise que le contrôle d'accès cassé dépend entièrement de la logique métier de chaque application, ce qui rend sa couverture exhaustive difficile.",
+        "difficulty": "hard",
+        "tags": [
+          "access-control",
+          "methodologie"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — SSRF, configuration et composants vulnérables",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi 169.254.169.254 est-elle une cible privilégiée en SSRF sur le cloud ?",
+        "options": [
+          "C’est l’adresse de Google",
+          "Elle expose les métadonnées de l’instance cloud, parfois des identifiants IAM",
+          "C’est toujours bloquée",
+          "Elle ne fonctionne qu’en IPv6"
+        ],
+        "correct": 1,
+        "explanation": "Sur des infrastructures comme AWS, cette adresse locale expose des métadonnées sensibles de l’instance.",
+        "difficulty": "hard",
+        "tags": [
+          "ssrf"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "À quoi sert searchsploit ?",
+        "options": [
+          "Scanner des ports",
+          "Rechercher des exploits connus pour un composant/version donné",
+          "Bruteforcer un mot de passe",
+          "Intercepter du trafic HTTP"
+        ],
+        "correct": 1,
+        "explanation": "searchsploit recherche dans une base locale d’exploits publics correspondant à un logiciel et une version.",
+        "difficulty": "easy",
+        "tags": [
+          "cve"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que force une attaque SSRF le serveur cible à faire ?",
+        "options": [
+          "Effectuer une requête HTTP vers une destination choisie par l'attaquant",
+          "Envoyer un email de phishing à tous les utilisateurs",
+          "Chiffrer sa base de données avec une clé fournie par l'attaquant",
+          "Redémarrer automatiquement ses services"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre définit le SSRF comme le fait de pousser le serveur à effectuer une requête HTTP vers une destination choisie par l'attaquant.",
+        "difficulty": "easy",
+        "tags": [
+          "ssrf"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que recherche l'outil `searchsploit` utilisé dans ce chapitre ?",
+        "options": [
+          "Des exploits publics connus pour une version précise d'un composant/logiciel",
+          "Des sous-domaines valides d'une cible",
+          "Des mots de passe par bruteforce",
+          "Des en-têtes de sécurité manquants"
+        ],
+        "correct": 0,
+        "explanation": "searchsploit recherche des exploits connus pour un composant/version dans la base locale Kali.",
+        "difficulty": "easy",
+        "tags": [
+          "searchsploit",
+          "cve"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi l'adresse 169.254.169.254 est-elle une cible privilégiée dans une attaque SSRF sur une infrastructure cloud ?",
+        "options": [
+          "Elle expose les métadonnées de l'instance, potentiellement des identifiants IAM temporaires",
+          "Elle correspond systématiquement à l'adresse du serveur de base de données",
+          "Elle permet de contourner instantanément tout pare-feu applicatif",
+          "Elle est l'adresse par défaut de tous les panneaux d'administration"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique que cette adresse, sur AWS, expose les métadonnées de l'instance, dont des identifiants IAM temporaires.",
+        "difficulty": "medium",
+        "tags": [
+          "ssrf",
+          "cloud-metadata"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel risque pose un listing de répertoire activé sur un serveur web ?",
+        "options": [
+          "Il révèle l'arborescence complète du site, y compris des fichiers sensibles non censés être publics",
+          "Il ralentit systématiquement les temps de réponse du serveur",
+          "Il désactive automatiquement les requêtes HTTPS",
+          "Il empêche l'utilisation de gobuster sur la cible"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que le listing de répertoire révèle l'arborescence complète du site, y compris des fichiers sensibles.",
+        "difficulty": "medium",
+        "tags": [
+          "misconfiguration",
+          "directory-listing"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un mode debug actif en production (ex: DEBUG=True en Django/Flask) est-il jugé particulièrement critique dans ce chapitre ?",
+        "options": [
+          "Il peut permettre l'exécution de code arbitraire via une console de débogage interactive intégrée",
+          "Il ralentit uniquement l'affichage des pages statiques",
+          "Il empêche uniquement l'accès aux logs serveur",
+          "Il ne concerne que les applications sans base de données"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout précise qu'un mode debug actif peut permettre l'exécution de code arbitraire via la console de débogage interactive.",
+        "difficulty": "medium",
+        "tags": [
+          "misconfiguration",
+          "debug-mode"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon ce chapitre, pourquoi le patch management (application rapide des correctifs) est-il présenté comme l'une des mesures les plus rentables en cybersécurité ?",
+        "options": [
+          "Parce que la majorité des compromissions via composants vulnérables exploitent des CVE publiées depuis des mois, pas des zero-days",
+          "Parce qu'il élimine totalement le besoin de tester le contrôle d'accès",
+          "Parce qu'il remplace intégralement l'usage d'un WAF",
+          "Parce qu'il empêche toute attaque SSRF par nature"
+        ],
+        "correct": 0,
+        "explanation": "L'AuditCallout précise que la majorité des compromissions via composants vulnérables exploitent des CVE publiées depuis des mois, pas des zero-days.",
+        "difficulty": "hard",
+        "tags": [
+          "patch-management",
+          "cve"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Méthodologie de test web et rédaction de rapport",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que mesure le score CVSS ?",
+        "options": [
+          "Le temps nécessaire pour exploiter une faille",
+          "La sévérité d’une vulnérabilité selon des critères objectifs",
+          "Le nombre de lignes de code vulnérables",
+          "Le coût de la correction"
+        ],
+        "correct": 1,
+        "explanation": "Le CVSS attribue un score de 0 à 10 selon le vecteur d’attaque, la complexité, les privilèges requis et l’impact.",
+        "difficulty": "easy",
+        "tags": [
+          "cvss"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi une recommandation de correction vague est-elle problématique dans un rapport ?",
+        "options": [
+          "Elle prend trop de place",
+          "Elle n’est pas actionnable par l’équipe de développement",
+          "Elle doit être en anglais",
+          "Ce n’est jamais un problème"
+        ],
+        "correct": 1,
+        "explanation": "Une recommandation doit être spécifique et technique pour être directement exploitable par les développeurs.",
+        "difficulty": "medium",
+        "tags": [
+          "rapport"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que signifie l'acronyme CVSS ?",
+        "options": [
+          "Common Vulnerability Scoring System",
+          "Central Vulnerability Security Standard",
+          "Critical Vulnerability Severity Scale",
+          "Cyber Vulnerability Safety System"
+        ],
+        "correct": 0,
+        "explanation": "CVSS signifie Common Vulnerability Scoring System, tel que défini dans le chapitre.",
+        "difficulty": "easy",
+        "tags": [
+          "cvss"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "À quelle plage de score CVSS correspond une sévérité 'Critique' selon le tableau de ce chapitre ?",
+        "options": [
+          "9.0 - 10.0",
+          "7.0 - 8.9",
+          "4.0 - 6.9",
+          "0.1 - 3.9"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des sévérités CVSS du chapitre associe la plage 9.0-10.0 à la sévérité Critique.",
+        "difficulty": "easy",
+        "tags": [
+          "cvss",
+          "severity"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelles sont les quatre sections principales d'un rapport de pentest professionnel décrites dans ce chapitre ?",
+        "options": [
+          "Synthèse exécutive, méthodologie, détail de chaque vulnérabilité, annexes techniques",
+          "Introduction, scan de ports, exploitation, conclusion",
+          "Résumé, factures, plan d'action commercial, signatures",
+          "CVSS, gobuster, sqlmap, Burp Suite"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre structure le rapport en synthèse exécutive, méthodologie, détail de chaque vulnérabilité et annexes techniques.",
+        "difficulty": "medium",
+        "tags": [
+          "rapport",
+          "structure"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi une recommandation de correction comme 'sécuriser l'application' est-elle jugée sans valeur actionnable ?",
+        "options": [
+          "Parce qu'elle n'est pas spécifique ni techniquement exploitable par l'équipe de développement",
+          "Parce qu'elle est toujours fausse techniquement",
+          "Parce qu'elle concerne uniquement les vulnérabilités de sévérité faible",
+          "Parce qu'elle nécessite obligatoirement un score CVSS de 10"
+        ],
+        "correct": 0,
+        "explanation": "L'AuditCallout précise qu'une bonne recommandation doit être spécifique, technique et directement exploitable, contrairement à une formule vague.",
+        "difficulty": "medium",
+        "tags": [
+          "rapport",
+          "recommandations"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi est-il utile de documenter dans un rapport ce qui a été testé SANS trouver de vulnérabilité ?",
+        "options": [
+          "Cela prouve la couverture réelle du test au client",
+          "Cela permet d'augmenter artificiellement le nombre de vulnérabilités trouvées",
+          "Cela remplace la nécessité de fournir un score CVSS",
+          "Cela dispense de rédiger une synthèse exécutive"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre liste cet oubli comme une erreur fréquente : documenter les tests sans résultat prouve la couverture du test.",
+        "difficulty": "medium",
+        "tags": [
+          "rapport",
+          "couverture"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans la méthodologie de ce cours, quels chapitres sont associés à la phase 'Authentification et contrôle d'accès' du schéma de méthodologie complète ?",
+        "options": [
+          "Chapitres 5 et 6",
+          "Chapitres 3 et 4",
+          "Chapitres 1 et 2",
+          "Chapitre 7 uniquement"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre associe explicitement la phase Authentification et contrôle d'accès aux chapitres 5 et 6.",
+        "difficulty": "hard",
+        "tags": [
+          "methodologie"
+        ]
+      }
+    ]
+  }
+}

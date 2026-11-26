@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { cacheService, STATS_CACHE_KEYS } from '@/infrastructure/cache'
+import { cacheService, statsCacheKeys } from '@/infrastructure/cache'
 import type { IQuizRepository } from '../interfaces'
 import type { Quiz, QuizAttempt, QuizAttemptResult, QuizAttemptWithContext } from '@/domain'
 
@@ -12,29 +12,24 @@ export class PrismaQuizRepository implements IQuizRepository {
     return prisma.quiz.findUnique({ where: { id } }) as unknown as Promise<Quiz | null>
   }
 
-  async recordAttempt(quizId: string, result: QuizAttemptResult): Promise<QuizAttempt> {
+  async findWithContext(id: string): Promise<(Quiz & { courseSlug: string }) | null> {
+    const quiz = await prisma.quiz.findUnique({ where: { id }, include: { chapter: { select: { course: { select: { slug: true } } } } } })
+    if (!quiz) return null
+    const { chapter, ...rest } = quiz
+    return { ...(rest as unknown as Quiz), courseSlug: chapter.course.slug }
+  }
+
+  async recordAttempt(userId: string, quizId: string, result: QuizAttemptResult): Promise<QuizAttempt> {
     const attempt = await prisma.quizAttempt.create({
-      data: {
-        quizId,
-        score: result.score,
-        total: result.total,
-        answers: result.answers,
-        duration: result.duration,
-      },
+      data: { userId, quizId, score: result.score, total: result.total, answers: result.answers, duration: result.duration },
     })
-    await cacheService.del(...STATS_CACHE_KEYS)
+    await cacheService.del(...statsCacheKeys(userId))
     return attempt as unknown as QuizAttempt
   }
 
-  async getRecentAttempts(limit: number): Promise<QuizAttempt[]> {
-    return prisma.quizAttempt.findMany({
-      orderBy: { createdAt: 'desc' },
-      take: limit,
-    }) as unknown as Promise<QuizAttempt[]>
-  }
-
-  async getAttemptsWithChapterContext(): Promise<QuizAttemptWithContext[]> {
+  async getAttemptsWithChapterContext(userId: string): Promise<QuizAttemptWithContext[]> {
     const attempts = await prisma.quizAttempt.findMany({
+      where: { userId },
       orderBy: { createdAt: 'asc' },
       include: { quiz: { include: { chapter: { include: { course: true } } } } },
     })

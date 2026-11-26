@@ -1,0 +1,37 @@
+{
+  "title": "La Prise de Contrôle Totale",
+  "category": "web",
+  "difficulty": "advanced",
+  "estimatedTime": 70,
+  "totalPoints": 700,
+  "description": "Un audit complet de bout en bout : contourner l'authentification par injection SQL, remonter jusqu'à une sauvegarde de développeur par path traversal, puis détourner la logique métier du panier pour compromettre entièrement la boutique.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "juice-shop",
+      "image": "bkimminich/juice-shop",
+      "ip": "10.10.0.10",
+      "hostname": "shop.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Une injection SQL classique sur le champ email (' OR 1=1--) contourne l’authentification et donne accès au compte administrateur",
+      "value": "FLAG{sqli_authentification_contournee}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Contourne le filtre d’extension du endpoint de téléchargement pour accéder à un fichier du dossier ftp/ non listé dans l’interface",
+      "value": "FLAG{sauvegarde_dev_identifiants_extraits}",
+      "points": 250
+    },
+    {
+      "flagId": "flag-3",
+      "hint": "Intercepte la requête d’ajout au panier et pousse le prix d’un article en négatif pour faire basculer le total de la commande sous zéro",
+      "value": "FLAG{total_commande_negatif}",
+      "points": 300
+    }
+  ]
+}

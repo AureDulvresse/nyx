@@ -1,0 +1,77 @@
+[
+  {
+    "id": "maths-001",
+    "front": "17 mod 5 = ?",
+    "back": "2, car 17 = 3×5 + 2 (le reste de la division entière)."
+  },
+  {
+    "id": "maths-002",
+    "front": "Pourquoi RSA utilise-t-il l'exponentiation modulaire plutôt que calculer a^b directement ?",
+    "back": "a^b serait astronomiquement grand ; réduire modulo n à chaque étape garde des nombres de taille raisonnable."
+  },
+  {
+    "id": "maths-003",
+    "front": "Qu'est-ce qu'un nombre premier ?",
+    "back": "Un entier supérieur à 1 qui n'a que deux diviseurs : 1 et lui-même."
+  },
+  {
+    "id": "maths-004",
+    "front": "Que révèle un PGCD non trivial entre deux modules RSA ?",
+    "back": "Un facteur premier partagé entre les deux clés, ce qui casse instantanément les deux clés concernées."
+  },
+  {
+    "id": "maths-005",
+    "front": "Propriété clé du XOR utilisée en cryptographie",
+    "back": "(message XOR clé) XOR clé = message original — appliqué deux fois avec la même clé, le XOR s'annule."
+  },
+  {
+    "id": "maths-006",
+    "front": "Pourquoi réutiliser une même clé XOR pour chiffrer deux messages est-il dangereux ?",
+    "back": "En combinant les deux textes chiffrés par XOR, la clé s'annule et révèle une relation directe entre les messages clairs."
+  },
+  {
+    "id": "maths-007",
+    "front": "Espace de recherche d'un mot de passe de 8 caractères parmi 94 possibles",
+    "back": "94^8, soit environ 6 millions de milliards de combinaisons."
+  },
+  {
+    "id": "maths-008",
+    "front": "Comment se combinent les probabilités de deux événements indépendants ?",
+    "back": "Elles se multiplient — c'est ce qui permet de calculer l'espace de recherche total d'un mot de passe."
+  },
+  {
+    "id": "maths-009",
+    "front": "Entropie (théorie de l'information)",
+    "back": "Mesure en bits de l'imprévisibilité d'une donnée, égale à log2(N) pour N possibilités équiprobables."
+  },
+  {
+    "id": "maths-010",
+    "front": "Pourquoi l'entropie réelle d'un mot de passe humain est souvent plus faible que sa valeur théorique ?",
+    "back": "Des motifs prévisibles (mots du dictionnaire, substitutions comme a→@) réduisent l'incertitude réellement exploitable par un attaquant."
+  },
+  {
+    "id": "maths-011",
+    "front": "Pourquoi la médiane est-elle plus robuste que la moyenne face aux valeurs extrêmes ?",
+    "back": "Elle sépare le jeu de données en deux moitiés égales sans être déformée par un pic aberrant, contrairement à la moyenne."
+  },
+  {
+    "id": "maths-012",
+    "front": "Règle statistique courante pour détecter une anomalie",
+    "back": "Signaler toute valeur s'écartant de plus de 2 ou 3 écarts-types de la moyenne habituelle."
+  },
+  {
+    "id": "maths-013",
+    "front": "Que modélise BloodHound sous forme de graphe orienté ?",
+    "back": "Un domaine Active Directory, où chaque arête représente une relation de privilège à sens unique entre nœuds."
+  },
+  {
+    "id": "maths-014",
+    "front": "Différence entre parcours en largeur (BFS) et en profondeur (DFS) dans un graphe",
+    "back": "BFS explore niveau par niveau et trouve le chemin le plus court ; DFS explore une branche jusqu'au bout avant de revenir en arrière."
+  },
+  {
+    "id": "maths-015",
+    "front": "Quelle notion mathématique explique que BloodHound calcule automatiquement un chemin d'attaque ?",
+    "back": "La théorie des graphes — trouver un chemin d'attaque revient à résoudre un problème de recherche de chemin dans un graphe orienté."
+  }
+]

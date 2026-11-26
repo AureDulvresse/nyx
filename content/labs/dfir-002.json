@@ -1,0 +1,31 @@
+{
+  "title": "Ce Que la Mémoire Se Souvient",
+  "category": "dfir",
+  "difficulty": "advanced",
+  "estimatedTime": 60,
+  "totalPoints": 650,
+  "description": "Analyse un dump mémoire complet avec Volatility pour repérer un processus dissimulé et extraire les artefacts laissés par l'attaquant.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "forensics-host",
+      "image": "nyx/lab-dfir-workstation",
+      "ip": "10.10.0.10",
+      "hostname": "victim-ws2.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Compare pslist et psscan pour repérer un processus dissimulé",
+      "value": "FLAG{processus_dissimule_trouve}",
+      "points": 250
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "netscan révèle la connexion sortante, la mémoire du processus révèle les identifiants",
+      "value": "FLAG{artefacts_memoire_extraits}",
+      "points": 400
+    }
+  ]
+}

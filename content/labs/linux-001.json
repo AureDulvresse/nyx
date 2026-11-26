@@ -1,0 +1,31 @@
+{
+  "title": "Élévation Silencieuse",
+  "category": "exploitation",
+  "difficulty": "beginner",
+  "estimatedTime": 35,
+  "totalPoints": 350,
+  "description": "Un accès utilisateur limité t'a été fourni sur une machine Linux mal configurée. Trouve le chemin d'élévation de privilèges jusqu'à root.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "victim",
+      "image": "tleemcjr/metasploitable2",
+      "ip": "10.10.0.10",
+      "hostname": "internal.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Énumère les binaires SUID sur la machine cible",
+      "value": "FLAG{suid_binary_found}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Utilise le binaire SUID pour obtenir un shell root",
+      "value": "FLAG{root_shell_obtained}",
+      "points": 200
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "intro-cyber-001",
+    "front": "Quelles sont les trois propriétés de la triade CIA ?",
+    "back": "Confidentialité, Intégrité et Disponibilité — les trois piliers de toute analyse de sécurité."
+  },
+  {
+    "id": "intro-cyber-002",
+    "front": "APT (Advanced Persistent Threat)",
+    "back": "Groupe d'attaquants sophistiqués, souvent étatiques, menant des campagnes d'intrusion longues et discrètes."
+  },
+  {
+    "id": "intro-cyber-003",
+    "front": "Une attaque DDoS de plusieurs heures sans vol de données touche quelle propriété de la CIA ?",
+    "back": "La disponibilité — le service devient inaccessible, sans atteinte à la confidentialité ni à l'intégrité."
+  },
+  {
+    "id": "intro-cyber-004",
+    "front": "Quelle est la seule différence entre un hacker éthique et un cybercriminel ?",
+    "back": "L'autorisation écrite préalable du propriétaire du système, définissant le périmètre et les règles du test."
+  },
+  {
+    "id": "intro-cyber-005",
+    "front": "Loi Godfrain",
+    "back": "Loi française (art. 323-1 du Code pénal) réprimant l'accès ou le maintien frauduleux dans un système informatique."
+  },
+  {
+    "id": "intro-cyber-006",
+    "front": "Quel délai est généralement considéré comme standard avant une divulgation publique responsable ?",
+    "back": "90 jours, le temps laissé à l'organisation pour corriger la vulnérabilité découverte."
+  },
+  {
+    "id": "intro-cyber-007",
+    "front": "Quelles sont les 5 phases d'un pentest selon le référentiel CEH ?",
+    "back": "Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks."
+  },
+  {
+    "id": "intro-cyber-008",
+    "front": "Reconnaissance passive",
+    "back": "Collecte d'informations sans interaction directe avec la cible (OSINT, whois, réseaux sociaux) — indétectable par elle."
+  },
+  {
+    "id": "intro-cyber-009",
+    "front": "Cyber Kill Chain",
+    "back": "Modèle défensif de Lockheed Martin en 7 étapes, de la reconnaissance jusqu'aux « actions sur objectifs » (exfiltration, chiffrement, sabotage…), utilisé par les SOC."
+  },
+  {
+    "id": "intro-cyber-010",
+    "front": "Quelle est la différence entre une vulnérabilité et un risque ?",
+    "back": "La vulnérabilité est une faiblesse du système ; le risque est la probabilité qu'une menace l'exploite, pondérée par l'impact."
+  },
+  {
+    "id": "intro-cyber-011",
+    "front": "Risque résiduel",
+    "back": "Risque qui subsiste après application des mesures de sécurité ; jamais nul, il doit être accepté formellement par la direction."
+  },
+  {
+    "id": "intro-cyber-012",
+    "front": "Quelles sont les quatre stratégies de traitement d'un risque ?",
+    "back": "Éviter, réduire (mitiger), transférer et accepter."
+  },
+  {
+    "id": "intro-cyber-013",
+    "front": "GRC (Gouvernance, Risque, Conformité)",
+    "back": "Famille de métiers cybersécurité incluant RSSI, auditeur ISO 27001 et DPO, centrée sur la gouvernance de la sécurité."
+  },
+  {
+    "id": "intro-cyber-014",
+    "front": "Pourquoi est-il déconseillé de viser l'OSCP sans bases solides en Linux et réseaux ?",
+    "back": "La difficulté ressentie vient alors des fondamentaux manquants, pas du pentest lui-même, ce qui démotive inutilement."
+  },
+  {
+    "id": "intro-cyber-015",
+    "front": "Quel est l'ordre logique du parcours de certifications proposé par Nyx ?",
+    "back": "Security+ ou CEH en base, puis eJPT, PNPT, et enfin OSCP, avec des branches spécialisées GCFE ou CISSP."
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "3": {
+    "title": "OpenSSL — chiffrer, déchiffrer et gérer des certificats",
+    "environment": "Kali Linux (terminal Nyx Shell)",
+    "objectives": [
+      "Chiffrer et déchiffrer un fichier avec AES en ligne de commande",
+      "Générer une paire de clés RSA",
+      "Générer un certificat auto-signé"
+    ],
+    "steps": [
+      {
+        "title": "Chiffrer un fichier en AES-256",
+        "description": "Chiffre un fichier texte avec une clé symétrique.",
+        "code": "openssl enc -aes-256-cbc -salt -in secret.txt -out secret.enc"
+      },
+      {
+        "title": "Déchiffrer le fichier",
+        "description": "Retrouve le contenu original avec la même clé.",
+        "code": "openssl enc -d -aes-256-cbc -in secret.enc -out secret_dechiffre.txt"
+      },
+      {
+        "title": "Générer une paire de clés RSA",
+        "description": "Crée une clé privée puis extrait la clé publique correspondante.",
+        "code": "openssl genrsa -out cle_privee.pem 2048 && openssl rsa -in cle_privee.pem -pubout -out cle_publique.pem"
+      },
+      {
+        "title": "Générer un certificat auto-signé",
+        "description": "Crée un certificat X.509 auto-signé valable 365 jours.",
+        "code": "openssl req -x509 -new -key cle_privee.pem -days 365 -out certificat.pem"
+      }
+    ]
+  }
+}

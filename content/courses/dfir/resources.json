@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "NIST SP 800-61r3 — Incident Response Recommendations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "type": "pdf"
+    }
+  ],
+  "2": [
+    {
+      "title": "SANS — Digital Forensics posters et guides",
+      "url": "https://www.sans.org/posters/",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "Volatility 3 — Documentation officielle",
+      "url": "https://volatility3.readthedocs.io/",
+      "type": "tool"
+    }
+  ],
+  "4": [
+    {
+      "title": "Microsoft — Windows Prefetch forensics",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/w8cookbook/prefetch-files",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Microsoft — Référence des événements de sécurité Windows",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/windows-security-audit-events",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "Wireshark — Documentation officielle",
+      "url": "https://www.wireshark.org/docs/",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "VirusTotal",
+      "url": "https://www.virustotal.com/",
+      "type": "tool"
+    }
+  ],
+  "8": [
+    {
+      "title": "MITRE ATT&CK — Framework complet",
+      "url": "https://attack.mitre.org/",
+      "type": "link"
+    }
+  ]
+}

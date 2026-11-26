@@ -1,35 +1,28 @@
 import { prisma } from '@/lib/prisma'
-import type { ICommentRepository, IResourceRepository } from '../interfaces'
-import type { Comment, Resource, ResourceType } from '@/domain'
-
-export class PrismaCommentRepository implements ICommentRepository {
-  async findByChapter(chapterId: string): Promise<Comment[]> {
-    const comments = await prisma.comment.findMany({ where: { chapterId }, orderBy: { createdAt: 'asc' } })
-    return comments as unknown as Comment[]
-  }
-
-  async create(chapterId: string, author: string, content: string): Promise<Comment> {
-    const comment = await prisma.comment.create({ data: { chapterId, author, content } })
-    return comment as unknown as Comment
-  }
-
-  async delete(id: string): Promise<void> {
-    await prisma.comment.delete({ where: { id } })
-  }
-}
+import type { IResourceRepository } from '../interfaces'
+import type { Resource, ResourceType } from '@/domain'
 
 export class PrismaResourceRepository implements IResourceRepository {
-  async findByChapter(chapterId: string): Promise<Resource[]> {
-    const resources = await prisma.resource.findMany({ where: { chapterId }, orderBy: { createdAt: 'asc' } })
+  /** Curated resources + the ones this learner added. */
+  async findByChapter(chapterId: string, userId: string): Promise<Resource[]> {
+    const resources = await prisma.resource.findMany({
+      where: { chapterId, OR: [{ isCurated: true }, { userId }] },
+      orderBy: { createdAt: 'asc' },
+    })
     return resources as unknown as Resource[]
   }
 
-  async create(input: { chapterId: string; title: string; url: string; type: ResourceType; note?: string }): Promise<Resource> {
-    const resource = await prisma.resource.create({ data: input })
+  async create(
+    userId: string,
+    input: { chapterId: string; title: string; url: string; type: ResourceType; note?: string }
+  ): Promise<Resource> {
+    const resource = await prisma.resource.create({ data: { ...input, userId } })
     return resource as unknown as Resource
   }
 
-  async delete(id: string): Promise<void> {
-    await prisma.resource.delete({ where: { id } })
+  /** Only the learner's own, non-curated resources can be deleted. Returns false otherwise. */
+  async delete(userId: string, id: string): Promise<boolean> {
+    const { count } = await prisma.resource.deleteMany({ where: { id, userId, isCurated: false } })
+    return count > 0
   }
 }

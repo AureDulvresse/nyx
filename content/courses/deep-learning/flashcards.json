@@ -1,0 +1,77 @@
+[
+  {
+    "id": "deep-learning-001",
+    "front": "Pourquoi un perceptron isolé ne peut-il pas apprendre la fonction XOR ?",
+    "back": "Parce que XOR n'est pas linéairement séparable, et un perceptron isolé ne peut modéliser que des séparations linéaires."
+  },
+  {
+    "id": "deep-learning-002",
+    "front": "Rôle de la fonction d'activation ReLU",
+    "back": "Retourne 0 pour toute entrée négative et l'entrée elle-même sinon ; la plus utilisée dans les couches internes des réseaux profonds."
+  },
+  {
+    "id": "deep-learning-003",
+    "front": "Que fait la rétropropagation (backpropagation) ?",
+    "back": "Elle calcule l'erreur en sortie puis la propage en arrière couche par couche, via la dérivation en chaîne, pour déterminer la contribution de chaque poids à l'erreur."
+  },
+  {
+    "id": "deep-learning-004",
+    "front": "Les trois parties d'un réseau de neurones profond",
+    "back": "Couche d'entrée, une ou plusieurs couches cachées, et couche de sortie."
+  },
+  {
+    "id": "deep-learning-005",
+    "front": "Que produit une opération de convolution sur une image ?",
+    "back": "Une carte d'activation (feature map) qui indique où un motif détecté par le filtre apparaît dans l'image."
+  },
+  {
+    "id": "deep-learning-006",
+    "front": "Rôle du max-pooling dans un CNN",
+    "back": "Réduit la dimension d'une carte d'activation en conservant la valeur maximale par région, diminuant le calcul et renforçant la robustesse aux petites variations de position."
+  },
+  {
+    "id": "deep-learning-007",
+    "front": "Qu'est-ce que l'état caché d'un RNN ?",
+    "back": "Une représentation qui résume l'information des éléments précédents d'une séquence, transmise et mise à jour à chaque étape."
+  },
+  {
+    "id": "deep-learning-008",
+    "front": "Quelles sont les trois portes d'une cellule LSTM ?",
+    "back": "Porte d'oubli, porte d'entrée et porte de sortie, qui régulent ce qui est retenu, ajouté ou transmis dans la mémoire."
+  },
+  {
+    "id": "deep-learning-009",
+    "front": "Quel problème l'attention résout-elle par rapport aux RNN ?",
+    "back": "L'impossibilité de paralléliser le traitement séquentiel et le gradient qui s'évanouit sur les longues séquences, en permettant à chaque élément d'accéder directement à tous les autres."
+  },
+  {
+    "id": "deep-learning-010",
+    "front": "Avantage clé de l'architecture Transformer sur les RNN pour l'entraînement",
+    "back": "Le traitement de toute la séquence en parallèle, plutôt qu'élément par élément, permettant d'entraîner sur des volumes de texte bien plus grands."
+  },
+  {
+    "id": "deep-learning-011",
+    "front": "Pourquoi les GPU accélèrent-ils l'entraînement du deep learning ?",
+    "back": "Parce que l'essentiel des calculs (propagation avant, rétropropagation) sont d'immenses multiplications matricielles, que des milliers de cœurs GPU exécutent massivement en parallèle."
+  },
+  {
+    "id": "deep-learning-012",
+    "front": "Principe du dropout",
+    "back": "Désactive aléatoirement une fraction des neurones à chaque étape d'entraînement, évitant que le réseau ne dépende trop de neurones spécifiques."
+  },
+  {
+    "id": "deep-learning-013",
+    "front": "Qu'est-ce qu'une attaque adversariale ?",
+    "back": "Une modification légère, souvent imperceptible, d'une entrée conçue pour tromper un modèle et lui faire produire une prédiction erronée avec forte confiance."
+  },
+  {
+    "id": "deep-learning-014",
+    "front": "Quatre limites majeures du deep learning en sécurité",
+    "back": "Opacité (manque d'interprétabilité), vulnérabilité adversariale, dérive de concept, et forte dépendance à la qualité/volume des données."
+  },
+  {
+    "id": "deep-learning-015",
+    "front": "Qu'est-ce qu'un mini-batch, et pourquoi l'utiliser ?",
+    "back": "Un petit groupe d'exemples sur lequel on calcule un gradient moyen avant mise à jour des poids ; un compromis entre stabilité du gradient et parallélisation efficace sur GPU."
+  }
+]

@@ -1,6 +1,5 @@
 import type { ITPRepository } from '@/repositories'
 import type { IDockerService } from '@/infrastructure/docker/docker.service'
-import type { TP } from '@/domain'
 import { labConfig } from '@/config/lab.config'
 
 const DEFAULT_TP_IMAGE = 'nyx/kali-tools'
@@ -11,8 +10,8 @@ export class TPService {
     private dockerService: IDockerService
   ) {}
 
-  async startSession(tpId: string): Promise<{ sessionId: string }> {
-    const tp = await this.tpRepo.findById(tpId)
+  async startSession(userId: string, tpId: string): Promise<{ sessionId: string }> {
+    const tp = await this.tpRepo.findById(tpId, userId)
     if (!tp) throw new Error('TP introuvable')
 
     const { maxConcurrentSessions } = labConfig
@@ -22,20 +21,12 @@ export class TPService {
     }
 
     const sessionId = crypto.randomUUID()
-    await this.dockerService.startTPEnvironment(sessionId, DEFAULT_TP_IMAGE, tp.targets)
+    await this.dockerService.startTPEnvironment(sessionId, DEFAULT_TP_IMAGE, tp.targets, userId)
     return { sessionId }
   }
 
-  async stopSession(sessionId: string): Promise<void> {
+  async stopSession(userId: string, sessionId: string): Promise<void> {
+    if ((await this.dockerService.getSessionOwner(sessionId)) !== userId) throw new Error('Session introuvable.')
     await this.dockerService.stopTPEnvironment(sessionId)
-  }
-
-  /** Marks one step as (un)completed. Returns null when the TP doesn't exist. */
-  async setStepCompleted(tpId: string, stepIndex: number, completed: boolean): Promise<TP | null> {
-    const tp = await this.tpRepo.findById(tpId)
-    if (!tp) return null
-
-    const steps = tp.steps.map((step, i) => (i === stepIndex ? { ...step, completed } : step))
-    return this.tpRepo.updateSteps(tpId, steps)
   }
 }

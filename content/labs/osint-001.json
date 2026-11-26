@@ -1,0 +1,31 @@
+{
+  "title": "L'Empreinte Numérique",
+  "category": "osint",
+  "difficulty": "beginner",
+  "estimatedTime": 35,
+  "totalPoints": 350,
+  "description": "À partir de simples informations publiques (documents, réseaux sociaux fictifs, métadonnées de fichiers), reconstitue le profil numérique d'un employé fictif pour préparer une campagne de sensibilisation au phishing.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "target-info",
+      "image": "nyx/lab-osint-target",
+      "ip": "10.10.0.10",
+      "hostname": "osint.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Les métadonnées EXIF d’un document public révèlent le logiciel et l’auteur",
+      "value": "FLAG{metadonnees_exposees}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Croise les informations trouvées pour déduire un schéma probable de mot de passe",
+      "value": "FLAG{profil_numerique_reconstitue}",
+      "points": 200
+    }
+  ]
+}

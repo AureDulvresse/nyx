@@ -1,51 +1,62 @@
-'use client'
-
 import Link from 'next/link'
-import { m } from 'framer-motion'
-import { CheckmarkCircle02Icon, ArrowRight01Icon } from 'hugeicons-react'
-import { StatusBadge } from '@/components/common/StatusBadge'
-import { Card } from '@/components/ui/card'
+import { CheckmarkCircle02Icon, LockIcon, Award01Icon } from 'hugeicons-react'
 import { cn } from '@/lib/utils/cn'
 import type { Chapter } from '@/domain'
 
-export function ChapterList({ courseSlug, chapters }: { courseSlug: string; chapters: Chapter[] }): React.JSX.Element {
+const STATUS_LABEL: Record<Chapter['status'], string> = {
+  completed: 'Validé',
+  in_progress: 'En cours',
+  not_started: '',
+}
+
+export function ChapterList({
+  courseSlug,
+  chapters,
+  exam,
+}: {
+  courseSlug: string
+  chapters: Chapter[]
+  exam: { unlocked: boolean; passed: boolean } | null
+}): React.JSX.Element {
   return (
-    <div className="relative space-y-3">
-      {chapters.map((chapter, i) => {
-        const isCompleted = chapter.status === 'completed'
-        const isLast = i === chapters.length - 1
+    <section>
+      <h2 className="mb-2 font-display text-lg text-text-primary">Chapitres</h2>
+      <ol className="divide-y divide-border rounded-3xl border border-border bg-surface px-5">
+        {chapters.map((chapter) => {
+          const done = chapter.status === 'completed'
+          return (
+            <li key={chapter.id}>
+              <Link href={`/courses/${courseSlug}/${chapter.number}`} className="group flex items-center gap-5 py-4">
+                <span className={cn('w-8 shrink-0 font-display text-2xl tabular-nums', done ? 'text-green' : 'text-text-muted')}>
+                  {done ? <CheckmarkCircle02Icon size={22} aria-label="Validé" /> : chapter.number}
+                </span>
+                <span className="min-w-0 flex-1 text-text-primary transition-colors group-hover:text-purple">{chapter.title}</span>
+                <span className={cn('shrink-0 text-xs', chapter.status === 'in_progress' ? 'text-blue' : 'text-text-muted')}>
+                  {STATUS_LABEL[chapter.status]}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
 
-        return (
-          <div key={chapter.id} className="relative flex gap-4">
-            <div className="flex flex-col items-center">
-              <span
-                className={cn(
-                  'z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold',
-                  isCompleted ? 'bg-green text-background' : 'bg-surface text-text-secondary ring-1 ring-border'
-                )}
-              >
-                {isCompleted ? <CheckmarkCircle02Icon size={18} /> : chapter.number}
-              </span>
-              {!isLast && <div className="w-px flex-1 bg-border" />}
-            </div>
-
-            <Link href={`/courses/${courseSlug}/${chapter.number}`} className="min-w-0 flex-1 pb-1">
-              <m.div whileHover={{ x: 3 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
-                <Card className="group flex items-center justify-between p-4 transition-colors hover:border-violet-nyx/50">
-                  <span className="font-medium text-text-primary">{chapter.title}</span>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <StatusBadge status={chapter.status} />
-                    <ArrowRight01Icon
-                      size={16}
-                      className="text-text-secondary opacity-0 transition-opacity group-hover:opacity-100"
-                    />
-                  </div>
-                </Card>
-              </m.div>
-            </Link>
-          </div>
-        )
-      })}
-    </div>
+        {exam && (
+          <li>
+            {exam.unlocked ? (
+              <Link href={`/courses/${courseSlug}/exam`} className="group flex items-center gap-5 py-4">
+                <Award01Icon size={22} className={cn('w-8 shrink-0', exam.passed ? 'text-green' : 'text-orange')} />
+                <span className="flex-1 text-text-primary group-hover:text-purple">Examen final</span>
+                <span className="text-xs text-text-muted">{exam.passed ? 'Réussi' : 'Disponible'}</span>
+              </Link>
+            ) : (
+              <div className="flex items-center gap-5 py-4 text-text-muted">
+                <LockIcon size={20} className="w-8 shrink-0" />
+                <span className="flex-1">Examen final</span>
+                <span className="text-xs">Valide tous les chapitres pour le débloquer</span>
+              </div>
+            )}
+          </li>
+        )}
+      </ol>
+    </section>
   )
 }

@@ -1,0 +1,42 @@
+{
+  "title": "IA & Agents en Cybersécurité",
+  "category": "IA / Cyber",
+  "color": "#f59e0b",
+  "order": 12,
+  "icon": "AiCloud01Icon",
+  "dependsOn": [
+    "data-science",
+    "python-datasci"
+  ],
+  "description": "Détection d'anomalies par machine learning, agents IA pour l'automatisation SOC, et risques propres à l'IA offensive.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Des réseaux de neurones aux LLM — panorama"
+    },
+    {
+      "number": 2,
+      "title": "Détection d'anomalies par deep learning"
+    },
+    {
+      "number": 3,
+      "title": "Traitement automatique du langage (NLP) appliqué à la sécurité"
+    },
+    {
+      "number": 4,
+      "title": "Agents IA autonomes — principes et architecture"
+    },
+    {
+      "number": 5,
+      "title": "Agents IA pour l'automatisation SOC"
+    },
+    {
+      "number": 6,
+      "title": "IA offensive et risques — prompt injection, deepfakes, IA adversariale"
+    },
+    {
+      "number": 7,
+      "title": "Synthèse — gouvernance et limites de l'IA en cybersécurité"
+    }
+  ]
+}

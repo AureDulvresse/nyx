@@ -1,0 +1,961 @@
+{
+  "1": {
+    "title": "Quiz — Systèmes de fichiers, structure et métadonnées",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que désigne l’acronyme MACB en forensique de fichiers ?",
+        "options": [
+          "Un type de système de fichiers",
+          "Les métadonnées temporelles Modified/Accessed/Changed/Born d’un fichier",
+          "Un protocole réseau",
+          "Un algorithme de hachage"
+        ],
+        "correct": 1,
+        "explanation": "MACB regroupe les quatre horodatages temporels associés à un fichier, essentiels en forensique.",
+        "difficulty": "medium",
+        "tags": [
+          "metadonnees"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi les métadonnées d’un fichier sont-elles aussi importantes que son contenu en investigation ?",
+        "options": [
+          "Elles ne le sont pas",
+          "Elles révèlent le contexte (qui, quand) que le contenu seul ne révèle pas",
+          "Elles remplacent le besoin d’analyser le contenu",
+          "Elles ne concernent que les images"
+        ],
+        "correct": 1,
+        "explanation": "Les métadonnées fournissent un contexte temporel et d’origine indispensable en DFIR.",
+        "difficulty": "easy",
+        "tags": [
+          "forensique"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel système de fichiers utilise une MFT (Master File Table) pour indexer ses fichiers ?",
+        "options": [
+          "NTFS",
+          "ext4",
+          "APFS",
+          "FAT16"
+        ],
+        "correct": 0,
+        "explanation": "La MFT est une structure centrale propre à NTFS qui recense chaque fichier du volume et ses métadonnées.",
+        "difficulty": "easy",
+        "tags": [
+          "ntfs",
+          "mft"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Sur un système Unix/Linux, quelle structure stocke les métadonnées d'un fichier séparément de son nom ?",
+        "options": [
+          "La MFT",
+          "L'inode",
+          "Le registre",
+          "Le superbloc"
+        ],
+        "correct": 1,
+        "explanation": "L'inode stocke les métadonnées du fichier indépendamment de son nom, permettant plusieurs liens vers un même contenu.",
+        "difficulty": "medium",
+        "tags": [
+          "inode",
+          "linux"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que permet d'afficher la commande `stat` sur Linux ?",
+        "options": [
+          "Modifier les permissions d'un fichier",
+          "Les métadonnées complètes d'un fichier, y compris son inode",
+          "Compresser un fichier",
+          "Rechercher un fichier par son contenu"
+        ],
+        "correct": 1,
+        "explanation": "La commande stat affiche l'ensemble des métadonnées d'un fichier, dont son numéro d'inode.",
+        "difficulty": "medium",
+        "tags": [
+          "stat",
+          "metadonnees"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi peut-on créer plusieurs hard links vers un même fichier physique sur Linux ?",
+        "options": [
+          "Parce que le nom du fichier est stocké dans l'inode lui-même",
+          "Parce que le nom du fichier est séparé de son contenu, référencé via l'inode",
+          "Parce que Linux duplique automatiquement le contenu à chaque lien",
+          "Parce que les hard links ne fonctionnent que sur NTFS"
+        ],
+        "correct": 1,
+        "explanation": "La séparation entre nom et inode permet à plusieurs noms de référencer le même contenu physique sans duplication.",
+        "difficulty": "hard",
+        "tags": [
+          "hard-links",
+          "inode"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Parmi ces éléments, lequel ne fait PAS partie des métadonnées MACB d'un fichier ?",
+        "options": [
+          "Modified",
+          "Accessed",
+          "Created",
+          "Encrypted"
+        ],
+        "correct": 3,
+        "explanation": "MACB désigne Modified, Accessed, Created et entry Modified — le chiffrement n'en fait pas partie.",
+        "difficulty": "easy",
+        "tags": [
+          "macb",
+          "forensique"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel rôle jouent les permissions parmi les métadonnées d'un fichier ?",
+        "options": [
+          "Elles indiquent la taille du fichier",
+          "Elles contrôlent l'accès au fichier",
+          "Elles définissent l'extension du fichier",
+          "Elles remplacent le besoin d'un système de fichiers"
+        ],
+        "correct": 1,
+        "explanation": "Les permissions sont une métadonnée dédiée au contrôle d'accès, distincte de la taille ou de l'extension.",
+        "difficulty": "medium",
+        "tags": [
+          "permissions",
+          "metadonnees"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Formats de fichiers et structure interne",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "À quoi sert un \"magic byte\" (signature de fichier) ?",
+        "options": [
+          "À chiffrer le fichier",
+          "À identifier le vrai type d’un fichier indépendamment de son extension",
+          "À compresser le fichier",
+          "À le rendre exécutable"
+        ],
+        "correct": 1,
+        "explanation": "Les magic bytes permettent d’identifier le format réel, même si l’extension a été modifiée.",
+        "difficulty": "medium",
+        "tags": [
+          "magic-bytes"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un fichier renommé avec une fausse extension ne trompe-t-il pas un outil d’analyse sérieux ?",
+        "options": [
+          "Il trompe toujours ces outils",
+          "L’outil vérifie la signature interne réelle du fichier, pas son extension",
+          "Les extensions ne peuvent jamais être modifiées",
+          "Ce n’est vrai que pour les images"
+        ],
+        "correct": 1,
+        "explanation": "L’analyse de la signature interne déjoue le simple renommage d’extension.",
+        "difficulty": "medium",
+        "tags": [
+          "file-carving"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle commande Linux permet d'identifier le vrai type d'un fichier via sa signature interne ?",
+        "options": [
+          "chmod",
+          "file",
+          "grep",
+          "mkdir"
+        ],
+        "correct": 1,
+        "explanation": "La commande file analyse la signature réelle du fichier plutôt que de se fier à son extension.",
+        "difficulty": "easy",
+        "tags": [
+          "file",
+          "magic-bytes"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle séquence d'octets identifie un fichier PNG, indépendamment de son extension affichée ?",
+        "options": [
+          "89 50 4E 47",
+          "FF D8 FF E0",
+          "25 50 44 46",
+          "50 4B 03 04"
+        ],
+        "correct": 0,
+        "explanation": "89 50 4E 47 est la signature (magic bytes) caractéristique du format PNG ; les autres correspondent au JPEG, PDF et ZIP.",
+        "difficulty": "medium",
+        "tags": [
+          "png",
+          "magic-bytes"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Qu'est-ce qui rend le format CSV fragile par rapport à un format comme JSON ?",
+        "options": [
+          "Il ne peut jamais être ouvert par un tableur",
+          "Une virgule ou un retour à la ligne dans une valeur peut casser la structure",
+          "Il est toujours plus volumineux que JSON",
+          "Il ne supporte aucun caractère Unicode"
+        ],
+        "correct": 1,
+        "explanation": "Le CSV, simple mais fragile, se casse facilement quand une valeur contient elle-même le séparateur ou un saut de ligne.",
+        "difficulty": "medium",
+        "tags": [
+          "csv",
+          "formats-texte"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi le format PDF a-t-il historiquement été une source de vulnérabilités pour les analyseurs de documents ?",
+        "options": [
+          "Parce qu'il est un format texte très simple",
+          "Parce qu'il combine texte, images et mise en page dans une structure interne complexe",
+          "Parce qu'il ne peut contenir aucun contenu actif",
+          "Parce qu'il est toujours chiffré par défaut"
+        ],
+        "correct": 1,
+        "explanation": "La complexité interne du PDF (texte, images, mise en page) a historiquement multiplié les surfaces d'attaque pour les analyseurs.",
+        "difficulty": "hard",
+        "tags": [
+          "pdf",
+          "formats-binaires"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un antivirus qui ne vérifie que l'extension d'un fichier est-il facilement contourné ?",
+        "options": [
+          "Les antivirus ne vérifient jamais les extensions",
+          "Renommer un exécutable malveillant ne change pas sa signature binaire réelle",
+          "Les extensions ne peuvent pas être modifiées sur un système de fichiers",
+          "Les antivirus ne scannent que les fichiers portant l'extension .exe"
+        ],
+        "correct": 1,
+        "explanation": "La signature binaire et le comportement à l'exécution restent inchangés, quel que soit le renommage de l'extension.",
+        "difficulty": "easy",
+        "tags": [
+          "antivirus",
+          "extension"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle commande permet d'afficher les premiers octets d'un fichier en hexadécimal ?",
+        "options": [
+          "file",
+          "cat",
+          "xxd",
+          "stat"
+        ],
+        "correct": 2,
+        "explanation": "xxd affiche le contenu binaire d'un fichier en hexadécimal, utile pour vérifier une signature.",
+        "difficulty": "medium",
+        "tags": [
+          "xxd",
+          "hexadecimal"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Fondamentaux des bases relationnelles",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que permet une clé étrangère dans une base relationnelle ?",
+        "options": [
+          "Rien de particulier",
+          "De lier une ligne d’une table à une ligne d’une autre table, garantissant l’intégrité référentielle",
+          "De chiffrer une colonne",
+          "D’indexer automatiquement la table"
+        ],
+        "correct": 1,
+        "explanation": "La clé étrangère garantit qu’une référence pointe toujours vers une ligne existante.",
+        "difficulty": "easy",
+        "tags": [
+          "sql"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi comprendre le modèle relationnel est-il un prérequis pour comprendre l’injection SQL ?",
+        "options": [
+          "Ce n’est pas lié",
+          "Comprendre la structure des requêtes permet de comprendre comment les manipuler malicieusement",
+          "L’injection SQL ne concerne pas les bases relationnelles",
+          "Le modèle relationnel empêche toute injection"
+        ],
+        "correct": 1,
+        "explanation": "Il faut comprendre la syntaxe légitime pour comprendre comment elle peut être détournée.",
+        "difficulty": "medium",
+        "tags": [
+          "injection-sql"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que représente une clé primaire dans une table relationnelle ?",
+        "options": [
+          "Une référence vers une autre table",
+          "Un identifiant unique de chaque ligne de la table",
+          "Une colonne toujours chiffrée",
+          "Le nombre total de lignes de la table"
+        ],
+        "correct": 1,
+        "explanation": "La clé primaire identifie de façon unique chaque ligne d'une table.",
+        "difficulty": "easy",
+        "tags": [
+          "cle-primaire"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle instruction SQL permet de combiner des données provenant de deux tables reliées par une clé étrangère ?",
+        "options": [
+          "SELECT seul",
+          "JOIN",
+          "DELETE",
+          "UPDATE"
+        ],
+        "correct": 1,
+        "explanation": "JOIN combine les lignes de deux tables sur la base d'une relation, typiquement une clé étrangère.",
+        "difficulty": "medium",
+        "tags": [
+          "join",
+          "sql"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "À quoi sert la normalisation d'une base de données relationnelle ?",
+        "options": [
+          "À chiffrer automatiquement les données",
+          "À organiser les données pour éviter la duplication et les incohérences",
+          "À accélérer uniquement les sauvegardes",
+          "À supprimer les clés étrangères devenues inutiles"
+        ],
+        "correct": 1,
+        "explanation": "La normalisation structure les données pour limiter la duplication et prévenir les incohérences.",
+        "difficulty": "medium",
+        "tags": [
+          "normalisation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans la requête falsifiée `SELECT * FROM utilisateurs WHERE nom = 'admin' -- ' AND mot_de_passe = '...'`, quel est le rôle du `--` ?",
+        "options": [
+          "Il indique un commentaire SQL qui neutralise le reste de la requête",
+          "Il concatène deux chaînes de caractères",
+          "Il force une jointure entre deux tables",
+          "Il chiffre le mot de passe transmis"
+        ],
+        "correct": 0,
+        "explanation": "Le -- commente tout ce qui suit dans la requête SQL, contournant ainsi la vérification du mot de passe.",
+        "difficulty": "hard",
+        "tags": [
+          "injection-sql"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle instruction SQL permet de supprimer des lignes d'une table ?",
+        "options": [
+          "SELECT",
+          "DELETE",
+          "JOIN",
+          "ALTER"
+        ],
+        "correct": 1,
+        "explanation": "DELETE supprime des lignes d'une table selon une condition WHERE.",
+        "difficulty": "easy",
+        "tags": [
+          "delete",
+          "sql"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi une clé étrangère référence-t-elle la clé primaire d'une autre table ?",
+        "options": [
+          "Pour dupliquer les données entre les deux tables",
+          "Pour créer une relation entre les données des deux tables",
+          "Pour chiffrer les données de la table référencée",
+          "Pour interdire toute suppression de ligne dans la base"
+        ],
+        "correct": 1,
+        "explanation": "La clé étrangère établit une relation entre deux tables en pointant vers la clé primaire de l'une d'elles.",
+        "difficulty": "medium",
+        "tags": [
+          "cle-etrangere"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Bases de données NoSQL",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel opérateur MongoDB est classiquement exploité en injection NoSQL ?",
+        "options": [
+          "$select",
+          "$ne (not equal)",
+          "$create",
+          "$delete"
+        ],
+        "correct": 1,
+        "explanation": "L’opérateur $ne, injecté dans un champ non validé, peut contourner une authentification.",
+        "difficulty": "hard",
+        "tags": [
+          "nosql-injection"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Redis appartient à quelle famille de bases NoSQL ?",
+        "options": [
+          "Document",
+          "Clé-valeur",
+          "Graphe",
+          "Colonne large"
+        ],
+        "correct": 1,
+        "explanation": "Redis est une base clé-valeur, déjà utilisée pour le cache dans l’infrastructure Nyx.",
+        "difficulty": "easy",
+        "tags": [
+          "redis"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "À quelle famille de bases NoSQL appartient MongoDB ?",
+        "options": [
+          "Clé-valeur",
+          "Document",
+          "Colonne large",
+          "Graphe"
+        ],
+        "correct": 1,
+        "explanation": "MongoDB stocke des documents structurés (souvent JSON) au schéma flexible, typique de la famille document.",
+        "difficulty": "easy",
+        "tags": [
+          "mongodb",
+          "document"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle famille NoSQL est optimisée pour les relations complexes entre entités, sur le même principe que BloodHound ?",
+        "options": [
+          "Document",
+          "Clé-valeur",
+          "Graphe",
+          "Colonne large"
+        ],
+        "correct": 2,
+        "explanation": "Les bases orientées graphe, comme Neo4j, sont optimisées pour représenter des relations complexes entre entités.",
+        "difficulty": "medium",
+        "tags": [
+          "graphe",
+          "neo4j"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi Redis est-il utilisé comme cache dans l'infrastructure Nyx ?",
+        "options": [
+          "Parce qu'il impose un schéma relationnel strict",
+          "Parce qu'il offre un stockage et une récupération ultra-rapides par clé unique",
+          "Parce qu'il est optimisé pour les relations complexes entre entités",
+          "Parce qu'il garantit des transactions ACID complètes comme le relationnel"
+        ],
+        "correct": 1,
+        "explanation": "Redis, base clé-valeur, privilégie la rapidité d'accès par clé, un besoin de performance plutôt que de structure relationnelle.",
+        "difficulty": "medium",
+        "tags": [
+          "redis",
+          "cle-valeur"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans l'exemple de NoSQL injection sur MongoDB, que produit l'opérateur `$ne` soumis comme mot de passe ?",
+        "options": [
+          "Il chiffre le mot de passe soumis",
+          "Il crée une condition presque toujours vraie, contournant l'authentification",
+          "Il supprime le compte utilisateur ciblé",
+          "Il ralentit délibérément la requête pour la rendre time-blind"
+        ],
+        "correct": 1,
+        "explanation": "$ne: null est presque toujours vrai, ce qui contourne la vérification du mot de passe.",
+        "difficulty": "hard",
+        "tags": [
+          "nosql-injection",
+          "mongodb"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle famille NoSQL est optimisée pour d'immenses volumes de données réparties sur de nombreux serveurs ?",
+        "options": [
+          "Colonne large",
+          "Document",
+          "Graphe",
+          "Clé-valeur"
+        ],
+        "correct": 0,
+        "explanation": "La famille colonne large, comme Cassandra, est conçue pour de très grands volumes distribués.",
+        "difficulty": "easy",
+        "tags": [
+          "colonne-large",
+          "cassandra"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel principe commun relie l'injection SQL classique et la NoSQL injection sur MongoDB ?",
+        "options": [
+          "Les deux nécessitent un accès physique au serveur",
+          "Une entrée non validée modifie la structure logique de la requête",
+          "Les deux exploitent uniquement des mots de passe vides",
+          "Les deux ne concernent que les bases relationnelles"
+        ],
+        "correct": 1,
+        "explanation": "Dans les deux cas, une entrée non validée est interprétée comme une structure de requête plutôt que comme une simple valeur.",
+        "difficulty": "medium",
+        "tags": [
+          "injection",
+          "principe-commun"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Sécurité des bases de données",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi un compte applicatif avec des droits d’administration complets sur la base est-il risqué ?",
+        "options": [
+          "Ce n’est jamais risqué",
+          "Une injection SQL réussie aurait alors un impact maximal sur toute la base",
+          "Cela ralentit uniquement les requêtes",
+          "Les droits d’administration accélèrent les performances"
+        ],
+        "correct": 1,
+        "explanation": "Le moindre privilège limite directement l’impact d’une compromission via injection.",
+        "difficulty": "medium",
+        "tags": [
+          "moindre-privilege"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi chiffrer une base à la fois au repos et en transit ?",
+        "options": [
+          "Un seul type de chiffrement suffit toujours",
+          "Ils protègent contre des menaces différentes, vol physique et interception réseau",
+          "Le chiffrement en transit remplace celui au repos",
+          "Ce n’est jamais nécessaire simultanément"
+        ],
+        "correct": 1,
+        "explanation": "Les deux formes de chiffrement se complètent contre des scénarios de menace distincts.",
+        "difficulty": "medium",
+        "tags": [
+          "chiffrement"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que recommande le principe du moindre privilège pour un compte applicatif se connectant à une base de données ?",
+        "options": [
+          "Lui donner des droits d'administration complets",
+          "Lui donner uniquement les permissions strictement nécessaires",
+          "Lui donner un accès identique à celui de tous les autres comptes",
+          "Le connecter uniquement en lecture, jamais en écriture"
+        ],
+        "correct": 1,
+        "explanation": "Le moindre privilège limite un compte aux seules permissions réellement nécessaires à son usage.",
+        "difficulty": "easy",
+        "tags": [
+          "moindre-privilege"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi faut-il changer les identifiants par défaut d'une base de données ?",
+        "options": [
+          "Parce qu'ils sont souvent documentés publiquement et donc faciles à deviner",
+          "Parce qu'ils expirent automatiquement après quelques jours",
+          "Parce qu'ils ralentissent les performances de la base",
+          "Parce qu'ils empêchent l'activation du chiffrement"
+        ],
+        "correct": 0,
+        "explanation": "De nombreuses bases conservent des comptes par défaut connus publiquement, une cible facile pour un attaquant.",
+        "difficulty": "medium",
+        "tags": [
+          "identifiants-par-defaut",
+          "durcissement"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Le chiffrement au repos protège principalement contre quelle menace ?",
+        "options": [
+          "L'interception réseau",
+          "Le vol physique du support de stockage",
+          "Une injection SQL",
+          "Une attaque par force brute sur un mot de passe"
+        ],
+        "correct": 1,
+        "explanation": "Le chiffrement au repos protège les données stockées, notamment en cas de vol physique du disque.",
+        "difficulty": "medium",
+        "tags": [
+          "chiffrement-au-repos"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Le fait qu'une base de données ne devrait jamais être directement accessible depuis Internet relève de quel type de mesure ?",
+        "options": [
+          "Chiffrement en transit",
+          "Restriction de l'accès réseau (zonage)",
+          "Normalisation des données",
+          "Sauvegarde à chaud"
+        ],
+        "correct": 1,
+        "explanation": "Restreindre l'exposition réseau d'une base de données limite sa surface d'attaque directe.",
+        "difficulty": "hard",
+        "tags": [
+          "zonage-reseau",
+          "durcissement"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que faut-il faire des fonctionnalités d'exécution de commandes système d'une base de données si elles ne sont pas utilisées ?",
+        "options": [
+          "Les activer par défaut pour plus de flexibilité",
+          "Les désactiver",
+          "Les chiffrer uniquement, sans les désactiver",
+          "Les journaliser sans jamais les désactiver"
+        ],
+        "correct": 1,
+        "explanation": "Les fonctionnalités inutilisées, en particulier d'exécution de commandes système, doivent être désactivées pour réduire la surface d'attaque.",
+        "difficulty": "medium",
+        "tags": [
+          "durcissement"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi journaliser les accès aux tables sensibles d'une base de données ?",
+        "options": [
+          "Pour accélérer les requêtes",
+          "Pour permettre la surveillance et la détection d'accès anormaux",
+          "Pour remplacer le besoin de chiffrement",
+          "Pour compresser automatiquement les données"
+        ],
+        "correct": 1,
+        "explanation": "La journalisation des accès sensibles permet leur surveillance, comme tout autre événement critique en SOC.",
+        "difficulty": "medium",
+        "tags": [
+          "journalisation",
+          "soc"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Injection SQL en profondeur",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce qu’une injection boolean-blind ?",
+        "options": [
+          "Une injection visible dans un message d’erreur",
+          "Une déduction d’information bit par bit selon le comportement vrai/faux de la page",
+          "Une injection qui chiffre la base",
+          "Une injection impossible à automatiser"
+        ],
+        "correct": 1,
+        "explanation": "L’attaquant déduit l’information caractère par caractère via un signal indirect vrai/faux.",
+        "difficulty": "hard",
+        "tags": [
+          "blind-sqli"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi les requêtes préparées neutralisent-elles les techniques d’évasion de filtres ?",
+        "options": [
+          "Elles ne les neutralisent pas",
+          "Elles séparent structurellement le code SQL des données, rendant l’évasion sans objet",
+          "Elles chiffrent automatiquement les requêtes",
+          "Elles ne fonctionnent que sur NoSQL"
+        ],
+        "correct": 1,
+        "explanation": "La séparation structurelle rend inopérantes les techniques de contournement de filtres.",
+        "difficulty": "medium",
+        "tags": [
+          "prepared-statements"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel type d'injection SQL exploite les messages d'erreur renvoyés par la base de données pour extraire des informations ?",
+        "options": [
+          "Union-based",
+          "Error-based",
+          "Boolean-blind",
+          "Time-blind"
+        ],
+        "correct": 1,
+        "explanation": "L'injection error-based exploite directement les messages d'erreur pour extraire des informations.",
+        "difficulty": "easy",
+        "tags": [
+          "error-based"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel type d'injection SQL déduit des informations selon le délai de réponse du serveur, par exemple avec SLEEP() ?",
+        "options": [
+          "Union-based",
+          "Error-based",
+          "Boolean-blind",
+          "Time-blind"
+        ],
+        "correct": 3,
+        "explanation": "L'injection time-blind observe le délai de réponse pour déduire une information, sans message d'erreur ni affichage direct.",
+        "difficulty": "medium",
+        "tags": [
+          "time-blind"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans l'exemple `SUBSTRING((SELECT motdepasse FROM utilisateurs WHERE nom='admin'),1,1) = 'a'`, que cherche à faire l'attaquant ?",
+        "options": [
+          "Modifier le mot de passe de l'administrateur",
+          "Déduire caractère par caractère le mot de passe via un signal vrai/faux",
+          "Supprimer la table des utilisateurs",
+          "Chiffrer la colonne motdepasse"
+        ],
+        "correct": 1,
+        "explanation": "C'est une déduction boolean-blind : chaque caractère du mot de passe est testé un par un selon la réponse vraie ou fausse de la page.",
+        "difficulty": "medium",
+        "tags": [
+          "boolean-blind"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle option de sqlmap permet de cibler spécifiquement une injection boolean-blind ou time-blind ?",
+        "options": [
+          "--dump",
+          "--technique",
+          "--batch",
+          "--level"
+        ],
+        "correct": 1,
+        "explanation": "L'option --technique=BT restreint sqlmap aux techniques boolean-blind (B) et time-blind (T).",
+        "difficulty": "hard",
+        "tags": [
+          "sqlmap"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi la variation de casse (par exemple 'UniOn' au lieu de 'UNION') peut-elle contourner un filtre ?",
+        "options": [
+          "Parce que SQL est toujours sensible à la casse",
+          "Parce que le filtre cherche une correspondance exacte, non insensible à la casse",
+          "Parce que UniOn est une commande SQL différente de UNION",
+          "Parce que les bases de données rejettent systématiquement les majuscules"
+        ],
+        "correct": 1,
+        "explanation": "Un filtre basé sur une correspondance exacte de mots-clés peut être contourné si la casse n'est pas normalisée avant vérification.",
+        "difficulty": "medium",
+        "tags": [
+          "evasion-filtre"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle est la seule défense réellement fiable contre l'injection SQL, quelle que soit la technique d'évasion utilisée ?",
+        "options": [
+          "Les listes de mots interdits (blocklist)",
+          "Les requêtes préparées (prepared statements)",
+          "Le chiffrement de la base de données",
+          "La journalisation systématique des requêtes"
+        ],
+        "correct": 1,
+        "explanation": "Les requêtes préparées séparent structurellement le code SQL des données, rendant les techniques d'évasion de filtres sans objet.",
+        "difficulty": "easy",
+        "tags": [
+          "prepared-statements"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Sauvegarde et intégrité des données",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que garantit l’atomicité (le \"A\" d’ACID) d’une transaction ?",
+        "options": [
+          "Que la transaction est toujours rapide",
+          "Qu’elle s’exécute entièrement ou pas du tout",
+          "Qu’elle est toujours chiffrée",
+          "Qu’elle ne peut jamais échouer"
+        ],
+        "correct": 1,
+        "explanation": "L’atomicité empêche qu’une transaction ne s’applique que partiellement en cas d’échec.",
+        "difficulty": "medium",
+        "tags": [
+          "acid"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi vérifier le hash d’une sauvegarde avant restauration ?",
+        "options": [
+          "Ce n’est jamais utile",
+          "Pour détecter une corruption ou altération survenue depuis la sauvegarde",
+          "Pour accélérer la restauration",
+          "Pour chiffrer automatiquement la sauvegarde"
+        ],
+        "correct": 1,
+        "explanation": "Rappel du principe de chaîne de custody déjà vu en forensique et cryptographie.",
+        "difficulty": "medium",
+        "tags": [
+          "integrite"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle garantie ACID assure qu'une transaction s'exécute entièrement ou pas du tout ?",
+        "options": [
+          "Cohérence",
+          "Atomicité",
+          "Isolation",
+          "Durabilité"
+        ],
+        "correct": 1,
+        "explanation": "L'atomicité garantit qu'une transaction ne s'applique jamais partiellement en cas d'échec.",
+        "difficulty": "easy",
+        "tags": [
+          "acid",
+          "atomicite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle garantie ACID assure que des transactions concurrentes ne s'interfèrent pas de façon incohérente ?",
+        "options": [
+          "Atomicité",
+          "Cohérence",
+          "Isolation",
+          "Durabilité"
+        ],
+        "correct": 2,
+        "explanation": "L'isolation garantit que des transactions exécutées en parallèle n'interfèrent pas de façon incohérente entre elles.",
+        "difficulty": "medium",
+        "tags": [
+          "acid",
+          "isolation"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est la principale différence entre une sauvegarde à froid et une sauvegarde à chaud ?",
+        "options": [
+          "La sauvegarde à froid nécessite un mécanisme spécifique de cohérence",
+          "La sauvegarde à chaud maintient la base disponible pendant l'opération",
+          "La sauvegarde à froid est toujours plus rapide à restaurer",
+          "La sauvegarde à chaud interrompt systématiquement le service"
+        ],
+        "correct": 1,
+        "explanation": "La sauvegarde à chaud ne coupe pas le service, au prix d'un mécanisme de cohérence plus complexe malgré les écritures en cours.",
+        "difficulty": "medium",
+        "tags": [
+          "sauvegarde-a-chaud"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi une simple copie de fichier d'une base de données active peut-elle être incohérente ?",
+        "options": [
+          "Parce que les fichiers de base de données ne peuvent pas être copiés",
+          "Parce que des transactions peuvent être en cours pendant la copie",
+          "Parce que la copie chiffre automatiquement les données",
+          "Parce que la copie supprime les métadonnées du fichier"
+        ],
+        "correct": 1,
+        "explanation": "Une base active reçoit des écritures en continu ; une copie brute à un instant donné peut donc capturer un état incohérent.",
+        "difficulty": "hard",
+        "tags": [
+          "sauvegarde",
+          "coherence"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi vérifier le hash d'une sauvegarde avant de la restaurer ?",
+        "options": [
+          "Pour accélérer la restauration",
+          "Pour détecter une corruption ou une altération survenue depuis la sauvegarde",
+          "Pour compresser automatiquement la sauvegarde",
+          "Pour chiffrer la sauvegarde a posteriori"
+        ],
+        "correct": 1,
+        "explanation": "Comparer le hash actuel à celui calculé lors de la création permet de détecter toute altération intervenue entre-temps.",
+        "difficulty": "medium",
+        "tags": [
+          "hachage",
+          "integrite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi certaines bases NoSQL sacrifient-elles une part des garanties ACID ?",
+        "options": [
+          "Par erreur de conception",
+          "Au profit de la performance ou de la disponibilité (compromis CAP)",
+          "Parce qu'elles ne gèrent aucune transaction, jamais",
+          "Parce qu'ACID ne s'applique qu'aux bases NoSQL"
+        ],
+        "correct": 1,
+        "explanation": "Le compromis CAP amène certaines bases NoSQL à privilégier performance ou disponibilité au détriment d'une cohérence forte.",
+        "difficulty": "easy",
+        "tags": [
+          "cap",
+          "acid"
+        ]
+      }
+    ]
+  }
+}

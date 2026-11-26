@@ -1,0 +1,77 @@
+[
+  {
+    "id": "cyber-defensive-001",
+    "front": "Qu'est-ce que la défense en profondeur ?",
+    "back": "Superposition de couches de sécurité indépendantes (périmètre, réseau, système, application, données, humain) pour qu'aucune défaillance seule ne compromette l'ensemble."
+  },
+  {
+    "id": "cyber-defensive-002",
+    "front": "Commande pour auditer les binaires SUID d'un système Linux",
+    "back": "find / -perm -4000 -type f 2>/dev/null — liste les binaires à droits SUID à examiner pour durcissement."
+  },
+  {
+    "id": "cyber-defensive-003",
+    "front": "Zero Trust",
+    "back": "Modèle qui ne fait jamais confiance implicitement à un utilisateur ou appareil, même à l'intérieur du réseau : chaque accès est vérifié explicitement."
+  },
+  {
+    "id": "cyber-defensive-004",
+    "front": "Pourquoi le Zero Trust complique-t-il le mouvement latéral ?",
+    "back": "Il exige une nouvelle vérification à chaque accès à une ressource différente, empêchant un attaquant de se déplacer librement après une compromission initiale."
+  },
+  {
+    "id": "cyber-defensive-005",
+    "front": "PAM (Privileged Access Management)",
+    "back": "Gestion des accès à privilèges : inventaire des comptes sensibles, élévation Just-In-Time, isolation des postes d'administration, rotation des mots de passe."
+  },
+  {
+    "id": "cyber-defensive-006",
+    "front": "Que fait LAPS et contre quelle technique ?",
+    "back": "LAPS (Local Administrator Password Solution) automatise la rotation des mots de passe administrateur locaux, contrant directement le Pass-the-Hash."
+  },
+  {
+    "id": "cyber-defensive-007",
+    "front": "Différence principale entre SIEM et EDR",
+    "back": "Le SIEM corrèle des logs de sources multiples à l'échelle du système d'information ; l'EDR surveille en détail le comportement d'un poste individuel."
+  },
+  {
+    "id": "cyber-defensive-008",
+    "front": "Quel Event ID Windows signale la création d'une tâche planifiée ?",
+    "back": "Event ID 4698, à corréler avec un compte n'en créant habituellement jamais — indice possible de persistance."
+  },
+  {
+    "id": "cyber-defensive-009",
+    "front": "Différence entre confinement, éradication et remédiation",
+    "back": "Le confinement stoppe la propagation immédiatement, l'éradication supprime la cause, la remédiation corrige durablement pour éviter la récidive."
+  },
+  {
+    "id": "cyber-defensive-010",
+    "front": "Sous quel délai le RGPD impose-t-il de notifier une violation de données ?",
+    "back": "72 heures après la découverte, auprès de l'autorité de contrôle — à évaluer dès le début de la réponse à incident."
+  },
+  {
+    "id": "cyber-defensive-011",
+    "front": "Sauvegarde air-gapped",
+    "back": "Copie de sauvegarde totalement déconnectée du réseau de production, seule protection réellement fiable contre un ransomware ciblant les sauvegardes."
+  },
+  {
+    "id": "cyber-defensive-012",
+    "front": "Règle 3-2-1 de sauvegarde",
+    "back": "3 copies des données, sur 2 supports différents, dont 1 copie conservée hors site."
+  },
+  {
+    "id": "cyber-defensive-013",
+    "front": "Quels sont les trois niveaux de la threat intelligence ?",
+    "back": "Stratégique (tendances sectorielles), tactique (techniques MITRE ATT&CK des groupes), opérationnel (IOC précis : IP, hash, domaine)."
+  },
+  {
+    "id": "cyber-defensive-014",
+    "front": "Purple Team",
+    "back": "Collaboration en temps réel entre Red Team et Blue Team, avec partage immédiat des observations pour ajuster les règles de détection sur-le-champ."
+  },
+  {
+    "id": "cyber-defensive-015",
+    "front": "Quels sont les trois niveaux de maturité de sécurité d'une organisation ?",
+    "back": "Réactif (sans processus formalisé), géré (playbooks et défense en profondeur de base), proactif (threat hunting et exercices Purple Team réguliers)."
+  }
+]

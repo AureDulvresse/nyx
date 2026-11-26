@@ -1,0 +1,43 @@
+{
+  "title": "Réseaux Informatiques",
+  "category": "Fondamentaux",
+  "color": "#58a6ff",
+  "order": 2,
+  "icon": "SecuredNetworkIcon",
+  "dependsOn": [],
+  "description": "Du modèle OSI aux attaques réseau courantes : adressage IP, TCP/UDP, VLANs, pare-feu/VPN et analyse de trafic avec Wireshark.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Modèle OSI et TCP/IP"
+    },
+    {
+      "number": 2,
+      "title": "Adressage IP et sous-réseaux"
+    },
+    {
+      "number": 3,
+      "title": "Protocoles de la couche transport (TCP/UDP)"
+    },
+    {
+      "number": 4,
+      "title": "Protocoles applicatifs courants (HTTP, DNS, DHCP)"
+    },
+    {
+      "number": 5,
+      "title": "Équipements réseau et VLANs"
+    },
+    {
+      "number": 6,
+      "title": "Sécurité réseau — pare-feu, NAT et VPN"
+    },
+    {
+      "number": 7,
+      "title": "Analyse de trafic avec Wireshark et tcpdump"
+    },
+    {
+      "number": 8,
+      "title": "Attaques réseau courantes et contre-mesures"
+    }
+  ]
+}

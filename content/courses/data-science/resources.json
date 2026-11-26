@@ -1,0 +1,65 @@
+{
+  "1": [
+    {
+      "title": "Kaggle — Apprendre la data science par la pratique",
+      "url": "https://www.kaggle.com/learn",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "pandas — Documentation officielle (nettoyage de données)",
+      "url": "https://pandas.pydata.org/docs/",
+      "type": "tool"
+    }
+  ],
+  "3": [
+    {
+      "title": "seaborn — Documentation officielle (visualisation)",
+      "url": "https://seaborn.pydata.org/",
+      "type": "tool"
+    }
+  ],
+  "4": [
+    {
+      "title": "Khan Academy — Tests d’hypothèses",
+      "url": "https://fr.khanacademy.org/math/statistics-probability/significance-tests-one-sample",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "scikit-learn — Supervised learning",
+      "url": "https://scikit-learn.org/stable/supervised_learning.html",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "scikit-learn — Clustering",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "scikit-learn — Model evaluation",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "MITRE ATT&CK — Framework complet",
+      "url": "https://attack.mitre.org/",
+      "type": "link"
+    }
+  ],
+  "9": [
+    {
+      "title": "CNIL — Intelligence artificielle et RGPD",
+      "url": "https://www.cnil.fr/fr/intelligence-artificielle",
+      "type": "article"
+    }
+  ]
+}

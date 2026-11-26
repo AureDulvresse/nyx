@@ -1,0 +1,847 @@
+{
+  "title": "Examen final — Cryptographie Avancée",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "ch1",
+        "kerckhoffs"
+      ],
+      "correct": 0,
+      "options": [
+        "Le principe de Kerckhoffs",
+        "Le principe de Shannon",
+        "Le théorème de Håstad",
+        "Le protocole de Diffie-Hellman"
+      ],
+      "question": "Quel principe cryptographique du 19e siècle impose qu'un système reste sûr même si son fonctionnement est public, tant que la clé reste secrète ?",
+      "difficulty": "easy",
+      "explanation": "Le principe de Kerckhoffs s'oppose directement à la sécurité par l'obscurité."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "ch1",
+        "non-repudiation"
+      ],
+      "correct": 1,
+      "options": [
+        "La confidentialité",
+        "La non-répudiation",
+        "La disponibilité",
+        "L'anonymat"
+      ],
+      "question": "En plus de l'authentification, quel autre objectif cryptographique une signature numérique garantit-elle habituellement ?",
+      "difficulty": "medium",
+      "explanation": "Une signature numérique garantit que le signataire ne peut pas nier avoir signé le document."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "ch1",
+        "bonnes-pratiques"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que c'est interdit par la loi dans tous les pays",
+        "Il ne peut égaler les décennies d'analyse cryptographique publique subies par les algorithmes standards",
+        "Parce que les algorithmes personnalisés sont toujours plus lents",
+        "Parce qu'un algorithme personnalisé ne peut pas être implémenté en code"
+      ],
+      "question": "Pourquoi ne faut-il jamais concevoir son propre algorithme de chiffrement, même avec de bonnes intentions ?",
+      "difficulty": "medium",
+      "explanation": "Les algorithmes standards ont survécu à des décennies d'analyse par des milliers de chercheurs, ce qu'aucun algorithme maison ne peut égaler."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "ch2",
+        "aes"
+      ],
+      "correct": 1,
+      "options": [
+        "64 bits",
+        "128 bits",
+        "192 bits",
+        "256 bits"
+      ],
+      "question": "Quelle taille de bloc AES chiffre-t-il, quelle que soit la taille de clé choisie ?",
+      "difficulty": "easy",
+      "explanation": "AES chiffre toujours des blocs de 128 bits, la taille de clé (128/192/256) ne change que le nombre de tours."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "ch2",
+        "gcm"
+      ],
+      "correct": 2,
+      "options": [
+        "ECB",
+        "CBC",
+        "GCM",
+        "OFB"
+      ],
+      "question": "Quel mode opératoire AES combine chiffrement et authentification (AEAD) en une seule opération ?",
+      "difficulty": "medium",
+      "explanation": "GCM appartient à la famille AEAD, garantissant confidentialité et intégrité simultanément."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "ch2",
+        "ecb"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'ECB ne chiffre pas réellement les données",
+        "Des blocs identiques en clair produisent des blocs identiques chiffrés, laissant apparaître les motifs de l'image",
+        "Parce que ECB utilise une clé publique",
+        "Parce que ECB compresse l'image avant chiffrement"
+      ],
+      "question": "Pourquoi une image chiffrée en mode ECB peut-elle rester visuellement reconnaissable ?",
+      "difficulty": "hard",
+      "explanation": "L'absence de chaînage entre blocs en ECB laisse transparaître les motifs répétés de l'image d'origine."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "ch2",
+        "iv"
+      ],
+      "correct": 1,
+      "options": [
+        "Aucun risque particulier",
+        "Une compromission grave de la sécurité du chiffrement",
+        "Un simple ralentissement du déchiffrement",
+        "Une incompatibilité avec AES-256 uniquement"
+      ],
+      "question": "Que risque-t-on en réutilisant le même vecteur d'initialisation (IV) avec la même clé, en CBC comme en GCM ?",
+      "difficulty": "medium",
+      "explanation": "Un IV doit être unique à chaque opération de chiffrement, sa réutilisation avec la même clé peut compromettre gravement la sécurité."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "ch3",
+        "rsa"
+      ],
+      "correct": 1,
+      "options": [
+        "Le logarithme discret sur courbes elliptiques",
+        "La factorisation d'un grand nombre en deux nombres premiers",
+        "Le calcul de PGCD entre deux entiers quelconques",
+        "La résolution de systèmes d'équations linéaires"
+      ],
+      "question": "Sur quel problème mathématique repose la sécurité de RSA ?",
+      "difficulty": "medium",
+      "explanation": "La sécurité de RSA repose sur la difficulté de factoriser le module, produit de deux grands nombres premiers."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "ch3",
+        "ecc"
+      ],
+      "correct": 0,
+      "options": [
+        "Des clés considérablement plus petites",
+        "Une résistance totale à l'informatique quantique",
+        "L'absence de besoin de clé privée",
+        "Un chiffrement symétrique plus rapide"
+      ],
+      "question": "Quel avantage clé apporte l'ECC par rapport à RSA à niveau de sécurité équivalent ?",
+      "difficulty": "easy",
+      "explanation": "À sécurité équivalente, l'ECC utilise des clés bien plus petites que RSA, un avantage décisif pour mobile et IoT."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "ch3",
+        "pgcd"
+      ],
+      "correct": 1,
+      "options": [
+        "Rien, cela n'a aucune signification",
+        "Un nombre premier partagé par erreur, cassant les deux clés concernées",
+        "La taille des clés utilisées",
+        "La date d'expiration des certificats associés"
+      ],
+      "question": "Que révèle un PGCD non trivial calculé entre deux modules RSA différents ?",
+      "difficulty": "hard",
+      "explanation": "Un PGCD non trivial révèle un facteur premier commun entre deux modules, cassant les deux clés RSA impliquées."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "ch3",
+        "hastad"
+      ],
+      "correct": 0,
+      "options": [
+        "L'attaque de Håstad, permettant de retrouver le message clair",
+        "Une simple perte de performance",
+        "Une incompatibilité avec les certificats X.509",
+        "Aucune vulnérabilité réelle si la clé privée reste secrète"
+      ],
+      "question": "Quelle vulnérabilité résulte de l'utilisation d'un exposant public RSA e=3 sans padding sécurisé ?",
+      "difficulty": "hard",
+      "explanation": "Un petit exposant public mal utilisé, sans padding, expose à l'attaque de Håstad."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "ch4",
+        "hachage"
+      ],
+      "correct": 2,
+      "options": [
+        "Le déterminisme",
+        "L'effet avalanche",
+        "Le sens unique (irréversibilité)",
+        "La résistance aux collisions"
+      ],
+      "question": "Quelle propriété d'une fonction de hachage garantit qu'il est impossible de retrouver l'entrée à partir du hash seul ?",
+      "difficulty": "easy",
+      "explanation": "Le sens unique garantit l'impossibilité de retrouver l'entrée originale à partir du seul hash produit."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "ch4",
+        "bcrypt",
+        "argon2"
+      ],
+      "correct": 1,
+      "options": [
+        "Ils sont plus rapides à calculer que SHA-256",
+        "Ils sont conçus pour être délibérément lents, ralentissant les attaques par force brute",
+        "Ils ne produisent jamais de collisions contrairement à SHA-256",
+        "Ils ne nécessitent aucune vérification côté serveur"
+      ],
+      "question": "Pourquoi bcrypt et Argon2 sont-ils préférés à SHA-256 seul pour le stockage de mots de passe ?",
+      "difficulty": "medium",
+      "explanation": "Contrairement à SHA-256 conçu pour être rapide, bcrypt et Argon2 sont volontairement lents et coûteux en calcul."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "ch4",
+        "sel"
+      ],
+      "correct": 1,
+      "options": [
+        "À chiffrer le mot de passe de façon réversible",
+        "À rendre chaque hash unique même pour des mots de passe identiques, contrant les rainbow tables",
+        "À accélérer significativement le calcul du hash",
+        "À remplacer complètement le besoin d'un mot de passe"
+      ],
+      "question": "À quoi sert le sel ajouté avant le hachage d'un mot de passe ?",
+      "difficulty": "medium",
+      "explanation": "Le sel, unique par mot de passe, rend les rainbow tables précalculées inefficaces."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "ch5",
+        "pki"
+      ],
+      "correct": 1,
+      "options": [
+        "Que le site fonctionne rapidement",
+        "Que le demandeur contrôle bien le domaine ou l'identité revendiquée",
+        "Que le serveur utilise AES-256",
+        "Que le site n'a jamais subi d'incident de sécurité"
+      ],
+      "question": "Que vérifie une autorité de certification (CA) avant de signer numériquement un certificat ?",
+      "difficulty": "medium",
+      "explanation": "La CA vérifie l'identité du demandeur avant de lier cette identité à sa clé publique par signature."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "ch5",
+        "root-ca"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que la clé racine n'est jamais utilisée en pratique",
+        "Sa compromission invaliderait instantanément toute la chaîne de certificats qui en dépend",
+        "Parce qu'elle ne signe jamais aucun certificat",
+        "Parce que la loi l'exige dans tous les pays"
+      ],
+      "question": "Pourquoi une autorité racine (Root CA) est-elle gardée hors ligne, contrairement à une autorité intermédiaire ?",
+      "difficulty": "hard",
+      "explanation": "La clé racine étant la plus sensible, sa compromission invaliderait tous les certificats dépendant d'elle, d'où sa protection hors ligne."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "ch5",
+        "mitm"
+      ],
+      "correct": 1,
+      "options": [
+        "Un simple ralentissement de la navigation",
+        "Une exposition à une attaque de l'homme du milieu",
+        "Une désactivation de son antivirus",
+        "Aucun risque réel, ce sont de faux positifs systématiques"
+      ],
+      "question": "Que risque un utilisateur qui ignore un avertissement de certificat invalide dans son navigateur ?",
+      "difficulty": "easy",
+      "explanation": "Ignorer cet avertissement désactive la principale protection contre l'interception de trafic (MITM)."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "ch6",
+        "force-brute"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'AES-256 n'existe que théoriquement",
+        "Le nombre de combinaisons possibles dépasse largement les capacités de calcul actuelles et prévisibles",
+        "Parce que la force brute ne fonctionne que sur RSA",
+        "Parce que les ordinateurs actuels ne peuvent effectuer aucun calcul cryptographique"
+      ],
+      "question": "Pourquoi la force brute contre une clé AES-256 correctement générée est-elle considérée comme impraticable aujourd'hui ?",
+      "difficulty": "medium",
+      "explanation": "Le temps nécessaire pour épuiser l'espace de clés AES-256 dépasse largement l'âge de l'univers avec les moyens actuels."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "ch6",
+        "side-channel"
+      ],
+      "correct": 1,
+      "options": [
+        "Une faiblesse dans la formule mathématique de l'algorithme",
+        "La mise en œuvre physique de l'algorithme (temps d'exécution, consommation électrique, émissions électromagnétiques)",
+        "Uniquement les mots de passe faibles des utilisateurs",
+        "L'absence de certificat SSL sur le serveur"
+      ],
+      "question": "Qu'exploite une attaque par canal auxiliaire (side-channel), contrairement à une cryptanalyse mathématique classique ?",
+      "difficulty": "hard",
+      "explanation": "Le canal auxiliaire s'attaque à l'implémentation physique, pas aux mathématiques de l'algorithme lui-même."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "ch6",
+        "rejeu"
+      ],
+      "correct": 1,
+      "options": [
+        "Un chiffrement plus fort uniquement",
+        "Un horodatage vérifié, un numéro de séquence croissant, ou un nonce",
+        "Le passage systématique en mode ECB",
+        "Une clé RSA de taille supérieure"
+      ],
+      "question": "Quelles contre-mesures permettent de détecter et rejeter un message rejoué lors d'une attaque par rejeu ?",
+      "difficulty": "medium",
+      "explanation": "Horodatage, numéro de séquence ou nonce permettent de détecter qu'un message intercepté est renvoyé plus tard."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "ch6",
+        "dictionnaire"
+      ],
+      "correct": 1,
+      "options": [
+        "L'attaque par force brute",
+        "L'attaque par dictionnaire",
+        "L'attaque par canal auxiliaire",
+        "L'attaque de l'homme du milieu"
+      ],
+      "question": "Quelle attaque teste une liste de mots de passe probables plutôt que toutes les combinaisons possibles ?",
+      "difficulty": "easy",
+      "explanation": "L'attaque par dictionnaire se limite à une liste de mots de passe probables, contrairement à la force brute exhaustive."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "ch7",
+        "ecdhe"
+      ],
+      "correct": 1,
+      "options": [
+        "RSA seul",
+        "ECDHE",
+        "AES-GCM",
+        "SHA-256"
+      ],
+      "question": "Quel mécanisme d'échange de clé TLS 1.3 privilégie-t-il pour garantir le forward secrecy ?",
+      "difficulty": "medium",
+      "explanation": "ECDHE génère une paire de clés éphémère par session, garantissant le forward secrecy, contrairement à RSA seul."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "ch7",
+        "forward-secrecy"
+      ],
+      "correct": 1,
+      "options": [
+        "Elle ralentit uniquement la connexion initiale",
+        "Une compromission future de la clé privée du serveur permettrait de déchiffrer rétroactivement tout le trafic passé enregistré",
+        "Elle empêche le serveur de renouveler son certificat",
+        "Elle n'a aucun impact réel en pratique"
+      ],
+      "question": "Pourquoi l'absence de forward secrecy est-elle risquée sur le long terme ?",
+      "difficulty": "hard",
+      "explanation": "Sans forward secrecy, un attaquant qui enregistre du trafic aujourd'hui pourra le déchiffrer si la clé privée du serveur est compromise plus tard."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "ch7",
+        "hsts"
+      ],
+      "correct": 1,
+      "options": [
+        "Content-Security-Policy",
+        "HSTS (HTTP Strict Transport Security)",
+        "X-Frame-Options",
+        "Cache-Control"
+      ],
+      "question": "Quel en-tête HTTP protège contre une redirection forcée vers une version non chiffrée d'un site (attaque de downgrade) ?",
+      "difficulty": "easy",
+      "explanation": "Sans HSTS, un attaquant en position d'interception peut rediriger le visiteur vers une version HTTP non protégée du site."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "ch7",
+        "aes-gcm"
+      ],
+      "correct": 1,
+      "options": [
+        "RSA",
+        "AES-GCM",
+        "ECDSA",
+        "CRYSTALS-Kyber"
+      ],
+      "question": "Quel algorithme symétrique chiffre le trafic une fois la clé de session TLS établie via l'échange de clé asymétrique ?",
+      "difficulty": "medium",
+      "explanation": "Après l'échange de clé asymétrique (ECDHE), tout le trafic de session est chiffré avec AES-GCM, rapide et authentifié."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "ch8",
+        "shor"
+      ],
+      "correct": 1,
+      "options": [
+        "L'algorithme de Grover",
+        "L'algorithme de Shor",
+        "CRYSTALS-Dilithium",
+        "L'algorithme d'Euclide"
+      ],
+      "question": "Quel algorithme quantique menace directement RSA et ECC en résolvant efficacement la factorisation et le logarithme discret ?",
+      "difficulty": "medium",
+      "explanation": "L'algorithme de Shor casserait directement RSA et ECC en résolvant efficacement ces deux problèmes mathématiques."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "ch8",
+        "harvest-now"
+      ],
+      "correct": 1,
+      "options": [
+        "Une méthode de sauvegarde régulière des données chiffrées",
+        "Intercepter et stocker du trafic chiffré aujourd'hui pour le déchiffrer plus tard avec un ordinateur quantique suffisamment puissant",
+        "Une technique de migration vers des algorithmes post-quantiques",
+        "Une attaque par force brute accélérée par le cloud"
+      ],
+      "question": "Qu'est-ce que la stratégie 'harvest now, decrypt later' qui rend la menace quantique déjà pertinente aujourd'hui ?",
+      "difficulty": "hard",
+      "explanation": "Cette stratégie rend la menace quantique déjà actuelle pour les données devant rester confidentielles longtemps."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "ch8",
+        "nist"
+      ],
+      "correct": 1,
+      "options": [
+        "AES-256 et SHA-256",
+        "CRYSTALS-Kyber et CRYSTALS-Dilithium",
+        "RSA-4096 et ECDSA",
+        "MD5 et SHA-1"
+      ],
+      "question": "Quels algorithmes le NIST a-t-il standardisés pour la cryptographie post-quantique, respectivement pour l'échange de clé et les signatures ?",
+      "difficulty": "easy",
+      "explanation": "CRYSTALS-Kyber a été standardisé pour l'échange de clé (ML-KEM, FIPS 203) et CRYSTALS-Dilithium pour les signatures numériques (ML-DSA, FIPS 204), en août 2024."
+    },
+    {
+      "id": "e29",
+      "question": "Que garantit uniquement le chiffrement d'un message, en l'absence de tout mécanisme d'intégrité comme une signature ou un MAC ?",
+      "options": [
+        "La confidentialité du message, mais pas sa non-altération",
+        "L'authentification de l'expéditeur",
+        "La non-répudiation de l'envoi",
+        "L'intégrité du message"
+      ],
+      "correct": 0,
+      "explanation": "Le chiffrement seul ne garantit que la confidentialité : un message chiffré peut être intercepté et modifié en chemin sans qu'aucun mécanisme ne le détecte si aucune signature ou MAC n'y est associé.",
+      "difficulty": "easy",
+      "tags": [
+        "cryptographie",
+        "fondamentaux"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Parmi ces affirmations sur le chiffrement symétrique, lesquelles sont vraies ? (2 réponses)",
+      "options": [
+        "Il repose sur une seule clé partagée entre les deux parties",
+        "Il est mieux adapté que l'asymétrique pour chiffrer de gros volumes de données",
+        "Il résout nativement le problème d'échange sécurisé de la clé",
+        "Il est nettement plus lent que le chiffrement asymétrique"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le chiffrement symétrique utilise une seule clé partagée et est très rapide, donc adapté aux gros volumes ; en revanche il ne résout pas le problème d'échange de clé, contrairement à l'asymétrique, et c'est ce dernier qui est le plus lent.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "fondamentaux",
+        "symetrique"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Combien de tours de transformation subit un bloc lors du chiffrement AES, selon la taille de clé utilisée ?",
+      "options": [
+        "De 10 à 14 tours",
+        "Toujours exactement 16 tours",
+        "De 4 à 8 tours",
+        "Un seul tour, répété en boucle par le mode opératoire"
+      ],
+      "correct": 0,
+      "explanation": "Chaque bloc AES subit une série de transformations répétées 10 à 14 fois selon que la clé fait 128, 192 ou 256 bits.",
+      "difficulty": "easy",
+      "tags": [
+        "cryptographie",
+        "aes"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "En 2001, quel algorithme AES a-t-il remplacé après un concours public international organisé par le NIST ?",
+      "options": [
+        "DES, devenu trop faible",
+        "RSA, jugé trop lent",
+        "MD5, jugé cassé",
+        "Blowfish, jugé propriétaire"
+      ],
+      "correct": 0,
+      "explanation": "AES a été sélectionné en 2001 après un concours public international du NIST, remplaçant l'ancien DES devenu trop faible.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "aes",
+        "nist"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "En mode CBC, comment chaque bloc de texte clair est-il combiné avant chiffrement ?",
+      "options": [
+        "Il est combiné au bloc chiffré précédent, via un vecteur d'initialisation pour le premier bloc",
+        "Il est chiffré indépendamment de tous les autres blocs, sans aucune dépendance",
+        "Il est combiné directement à la clé secrète sans IV",
+        "Il est combiné au bloc en clair précédent, sans jamais utiliser de vecteur d'initialisation"
+      ],
+      "correct": 0,
+      "explanation": "En CBC, chaque bloc est combiné au bloc chiffré précédent avant chiffrement, un vecteur d'initialisation (IV) jouant ce rôle pour le tout premier bloc.",
+      "difficulty": "hard",
+      "tags": [
+        "cryptographie",
+        "aes",
+        "cbc"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "D'où provient la clé privée dans une paire de clés RSA ?",
+      "options": [
+        "Elle est dérivée des deux nombres premiers d'origine choisis lors de la génération",
+        "Elle est dérivée uniquement du module public, sans lien avec les nombres premiers",
+        "Elle est générée indépendamment du module et des nombres premiers",
+        "Elle est calculée à partir de la clé publique du destinataire"
+      ],
+      "correct": 0,
+      "explanation": "La clé privée RSA est dérivée des deux grands nombres premiers d'origine, tandis que la clé publique est dérivée du module qu'ils forment.",
+      "difficulty": "easy",
+      "tags": [
+        "cryptographie",
+        "rsa"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "À un niveau de sécurité de 128 bits, quelle taille de clé RSA est considérée comme équivalente à une clé ECC de 256 bits ?",
+      "options": [
+        "RSA 3072 bits",
+        "RSA 2048 bits",
+        "RSA 15360 bits",
+        "RSA 1024 bits"
+      ],
+      "correct": 0,
+      "explanation": "À 128 bits de sécurité, RSA nécessite une clé de 3072 bits contre seulement 256 bits pour ECC, illustrant l'avantage de taille de l'ECC.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "rsa",
+        "ecc"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Parmi ces pratiques, lesquelles constituent des erreurs classiques d'implémentation qui affaiblissent RSA ? (2 réponses)",
+      "options": [
+        "Générer les nombres premiers avec un générateur aléatoire faible, rendant les clés prévisibles",
+        "Utiliser une clé publique de 4096 bits plutôt que 2048 bits",
+        "Chiffrer sans padding sécurisé comme OAEP, exposant à des attaques adaptatives",
+        "Publier librement la clé publique sur un serveur de clés"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Un générateur aléatoire faible rend les nombres premiers prévisibles et factorisables, et l'absence de padding sécurisé comme OAEP expose à des attaques adaptatives sur le texte chiffré. Une clé plus grande et la diffusion de la clé publique ne posent aucun problème.",
+      "difficulty": "hard",
+      "tags": [
+        "cryptographie",
+        "rsa",
+        "implementation"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quelle propriété d'une fonction de hachage cryptographique fait qu'un changement minime de l'entrée modifie radicalement la sortie ?",
+      "options": [
+        "L'effet avalanche",
+        "Le déterminisme",
+        "La résistance aux collisions",
+        "Le sens unique"
+      ],
+      "correct": 0,
+      "explanation": "L'effet avalanche garantit qu'un changement minime de l'entrée produit une sortie radicalement différente.",
+      "difficulty": "easy",
+      "tags": [
+        "cryptographie",
+        "hachage"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Pourquoi MD5 et SHA-1 sont-ils aujourd'hui considérés comme cassés pour un usage de sécurité ?",
+      "options": [
+        "Des collisions ont été démontrées publiquement, permettant de produire deux fichiers différents avec le même hash",
+        "Ils sont trop lents pour un usage moderne",
+        "Ils ne supportent pas les entrées de grande taille",
+        "Ils nécessitent un sel qui n'existait pas à l'époque de leur conception"
+      ],
+      "correct": 0,
+      "explanation": "Des collisions ont été démontrées publiquement pour MD5 et SHA-1, ce qui les rend impropres à un usage de sécurité malgré leur ancienne popularité.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "hachage",
+        "md5-sha1"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Pourquoi un attaquant peut-il tester des milliards de mots de passe par seconde contre une base de hashs SHA-256 non salée volée ?",
+      "options": [
+        "Parce que SHA-256 est conçu pour être rapide à calculer, ce qui le rend facilement parallélisable sur GPU",
+        "Parce que SHA-256 stocke le mot de passe en clair à côté du hash",
+        "Parce que SHA-256 ne produit qu'un nombre limité de sorties possibles",
+        "Parce que SHA-256 utilise un sel prévisible par défaut"
+      ],
+      "correct": 0,
+      "explanation": "SHA-256 est conçu pour être rapide, ce qui le rend facilement parallélisable sur GPU — une qualité pour l'intégrité mais un défaut majeur pour le hachage de mots de passe.",
+      "difficulty": "hard",
+      "tags": [
+        "cryptographie",
+        "hachage",
+        "mots-de-passe"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Lors d'une demande de signature de certificat (CSR), quel élément l'entité ne doit-elle JAMAIS transmettre à l'autorité de certification ?",
+      "options": [
+        "Sa clé privée, qui doit rester strictement confidentielle",
+        "Sa clé publique",
+        "Le nom de domaine à certifier",
+        "Les informations d'identité de l'entité"
+      ],
+      "correct": 0,
+      "explanation": "Lors d'une CSR, l'entité transmet sa clé publique et ses informations d'identité à la CA, mais ne transmet jamais sa clé privée.",
+      "difficulty": "easy",
+      "tags": [
+        "cryptographie",
+        "pki",
+        "csr"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Que permet de vérifier un client qui consulte la liste de révocation (CRL) ou le protocole OCSP d'un certificat ?",
+      "options": [
+        "Que le certificat n'a pas été révoqué entre-temps par la CA",
+        "Que la clé privée du serveur n'a jamais été compromise",
+        "Que le certificat a été émis il y a moins d'un an",
+        "Que l'autorité racine correspondante est toujours en ligne"
+      ],
+      "correct": 0,
+      "explanation": "La CRL et l'OCSP permettent de vérifier qu'un certificat n'a pas été révoqué depuis son émission, faute de quoi un client pourrait continuer à faire confiance à un certificat compromis.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "pki",
+        "revocation"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Quelle est la principale limite d'une attaque par dictionnaire, contrairement à la force brute exhaustive ?",
+      "options": [
+        "Elle échoue totalement si le mot de passe testé ne figure pas dans la liste utilisée",
+        "Elle est toujours plus lente que la force brute",
+        "Elle ne fonctionne que contre des clés symétriques",
+        "Elle nécessite un accès physique à la machine cible"
+      ],
+      "correct": 0,
+      "explanation": "Une attaque par dictionnaire est rapide mais limitée aux mots de passe présents dans la liste ; elle échoue totalement si le mot de passe n'y figure pas.",
+      "difficulty": "easy",
+      "tags": [
+        "cryptographie",
+        "attaques",
+        "dictionnaire"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Lesquelles de ces techniques relèvent d'une attaque par canal auxiliaire (side-channel) ? (2 réponses)",
+      "options": [
+        "Mesurer les variations de temps de calcul selon la valeur de la clé traitée",
+        "Factoriser mathématiquement le module public d'une clé RSA",
+        "Analyser la consommation électrique d'une carte à puce pendant une opération cryptographique",
+        "Tester exhaustivement toutes les clés possibles"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Les attaques par canal auxiliaire exploitent la mise en œuvre physique — temps de calcul ou consommation électrique — plutôt que les mathématiques de l'algorithme, contrairement à la factorisation ou à la force brute.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "side-channel"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Dans un scénario d'attaque par rejeu, que fait concrètement l'attaquant vis-à-vis du message intercepté ?",
+      "options": [
+        "Il renvoie le message chiffré intercepté tel quel, sans avoir besoin de le déchiffrer",
+        "Il modifie le contenu déchiffré avant de le renvoyer",
+        "Il déchiffre entièrement le message avant de le falsifier",
+        "Il combine plusieurs messages interceptés pour en déduire la clé"
+      ],
+      "correct": 0,
+      "explanation": "Une attaque par rejeu consiste à renvoyer tel quel un message chiffré légitime intercepté, sans que l'attaquant ait besoin de le déchiffrer.",
+      "difficulty": "hard",
+      "tags": [
+        "cryptographie",
+        "attaques",
+        "rejeu"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Dans un handshake TLS, à quel moment le client vérifie-t-il la chaîne de confiance du certificat présenté ?",
+      "options": [
+        "Après réception du certificat (envoyé chiffré après le ServerHello), avant de terminer le handshake",
+        "Avant même d'envoyer le ClientHello",
+        "Uniquement après l'établissement complet de la clé de session",
+        "Jamais, cette vérification est déléguée au serveur"
+      ],
+      "correct": 0,
+      "explanation": "En TLS 1.3, l'échange de clé (key_share) a lieu dès le ClientHello/ServerHello ; le certificat est ensuite envoyé chiffré, et le client vérifie la chaîne de confiance (puis la signature CertificateVerify) avant d'envoyer son message Finished.",
+      "difficulty": "easy",
+      "tags": [
+        "cryptographie",
+        "tls",
+        "handshake"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Parmi les changements apportés par TLS 1.3 par rapport à TLS 1.2, lequel est correct ?",
+      "options": [
+        "Suppression du support de RSA pour l'échange de clé et des suites CBC sans AEAD",
+        "Ajout du support de RC4 pour améliorer la compatibilité",
+        "Suppression totale du chiffrement symétrique au profit de l'asymétrique",
+        "Ajout d'allers-retours supplémentaires au handshake pour renforcer la sécurité"
+      ],
+      "correct": 0,
+      "explanation": "TLS 1.3 a supprimé le support d'algorithmes obsolètes comme RSA pour l'échange de clé et les suites CBC sans AEAD, tout en réduisant le nombre d'allers-retours du handshake.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "tls",
+        "tls1.3"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Quel effet l'algorithme de Grover a-t-il sur la sécurité effective d'AES face à un ordinateur quantique suffisamment puissant ?",
+      "options": [
+        "Il réduit la sécurité effective de moitié, compensable en doublant la taille de clé",
+        "Il casse totalement AES, comme Shor casse RSA",
+        "Il n'a strictement aucun effet sur AES",
+        "Il renforce accidentellement la sécurité d'AES"
+      ],
+      "correct": 0,
+      "explanation": "L'algorithme de Grover affaiblit AES en réduisant sa sécurité effective de moitié, un problème compensable en doublant la taille de clé, contrairement à Shor qui casse RSA et ECC directement.",
+      "difficulty": "medium",
+      "tags": [
+        "cryptographie",
+        "post-quantique",
+        "grover"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Sur quel type de problème mathématique reposent CRYSTALS-Kyber et CRYSTALS-Dilithium, les algorithmes post-quantiques standardisés par le NIST ?",
+      "options": [
+        "Les réseaux euclidiens (lattice-based cryptography)",
+        "La factorisation de grands nombres premiers",
+        "Le logarithme discret sur courbes elliptiques",
+        "Les fonctions de hachage itérées"
+      ],
+      "correct": 0,
+      "explanation": "CRYSTALS-Kyber et CRYSTALS-Dilithium reposent tous deux sur les réseaux euclidiens (lattice-based cryptography), un problème mathématique résistant aux algorithmes quantiques connus.",
+      "difficulty": "hard",
+      "tags": [
+        "cryptographie",
+        "post-quantique",
+        "nist"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

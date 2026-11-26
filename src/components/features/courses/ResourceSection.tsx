@@ -1,11 +1,9 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { Link04Icon, Delete02Icon, Add01Icon, CheckmarkBadge01Icon, Upload01Icon } from 'hugeicons-react'
-import { Card } from '@/components/ui/card'
+import { Delete02Icon, Add01Icon, Upload01Icon } from 'hugeicons-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils/cn'
 import { addResource, deleteResource, uploadChapterMedia } from '@/actions'
 import type { Resource, ResourceType } from '@/domain'
@@ -81,11 +79,9 @@ export function ResourceSection({ chapterId, initialResources }: { chapterId: st
   const userResources = resources.filter((r) => !r.isCurated)
 
   return (
-    <div className="space-y-4">
+    <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-lg font-semibold text-text-primary">
-          <Link04Icon size={20} /> Ressources
-        </h2>
+        <h2 className="font-display text-lg text-text-primary">Pour aller plus loin</h2>
         <Button variant="ghost" size="sm" onClick={() => setShowForm((s) => !s)}>
           <Add01Icon size={16} /> Ajouter
         </Button>
@@ -93,56 +89,54 @@ export function ResourceSection({ chapterId, initialResources }: { chapterId: st
 
       {curated.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-text-secondary">Sélection Nyx</p>
           {curated.map((r) => (
-            <Card key={r.id} className="flex items-center justify-between gap-3 p-3">
-              <a href={r.url} target="_blank" rel="noopener noreferrer nofollow" className="flex min-w-0 items-center gap-2 text-sm text-blue hover:underline">
-                <CheckmarkBadge01Icon size={15} className="shrink-0 text-teal" />
-                <span className="truncate">{r.title}</span>
+            <div key={r.id} className="flex items-center justify-between gap-3 border-b border-border py-2.5">
+              <a href={r.url} target="_blank" rel="noopener noreferrer nofollow" className="min-w-0 truncate text-sm text-text-secondary hover:text-purple">
+                {r.title} ↗
               </a>
-              <Badge variant="outline">{TYPE_LABELS[r.type]}</Badge>
-            </Card>
+              <span className="shrink-0 text-xs text-text-muted">{TYPE_LABELS[r.type]}</span>
+            </div>
           ))}
         </div>
       )}
 
       {userResources.length === 0 && !showForm && curated.length === 0 && (
-        <p className="text-sm text-text-secondary">Aucune ressource liée à ce chapitre.</p>
+        <p className="text-sm text-text-muted">Aucune ressource liée à ce chapitre.</p>
       )}
 
       <div className="space-y-2">
         {userResources.length > 0 && curated.length > 0 && (
-          <p className="text-xs font-medium uppercase tracking-wider text-text-secondary">Tes ressources</p>
+          <p className="pt-2 text-xs text-text-muted">Ajoutées par toi</p>
         )}
         {userResources.map((r) => (
-          <Card key={r.id} className="flex items-center justify-between gap-3 p-3">
-            <a href={r.url} target="_blank" rel="noopener noreferrer nofollow" className="flex min-w-0 items-center gap-2 text-sm text-blue hover:underline">
-              <span className="truncate">{r.title}</span>
+          <div key={r.id} className="flex items-center justify-between gap-3 border-b border-border py-2.5">
+            <a href={r.url} target="_blank" rel="noopener noreferrer nofollow" className="min-w-0 truncate text-sm text-text-secondary hover:text-purple">
+              {r.title} ↗
             </a>
-            <div className="flex shrink-0 items-center gap-2">
-              <Badge variant="outline">{TYPE_LABELS[r.type]}</Badge>
-              <button onClick={() => handleDelete(r.id)} className="text-text-secondary hover:text-red transition-colors" aria-label="Supprimer">
-                <Delete02Icon size={16} />
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="text-xs text-text-muted">{TYPE_LABELS[r.type]}</span>
+              <button onClick={() => handleDelete(r.id)} className="text-text-muted transition-colors hover:text-red" aria-label="Supprimer">
+                <Delete02Icon size={15} />
               </button>
             </div>
-          </Card>
+          </div>
         ))}
       </div>
 
       {showForm && (
-        <div className="space-y-3 rounded-md border border-border bg-surface p-4">
+        <div className="space-y-3 rounded-2xl border border-border bg-surface p-5">
           <div className="flex gap-1 rounded-full bg-background p-1 w-fit">
             <button
               type="button"
               onClick={() => setMode('link')}
-              className={cn('rounded-full px-3 py-1 text-xs font-medium transition-colors', mode === 'link' ? 'bg-violet-nyx text-white' : 'text-text-secondary')}
+              className={cn('rounded-full px-3 py-1 text-xs font-medium transition-colors', mode === 'link' ? 'bg-frame text-frame-text' : 'text-text-secondary')}
             >
               Lien
             </button>
             <button
               type="button"
               onClick={() => setMode('file')}
-              className={cn('rounded-full px-3 py-1 text-xs font-medium transition-colors', mode === 'file' ? 'bg-violet-nyx text-white' : 'text-text-secondary')}
+              className={cn('rounded-full px-3 py-1 text-xs font-medium transition-colors', mode === 'file' ? 'bg-frame text-frame-text' : 'text-text-secondary')}
             >
               Fichier (image/vidéo)
             </button>
@@ -155,7 +149,7 @@ export function ResourceSection({ chapterId, initialResources }: { chapterId: st
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as ResourceType)}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-text-primary"
+                className="w-full rounded-full border border-border bg-background px-4 py-2 text-sm text-text-primary"
               >
                 {Object.entries(TYPE_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -176,7 +170,7 @@ export function ResourceSection({ chapterId, initialResources }: { chapterId: st
           ) : (
             <form onSubmit={handleSubmitFile} className="space-y-2">
               <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titre du média" required />
-              <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-border px-3 py-4 text-sm text-text-secondary hover:border-violet-nyx/50">
+              <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-border-strong px-4 py-5 text-sm text-text-secondary hover:border-violet-nyx/50">
                 <Upload01Icon size={16} />
                 {file ? file.name : 'Choisir une image ou une vidéo (max 25 Mo)'}
                 <input
@@ -199,6 +193,6 @@ export function ResourceSection({ chapterId, initialResources }: { chapterId: st
           )}
         </div>
       )}
-    </div>
+    </section>
   )
 }

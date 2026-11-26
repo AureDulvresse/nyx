@@ -1,0 +1,840 @@
+{
+  "1": {
+    "title": "Quiz — Introduction à l’ingénierie sociale",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi une vulnérabilité humaine ne peut-elle jamais être \"corrigée\" comme une vulnérabilité technique ?",
+        "options": [
+          "Ce n’est pas vrai, elle se corrige comme les autres",
+          "Les biais cognitifs sont universels et permanents chez l’être humain",
+          "Les humains ne sont jamais vulnérables",
+          "Seuls les logiciels ont des vulnérabilités"
+        ],
+        "correct": 1,
+        "explanation": "Contrairement à un correctif logiciel, un biais cognitif reste actif en permanence.",
+        "difficulty": "easy",
+        "tags": [
+          "ingenierie-sociale"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi l’ingénierie sociale ne peut-elle être pratiquée légalement que sous autorisation écrite ?",
+        "options": [
+          "Ce n’est pas nécessaire pour ce type de test",
+          "Elle implique de manipuler des personnes réelles, un cadre légal encore plus strict que pour un pentest technique",
+          "Seuls les tests techniques nécessitent une autorisation",
+          "L’autorisation orale suffit toujours"
+        ],
+        "correct": 1,
+        "explanation": "Rappel du cours Droit et Réglementation sur le cadre légal du hacking éthique.",
+        "difficulty": "medium",
+        "tags": [
+          "legal"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon ce chapitre, quel type de coût est généralement associé à l'exploitation d'une vulnérabilité humaine par rapport à une vulnérabilité technique ?",
+        "options": [
+          "Un coût technique complexe nécessitant du matériel spécialisé",
+          "Un coût souvent faible : un simple appel téléphonique ou un email peut suffire",
+          "Un coût toujours supérieur à celui d'une attaque technique",
+          "Un coût uniquement financier, jamais temporel"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre oppose explicitement le coût d'exploitation technique, souvent complexe, au coût d'exploitation humain, souvent faible (un appel ou un email suffit).",
+        "difficulty": "easy",
+        "tags": [
+          "ingenierie-sociale",
+          "cout-exploitation"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le schéma en quatre étapes de l'ingénierie sociale présenté dans ce chapitre, quelle étape suit directement le choix d'un prétexte crédible ?",
+        "options": [
+          "La rédaction d'un rapport de test",
+          "La reconnaissance de la cible",
+          "L'exploitation d'un biais cognitif",
+          "L'obtention de l'action ou de l'information désirée"
+        ],
+        "correct": 2,
+        "explanation": "Le diagramme du chapitre suit l'ordre : reconnaissance de la cible → choix d'un prétexte crédible → exploitation d'un biais cognitif → obtention de l'action ou information désirée.",
+        "difficulty": "medium",
+        "tags": [
+          "ingenierie-sociale",
+          "methodologie"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel est l'objectif affiché de ce cours sur la psychologie et l'ingénierie sociale ?",
+        "options": [
+          "Former des attaquants à manipuler efficacement sans limite",
+          "Remplacer les formations techniques par la manipulation sociale",
+          "Un objectif strictement défensif et pédagogique",
+          "Vendre des prestations de test d'intrusion physique"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre précise que l'objectif est strictement défensif et pédagogique : comprendre pour mieux former et défendre, jamais pour exploiter à des fins malveillantes.",
+        "difficulty": "easy",
+        "tags": [
+          "ingenierie-sociale",
+          "ethique"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "D'après ce chapitre, pourquoi une vulnérabilité humaine ne peut-elle jamais être « corrigée » aussi définitivement qu'une vulnérabilité technique ?",
+        "options": [
+          "Parce qu'aucun antivirus ne détecte les emails de phishing",
+          "Parce que les biais cognitifs exploités sont universels et permanents chez l'être humain",
+          "Parce que les utilisateurs refusent systématiquement toute formation",
+          "Parce que les pare-feux ne filtrent pas le trafic email"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau comparatif du chapitre indique que la vulnérabilité humaine ne se \"corrige\" jamais définitivement car les biais cognitifs sont universels et permanents.",
+        "difficulty": "medium",
+        "tags": [
+          "ingenierie-sociale",
+          "biais-cognitifs"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel cadre, rappelé dans ce chapitre, exige qu'une pratique de l'ingénierie sociale ne soit menée que dans un cadre d'autorisation écrite explicite ?",
+        "options": [
+          "Le règlement intérieur de l'entreprise ciblée uniquement",
+          "La norme ISO 27001 exclusivement",
+          "Aucun cadre spécifique, seule l'éthique personnelle du testeur suffit",
+          "Le cadre légal du hacking éthique, vu au cours Droit et Réglementation"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre rejoint directement le cadre légal du hacking éthique vu au cours Droit et Réglementation (chapitre 1), qui exige une autorisation écrite explicite.",
+        "difficulty": "hard",
+        "tags": [
+          "ingenierie-sociale",
+          "cadre-legal"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que manipule concrètement l'ingénierie sociale, selon la définition donnée dans ce chapitre, plutôt qu'une faille technique ?",
+        "options": [
+          "La configuration des pare-feux réseau de l'entreprise",
+          "Des mécanismes psychologiques universels chez la personne ciblée",
+          "Le code source des applications internes",
+          "Les certificats SSL/TLS du site web ciblé"
+        ],
+        "correct": 1,
+        "explanation": "La définition du chapitre précise que l'ingénierie sociale exploite des mécanismes psychologiques universels plutôt qu'une faille technique.",
+        "difficulty": "medium",
+        "tags": [
+          "ingenierie-sociale",
+          "definition"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Les biais cognitifs exploités",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi le biais d’autorité est-il efficace quand un attaquant se fait passer pour le support informatique ?",
+        "options": [
+          "Il ne l’est pas réellement",
+          "Les gens obéissent plus facilement à une figure perçue comme légitime",
+          "Le support informatique n’a aucune autorité perçue",
+          "Ce biais ne s’applique qu’aux enfants"
+        ],
+        "correct": 1,
+        "explanation": "Le biais d’autorité pousse à obéir sans remettre en question la demande.",
+        "difficulty": "easy",
+        "tags": [
+          "autorite"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi est-il contre-productif de dire qu’une victime de phishing a \"manqué de vigilance\" ?",
+        "options": [
+          "C’est toujours vrai et utile de le dire",
+          "Ces biais affectent tout le monde, y compris des experts, sous pression de temps",
+          "Les victimes de phishing ne sont jamais concernées par des biais",
+          "Cela motive les employés à mieux faire"
+        ],
+        "correct": 1,
+        "explanation": "Blâmer l’individu ignore le caractère universel des biais cognitifs.",
+        "difficulty": "medium",
+        "tags": [
+          "biais"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel biais cognitif est directement exploité lorsqu'un attaquant se fait passer pour le PDG ou le support informatique ?",
+        "options": [
+          "Le biais de rareté",
+          "Le biais de réciprocité",
+          "Le biais d'autorité",
+          "Le biais de confirmation"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre indique que le biais d'autorité pousse à obéir plus facilement à une figure perçue comme légitime, comme un attaquant se faisant passer pour le PDG ou le support informatique.",
+        "difficulty": "easy",
+        "tags": [
+          "biais-cognitifs",
+          "autorite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Comment le biais de réciprocité est-il typiquement exploité avant la demande principale d'un attaquant ?",
+        "options": [
+          "En menaçant immédiatement la victime de conséquences légales",
+          "En offrant un petit service ou une information, créant un sentiment d'obligation",
+          "En imitant le comportement supposé des collègues de la victime",
+          "En créant une échéance très courte sans justification"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau du chapitre décrit la réciprocité comme le fait d'offrir un petit service ou une information avant de demander quelque chose en retour, créant un sentiment d'obligation.",
+        "difficulty": "medium",
+        "tags": [
+          "biais-cognitifs",
+          "reciprocite"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "En quoi consiste le biais de sympathie exploité en ingénierie sociale, selon ce chapitre ?",
+        "options": [
+          "Établir un rapport chaleureux avant de formuler la demande, la rendant plus difficile à refuser",
+          "Imiter une figure d'autorité pour obtenir une obéissance immédiate",
+          "Créer une urgence artificielle pour court-circuiter la réflexion",
+          "Prétendre que tous les collègues ont déjà accepté la demande"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit la sympathie comme le fait d'établir un rapport chaleureux avant de formuler la demande, rendant celle-ci plus difficile à refuser.",
+        "difficulty": "easy",
+        "tags": [
+          "biais-cognitifs",
+          "sympathie"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi ce chapitre insiste-t-il sur le fait que ces biais cognitifs ne sont pas des faiblesses individuelles ?",
+        "options": [
+          "Parce qu'ils ne concernent que les employés peu formés à la sécurité",
+          "Parce qu'ils disparaissent complètement après une formation unique",
+          "Parce qu'ils affectent tout le monde, y compris des professionnels expérimentés de la sécurité sous pression",
+          "Parce qu'ils sont propres à certains métiers seulement"
+        ],
+        "correct": 2,
+        "explanation": "L'avertissement du chapitre précise que ces biais affectent tout le monde, y compris des professionnels expérimentés, particulièrement sous pression de temps ou de charge de travail.",
+        "difficulty": "medium",
+        "tags": [
+          "biais-cognitifs",
+          "universalite"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans le scénario de l'email du service RH présenté dans ce chapitre, quels biais sont combinés ?",
+        "options": [
+          "Réciprocité, sympathie et confirmation",
+          "Autorité, urgence et rareté implicite",
+          "Rareté uniquement, sans autre biais",
+          "Sympathie et preuve sociale uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre identifie explicitement l'autorité (le service RH), l'urgence (échéance du jour même) et la rareté implicite (conséquence négative) comme biais combinés dans ce scénario.",
+        "difficulty": "hard",
+        "tags": [
+          "biais-cognitifs",
+          "scenario"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Ce chapitre relie l'exploitation de l'urgence dans le phishing à quel autre cours déjà étudié ?",
+        "options": [
+          "Le cours Cryptographie Avancée",
+          "Le cours Forensics & DFIR",
+          "Le cours Sécurité Web, à propos des attaques d'authentification",
+          "Le cours Algèbre Linéaire"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre relie l'exploitation systématique de l'urgence dans le phishing aux caractéristiques déjà vues au cours Sécurité Web, chapitre 5, sur les attaques d'authentification.",
+        "difficulty": "medium",
+        "tags": [
+          "biais-cognitifs",
+          "urgence"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Le phishing et ses variantes",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence entre spear phishing et whaling ?",
+        "options": [
+          "Aucune différence",
+          "Le whaling cible spécifiquement des dirigeants ou cadres à haute responsabilité",
+          "Le spear phishing est toujours moins dangereux",
+          "Le whaling ne concerne que les PME"
+        ],
+        "correct": 1,
+        "explanation": "Le whaling est une forme de spear phishing ciblant des cadres dirigeants.",
+        "difficulty": "medium",
+        "tags": [
+          "whaling"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi demander un code de vérification SMS à une victime est-il un piège particulièrement dangereux ?",
+        "options": [
+          "Cela n’a aucune conséquence réelle",
+          "L’attaquant a probablement initié lui-même une tentative de connexion, et ce code sert à l’authentifier lui",
+          "Les codes SMS ne servent jamais à rien",
+          "C’est une pratique totalement sûre"
+        ],
+        "correct": 1,
+        "explanation": "Le code demandé sert en réalité à valider la session initiée par l’attaquant.",
+        "difficulty": "hard",
+        "tags": [
+          "vishing"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la cible typique du whaling, par opposition au spear phishing classique ?",
+        "options": [
+          "Un grand nombre d'utilisateurs anonymes sans lien avec l'entreprise",
+          "Des dirigeants ou cadres à haute responsabilité, souvent liés à des fraudes financières",
+          "Uniquement les nouveaux employés d'une entreprise",
+          "Les administrateurs systèmes exclusivement"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau du chapitre définit le whaling comme du spear phishing ciblant spécifiquement des dirigeants ou cadres à haute responsabilité, souvent lié à des fraudes financières importantes.",
+        "difficulty": "easy",
+        "tags": [
+          "phishing",
+          "whaling"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi le vishing peut-il être plus efficace que le phishing par email pour une demande urgente, selon ce chapitre ?",
+        "options": [
+          "Parce qu'il est toujours moins cher à mettre en œuvre qu'un email",
+          "Parce que la voix humaine en direct ajoute une pression sociale immédiate, empêchant de réfléchir tranquillement",
+          "Parce qu'il ne peut être bloqué par aucun filtre technique",
+          "Parce qu'il cible uniquement les personnes âgées"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre explique que la voix humaine en direct ajoute une pression sociale immédiate, rendant le vishing souvent plus efficace pour des demandes urgentes.",
+        "difficulty": "medium",
+        "tags": [
+          "phishing",
+          "vishing"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans le scénario de vishing où « Sophie » demande un code reçu par SMS, à quoi sert réellement ce code selon l'avertissement du chapitre ?",
+        "options": [
+          "À bloquer définitivement le compte de la victime",
+          "À authentifier l'attaquant, qui a lui-même initié une tentative de connexion ou de réinitialisation",
+          "À vérifier l'identité de Sophie auprès de sa banque",
+          "À chiffrer la communication téléphonique entre la victime et l'attaquant"
+        ],
+        "correct": 1,
+        "explanation": "L'avertissement précise que le code de vérification demandé sert en fait à authentifier l'attaquant, qui a lui-même initié la tentative de connexion ou de réinitialisation, pas à protéger la victime.",
+        "difficulty": "hard",
+        "tags": [
+          "phishing",
+          "vishing",
+          "code-verification"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi le smishing (phishing par SMS) est-il souvent efficace malgré son format très court ?",
+        "options": [
+          "Parce qu'il laisse moins de place à des indices de suspicion et correspond à des attentes réelles fréquentes",
+          "Parce que les SMS sont automatiquement considérés comme fiables par les opérateurs",
+          "Parce qu'il nécessite toujours une reconnaissance préalable très poussée",
+          "Parce qu'il cible exclusivement les cadres dirigeants"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que le format court laisse moins d'espace pour des indices de suspicion et correspond à une attente réelle fréquente (livraison, banque).",
+        "difficulty": "easy",
+        "tags": [
+          "phishing",
+          "smishing"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Parmi les signaux d'alerte communs présentés dans ce chapitre, lequel correspond à un message poussant à agir sans passer par le canal officiel habituel de vérification ?",
+        "options": [
+          "L'incohérence de détail",
+          "L'urgence artificielle",
+          "Le canal de communication détourné",
+          "La demande inhabituelle par rapport aux procédures normales"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre définit le canal de communication détourné comme un message qui pousse à agir immédiatement sans passer par le canal officiel habituel de vérification.",
+        "difficulty": "medium",
+        "tags": [
+          "phishing",
+          "signaux-alerte"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Sur quelle compétence déjà étudiée au cours Cybersécurité Offensive repose directement le spear phishing, selon ce chapitre ?",
+        "options": [
+          "Le durcissement des serveurs",
+          "La reconnaissance (collecte d'informations réelles sur la cible)",
+          "L'exploitation de vulnérabilités web",
+          "L'analyse de logs réseau"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise que le spear phishing repose directement sur la reconnaissance déjà vue au cours Cybersécurité Offensive.",
+        "difficulty": "medium",
+        "tags": [
+          "phishing",
+          "reconnaissance"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Le prétexting et l’usurpation d’identité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "En quoi le prétexting diffère-t-il d’un email de phishing ponctuel ?",
+        "options": [
+          "Aucune différence",
+          "Il construit un scénario complet et cohérent maintenu sur la durée",
+          "Il est toujours moins efficace",
+          "Il ne concerne que les emails"
+        ],
+        "correct": 1,
+        "explanation": "Le prétexting maintient une légende crédible sur plusieurs interactions.",
+        "difficulty": "medium",
+        "tags": [
+          "pretexting"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle politique organisationnelle limite le risque de tailgating ?",
+        "options": [
+          "Aucune politique ne peut y remédier",
+          "Une politique stricte de badge individuel pour chaque personne",
+          "Laisser toujours la porte ouverte",
+          "Supprimer tous les contrôles d’accès"
+        ],
+        "correct": 1,
+        "explanation": "Badge individuel systématique, même en groupe, contre la politesse exploitée par le tailgating.",
+        "difficulty": "medium",
+        "tags": [
+          "tailgating"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "En quoi le prétexting va-t-il au-delà d'un simple email de phishing isolé, selon ce chapitre ?",
+        "options": [
+          "Il ne nécessite jamais de reconnaissance préalable",
+          "Il construit une identité et un scénario cohérents, maintenus sur plusieurs interactions",
+          "Il se limite toujours à une seule communication écrite",
+          "Il exploite uniquement des vulnérabilités techniques du réseau"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre définit le prétexting comme la construction d'une identité et d'un scénario cohérents, maintenus sur la durée, contrairement à un message ponctuel isolé.",
+        "difficulty": "easy",
+        "tags": [
+          "pretexting",
+          "definition"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel est l'objectif typique d'un scénario de faux technicien informatique sur site, selon la table de ce chapitre ?",
+        "options": [
+          "Obtenir un accès physique à des postes ou équipements réseau",
+          "Justifier des questions intrusives sur des documents financiers",
+          "Exploiter la bienveillance envers un nouvel arrivant",
+          "Envoyer un email de masse peu personnalisé"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre associe le scénario du faux technicien informatique sur site à l'objectif d'obtenir un accès physique à des postes ou équipements réseau.",
+        "difficulty": "medium",
+        "tags": [
+          "pretexting",
+          "scenario"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi le prétexte du « faux auditeur ou inspecteur » est-il particulièrement utile pour un attaquant, selon ce chapitre ?",
+        "options": [
+          "Il permet de justifier des questions intrusives ou une demande d'accès à des documents sensibles",
+          "Il évite toute nécessité de préparer une légende crédible",
+          "Il ne fonctionne que dans les très petites entreprises",
+          "Il repose uniquement sur un email générique"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que le scénario de faux auditeur ou inspecteur sert à justifier des questions intrusives ou une demande d'accès à des documents sensibles.",
+        "difficulty": "medium",
+        "tags": [
+          "pretexting",
+          "scenario"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Comment ce chapitre définit-il le tailgating (ou piggybacking) ?",
+        "options": [
+          "L'envoi d'un email personnalisé à un cadre dirigeant",
+          "Le fait de suivre de près une personne autorisée pour franchir un accès physique sécurisé",
+          "L'usurpation d'un numéro de téléphone lors d'un appel",
+          "La création d'un faux site web imitant une banque"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre définit le tailgating comme le fait de suivre de près une personne autorisée pour franchir un accès physique sécurisé, en comptant sur la politesse naturelle.",
+        "difficulty": "easy",
+        "tags": [
+          "pretexting",
+          "tailgating"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle politique organisationnelle, rappelée depuis le cours Administration Systèmes et Réseaux, limite le risque de tailgating ?",
+        "options": [
+          "L'installation d'un antivirus sur chaque poste",
+          "Le chiffrement systématique des communications internes",
+          "La politique « un badge, une personne », où chacun badge individuellement même en groupe",
+          "La rotation régulière des mots de passe administrateurs"
+        ],
+        "correct": 2,
+        "explanation": "Le rappel du cours Administration Systèmes et Réseaux (chapitre 8) mentionne la politique « un badge, une personne » comme contre-mesure au tailgating physique.",
+        "difficulty": "hard",
+        "tags": [
+          "pretexting",
+          "tailgating",
+          "politique"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Sur quelle réticence sociale un prétexte efficace compte-t-il généralement, selon l'avertissement de ce chapitre ?",
+        "options": [
+          "La réticence à remettre en question l'autorité ou la légitimité apparente d'une personne",
+          "La réticence à utiliser un ordinateur professionnel",
+          "La réticence à signaler un email suspect",
+          "La réticence à badger individuellement à l'entrée d'un bâtiment"
+        ],
+        "correct": 0,
+        "explanation": "L'avertissement du chapitre précise qu'un prétexte efficace exploite la réticence sociale à remettre en question l'autorité ou la légitimité apparente d'une personne.",
+        "difficulty": "medium",
+        "tags": [
+          "pretexting",
+          "autorite"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Former et protéger les utilisateurs",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi une formation annuelle générique échoue-t-elle souvent ?",
+        "options": [
+          "Elle ne devrait jamais être générique",
+          "Les biais cognitifs restent actifs sous pression réelle, indépendamment de la théorie connue",
+          "Les employés ne suivent jamais ces formations",
+          "La formation générique est toujours suffisante"
+        ],
+        "correct": 1,
+        "explanation": "Connaître la théorie ne suffit pas face à un biais actif en situation de stress.",
+        "difficulty": "medium",
+        "tags": [
+          "formation"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un canal de signalement non punitif est-il crucial ?",
+        "options": [
+          "Ce n’est pas important",
+          "Il permet un signalement rapide, réduisant le délai de réponse à un incident réel",
+          "Il encourage à cliquer sur des liens suspects",
+          "Il remplace totalement la formation"
+        ],
+        "correct": 1,
+        "explanation": "Rappel du cours Analyse SOC : plus une alerte est signalée tôt, plus la réponse peut limiter l’impact.",
+        "difficulty": "medium",
+        "tags": [
+          "signalement"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Au-delà des scores de quiz théoriques, que doit mesurer une formation efficace selon ce chapitre ?",
+        "options": [
+          "Le nombre d'heures de formation suivies par employé",
+          "Le taux de clic réel sur les simulations de phishing dans le temps",
+          "Le nombre de diaporamas visionnés",
+          "Le budget alloué à la formation annuelle"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise qu'il faut mesurer et ajuster en suivant le taux de clic sur les simulations dans le temps, pas seulement les scores de quiz théoriques.",
+        "difficulty": "easy",
+        "tags": [
+          "formation",
+          "mesure"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi un canal de signalement non punitif est-il crucial, selon ce chapitre ?",
+        "options": [
+          "Il permet de sanctionner plus rapidement les employés fautifs",
+          "Il permet de signaler immédiatement un clic accidentel sans crainte, accélérant la réponse de l'équipe SOC",
+          "Il remplace complètement le besoin de formation initiale",
+          "Il sert uniquement à mesurer la satisfaction des employés"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre explique qu'un canal de signalement simple et non punitif permet de signaler immédiatement un clic accidentel, réduisant le délai avant l'alerte à l'équipe SOC.",
+        "difficulty": "medium",
+        "tags": [
+          "formation",
+          "signalement"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelles garanties éthiques une simulation de phishing interne doit-elle respecter, selon ce chapitre ?",
+        "options": [
+          "Autorisation de la direction, périmètre défini et objectif d'apprentissage, jamais de sanction punitive",
+          "Aucune autorisation n'est nécessaire tant que l'objectif est pédagogique",
+          "Une sanction financière automatique pour chaque employé qui clique",
+          "La publication systématique des noms des employés ayant cliqué"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise qu'une simulation de phishing interne doit suivre les mêmes garde-fous qu'un test d'intrusion réel : autorisation, périmètre défini, objectif d'apprentissage, jamais de sanction punitive.",
+        "difficulty": "medium",
+        "tags": [
+          "formation",
+          "simulation",
+          "ethique"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle conséquence peut avoir une simulation de phishing conçue pour humilier publiquement les employés qui cliquent, selon l'avertissement de ce chapitre ?",
+        "options": [
+          "Elle améliore instantanément la vigilance de tous les employés",
+          "Elle génère de la méfiance envers l'équipe sécurité et décourage le signalement spontané",
+          "Elle n'a aucun effet mesurable sur le comportement",
+          "Elle réduit le coût des futures formations"
+        ],
+        "correct": 1,
+        "explanation": "L'avertissement du chapitre indique qu'une telle simulation génère de la méfiance envers l'équipe sécurité et décourage le signalement spontané d'erreurs réelles.",
+        "difficulty": "hard",
+        "tags": [
+          "formation",
+          "simulation",
+          "consequence"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi une formation annuelle générique sous forme de diaporama échoue-t-elle souvent à changer durablement le comportement, selon ce chapitre ?",
+        "options": [
+          "Parce que les biais cognitifs restent actifs sous pression réelle, même si la théorie est connue hors contexte de stress",
+          "Parce que les employés ne lisent jamais les diaporamas fournis",
+          "Parce qu'elle coûte trop cher pour être renouvelée chaque année",
+          "Parce qu'elle est incompatible avec les outils de messagerie modernes"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre explique que les biais cognitifs du chapitre 2 restent actifs sous pression réelle, même chez des personnes connaissant la théorie hors contexte de stress.",
+        "difficulty": "easy",
+        "tags": [
+          "formation",
+          "biais-cognitifs"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon ce chapitre, pourquoi le contenu d'une formation efficace doit-il être adapté au rôle réel de l'employé (finance, RH, IT) ?",
+        "options": [
+          "Parce que la loi l'exige pour tous les secteurs sans exception",
+          "Parce que ces postes ont des expositions différentes aux scénarios de spear phishing les plus probables",
+          "Parce que seuls les postes IT sont réellement exposés aux risques",
+          "Parce que cela réduit uniquement le coût de la formation"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise qu'un comptable et un développeur ne font pas face aux mêmes scénarios de spear phishing les plus probables (rappel du chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "formation",
+          "adaptation-role"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Synthèse éthique du social engineering",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi l’autorisation d’un test d’ingénierie sociale doit-elle être plus précise qu’un pentest technique classique ?",
+        "options": [
+          "Ce n’est pas nécessaire",
+          "Elle doit couvrir explicitement les techniques autorisées et exclure les sujets personnels sensibles",
+          "Un test d’ingénierie sociale ne nécessite aucune autorisation",
+          "Les deux types d’autorisation sont identiques"
+        ],
+        "correct": 1,
+        "explanation": "Le social engineering touche directement des personnes réelles, nécessitant un cadrage plus strict.",
+        "difficulty": "medium",
+        "tags": [
+          "ethique"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi nommer publiquement les employés ayant échoué à un test de phishing est-il problématique ?",
+        "options": [
+          "Ce n’est jamais un problème",
+          "Cela nuit à la confiance envers l’équipe sécurité et décourage le signalement spontané",
+          "Cela motive toujours positivement les employés",
+          "C’est une pratique recommandée par tous les experts"
+        ],
+        "correct": 1,
+        "explanation": "Le blâme public décourage exactement le comportement de signalement recherché.",
+        "difficulty": "medium",
+        "tags": [
+          "debriefing"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que doit prévoir un test d'ingénierie sociale, en plus du périmètre des techniques autorisées, selon ce chapitre ?",
+        "options": [
+          "Un budget marketing dédié à la communication interne",
+          "Un contact d'urgence côté client en cas de réaction disproportionnée pendant le test",
+          "Un accès root permanent laissé à l'équipe de test",
+          "Une clause excluant toute forme de débriefing final"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre rappelle, en référence au cours Droit et Réglementation, qu'un contact d'urgence côté client doit pouvoir être joint en cas de réaction disproportionnée pendant le test.",
+        "difficulty": "easy",
+        "tags": [
+          "ethique",
+          "cadre-test"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quels sujets doivent toujours être exclus d'un test d'ingénierie sociale, même s'ils seraient techniquement accessibles ?",
+        "options": [
+          "Les organigrammes internes de l'entreprise",
+          "Les données personnelles sensibles, comme des informations médicales ou la situation personnelle des employés",
+          "Les adresses email professionnelles des employés",
+          "Les horaires de travail habituels des équipes"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre précise qu'il faut exclure les sujets personnels sensibles, même s'ils faciliteraient techniquement l'attaque.",
+        "difficulty": "medium",
+        "tags": [
+          "ethique",
+          "perimetre"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel principe doit suivre le débriefing d'un test d'ingénierie sociale, selon ce chapitre ?",
+        "options": [
+          "Nommer publiquement les employés ayant échoué pour renforcer la vigilance collective",
+          "Rester constructif, sans jamais nommer publiquement les employés ayant échoué",
+          "Se limiter à un rapport chiffré sans aucune recommandation",
+          "Être transmis uniquement à la direction générale, jamais aux équipes concernées"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre rappelle que le rapport final doit rester constructif, jamais nommer publiquement les employés ayant échoué au test.",
+        "difficulty": "medium",
+        "tags": [
+          "ethique",
+          "debriefing"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi l'autorisation écrite d'un test d'ingénierie sociale doit-elle être encore plus précise que celle d'un pentest technique classique, selon ce chapitre ?",
+        "options": [
+          "Parce qu'elle touche directement des personnes réelles et leur dignité, plus que toute autre forme de pentest",
+          "Parce que les tests d'ingénierie sociale coûtent systématiquement plus cher",
+          "Parce qu'elle ne concerne jamais d'infrastructure technique",
+          "Parce que la loi ne prévoit aucun cadre pour les pentests techniques classiques"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre introduit ce dernier point en précisant que le social engineering, plus que toute autre forme de pentest, touche directement des personnes réelles et leur dignité.",
+        "difficulty": "hard",
+        "tags": [
+          "ethique",
+          "cadre-legal"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel cours Nyx complémentaire approfondit le plus directement le traitement concret d'un signalement de phishing par une équipe SOC ?",
+        "options": [
+          "Cryptographie Avancée",
+          "Analyse SOC",
+          "Algèbre Linéaire",
+          "Data Science Complète"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre oriente explicitement vers le cours Analyse SOC pour voir comment un signalement de phishing est concrètement traité et trié.",
+        "difficulty": "easy",
+        "tags": [
+          "ethique",
+          "synthese"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon la table de synthèse de ce chapitre, quelle est l'application défensive associée au chapitre 4 (prétexting et usurpation) ?",
+        "options": [
+          "Comprendre pourquoi l'humain reste le vecteur le plus exploité",
+          "Concevoir une sensibilisation qui change réellement le comportement",
+          "Anticiper des scénarios plus élaborés que le simple email isolé",
+          "Encadrer les tests professionnels avec rigueur et bienveillance"
+        ],
+        "correct": 2,
+        "explanation": "La table de synthèse associe le chapitre 4 (prétexting et usurpation) à l'application défensive : anticiper des scénarios plus élaborés que le simple email isolé.",
+        "difficulty": "medium",
+        "tags": [
+          "ethique",
+          "synthese"
+        ]
+      }
+    ]
+  }
+}

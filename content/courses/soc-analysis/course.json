@@ -1,0 +1,46 @@
+{
+  "title": "Analyse SOC",
+  "category": "Défensif",
+  "color": "#ef4444",
+  "order": 13,
+  "icon": "DashboardBrowsingIcon",
+  "dependsOn": [
+    "reseaux",
+    "dfir"
+  ],
+  "description": "Triage d'alertes, corrélation SIEM et Cyber Kill Chain : le quotidien d'un analyste SOC niveau 1 et 2.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Le SOC — rôles, niveaux et quotidien d'un analyste"
+    },
+    {
+      "number": 2,
+      "title": "Triage d'alertes — méthodologie et priorisation"
+    },
+    {
+      "number": 3,
+      "title": "SIEM — collecte, corrélation et règles de détection"
+    },
+    {
+      "number": 4,
+      "title": "La Cyber Kill Chain et MITRE ATT&CK"
+    },
+    {
+      "number": 5,
+      "title": "Investigation d'une alerte — de la détection à la conclusion"
+    },
+    {
+      "number": 6,
+      "title": "Playbooks et réponse à incident (SOAR)"
+    },
+    {
+      "number": 7,
+      "title": "Threat hunting — la recherche proactive de menaces"
+    },
+    {
+      "number": 8,
+      "title": "Synthèse — construire sa progression vers l'analyste SOC niveau 2"
+    }
+  ]
+}

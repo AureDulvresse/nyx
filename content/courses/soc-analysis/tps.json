@@ -1,0 +1,28 @@
+{
+  "3": {
+    "title": "Trianger une alerte à partir de logs bruts",
+    "environment": "Kali Linux (terminal Nyx Shell) — cible : lab soc-001 (10.10.0.10)",
+    "objectives": [
+      "Filtrer des logs bruts pour isoler les tentatives d’authentification échouées",
+      "Identifier une adresse IP à l’origine de multiples échecs suivis d’un succès",
+      "Corréler avec les logs proxy pour confirmer un incident réel"
+    ],
+    "steps": [
+      {
+        "title": "Filtrer les échecs d’authentification",
+        "description": "Isole les lignes correspondant à des échecs de connexion.",
+        "code": "grep 'AUTH_FAILED' auth.log | awk '{print $5}' | sort | uniq -c | sort -rn"
+      },
+      {
+        "title": "Identifier l’IP suspecte",
+        "description": "Repère l’adresse IP avec le plus grand nombre d’échecs suivis d’un succès.",
+        "code": "grep 'AUTH_SUCCESS' auth.log | grep <ip_suspecte>"
+      },
+      {
+        "title": "Corréler avec les logs proxy",
+        "description": "Vérifie si un volume de données inhabituel a transité depuis cette IP peu après la connexion.",
+        "code": "grep <ip_suspecte> proxy.log"
+      }
+    ]
+  }
+}

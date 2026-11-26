@@ -1,30 +1,34 @@
-import { StreakBadge } from '@/components/common/StreakBadge'
-import { CreditsBadge } from '@/components/common/CreditsBadge'
-import { PointsBadge } from '@/components/common/PointsBadge'
-import { LogoutButton } from '@/components/common/LogoutButton'
+import Link from 'next/link'
+import { FireIcon } from 'hugeicons-react'
+import { NyxLogo } from '@/components/common/NyxLogo'
 import { CommandPalette } from '@/components/features/search/CommandPalette'
-import { MobileNav } from './MobileNav'
+import { DesktopNav } from './AppNav'
+import { ThemeSwitcher } from './ThemeSwitcher'
+import { UserMenu } from './UserMenu'
+import type { CurrentUser } from '@/domain'
 
-export function Header({
-  streak = 0,
-  credits = { earned: 0, total: 0 },
-  points = 0,
-}: {
-  streak?: number
-  credits?: { earned: number; total: number }
-  points?: number
-}): React.JSX.Element {
+export function Header({ streak, user }: { streak: number; user: CurrentUser }): React.JSX.Element {
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/80 px-4 py-3 backdrop-blur lg:px-8 print:hidden">
-      <MobileNav />
-      <div className="hidden lg:block">
-        <CommandPalette />
-      </div>
-      <div className="flex items-center gap-3">
-        <PointsBadge points={points} />
-        <CreditsBadge earned={credits.earned} total={credits.total} />
-        <StreakBadge days={streak} />
-        <LogoutButton />
+    <header className="sticky top-0 z-30 bg-frame print:hidden">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:px-6">
+        <Link href="/" aria-label="Nyx — Aujourd'hui" className="rounded-xl">
+          <NyxLogo wordmarkClassName="text-frame-text" />
+        </Link>
+
+        <DesktopNav />
+
+        <div className="flex items-center gap-1.5">
+          <CommandPalette />
+          <ThemeSwitcher />
+          <span
+            className="flex items-center gap-1 rounded-full bg-frame-raised px-3 py-1.5 text-sm font-medium tabular-nums text-orange"
+            title={streak > 0 ? `${streak} jour${streak > 1 ? 's' : ''} d'affilée` : 'Aucune série en cours'}
+          >
+            <FireIcon size={15} aria-hidden />
+            {streak}
+          </span>
+          <UserMenu user={user} />
+        </div>
       </div>
     </header>
   )

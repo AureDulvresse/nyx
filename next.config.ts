@@ -28,8 +28,19 @@ const nextConfig: NextConfig = {
     turbopackFileSystemCacheForDev: true,
     // hugeicons-react's entry is a barrel re-exporting ~4,000 icon modules. Not in Next's built-in
     // list, so without this every named import makes the bundler walk the whole barrel (slow dev
-    // compiles, larger dev bundles). recharts and date-fns are already optimized by default.
+    // compiles, larger dev bundles). date-fns is already optimized by default.
     optimizePackageImports: ['hugeicons-react'],
+    // forbidden() → app/forbidden.tsx (403) for the admin area and locked courses.
+    authInterrupts: true,
+  },
+  // Pages fusionnées lors de la refonte : les anciens liens/favoris restent valides.
+  async redirects() {
+    return [
+      { source: '/tp', destination: '/practice', permanent: false },
+      { source: '/labs', destination: '/practice', permanent: false },
+      { source: '/learning-paths', destination: '/courses', permanent: false },
+      { source: '/quiz/:chapterId', destination: '/courses', permanent: false },
+    ];
   },
   async headers() {
     return [

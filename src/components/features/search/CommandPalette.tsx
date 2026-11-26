@@ -49,11 +49,11 @@ export function CommandPalette(): React.JSX.Element {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="hidden items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text-secondary transition-colors hover:text-text-primary lg:flex"
+        aria-label="Rechercher (Ctrl K)"
+        className="flex items-center gap-2 rounded-full px-2.5 py-1.5 text-sm text-frame-muted transition-colors hover:bg-frame-raised hover:text-frame-text"
       >
-        <Search01Icon size={16} />
-        Rechercher...
-        <kbd className="ml-4 rounded border border-border bg-background px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
+        <Search01Icon size={17} />
+        <kbd className="hidden rounded border border-frame-raised px-1.5 py-0.5 font-sans text-[10px] lg:inline">Ctrl K</kbd>
       </button>
 
       {/* Mounted only while open, so query/results/selection start fresh on every opening. */}
@@ -110,8 +110,8 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }): React.JSX.E
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-24">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative w-full max-w-xl rounded-xl border border-border bg-surface shadow-xl">
+      <div className="absolute inset-0 bg-frame/50 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative mx-4 w-full max-w-xl rounded-2xl border border-border bg-surface shadow-2xl">
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <Search01Icon size={18} className="text-text-secondary" />
           <input
@@ -136,7 +136,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }): React.JSX.E
                 onClick={() => navigateTo(r.href)}
                 onMouseEnter={() => setActiveIndex(i)}
                 className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm ${
-                  i === activeIndex ? 'bg-violet-nyx/15 text-purple' : 'text-text-primary hover:bg-background'
+                  i === activeIndex ? 'bg-lavender text-purple' : 'text-text-primary hover:bg-surface-raised'
                 }`}
               >
                 <Icon size={16} className="shrink-0 text-text-secondary" />

@@ -1,0 +1,821 @@
+{
+  "title": "Examen final — Réseaux Informatiques",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "osi"
+      ],
+      "correct": 0,
+      "options": [
+        "7",
+        "4",
+        "5",
+        "6"
+      ],
+      "question": "Combien de couches compte le modèle OSI ?",
+      "difficulty": "easy",
+      "explanation": "Le modèle OSI compte 7 couches, contre 4 pour le modèle TCP/IP réellement implémenté sur Internet."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "osi",
+        "ip"
+      ],
+      "correct": 0,
+      "options": [
+        "Couche 3 - Réseau",
+        "Couche 2 - Liaison de données",
+        "Couche 4 - Transport",
+        "Couche 7 - Application"
+      ],
+      "question": "À quelle couche OSI se situe le protocole IP ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau du chapitre 1 place IP, ICMP et le routage à la couche 3 (Réseau)."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "spoofing",
+        "encapsulation"
+      ],
+      "correct": 0,
+      "options": [
+        "Le spoofing",
+        "Le tunneling",
+        "Le VLAN hopping",
+        "Le NAT"
+      ],
+      "question": "Quel principe consiste à falsifier un en-tête à une couche donnée (MAC en couche 2, IP en couche 3) pour tromper un équipement réseau ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 1 définit le spoofing comme la falsification d'un en-tête à une couche donnée pour tromper un équipement réseau."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "ip",
+        "rfc1918"
+      ],
+      "correct": 0,
+      "options": [
+        "192.168.0.0/16",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "224.0.0.0/4"
+      ],
+      "question": "Quelle plage d'adresses privées RFC 1918 est typiquement utilisée pour les réseaux domestiques ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 2 indique que 192.168.0.0/16 est typiquement utilisée pour les réseaux domestiques et les petites entreprises."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "subnetting",
+        "cidr"
+      ],
+      "correct": 0,
+      "options": [
+        "62",
+        "126",
+        "254",
+        "30"
+      ],
+      "question": "Combien d'hôtes utilisables contient un sous-réseau en /26 ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau du chapitre 2 indique qu'un /26 contient 62 hôtes utilisables (2^6 - 2)."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "cidr"
+      ],
+      "correct": 0,
+      "options": [
+        "Les 24 premiers bits identifient le réseau",
+        "Les 24 derniers bits identifient le réseau",
+        "Le réseau contient exactement 24 hôtes",
+        "Il s'agit d'une adresse IPv6 compressée"
+      ],
+      "question": "Que signifie la notation CIDR /24 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 2 explique que la notation CIDR exprime le nombre de bits réseau à partir de la gauche de l'adresse."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "ipv6",
+        "audit"
+      ],
+      "correct": 0,
+      "options": [
+        "Un pare-feu qui ne filtre que le trafic IPv4 peut laisser le réseau totalement exposé en IPv6",
+        "IPv6 ne peut jamais être routé, donc aucune vérification n'est utile",
+        "IPv6 remplace automatiquement toutes les règles de pare-feu IPv4",
+        "IPv6 désactive systématiquement le protocole ARP"
+      ],
+      "question": "Pourquoi le pentester doit-il vérifier l'adressage IPv6 (`ip -6 addr show`) même sur un réseau jugé sécurisé en IPv4 ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 2 souligne qu'un réseau audité sécurisé en IPv4 peut rester exposé en IPv6 si le pare-feu ne filtre que le trafic v4."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "tcp",
+        "handshake"
+      ],
+      "correct": 0,
+      "options": [
+        "SYN, SYN-ACK, ACK",
+        "SYN, ACK, FIN",
+        "SYN, RST, ACK",
+        "ACK, SYN, FIN"
+      ],
+      "question": "Quelles sont les trois étapes du three-way handshake TCP ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 3 décrit le three-way handshake TCP comme SYN, SYN-ACK, ACK."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "nmap",
+        "scan"
+      ],
+      "correct": 0,
+      "options": [
+        "Il envoie un SYN et observe la réponse sans compléter le handshake",
+        "Il chiffre systématiquement ses paquets pour éviter la détection",
+        "Il utilise uniquement UDP, plus difficile à tracer",
+        "Il nécessite un accès physique direct à la machine cible"
+      ],
+      "question": "Pourquoi un scan Nmap SYN (`-sS`) est-il qualifié de scan 'furtif' ou half-open ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 3 explique que le SYN scan envoie un SYN et observe la réponse (SYN-ACK ou RST) sans compléter le handshake."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "ports",
+        "smb"
+      ],
+      "correct": 0,
+      "options": [
+        "SMB (partage de fichiers Windows)",
+        "SSH",
+        "DNS",
+        "HTTPS"
+      ],
+      "question": "Quel service utilise typiquement le port 445 ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau des ports du chapitre 3 associe le port 445 (TCP) au service SMB."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "dns"
+      ],
+      "correct": 0,
+      "options": [
+        "DNS",
+        "DHCP",
+        "HTTP",
+        "ARP"
+      ],
+      "question": "Quel protocole traduit un nom de domaine humainement lisible en adresse IP ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 4 définit le DNS comme le protocole qui traduit un nom de domaine en adresse IP."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "dns"
+      ],
+      "correct": 0,
+      "options": [
+        "A",
+        "AAAA",
+        "MX",
+        "NS"
+      ],
+      "question": "Quel type d'enregistrement DNS associe un nom de domaine à une adresse IPv4 ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau du chapitre 4 indique que l'enregistrement A associe un domaine à une adresse IPv4 (AAAA pour IPv6)."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "dhcp"
+      ],
+      "correct": 0,
+      "options": [
+        "Discover, Offer, Request, Ack",
+        "Discover, Ack, Offer, Request",
+        "Offer, Discover, Ack, Request",
+        "Request, Discover, Offer, Ack"
+      ],
+      "question": "Quelles sont, dans l'ordre, les 4 étapes de l'échange DHCP (DORA) ?",
+      "difficulty": "medium",
+      "explanation": "Le diagramme de séquence du chapitre 4 montre l'ordre Discover, Offer, Request, Ack."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "dhcp",
+        "rogue-dhcp"
+      ],
+      "correct": 0,
+      "options": [
+        "Il peut rediriger tout le trafic des victimes vers une passerelle ou des DNS malveillants",
+        "Il empêche uniquement l'attribution d'adresses IPv6",
+        "Il ne fonctionne que si le réseau utilise DNSSEC",
+        "Il nécessite un accès physique à chaque poste victime"
+      ],
+      "question": "Pourquoi un serveur DHCP non autorisé (rogue DHCP) est-il particulièrement dangereux sur un réseau d'entreprise mal segmenté ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 4 précise qu'un rogue DHCP peut rediriger tout le trafic des victimes vers une passerelle ou des DNS malveillants."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "vlan",
+        "switch"
+      ],
+      "correct": 0,
+      "options": [
+        "Couche 2 - Liaison de données",
+        "Couche 3 - Réseau",
+        "Couche 4 - Transport",
+        "Couche 1 - Physique"
+      ],
+      "question": "À quelle couche OSI un switch opère-t-il principalement ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 5 indique que le switch relie des machines au niveau de la couche 2 (adresses MAC)."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "vlan",
+        "segmentation"
+      ],
+      "correct": 0,
+      "options": [
+        "Une seule machine compromise peut potentiellement atteindre tout le système d'information",
+        "Il empêche toute communication entre les machines du réseau",
+        "Il rend le NAT impossible à configurer",
+        "Il désactive automatiquement le pare-feu périmétrique"
+      ],
+      "question": "Pourquoi un réseau 'plat', sans segmentation VLAN, aggrave-t-il l'impact d'une compromission ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 5 explique qu'un réseau plat permet à un attaquant ayant compromis une seule machine d'atteindre potentiellement tout le système d'information."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "switch",
+        "port-security"
+      ],
+      "correct": 0,
+      "options": [
+        "Le port security",
+        "Le VLAN hopping",
+        "Le split tunneling",
+        "Le DNS tunneling"
+      ],
+      "question": "Quelle mesure limite directement le nombre d'adresses MAC autorisées sur un port de switch physique ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 5 décrit le port security comme la fonctionnalité qui limite le nombre d'adresses MAC autorisées sur un port."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "firewall"
+      ],
+      "correct": 0,
+      "options": [
+        "Il suit l'état des connexions établies pour autoriser automatiquement le trafic retour légitime",
+        "Il analyse systématiquement le contenu applicatif de la couche 7",
+        "Il ne peut filtrer que le trafic UDP",
+        "Il remplace entièrement le besoin d'un VPN"
+      ],
+      "question": "Quel élément distingue un pare-feu stateful d'un pare-feu stateless ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 6 définit le pare-feu stateful comme celui qui suit l'état des connexions établies."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "nat"
+      ],
+      "correct": 0,
+      "options": [
+        "Non, il masque l'adressage interne mais ne filtre rien par lui-même",
+        "Oui, il bloque automatiquement tout trafic non sollicité",
+        "Oui, car il chiffre systématiquement le trafic traduit",
+        "Non, car il ne fonctionne qu'avec IPv6"
+      ],
+      "question": "Le NAT est-il, à lui seul, une mesure de sécurité suffisante ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 6 précise que le NAT masque l'adressage interne mais ne filtre rien par lui-même, et n'est pas un mécanisme de sécurité à proprement parler."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "vpn",
+        "mfa"
+      ],
+      "correct": 0,
+      "options": [
+        "Un vol d'identifiants suffit alors à accéder au tunnel chiffré, sans autre vérification",
+        "Le VPN sans MFA ne chiffre pas réellement le trafic",
+        "Le VPN sans MFA ne fonctionne qu'en mode site-à-site",
+        "Le VPN sans MFA désactive automatiquement le NAT"
+      ],
+      "question": "Pourquoi un VPN sans authentification multifacteur (MFA) reste-t-il un point d'entrée vulnérable ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 6 indique qu'un VPN sans MFA reste vulnérable au vol d'identifiants, un vecteur d'accès initial très exploité lors d'attaques par ransomware."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "tcpdump",
+        "http"
+      ],
+      "correct": 0,
+      "options": [
+        "tcpdump -i any port 80 -A",
+        "tcpdump -i any -w capture.pcap",
+        "tcpdump -i any -c 5 -X",
+        "tcpdump -i any port 443 -A"
+      ],
+      "question": "Quelle commande tcpdump capture le trafic HTTP en affichant le contenu en clair ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 7 utilise `tcpdump -i any port 80 -A` pour afficher en clair le contenu d'une requête HTTP capturée."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "wireshark",
+        "dns"
+      ],
+      "correct": 0,
+      "options": [
+        "dns",
+        "tcp.port == 53",
+        "http.request",
+        "ip.addr == 53"
+      ],
+      "question": "Quel filtre Wireshark permet d'isoler uniquement le trafic DNS ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau du chapitre 7 indique que le filtre `dns` isole uniquement le trafic DNS."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "c2",
+        "dns"
+      ],
+      "correct": 0,
+      "options": [
+        "Des requêtes DNS périodiques vers un domaine généré aléatoirement (DGA)",
+        "Une seule requête DNS de type A par jour vers un domaine connu",
+        "Un volume de trafic HTTPS constant vers un CDN public",
+        "Une absence totale de requêtes DNS sortantes"
+      ],
+      "question": "Quel motif de trafic DNS peut indiquer une communication avec un serveur de Command & Control (C2) ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 7 associe les requêtes DNS périodiques vers un domaine généré aléatoirement (DGA) à un signe de communication C2."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "arp-spoofing"
+      ],
+      "correct": 0,
+      "options": [
+        "ARP",
+        "DNS",
+        "DHCP",
+        "TLS"
+      ],
+      "question": "Quel protocole, dépourvu d'authentification, est exploité par l'attaque ARP spoofing ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 8 explique que ARP associe IP et MAC sans aucune authentification, ce que l'ARP spoofing exploite directement."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "ddos",
+        "dos"
+      ],
+      "correct": 0,
+      "options": [
+        "Un DDoS est distribué, provenant de multiples sources, contrairement à un DoS mené depuis une seule source",
+        "Un DoS vise la confidentialité, un DDoS vise l'intégrité des données",
+        "Un DDoS ne peut cibler que la couche 7, un DoS uniquement la couche 3",
+        "Un DoS nécessite toujours une amplification, contrairement à un DDoS"
+      ],
+      "question": "Quelle est la principale différence entre un DoS et un DDoS ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 8 distingue le DoS (source unique) du DDoS (distribué, multiples sources), tous deux visant la disponibilité."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "ddos",
+        "syn-flood"
+      ],
+      "correct": 0,
+      "options": [
+        "En encodant l'état de la demi-connexion directement dans le numéro de séquence du SYN-ACK, sans le stocker en mémoire",
+        "En bloquant systématiquement tous les paquets SYN entrants",
+        "En chiffrant chaque paquet SYN reçu avant traitement",
+        "En redirigeant tout le trafic SYN vers un serveur de secours"
+      ],
+      "question": "Comment les SYN cookies neutralisent-ils un SYN flood ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 8 explique que les SYN cookies encodent l'état de la demi-connexion dans le numéro de séquence du SYN-ACK, sans structure mémoire à épuiser."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "ddos",
+        "mitigation"
+      ],
+      "correct": 0,
+      "options": [
+        "Anycast",
+        "RTBH (Remotely Triggered Black Hole)",
+        "Scrubbing center",
+        "DHCP snooping"
+      ],
+      "question": "Quelle contre-mesure de mitigation DDoS consiste à annoncer la même adresse IP depuis plusieurs points de présence géographiques pour répartir le trafic d'attaque ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 8 décrit l'Anycast comme le mécanisme qui annonce la même IP depuis plusieurs points de présence, répartissant automatiquement le trafic d'attaque."
+    },
+    {
+      "id": "e28",
+      "question": "Dans une trame Ethernet capturée avec tcpdump -XX, quel champ EtherType indique que la charge utile est un paquet IPv6 ?",
+      "options": [
+        "0800",
+        "0806",
+        "86DD",
+        "8100"
+      ],
+      "correct": 2,
+      "explanation": "Le champ EtherType 86DD (hexadécimal) indique une charge utile IPv6 ; 0800 indique IPv4, 0806 indique ARP, 8100 indique une trame taguée 802.1Q.",
+      "difficulty": "medium",
+      "tags": [
+        "osi",
+        "ethernet",
+        "encapsulation"
+      ]
+    },
+    {
+      "id": "e29",
+      "question": "Parmi ces outils, lequel opère principalement à la couche 2 (liaison de données) du modèle OSI ?",
+      "options": [
+        "arp-scan",
+        "hping3",
+        "Nmap",
+        "Burp Suite"
+      ],
+      "correct": 0,
+      "explanation": "arp-scan manipule directement les trames ARP/MAC de couche 2 ; hping3 et Nmap opèrent plutôt aux couches 3/4, et Burp Suite à la couche 7 (HTTP).",
+      "difficulty": "easy",
+      "tags": [
+        "osi",
+        "outils",
+        "pentest"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Parmi ces protocoles, lesquels appartiennent à la couche Application du modèle TCP/IP ? (2 réponses)",
+      "options": [
+        "HTTP",
+        "TCP",
+        "DNS",
+        "IP"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "HTTP et DNS sont des protocoles applicatifs ; TCP appartient à la couche Transport et IP à la couche Internet (Réseau).",
+      "difficulty": "medium",
+      "tags": [
+        "tcpip",
+        "protocoles"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Quel est l'intérêt du VLSM (Variable Length Subnet Masking) par rapport à un découpage classique en sous-réseaux de taille identique ?",
+      "options": [
+        "Il chiffre automatiquement le trafic entre sous-réseaux",
+        "Il adapte la taille de chaque sous-réseau au nombre réel d'hôtes nécessaires, évitant de gaspiller des adresses",
+        "Il remplace la nécessité d'un routeur entre sous-réseaux",
+        "Il attribue automatiquement les adresses IP via DHCP"
+      ],
+      "correct": 1,
+      "explanation": "Le VLSM permet de dimensionner chaque sous-réseau (ex: /25, /26, /28, /30) selon son besoin réel, évitant de gaspiller des centaines d'adresses sur les petits segments comme le ferait un découpage uniforme.",
+      "difficulty": "medium",
+      "tags": [
+        "subnetting",
+        "vlsm",
+        "ipv4"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Quelle plage d'adresses IPv6 correspond aux adresses link-local, auto-configurées et non routées ?",
+      "options": [
+        "::1/128",
+        "fe80::/10",
+        "::/0",
+        "2001:db8::/32"
+      ],
+      "correct": 1,
+      "explanation": "fe80::/10 désigne les adresses link-local IPv6, utilisées uniquement sur le segment local et non routées ; ::1 est le loopback, ::/0 la route par défaut, 2001:db8::/32 une plage réservée à la documentation.",
+      "difficulty": "easy",
+      "tags": [
+        "ipv6",
+        "adressage"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Quel type de scan Nmap complète un handshake TCP intégral, ce qui le rend plus visible dans les logs applicatifs qu'un scan SYN classique ?",
+      "options": [
+        "-sS (SYN scan)",
+        "-sT (Connect scan)",
+        "-sF (FIN scan)",
+        "-sA (ACK scan)"
+      ],
+      "correct": 1,
+      "explanation": "Le Connect scan (-sT) établit une connexion TCP complète via l'API système, ce qui laisse une trace dans les logs applicatifs contrairement au SYN scan half-open.",
+      "difficulty": "medium",
+      "tags": [
+        "nmap",
+        "scan",
+        "tcp"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Quel type de scan Nmap ne permet pas de déterminer si un port est ouvert ou fermé, mais révèle la présence d'un filtrage par pare-feu ?",
+      "options": [
+        "-sS (SYN scan)",
+        "-sU (UDP scan)",
+        "-sA (ACK scan)",
+        "-sT (Connect scan)"
+      ],
+      "correct": 2,
+      "explanation": "Le scan ACK (-sA) sert à détecter si un pare-feu filtre le trafic (stateful ou non) plutôt qu'à déterminer l'état réel d'un port.",
+      "difficulty": "hard",
+      "tags": [
+        "nmap",
+        "scan",
+        "firewall"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Lesquels de ces ports sont associés à des services d'administration ou d'annuaire couramment ciblés en environnement Active Directory ? (2 réponses)",
+      "options": [
+        "389 (LDAP)",
+        "3306 (MySQL)",
+        "5985 (WinRM)",
+        "80 (HTTP)"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "389 (LDAP, annuaire Active Directory) et 5985 (WinRM, administration à distance Windows) sont des ports typiques d'un environnement AD ; 3306 est utilisé par MySQL/MariaDB et 80 par HTTP, sans lien direct avec l'administration Windows.",
+      "difficulty": "medium",
+      "tags": [
+        "ports",
+        "active-directory",
+        "enumeration"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Pourquoi un transfert de zone DNS (AXFR) non restreint est-il considéré comme une mauvaise configuration critique ?",
+      "options": [
+        "Il ralentit fortement la résolution DNS",
+        "Il révèle en une seule requête l'intégralité des enregistrements du domaine",
+        "Il empêche la mise en place de DNSSEC",
+        "Il désactive automatiquement le cache DNS"
+      ],
+      "correct": 1,
+      "explanation": "Un AXFR ouvert à quiconque expose d'un coup tout l'annuaire DNS interne d'un domaine (sous-domaines, hôtes, IP), une fuite d'information majeure exploitée dès la reconnaissance DNS active.",
+      "difficulty": "medium",
+      "tags": [
+        "dns",
+        "enumeration",
+        "axfr"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quel est précisément le rôle de DNSSEC ?",
+      "options": [
+        "Chiffrer le contenu des requêtes DNS de bout en bout",
+        "Ajouter une signature cryptographique aux enregistrements pour vérifier leur authenticité et leur intégrité",
+        "Accélérer la résolution DNS via la mise en cache",
+        "Attribuer dynamiquement des adresses IP aux clients DNS"
+      ],
+      "correct": 1,
+      "explanation": "DNSSEC signe cryptographiquement les enregistrements DNS afin que le client puisse vérifier qu'une réponse provient bien du serveur légitime et n'a pas été altérée — il ne chiffre pas le contenu des requêtes (rôle plutôt tenu par DoH).",
+      "difficulty": "hard",
+      "tags": [
+        "dns",
+        "dnssec",
+        "integrite"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Comment fonctionne précisément une attaque de VLAN hopping par double tagging 802.1Q ?",
+      "options": [
+        "L'attaquant sature la table CAM du switch pour le forcer en mode diffusion",
+        "L'attaquant empile deux tags 802.1Q ; le switch retire le tag externe attendu et transmet la trame avec le tag interne intact vers un autre VLAN",
+        "L'attaquant usurpe l'adresse MAC d'un routeur pour intercepter le trafic inter-VLAN",
+        "L'attaquant configure un second point d'accès Wi-Fi avec le même SSID"
+      ],
+      "correct": 1,
+      "explanation": "Le double tagging empile deux tags 802.1Q : le switch d'entrée ne retire que le tag externe (le VLAN natif attendu) et relaie la trame avec le tag interne intact, la faisant basculer vers un autre VLAN que prévu.",
+      "difficulty": "hard",
+      "tags": [
+        "vlan",
+        "vlan-hopping",
+        "802.1q"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Quelle mesure de configuration des switches réduit directement le risque de VLAN hopping ?",
+      "options": [
+        "Augmenter le nombre de VLANs configurés",
+        "Désactiver le trunking automatique (DTP) sur les ports qui n'en ont pas besoin",
+        "Activer le Spanning Tree Protocol sur tous les ports",
+        "Réduire la taille des sous-réseaux IP"
+      ],
+      "correct": 1,
+      "explanation": "Désactiver la négociation automatique de trunk (DTP) sur les ports d'accès empêche un attaquant de forcer un port en mode trunk, condition nécessaire à de nombreuses variantes de VLAN hopping.",
+      "difficulty": "easy",
+      "tags": [
+        "vlan",
+        "switch",
+        "durcissement"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Dans une architecture Wi-Fi d'entreprise en WPA2/WPA3-Enterprise, quel élément authentifie individuellement chaque utilisateur via 802.1X, plutôt qu'une simple clé partagée ?",
+      "options": [
+        "Un serveur RADIUS",
+        "Un serveur DHCP",
+        "Un serveur NTP",
+        "Un serveur proxy"
+      ],
+      "correct": 0,
+      "explanation": "Le WPA2/WPA3-Enterprise s'appuie sur 802.1X et un serveur RADIUS pour authentifier individuellement chaque utilisateur, contrairement à une clé pré-partagée unique commune à tous les postes.",
+      "difficulty": "medium",
+      "tags": [
+        "wifi",
+        "802.1x",
+        "radius"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Que désigne le PAT (NAT overload), la forme de NAT la plus répandue ?",
+      "options": [
+        "Une IP privée est systématiquement traduite vers la même IP publique",
+        "Plusieurs IP privées partagent une seule IP publique, distinguées par les numéros de port",
+        "Un port public est redirigé vers une machine interne spécifique",
+        "Un tunnel chiffré relie deux réseaux d'entreprise"
+      ],
+      "correct": 1,
+      "explanation": "Le PAT (NAT overload) permet à plusieurs machines privées de partager une seule IP publique, chaque connexion étant distinguée par son port source traduit — c'est la forme de NAT la plus courante sur les box et routeurs d'entreprise.",
+      "difficulty": "easy",
+      "tags": [
+        "nat",
+        "pat"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "En quoi consiste la technique d'évasion d'IDS par fragmentation de paquets ?",
+      "options": [
+        "Envoyer le trafic via un port source de confiance comme 53/DNS",
+        "Découper un paquet en fragments trop petits pour que l'IDS reconstitue et analyse la signature complète",
+        "Faire transiter du trafic non autorisé à l'intérieur d'un protocole autorisé comme DNS",
+        "Répondre à la place du serveur DNS légitime avec une IP falsifiée"
+      ],
+      "correct": 1,
+      "explanation": "La fragmentation de paquets (ex : nmap -f) découpe le trafic en fragments trop petits pour que certains IDS puissent reconstituer et analyser la signature complète avant qu'elle n'atteigne la cible.",
+      "difficulty": "hard",
+      "tags": [
+        "ids",
+        "evasion",
+        "fragmentation"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Quelle est la différence entre un filtre de capture (BPF, ex: tcpdump) et un filtre d'affichage Wireshark ?",
+      "options": [
+        "Le filtre de capture s'applique après enregistrement pour trier la vue, le filtre d'affichage réduit la taille du fichier",
+        "Le filtre de capture s'applique avant l'enregistrement et réduit la taille du fichier, le filtre d'affichage s'applique après sur une capture déjà enregistrée",
+        "Les deux filtres sont strictement identiques et interchangeables",
+        "Le filtre d'affichage nécessite des privilèges root, contrairement au filtre de capture"
+      ],
+      "correct": 1,
+      "explanation": "Un filtre de capture (syntaxe BPF, ex: port 80) est appliqué avant l'enregistrement et réduit la taille du fichier capturé ; un filtre d'affichage Wireshark (ex: tcp.port == 80) s'applique après, sur une capture déjà enregistrée, sans rien modifier.",
+      "difficulty": "medium",
+      "tags": [
+        "wireshark",
+        "tcpdump",
+        "filtres"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Quelle fonctionnalité de Wireshark reconstitue l'intégralité d'une conversation TCP dans l'ordre, particulièrement utile pour extraire rapidement un identifiant transmis en clair ?",
+      "options": [
+        "Protocol Hierarchy",
+        "Follow TCP Stream",
+        "I/O Graph",
+        "Expert Information"
+      ],
+      "correct": 1,
+      "explanation": "Follow TCP Stream reconstitue l'ensemble d'un échange TCP dans l'ordre chronologique, bien plus rapide que de décoder manuellement chaque paquet HTTP pour retrouver un identifiant ou mot de passe en clair.",
+      "difficulty": "medium",
+      "tags": [
+        "wireshark",
+        "analyse-trafic"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Comment le Dynamic ARP Inspection (DAI) neutralise-t-il une tentative d'ARP spoofing ?",
+      "options": [
+        "Il chiffre systématiquement tout le trafic ARP du segment",
+        "Il croise chaque réponse ARP avec une table de correspondance IP/MAC de confiance, généralement construite via DHCP Snooping, et bloque les réponses non conformes",
+        "Il limite le nombre d'adresses MAC autorisées sur chaque port physique",
+        "Il redirige tout le trafic ARP suspect vers un centre de nettoyage dédié"
+      ],
+      "correct": 1,
+      "explanation": "Le DAI compare chaque réponse ARP à une table de confiance IP/MAC (construite via DHCP Snooping) et bloque toute réponse ARP qui ne correspond pas — DHCP Snooping et DAI fonctionnent en tandem, l'un sans l'autre laissant la protection incomplète.",
+      "difficulty": "hard",
+      "tags": [
+        "arp",
+        "dai",
+        "contre-mesures"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Parmi ces protocoles abusés en attaque par amplification, lequel présente historiquement le facteur de démultiplication le plus élevé ?",
+      "options": [
+        "DNS (requête ANY)",
+        "NTP (commande monlist)",
+        "Memcached",
+        "SMTP"
+      ],
+      "correct": 2,
+      "explanation": "Memcached peut atteindre un facteur d'amplification de ×10 000 à ×50 000, très largement supérieur au DNS (×28 à ×54) ou au NTP historique (×556), ce qui en fait le vecteur d'amplification le plus redouté documenté à ce jour.",
+      "difficulty": "medium",
+      "tags": [
+        "ddos",
+        "amplification"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Quelles mesures permettent de contrer efficacement une attaque de DHCP starvation ? (2 réponses)",
+      "options": [
+        "Activer le DHCP Snooping sur les switches",
+        "Limiter le nombre de baux DHCP attribuables par port switch",
+        "Désactiver la résolution DNS sur le réseau",
+        "Augmenter la taille maximale des trames (MTU)"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le DHCP Snooping combiné à une limitation du nombre de baux DHCP par port switch empêche un attaquant d'épuiser le pool d'adresses en multipliant les requêtes Discover avec des adresses MAC usurpées.",
+      "difficulty": "medium",
+      "tags": [
+        "dhcp",
+        "dhcp-starvation",
+        "contre-mesures"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

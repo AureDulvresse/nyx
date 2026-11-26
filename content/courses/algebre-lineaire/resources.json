@@ -1,0 +1,51 @@
+{
+  "1": [
+    {
+      "title": "3Blue1Brown — Essence of Linear Algebra (vecteurs)",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra",
+      "type": "video"
+    }
+  ],
+  "2": [
+    {
+      "title": "Khan Academy — Matrices",
+      "url": "https://fr.khanacademy.org/math/algebra-home/alg-matrices",
+      "type": "article"
+    }
+  ],
+  "3": [
+    {
+      "title": "Khan Academy — Déterminants",
+      "url": "https://fr.khanacademy.org/math/algebra-home/alg-matrices",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "3Blue1Brown — Linear transformations",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra",
+      "type": "video"
+    }
+  ],
+  "5": [
+    {
+      "title": "3Blue1Brown — Eigenvectors and eigenvalues",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra",
+      "type": "video"
+    }
+  ],
+  "6": [
+    {
+      "title": "scikit-learn — Pairwise metrics (distances, similarité cosinus)",
+      "url": "https://scikit-learn.org/stable/modules/metrics.html",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "scikit-learn — Decomposition (PCA)",
+      "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+      "type": "article"
+    }
+  ]
+}

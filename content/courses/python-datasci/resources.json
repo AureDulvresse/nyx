@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "Jupyter — Documentation officielle",
+      "url": "https://docs.jupyter.org/",
+      "type": "tool"
+    }
+  ],
+  "2": [
+    {
+      "title": "NumPy — Documentation officielle",
+      "url": "https://numpy.org/doc/stable/",
+      "type": "tool"
+    }
+  ],
+  "3": [
+    {
+      "title": "pandas — Documentation officielle",
+      "url": "https://pandas.pydata.org/docs/",
+      "type": "tool"
+    }
+  ],
+  "4": [
+    {
+      "title": "pandas — Guide utilisateur (missing data)",
+      "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "Seaborn — Documentation officielle",
+      "url": "https://seaborn.pydata.org/",
+      "type": "tool"
+    }
+  ],
+  "6": [
+    {
+      "title": "Kaggle — Datasets de cybersécurité",
+      "url": "https://www.kaggle.com/datasets?search=cybersecurity",
+      "type": "link"
+    }
+  ],
+  "7": [
+    {
+      "title": "scikit-learn — Getting Started",
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "scikit-learn — Documentation officielle",
+      "url": "https://scikit-learn.org/stable/",
+      "type": "tool"
+    }
+  ]
+}

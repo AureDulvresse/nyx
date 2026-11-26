@@ -1,0 +1,480 @@
+{
+  "title": "Examen final — DevOps Fondamentaux",
+  "questions": [
+    {
+      "id": "e1",
+      "question": "Quel événement organisationnel a marqué la naissance du mouvement DevOps au tournant de 2008-2009 ?",
+      "options": [
+        "Les conférences 'devopsdays', en réponse au mur organisationnel entre Dev et Ops",
+        "La création du langage Python",
+        "La publication de la norme ISO 27001",
+        "Le lancement du premier conteneur Docker"
+      ],
+      "correct": 0,
+      "explanation": "Le mouvement DevOps est né au tournant 2008-2009, popularisé par les conférences devopsdays initiées par Patrick Debois.",
+      "difficulty": "easy",
+      "tags": [
+        "devops",
+        "histoire"
+      ]
+    },
+    {
+      "id": "e2",
+      "question": "Quelles sont les cinq dimensions du framework CALMS, dans l'ordre de l'acronyme ?",
+      "options": [
+        "Culture, Automation, Lean, Measurement, Sharing",
+        "Culture, Agile, Lean, Metrics, Security",
+        "Collaboration, Automation, Logging, Measurement, Scaling",
+        "Culture, Automation, Legacy, Monitoring, Sharing"
+      ],
+      "correct": 0,
+      "explanation": "CALMS structure une transformation DevOps autour de Culture, Automation, Lean, Measurement et Sharing.",
+      "difficulty": "medium",
+      "tags": [
+        "calms"
+      ]
+    },
+    {
+      "id": "e3",
+      "question": "Selon le rapport State of DevOps cité dans le chapitre 1, quel est le lead time for changes typique d'une équipe elite ?",
+      "options": [
+        "Inférieur à une heure",
+        "Plusieurs jours",
+        "Plusieurs semaines",
+        "Plusieurs mois"
+      ],
+      "correct": 0,
+      "explanation": "Une équipe elite a un lead time inférieur à une heure, contre plusieurs mois pour un low performer.",
+      "difficulty": "hard",
+      "tags": [
+        "dora"
+      ]
+    },
+    {
+      "id": "e4",
+      "question": "Quelle commande Git applique un commit précis d'une autre branche sans fusionner tout son historique ?",
+      "options": [
+        "git cherry-pick",
+        "git rebase -i",
+        "git merge --squash",
+        "git bisect"
+      ],
+      "correct": 0,
+      "explanation": "git cherry-pick <hash> applique un commit précis d'une autre branche, utile pour porter un correctif urgent sans embarquer des changements non liés.",
+      "difficulty": "easy",
+      "tags": [
+        "git"
+      ]
+    },
+    {
+      "id": "e5",
+      "question": "Quel contrôle ISO 27001 le chapitre cite-t-il comme recommandant une revue de code obligatoire avant mise en production ?",
+      "options": [
+        "A.8.28",
+        "A.5.1",
+        "A.9.4",
+        "A.12.6"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre cite le contrôle A.8.28 (sécurité dans le développement) d'ISO 27001 concernant la revue de code obligatoire.",
+      "difficulty": "medium",
+      "tags": [
+        "iso27001",
+        "pull-request"
+      ]
+    },
+    {
+      "id": "e6",
+      "question": "Parmi les propositions suivantes sur `git rebase`, lesquelles sont exactes ? (2 réponses)",
+      "options": [
+        "Il crée un commit de fusion avec deux parents",
+        "Il réécrit les hashes des commits rejoués",
+        "Il produit un historique linéaire, sans commit de fusion",
+        "Il est parfaitement sûr sur une branche déjà partagée et poussée"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "git rebase réécrit les hashes des commits rejoués et produit un historique linéaire sans commit de fusion ; c'est git merge qui crée un commit de fusion, et rebase est dangereux — pas sûr — sur une branche déjà partagée.",
+      "difficulty": "hard",
+      "tags": [
+        "git",
+        "rebase"
+      ]
+    },
+    {
+      "id": "e7",
+      "question": "Quel outil mentionné dans le chapitre 2 automatise la détection de secrets avec des dizaines de motifs déjà prêts (clés AWS, tokens GitHub) ?",
+      "options": [
+        "gitleaks",
+        "git bisect",
+        "git rerere",
+        "git blame"
+      ],
+      "correct": 0,
+      "explanation": "Des outils comme gitleaks ou git-secrets industrialisent la détection de secrets avec des motifs déjà prêts, plus fiables qu'une regex maison.",
+      "difficulty": "medium",
+      "tags": [
+        "secrets",
+        "outils"
+      ]
+    },
+    {
+      "id": "e8",
+      "question": "Quel fichier YAML définit un pipeline GitHub Actions dans l'exemple du chapitre 3 ?",
+      "options": [
+        ".github/workflows/ci.yml",
+        "docker-compose.yml",
+        "Jenkinsfile",
+        ".gitlab-ci.yml"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre construit un pipeline complet dans .github/workflows/ci.yml.",
+      "difficulty": "easy",
+      "tags": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "e9",
+      "question": "Dans l'exemple de pipeline du chapitre 3, quel job doit obligatoirement réussir avant que le job `test` ne s'exécute ?",
+      "options": [
+        "build",
+        "package",
+        "deploy",
+        "aucun, tous les jobs s'exécutent en parallèle par défaut"
+      ],
+      "correct": 0,
+      "explanation": "Le job test déclare needs: build, qui lui-même dépend de lint ; sans needs, tous les jobs s'exécuteraient en parallèle.",
+      "difficulty": "medium",
+      "tags": [
+        "needs",
+        "github-actions"
+      ]
+    },
+    {
+      "id": "e10",
+      "question": "Parmi les affirmations suivantes sur le cache et les artifacts dans un pipeline CI, lesquelles sont vraies ? (2 réponses)",
+      "options": [
+        "Un cache est une optimisation best-effort dont la perte ne doit jamais casser le pipeline",
+        "Un artifact transporte un livrable requis par un job en aval, comme le dossier dist/ entre build et package",
+        "Le cache et l'artifact désignent exactement le même mécanisme sous deux noms différents",
+        "Un artifact est optionnel et sa perte ne ralentit jamais un pipeline"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le cache est une optimisation best-effort qui ne doit jamais casser le pipeline, tandis que l'artifact transporte un livrable attendu par un job en aval — ce sont deux mécanismes distincts, l'artifact n'étant pas optionnel.",
+      "difficulty": "hard",
+      "tags": [
+        "cache",
+        "artifact"
+      ]
+    },
+    {
+      "id": "e11",
+      "question": "Quel réglage GitHub permet d'imposer que tous les checks CI passent avant de pouvoir merger une pull request ?",
+      "options": [
+        "Require status checks to pass before merging (Branch protection rules)",
+        "Require two-factor authentication",
+        "Enable Dependabot alerts",
+        "Require signed commits"
+      ],
+      "correct": 0,
+      "explanation": "L'option 'Require status checks to pass before merging' des règles de protection de branche impose techniquement le succès des checks CI avant tout merge.",
+      "difficulty": "medium",
+      "tags": [
+        "branch-protection"
+      ]
+    },
+    {
+      "id": "e12",
+      "question": "Quelle instruction Dockerfile s'exécute au moment du build et fige son résultat dans l'image ?",
+      "options": [
+        "RUN",
+        "CMD",
+        "ENTRYPOINT",
+        "EXPOSE"
+      ],
+      "correct": 0,
+      "explanation": "RUN exécute une commande au moment du build et fige son résultat dans l'image, contrairement à CMD/ENTRYPOINT qui s'exécutent au démarrage du conteneur.",
+      "difficulty": "easy",
+      "tags": [
+        "dockerfile"
+      ]
+    },
+    {
+      "id": "e13",
+      "question": "Que produit chaque instruction d'un Dockerfile lors du build ?",
+      "options": [
+        "Un layer mis en cache par Docker",
+        "Un nouveau conteneur indépendant",
+        "Un tag de version automatique",
+        "Une entrée dans le registry"
+      ],
+      "correct": 0,
+      "explanation": "Chaque instruction d'un Dockerfile produit un layer empilé sur les précédents, mis en cache par Docker si le contexte n'a pas changé.",
+      "difficulty": "medium",
+      "tags": [
+        "layers"
+      ]
+    },
+    {
+      "id": "e14",
+      "question": "Quel format de tag d'image recommande le chapitre pour garantir un rollback fiable ?",
+      "options": [
+        "Une version sémantique explicite (ex: 1.4.0) plutôt que uniquement latest",
+        "Le hash du commit uniquement, sans jamais de version sémantique",
+        "Le nom de l'auteur du build",
+        "La date du jour uniquement, sans numéro de version"
+      ],
+      "correct": 0,
+      "explanation": "Une version sémantique explicite garantit qu'un déploiement pointe toujours vers une version connue et reproductible, rendant le rollback trivial.",
+      "difficulty": "medium",
+      "tags": [
+        "tagging"
+      ]
+    },
+    {
+      "id": "e15",
+      "question": "Pourquoi Docker Compose crée-t-il un réseau privé partagé entre les services d'un même fichier docker-compose.yml ?",
+      "options": [
+        "Pour permettre à un conteneur de joindre un autre service simplement par son nom, comme un nom d'hôte DNS, sans configuration réseau manuelle",
+        "Pour empêcher tout accès entre conteneurs par défaut",
+        "Pour remplacer entièrement le besoin d'un registry d'images",
+        "Pour chiffrer automatiquement le trafic entre les conteneurs"
+      ],
+      "correct": 0,
+      "explanation": "Le réseau privé partagé permet au conteneur api de joindre db simplement par son nom de service, comme un nom d'hôte DNS, sans configuration manuelle.",
+      "difficulty": "hard",
+      "tags": [
+        "docker-compose",
+        "reseau"
+      ]
+    },
+    {
+      "id": "e16",
+      "question": "Quel agent, présent sur chaque node Kubernetes, reçoit les instructions du control plane et démarre réellement les conteneurs ?",
+      "options": [
+        "kubelet",
+        "etcd",
+        "API Server",
+        "Scheduler"
+      ],
+      "correct": 0,
+      "explanation": "kubelet est l'agent présent sur chaque node qui reçoit les instructions du control plane et démarre/arrête réellement les conteneurs.",
+      "difficulty": "easy",
+      "tags": [
+        "kubernetes",
+        "architecture"
+      ]
+    },
+    {
+      "id": "e17",
+      "question": "Quel objet Kubernetes isole logiquement des ressources, par exemple entre les environnements dev, staging et prod dans le même cluster ?",
+      "options": [
+        "Namespace",
+        "Pod",
+        "Service",
+        "ConfigMap"
+      ],
+      "correct": 0,
+      "explanation": "Le Namespace est l'espace de noms virtuel qui isole logiquement des ressources au sein d'un même cluster.",
+      "difficulty": "medium",
+      "tags": [
+        "namespace"
+      ]
+    },
+    {
+      "id": "e18",
+      "question": "Parmi les composants suivants, lesquels appartiennent au control plane d'un cluster Kubernetes ? (2 réponses)",
+      "options": [
+        "kubelet",
+        "etcd",
+        "API Server",
+        "Pod applicatif"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "etcd et l'API Server font partie du control plane ; kubelet tourne sur chaque node et les Pods applicatifs sont exécutés sur les nodes, pas sur le control plane.",
+      "difficulty": "hard",
+      "tags": [
+        "control-plane"
+      ]
+    },
+    {
+      "id": "e19",
+      "question": "Quel objet Kubernetes est mis à l'échelle par un HorizontalPodAutoscaler pour ajuster automatiquement le nombre de répliques selon la charge CPU ?",
+      "options": [
+        "Deployment",
+        "Namespace",
+        "Secret",
+        "ConfigMap"
+      ],
+      "correct": 0,
+      "explanation": "Un Deployment peut être mis à l'échelle manuellement ou automatiquement via un HorizontalPodAutoscaler basé sur des métriques comme l'usage CPU.",
+      "difficulty": "medium",
+      "tags": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "e20",
+      "question": "Quel outil du chapitre 6 est décrit comme fonctionnant sans agent à installer, en se connectant simplement en SSH ?",
+      "options": [
+        "Ansible",
+        "Terraform",
+        "Kubernetes",
+        "Docker"
+      ],
+      "correct": 0,
+      "explanation": "Un playbook Ansible s'exécute sur des hôtes distants sans agent à installer, tout passant par SSH.",
+      "difficulty": "easy",
+      "tags": [
+        "ansible"
+      ]
+    },
+    {
+      "id": "e21",
+      "question": "Quel type de backend est recommandé pour stocker le fichier terraform.tfstate en équipe, selon le chapitre ?",
+      "options": [
+        "Un backend distant chiffré avec verrouillage (ex: S3 avec use_lockfile, HCP Terraform)",
+        "Un simple fichier local partagé par email",
+        "Un commit direct dans le dépôt Git de l'équipe",
+        "Une clé USB partagée entre les membres de l'équipe"
+      ],
+      "correct": 0,
+      "explanation": "Le fichier state doit résider dans un backend distant chiffré avec verrouillage, jamais dans Git ni stocké localement en équipe.",
+      "difficulty": "medium",
+      "tags": [
+        "terraform",
+        "state"
+      ]
+    },
+    {
+      "id": "e22",
+      "question": "Selon l'exemple du chapitre 6, à quoi sert la ressource `aws_s3_bucket_public_access_block` ?",
+      "options": [
+        "Empêcher qu'un bucket S3 devienne accessible publiquement, même si une policy est ajoutée par erreur plus tard",
+        "Chiffrer automatiquement les objets stockés dans le bucket",
+        "Sauvegarder automatiquement le fichier terraform.tfstate",
+        "Créer une réplication multi-région du bucket"
+      ],
+      "correct": 0,
+      "explanation": "Ce bloc bloque l'accès public d'un bucket S3, même si une policy publique était ajoutée par erreur ultérieurement.",
+      "difficulty": "hard",
+      "tags": [
+        "terraform",
+        "s3",
+        "securite"
+      ]
+    },
+    {
+      "id": "e23",
+      "question": "Quel outil du chapitre 7 visualise les métriques collectées par Prometheus sous forme de dashboards ?",
+      "options": [
+        "Grafana",
+        "Kibana",
+        "Terraform",
+        "Ansible"
+      ],
+      "correct": 0,
+      "explanation": "Grafana se branche sur Prometheus pour construire des dashboards et corréler visuellement plusieurs métriques.",
+      "difficulty": "easy",
+      "tags": [
+        "grafana"
+      ]
+    },
+    {
+      "id": "e24",
+      "question": "Quel est le rôle de Fluent Bit (ou Filebeat) dans une stack de centralisation de logs EFK/ELK ?",
+      "options": [
+        "Collecter les logs en tournant en agent sur chaque nœud pour lire les fichiers de logs des conteneurs",
+        "Stocker les logs indexés pour la recherche full-text",
+        "Construire les dashboards de visualisation des logs",
+        "Définir les règles d'alerte sur les métriques"
+      ],
+      "correct": 0,
+      "explanation": "Fluent Bit (ou Filebeat) tourne en agent sur chaque nœud et lit les fichiers de logs des conteneurs pour la phase de collecte.",
+      "difficulty": "medium",
+      "tags": [
+        "elk",
+        "efk"
+      ]
+    },
+    {
+      "id": "e25",
+      "question": "Parmi les propositions suivantes sur Prometheus et PromQL, lesquelles sont exactes selon le chapitre 7 ? (2 réponses)",
+      "options": [
+        "Prometheus fonctionne en mode push, recevant passivement les métriques des applications",
+        "Prometheus interroge lui-même un endpoint /metrics à intervalle régulier (scrape)",
+        "La fonction rate() gère correctement les compteurs qui redémarrent, contrairement à un simple calcul de différence",
+        "Grafana est indispensable pour que Prometheus puisse collecter la moindre métrique"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Prometheus fonctionne en mode pull, scrapant un endpoint /metrics à intervalle régulier, et la fonction rate() gère correctement les compteurs qui redémarrent ; Grafana n'est qu'un outil de visualisation, pas un prérequis à la collecte.",
+      "difficulty": "hard",
+      "tags": [
+        "prometheus",
+        "promql"
+      ]
+    },
+    {
+      "id": "e26",
+      "question": "Quelle stratégie de déploiement fait cohabiter deux environnements identiques avec bascule immédiate du trafic de l'un vers l'autre ?",
+      "options": [
+        "Blue-Green",
+        "Rolling update",
+        "Canary",
+        "Continuous delivery"
+      ],
+      "correct": 0,
+      "explanation": "Le blue-green fait tourner deux environnements identiques en parallèle, avec bascule d'un coup du trafic du bleu vers le vert.",
+      "difficulty": "easy",
+      "tags": [
+        "blue-green"
+      ]
+    },
+    {
+      "id": "e27",
+      "question": "Dans le modèle SaaS (Software as a Service), que gère l'équipe cliente selon le chapitre 8 ?",
+      "options": [
+        "Rien du déploiement applicatif : elle consomme un service fini via une interface ou une API",
+        "L'OS et le runtime applicatif uniquement",
+        "Le matériel physique et le réseau",
+        "Le code source de l'application et son infrastructure complète"
+      ],
+      "correct": 0,
+      "explanation": "En SaaS, le fournisseur gère l'application entière ; l'équipe consomme un service fini via une interface ou une API, sans déploiement applicatif de son côté.",
+      "difficulty": "medium",
+      "tags": [
+        "saas"
+      ]
+    },
+    {
+      "id": "e28",
+      "question": "Selon le tableau attaque/défense du chapitre 8 sur le rollback, que recommande-t-on face au risque d'une migration de schéma incompatible qui bloquerait un retour à l'ancienne version ?",
+      "options": [
+        "Des migrations de base de données rétrocompatibles (expand/contract pattern) tolérant les deux versions simultanément",
+        "La suppression immédiate de l'ancienne base de données",
+        "Le renoncement total à toute migration de schéma en production",
+        "L'utilisation exclusive du blue-green pour tout changement de schéma"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre recommande des migrations rétrocompatibles (expand/contract pattern) qui tolèrent l'ancienne et la nouvelle version simultanément.",
+      "difficulty": "hard",
+      "tags": [
+        "rollback",
+        "migration"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

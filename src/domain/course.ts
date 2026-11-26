@@ -10,7 +10,6 @@ export interface Course {
   icon: string
   color: string
   order: number
-  credits: number
   coverImage?: string | null
   dependsOn: string[]
   chapters?: Chapter[]
@@ -25,7 +24,6 @@ export interface Chapter {
   status: ChapterStatus
   completedAt?: Date | null
   notes?: string | null
-  lastReviewedAt?: Date | null
 }
 
 export interface CourseProgress {
@@ -35,6 +33,8 @@ export interface CourseProgress {
   color: string
   total: number
   completed: number
+  /** At least one chapter opened (in progress or validated). */
+  started: boolean
   percentage: number
   // Whether this course has a final exam at all — most courses will, but content is being
   // rolled out course by course, so callers must not assume every course has one yet.
@@ -43,14 +43,6 @@ export interface CourseProgress {
   // percentage === 100 AND (no exam yet OR examPassed) — the actual "done" signal to use in UI,
   // since a course can sit at 100% chapters while its final exam still isn't passed.
   courseCompleted: boolean
-}
-
-export interface Comment {
-  id: string
-  chapterId: string
-  author: string
-  content: string
-  createdAt: Date
 }
 
 export type ResourceType = 'link' | 'pdf' | 'video' | 'tool' | 'article' | 'image'

@@ -1,0 +1,31 @@
+{
+  "title": "La Clé Trop Faible",
+  "category": "crypto",
+  "difficulty": "advanced",
+  "estimatedTime": 60,
+  "totalPoints": 650,
+  "description": "Factorise une clé RSA volontairement faible puis exploite une confusion d'algorithme RS256/HS256 pour forger un jeton JWT administrateur.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "vault-api",
+      "image": "nyx/lab-web-api-fragile",
+      "ip": "10.10.0.10",
+      "hostname": "vault-api.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Factorise le module RSA public exposé pour reconstruire la clé privée",
+      "value": "FLAG{rsa_factorisee}",
+      "points": 250
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Réutilise la clé publique PEM comme secret HMAC pour forger un JWT admin",
+      "value": "FLAG{confusion_alg_exploitee}",
+      "points": 400
+    }
+  ]
+}

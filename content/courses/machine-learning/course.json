@@ -1,0 +1,43 @@
+{
+  "title": "Machine Learning",
+  "category": "Data",
+  "color": "#ec4899",
+  "order": 21,
+  "icon": "ArtificialIntelligence01Icon",
+  "dependsOn": [
+    "data-science",
+    "algebre-lineaire",
+    "maths"
+  ],
+  "description": "Les algorithmes de machine learning en profondeur : régression, ensembles d'arbres, SVM, clustering avancé et mise en production rigoureuse.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Qu'est-ce que l'apprentissage automatique — types et paradigmes"
+    },
+    {
+      "number": 2,
+      "title": "La régression linéaire et logistique en détail"
+    },
+    {
+      "number": 3,
+      "title": "Arbres de décision et méthodes d'ensemble"
+    },
+    {
+      "number": 4,
+      "title": "Support Vector Machines et k-NN approfondi"
+    },
+    {
+      "number": 5,
+      "title": "Clustering approfondi — k-means, DBSCAN et hiérarchique"
+    },
+    {
+      "number": 6,
+      "title": "Réduction de dimension et sélection de caractéristiques"
+    },
+    {
+      "number": 7,
+      "title": "Évaluation rigoureuse et mise en production d'un modèle"
+    }
+  ]
+}

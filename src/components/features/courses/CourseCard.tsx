@@ -1,65 +1,92 @@
-'use client'
-
 import Link from 'next/link'
-import { m } from 'framer-motion'
+import { CheckmarkCircle02Icon, LockIcon } from 'hugeicons-react'
 import { CourseIcon } from '@/components/common/CourseIcon'
-import { Card } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
+import { cn } from '@/lib/utils/cn'
 import type { Course, CourseProgress } from '@/domain'
+import type { CourseAccess } from '@/services'
 
-export function CourseCard({ course, progress }: { course: Course; progress?: CourseProgress }): React.JSX.Element {
+export type CourseState = 'done' | 'in_progress' | 'available' | 'locked'
+
+export function courseState(progress: CourseProgress | undefined, access: CourseAccess | undefined): CourseState {
+  if (progress?.courseCompleted) return 'done'
+  if (access?.locked) return 'locked'
+  if (progress?.started) return 'in_progress'
+  return 'available'
+}
+
+export const STATE_PILL: Record<CourseState, { label: string; className: string }> = {
+  done: { label: 'Terminé', className: 'bg-lime text-green' },
+  in_progress: { label: 'En cours', className: 'bg-lavender text-purple' },
+  available: { label: 'Disponible', className: 'bg-sky text-blue' },
+  locked: { label: 'Verrouillé', className: 'bg-surface-raised text-text-muted' },
+}
+
+/** Tinted tile behind the course icon, from the course's own color. */
+export function CourseIconTile({ course, size = 'md' }: { course: Pick<Course, 'icon' | 'color'>; size?: 'sm' | 'md' }): React.JSX.Element {
   return (
-    <Link href={`/courses/${course.slug}`} className="block h-full">
-      <m.div
-        whileHover={{ y: -3 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-        className="h-full"
-      >
-        <Card className="group relative h-full overflow-hidden p-5 transition-colors hover:border-violet-nyx/50">
-          {course.coverImage ? (
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={course.coverImage} alt="" className="h-full w-full object-cover opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent" />
-            </div>
-          ) : (
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-1"
-              style={{ backgroundColor: course.color }}
-            />
-          )}
+    <span
+      className={cn('flex shrink-0 items-center justify-center rounded-xl', size === 'md' ? 'h-11 w-11' : 'h-8 w-8 rounded-lg')}
+      style={{ backgroundColor: `color-mix(in srgb, ${course.color} 14%, transparent)` }}
+    >
+      <CourseIcon name={course.icon} size={size === 'md' ? 22 : 16} style={{ color: course.color }} />
+    </span>
+  )
+}
 
-          <div className={course.coverImage ? 'relative mt-12 flex items-start justify-between gap-2' : 'flex items-start justify-between gap-2'}>
-            <div className="rounded-lg p-2.5" style={{ backgroundColor: `${course.color}22` }}>
-              <CourseIcon name={course.icon} size={22} className="shrink-0" style={{ color: course.color }} />
-            </div>
-            <div className="flex flex-col items-end gap-1">
-              <Badge variant="outline">{course.category}</Badge>
-              <span className="text-[11px] text-text-secondary">{course.credits} crédits</span>
-            </div>
-          </div>
+export function CourseCard({
+  course,
+  progress,
+  access,
+}: {
+  course: Course
+  progress?: CourseProgress
+  access?: CourseAccess
+}): React.JSX.Element {
+  const state = courseState(progress, access)
+  const pill = STATE_PILL[state]
+  return (
+    <Link
+      href={`/courses/${course.slug}`}
+      className={cn(
+        'group flex h-full flex-col rounded-3xl border border-border bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-border-strong',
+        state === 'locked' && 'bg-surface/70'
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span className={cn(state === 'locked' && 'opacity-50 grayscale')}>
+          <CourseIconTile course={course} />
+        </span>
+        <span className={cn('flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold', pill.className)}>
+          {state === 'locked' && <LockIcon size={12} />}
+          {state === 'done' && <CheckmarkCircle02Icon size={12} />}
+          {pill.label}
+        </span>
+      </div>
+      <h3 className={cn('mt-4 font-display text-lg leading-snug', state === 'locked' ? 'text-text-secondary' : 'text-text-primary group-hover:text-purple')}>
+        {course.title}
+      </h3>
+      <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-text-secondary">{course.description}</p>
 
-          <h3 className="mt-4 font-semibold text-text-primary transition-colors group-hover:text-purple">
-            {course.title}
-          </h3>
-          <p className="mt-1 line-clamp-2 text-sm text-text-secondary">{course.description}</p>
-
-          {progress && (
-            <div className="mt-4">
-              <div className="mb-1.5 flex justify-between text-xs text-text-secondary">
+      <div className="mt-5">
+        {state === 'locked' && access ? (
+          <p className="text-xs text-text-muted">
+            Après : <span className="text-text-secondary">{access.missing.map((m) => m.title).join(', ')}</span>
+          </p>
+        ) : (
+          progress && (
+            <>
+              <Progress value={progress.percentage} color={progress.started ? course.color : undefined} />
+              <p className="mt-2 flex justify-between text-xs tabular-nums text-text-muted">
                 <span>
                   {progress.completed}/{progress.total} chapitres
                 </span>
-                <span className="font-medium" style={{ color: progress.percentage > 0 ? course.color : undefined }}>
-                  {progress.percentage}%
-                </span>
-              </div>
-              <Progress value={progress.percentage} color={course.color} />
-            </div>
-          )}
-        </Card>
-      </m.div>
+                {progress.hasExam && <span>{progress.examPassed ? 'Examen réussi' : 'Examen final'}</span>}
+              </p>
+            </>
+          )
+        )}
+      </div>
     </Link>
   )
 }

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "cyber-offensive-001",
+    "front": "Quelle est la toute première étape obligatoire d'un pentest, avant même la reconnaissance ?",
+    "back": "Le cadrage et l'obtention d'une autorisation écrite définissant précisément le périmètre légal du test."
+  },
+  {
+    "id": "cyber-offensive-002",
+    "front": "OSCP (Offensive Security Certified Professional)",
+    "back": "Certification pratique évaluée par un examen de 24h consistant à compromettre réellement des machines en laboratoire."
+  },
+  {
+    "id": "cyber-offensive-003",
+    "front": "Quelle est la différence entre reconnaissance passive et active ?",
+    "back": "La passive n'a aucune interaction directe avec la cible (WHOIS, réseaux sociaux) ; l'active interagit directement (DNS, ping) et peut générer des logs détectables."
+  },
+  {
+    "id": "cyber-offensive-004",
+    "front": "Pourquoi scanner en plusieurs passes plutôt qu'avec un unique scan exhaustif ?",
+    "back": "Un scan large et rapide repère d'abord tous les ports ouverts, puis un scan ciblé approfondi (version, scripts NSE) réduit le temps total sans perdre en couverture."
+  },
+  {
+    "id": "cyber-offensive-005",
+    "front": "searchsploit",
+    "back": "Outil en ligne de commande qui recherche des exploits publics documentés correspondant à une version de service identifiée."
+  },
+  {
+    "id": "cyber-offensive-006",
+    "front": "Pourquoi un scanner automatisé ne suffit-il jamais à couvrir une IDOR ?",
+    "back": "L'IDOR est une faille de logique métier qui exige une vérification manuelle méthodique, difficile à automatiser sans faux négatifs."
+  },
+  {
+    "id": "cyber-offensive-007",
+    "front": "Meterpreter",
+    "back": "Payload Metasploit le plus riche : une fois la session ouverte, il permet d'explorer et piloter la machine compromise (sysinfo, hashdump, migrate) sans redéployer d'outils."
+  },
+  {
+    "id": "cyber-offensive-008",
+    "front": "Différence entre un payload bind et un payload reverse ?",
+    "back": "Le bind ouvre un port sur la cible (accès entrant requis) ; le reverse fait se connecter la cible vers l'attaquant, contournant la plupart des pare-feux sortants."
+  },
+  {
+    "id": "cyber-offensive-009",
+    "front": "Quelle commande Metasploit confirme une vulnérabilité sans l'exploiter ?",
+    "back": "La commande `check`, qui valide la présence de la faille sans risquer de faire crasher le service ciblé."
+  },
+  {
+    "id": "cyber-offensive-010",
+    "front": "AlwaysInstallElevated",
+    "back": "Paramètre de registre Windows mal configuré permettant à tout utilisateur d'installer un package MSI avec des privilèges administrateur."
+  },
+  {
+    "id": "cyber-offensive-011",
+    "front": "SeImpersonatePrivilege",
+    "back": "Privilège Windows souvent accordé par défaut aux comptes de service IIS ou SQL Server, exploitable via des techniques « Potato » pour usurper un jeton admin."
+  },
+  {
+    "id": "cyber-offensive-012",
+    "front": "Quel est l'apport principal de BloodHound dans une mission Active Directory ?",
+    "back": "Il modélise le domaine comme un graphe de relations de privilège et calcule automatiquement le chemin le plus court vers l'objectif."
+  },
+  {
+    "id": "cyber-offensive-013",
+    "front": "Golden Ticket",
+    "back": "Mécanisme de persistance Active Directory agissant au niveau du domaine entier, offrant un accès durable même après changement de mots de passe."
+  },
+  {
+    "id": "cyber-offensive-014",
+    "front": "Pourquoi un rapport de phishing simulé ne doit-il jamais nommer les employés ayant cliqué ?",
+    "back": "L'objectif est l'amélioration collective de la posture de sécurité, jamais la sanction individuelle des employés."
+  },
+  {
+    "id": "cyber-offensive-015",
+    "front": "Pourquoi un rapport racontant la chronologie complète d'une mission a-t-il plus d'impact qu'une liste de failles isolées ?",
+    "back": "Il montre comment un accès initial modeste a pu, par enchaînement de techniques, mener à un objectif critique — une narration plus parlante pour une direction."
+  }
+]

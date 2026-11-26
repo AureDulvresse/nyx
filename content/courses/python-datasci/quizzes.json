@@ -1,0 +1,1116 @@
+{
+  "1": {
+    "title": "Quiz — L'écosystème Python data science",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi Python domine-t-il la data science malgré ne pas être le plus rapide ?",
+        "options": [
+          "Il est en réalité le langage le plus rapide",
+          "Son écosystème délègue les calculs lourds à du code C/Fortran optimisé, avec une syntaxe simple",
+          "Il n’est utilisé que par habitude",
+          "Les autres langages ne peuvent pas faire de calcul numérique"
+        ],
+        "correct": 1,
+        "explanation": "NumPy et Pandas exploitent du code compilé sous-jacent tout en gardant une syntaxe Python simple.",
+        "difficulty": "medium",
+        "tags": [
+          "ecosysteme"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est le rôle principal de scikit-learn dans l’écosystème ?",
+        "options": [
+          "La visualisation de données",
+          "Le nettoyage de données tabulaires",
+          "Les algorithmes de machine learning prêts à l’emploi",
+          "Le calcul vectorisé de bas niveau"
+        ],
+        "correct": 2,
+        "explanation": "scikit-learn fournit classification, clustering et évaluation de modèles.",
+        "difficulty": "easy",
+        "tags": [
+          "scikit-learn"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle commande installe en une seule fois les bibliothèques essentielles présentées dans ce chapitre ?",
+        "options": [
+          "pip install numpy pandas matplotlib seaborn scikit-learn",
+          "pip install python-datascience",
+          "conda create numpy pandas matplotlib",
+          "npm install numpy pandas"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique explicitement la commande pip install numpy pandas matplotlib seaborn scikit-learn pour installer les cinq bibliothèques essentielles.",
+        "difficulty": "easy",
+        "tags": [
+          "ecosysteme",
+          "installation"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "D'après le tableau du chapitre, quel est le rôle de Jupyter Notebook dans l'écosystème ?",
+        "options": [
+          "Un environnement interactif combinant code, résultats et texte explicatif dans un même document",
+          "Un algorithme de machine learning pour la classification",
+          "Une bibliothèque de calcul vectorisé sur des tableaux",
+          "Un outil de visualisation statique de graphiques"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau panorama décrit Jupyter Notebook comme l'environnement interactif combinant code, résultats et texte explicatif.",
+        "difficulty": "medium",
+        "tags": [
+          "ecosysteme",
+          "jupyter"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans l'exemple de code du chapitre, que représente le tableau NumPy durees ?",
+        "options": [
+          "Des durées de connexions réseau, en secondes",
+          "Des adresses IP sources",
+          "Des numéros de ports réseau",
+          "Des scores de vulnérabilité"
+        ],
+        "correct": 0,
+        "explanation": "Le code définit durees = np.array([12, 45, 8, 230, 15, 9]) en précisant qu'il s'agit de durées de connexions réseau en secondes.",
+        "difficulty": "easy",
+        "tags": [
+          "ecosysteme",
+          "numpy"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que produit l'appel df.describe() dans l'exemple de code du chapitre ?",
+        "options": [
+          "Des statistiques descriptives immédiates sur les colonnes numériques du DataFrame",
+          "La liste des valeurs manquantes par colonne",
+          "Un graphique de la distribution des durées",
+          "Les cinq premières lignes du DataFrame"
+        ],
+        "correct": 0,
+        "explanation": "Le commentaire du code précise que df.describe() fournit des statistiques descriptives immédiates, rappel du cours Mathématiques Appliquées.",
+        "difficulty": "medium",
+        "tags": [
+          "ecosysteme",
+          "pandas"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi Python permet-il des performances élevées en data science malgré sa nature de langage interprété, d'après le chapitre ?",
+        "options": [
+          "Parce que des bibliothèques comme NumPy et Pandas délèguent les calculs lourds à du code C/Fortran sous-jacent",
+          "Parce que Python est en réalité compilé comme le C avant exécution",
+          "Parce que Jupyter Notebook accélère automatiquement l'exécution du code",
+          "Parce que les tableaux NumPy s'exécutent directement sur le GPU par défaut"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout explique que Python doit sa performance à des bibliothèques optimisées qui délèguent les calculs lourds à du code C/Fortran sous-jacent, pas à sa rapidité brute.",
+        "difficulty": "hard",
+        "tags": [
+          "ecosysteme",
+          "performance"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Selon le panorama des bibliothèques du chapitre, quelle bibliothèque sert de fondation à tout le reste de l'écosystème ?",
+        "options": [
+          "NumPy",
+          "Seaborn",
+          "scikit-learn",
+          "Jupyter Notebook"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau décrit NumPy comme la fondation de tout le reste, ses tableaux étant utilisés en interne par les autres bibliothèques.",
+        "difficulty": "medium",
+        "tags": [
+          "ecosysteme",
+          "numpy"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — NumPy, tableaux et calcul vectorisé",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi un tableau NumPy permet-il des calculs plus rapides qu’une boucle Python classique ?",
+        "options": [
+          "Il n’y a aucune différence de performance",
+          "Il stocke les données de façon contiguë et typée, permettant des opérations vectorisées optimisées",
+          "NumPy n’utilise jamais de mémoire",
+          "Les boucles Python sont toujours plus rapides"
+        ],
+        "correct": 1,
+        "explanation": "La vectorisation remplace une boucle explicite par une opération unique optimisée en code compilé.",
+        "difficulty": "medium",
+        "tags": [
+          "vectorisation"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle fonction NumPy calcule le déterminant d’une matrice ?",
+        "options": [
+          "np.linalg.det()",
+          "np.array()",
+          "np.mean()",
+          "np.dot()"
+        ],
+        "correct": 0,
+        "explanation": "np.linalg.det() calcule directement le déterminant vu au cours Algèbre Linéaire.",
+        "difficulty": "easy",
+        "tags": [
+          "numpy"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans l'exemple du chapitre, quelle est la valeur de v.shape pour v = np.array([15, 2, 1]) ?",
+        "options": [
+          "(3,)",
+          "(1, 3)",
+          "(3, 3)",
+          "3"
+        ],
+        "correct": 0,
+        "explanation": "Le code affiche print(v.shape) qui donne (3,), soit un vecteur de 3 éléments.",
+        "difficulty": "easy",
+        "tags": [
+          "numpy",
+          "ndarray"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle fonction NumPy calcule le déterminant d'une matrice, selon le tableau de correspondance du chapitre ?",
+        "options": [
+          "np.linalg.det(M)",
+          "np.linalg.inv(M)",
+          "np.linalg.eig(M)",
+          "np.linalg.norm(M)"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau associe explicitement 'Déterminant (ch.3)' à np.linalg.det(M).",
+        "difficulty": "medium",
+        "tags": [
+          "numpy",
+          "algebre-lineaire"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que retourne l'expression connexions[connexions > 200] dans l'exemple du chapitre ?",
+        "options": [
+          "Uniquement les valeurs du tableau supérieures à 200",
+          "Les indices des valeurs supérieures à 200",
+          "Le nombre de valeurs supérieures à 200",
+          "Une copie triée de tout le tableau"
+        ],
+        "correct": 0,
+        "explanation": "Le filtrage booléen retourne un nouveau tableau contenant uniquement les éléments qui satisfont la condition, ici [450 230 600].",
+        "difficulty": "easy",
+        "tags": [
+          "numpy",
+          "filtrage"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi un tableau NumPy permet-il un calcul vectorisé bien plus rapide qu'une boucle Python classique, d'après le chapitre ?",
+        "options": [
+          "Parce qu'il stocke ses éléments de façon contiguë en mémoire et d'un type unique",
+          "Parce qu'il compresse automatiquement les données avant de les traiter",
+          "Parce qu'il exécute le code Python en parallèle sur plusieurs threads par défaut",
+          "Parce qu'il convertit automatiquement les listes Python en dictionnaires"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise que le stockage contigu et typé du ndarray est précisément ce qui permet des calculs bien plus rapides que des boucles Python classiques.",
+        "difficulty": "hard",
+        "tags": [
+          "numpy",
+          "vectorisation"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle fonction NumPy calcule les valeurs et vecteurs propres d'une matrice, selon le tableau du chapitre ?",
+        "options": [
+          "np.linalg.eig(M)",
+          "np.linalg.det(M)",
+          "np.dot(v1, v2)",
+          "np.linalg.norm(v)"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau associe 'Valeurs et vecteurs propres (ch.5)' à np.linalg.eig(M).",
+        "difficulty": "medium",
+        "tags": [
+          "numpy",
+          "algebre-lineaire"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans l'exemple connexions = np.array([12, 450, 8, 230, 15, 9, 600]), combien de valeurs sont considérées comme suspectes (durée supérieure à 200 secondes) ?",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "7"
+        ],
+        "correct": 0,
+        "explanation": "Le filtrage connexions[connexions > 200] retourne [450 230 600], soit 3 valeurs suspectes.",
+        "difficulty": "medium",
+        "tags": [
+          "numpy",
+          "filtrage"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Pandas, manipuler des DataFrames",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi utiliser `&` plutôt que `and` pour combiner des conditions sur des colonnes Pandas ?",
+        "options": [
+          "Il n’y a aucune différence",
+          "`and`/`or` ne fonctionnent pas correctement sur des séries de valeurs",
+          "`&` est simplement plus rapide à taper",
+          "Pandas interdit l’utilisation de `and`"
+        ],
+        "correct": 1,
+        "explanation": "Les opérateurs `and`/`or` lèvent une erreur ou un comportement incorrect sur des séries entières.",
+        "difficulty": "medium",
+        "tags": [
+          "pandas"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que permet de faire `groupby` en une seule ligne de code ?",
+        "options": [
+          "Trier un DataFrame par ordre alphabétique",
+          "Agréger des données par catégorie (sommes, comptages) sans écrire de boucle",
+          "Supprimer les doublons",
+          "Convertir les types de données"
+        ],
+        "correct": 1,
+        "explanation": "groupby répond à des questions comme \"volume total par IP source\" sans boucle explicite.",
+        "difficulty": "medium",
+        "tags": [
+          "groupby"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que fait pd.read_csv('logs.csv'), selon le chapitre ?",
+        "options": [
+          "Il transforme directement un export de logs au format CSV en DataFrame exploitable",
+          "Il supprime automatiquement les doublons du fichier",
+          "Il entraîne un modèle de machine learning sur les logs",
+          "Il affiche un graphique des logs sans créer de structure de données"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise que pd.read_csv ou pd.read_json transforment directement un export de logs en DataFrame exploitable, première étape de toute analyse.",
+        "difficulty": "easy",
+        "tags": [
+          "pandas",
+          "dataframe"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle erreur fréquente chez les débutants est mentionnée concernant la combinaison de conditions sur des colonnes Pandas ?",
+        "options": [
+          "Utiliser les mots-clés Python and/or au lieu de & et |",
+          "Oublier de mettre les conditions entre parenthèses",
+          "Utiliser groupby au lieu de value_counts",
+          "Confondre head() et tail()"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout signale qu'utiliser and/or sur des colonnes entières ne fonctionne pas correctement et lève une erreur, contrairement à & et |.",
+        "difficulty": "medium",
+        "tags": [
+          "pandas",
+          "filtrage"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que calcule df.groupby('ip_source')['octets'].sum() dans l'exemple du chapitre ?",
+        "options": [
+          "Le volume total de données (en octets) transféré par chaque adresse IP source",
+          "Le nombre de connexions distinctes par adresse IP source",
+          "La durée moyenne de connexion par adresse IP source",
+          "La liste des ports utilisés par chaque adresse IP source"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit cette ligne comme calculant le volume total (octets) par IP source.",
+        "difficulty": "medium",
+        "tags": [
+          "pandas",
+          "groupby"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que retourne df['port'].value_counts() dans l'exemple du chapitre ?",
+        "options": [
+          "Le nombre de connexions par port, trié par fréquence décroissante",
+          "La liste des ports uniques sans répétition",
+          "Le port ayant la durée de connexion la plus longue",
+          "La somme des octets transférés par port"
+        ],
+        "correct": 0,
+        "explanation": "Le code est commenté explicitement comme donnant le nombre de connexions par port, trié par fréquence décroissante.",
+        "difficulty": "easy",
+        "tags": [
+          "pandas",
+          "agregation"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi le chapitre recommande-t-il df.nlargest(3, 'octets') plutôt qu'un tri complet suivi d'une sélection des premières lignes ?",
+        "options": [
+          "Parce que c'est plus efficace et plus lisible quand seules les valeurs extrêmes intéressent l'analyse",
+          "Parce que sort_values ne fonctionne pas sur des colonnes numériques",
+          "Parce que nlargest modifie les données originales alors que sort_values non",
+          "Parce que nlargest est la seule méthode compatible avec groupby"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout précise que nlargest et nsmallest sont plus efficaces et lisibles qu'un tri complet quand on ne s'intéresse qu'aux valeurs extrêmes.",
+        "difficulty": "hard",
+        "tags": [
+          "pandas",
+          "tri"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans le DataFrame d'exemple du chapitre, que représente la colonne duree_s ?",
+        "options": [
+          "La durée de la connexion, en secondes",
+          "Le débit de la connexion, en octets par seconde",
+          "Le numéro de port utilisé",
+          "L'adresse IP source de la connexion"
+        ],
+        "correct": 0,
+        "explanation": "Le nom de colonne duree_s, utilisé dans les exemples de filtrage, désigne la durée de connexion en secondes.",
+        "difficulty": "easy",
+        "tags": [
+          "pandas",
+          "dataframe"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Nettoyage de données avec Pandas",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle méthode révèle la proportion de valeurs manquantes par colonne ?",
+        "options": [
+          "df.dropna()",
+          "df.isnull().mean()",
+          "df.describe()",
+          "df.corr()"
+        ],
+        "correct": 1,
+        "explanation": "isnull().mean() donne directement la proportion de valeurs manquantes par colonne.",
+        "difficulty": "easy",
+        "tags": [
+          "nettoyage"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi faut-il convertir explicitement une colonne de dates chargée depuis un CSV ?",
+        "options": [
+          "Ce n’est jamais nécessaire",
+          "Elle est chargée comme texte brut par défaut, empêchant tri chronologique et calcul de durée",
+          "Les CSV ne peuvent pas contenir de dates",
+          "Pandas convertit toujours automatiquement les dates"
+        ],
+        "correct": 1,
+        "explanation": "pd.to_datetime() est nécessaire pour un traitement chronologique correct.",
+        "difficulty": "medium",
+        "tags": [
+          "dates"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle méthode Pandas révèle la proportion (et non le nombre brut) de valeurs manquantes par colonne ?",
+        "options": [
+          "df.isnull().mean()",
+          "df.isnull().sum()",
+          "df.dropna()",
+          "df.duplicated().sum()"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre distingue isnull().sum() (nombre) de isnull().mean() (proportion) de valeurs manquantes par colonne.",
+        "difficulty": "easy",
+        "tags": [
+          "pandas",
+          "nettoyage"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que fait df.ffill(), selon le tableau du chapitre ?",
+        "options": [
+          "Il propage la valeur précédente pour combler les valeurs manquantes",
+          "Il supprime toutes les lignes contenant une valeur manquante",
+          "Il remplace les valeurs manquantes par la moyenne de la colonne",
+          "Il convertit les valeurs manquantes en zéro"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau décrit df.ffill() / df.bfill() comme propageant la valeur précédente/suivante, utile pour des séries temporelles.",
+        "difficulty": "medium",
+        "tags": [
+          "pandas",
+          "nettoyage"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que deviennent les valeurs invalides après pd.to_numeric(df['port'], errors='coerce') ?",
+        "options": [
+          "Elles sont converties en NaN",
+          "Elles sont supprimées automatiquement du DataFrame",
+          "Elles sont converties en chaînes de caractères vides",
+          "Elles provoquent l'arrêt immédiat du script avec une erreur"
+        ],
+        "correct": 0,
+        "explanation": "Le commentaire du code précise que errors='coerce' transforme les valeurs invalides en NaN plutôt que de lever une erreur.",
+        "difficulty": "medium",
+        "tags": [
+          "pandas",
+          "types"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi appliquer dropna() 'sans réflexion' peut-il introduire un biais, selon le chapitre ?",
+        "options": [
+          "Si les valeurs manquantes ne sont pas réparties au hasard entre les catégories",
+          "Parce que dropna() modifie systématiquement les types de données",
+          "Parce que dropna() supprime aussi les colonnes, pas seulement les lignes",
+          "Parce que dropna() ne fonctionne que sur des colonnes numériques"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout rappelle que si les valeurs manquantes ne sont pas réparties au hasard, une suppression sans réflexion introduit un biais.",
+        "difficulty": "hard",
+        "tags": [
+          "pandas",
+          "nettoyage",
+          "biais"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que permet de vérifier df.duplicated(subset=['ip']), selon le chapitre ?",
+        "options": [
+          "Les doublons basés uniquement sur la colonne ip, en ignorant les autres colonnes",
+          "Les valeurs manquantes de la colonne ip",
+          "Les doublons sur l'ensemble de toutes les colonnes du DataFrame",
+          "Le type de données de la colonne ip"
+        ],
+        "correct": 0,
+        "explanation": "Le paramètre subset restreint la détection des doublons à un sous-ensemble de colonnes, ici uniquement ip.",
+        "difficulty": "medium",
+        "tags": [
+          "pandas",
+          "doublons"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi faut-il convertir explicitement une colonne de dates chargée depuis un CSV avec pd.to_datetime ?",
+        "options": [
+          "Parce qu'elle est chargée comme du texte brut par défaut, ce qui empêche tout tri chronologique correct",
+          "Parce que Pandas refuse de charger un CSV contenant des dates",
+          "Parce que pd.to_datetime supprime automatiquement les doublons",
+          "Parce que les dates sont chargées comme des nombres flottants par défaut"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise qu'un CSV charge presque toujours les dates comme du texte brut, ce qui empêche tri chronologique ou calcul de durée sans conversion.",
+        "difficulty": "easy",
+        "tags": [
+          "pandas",
+          "dates"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Visualisation avec Matplotlib et Seaborn",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la relation entre Matplotlib et Seaborn ?",
+        "options": [
+          "Ce sont deux bibliothèques totalement indépendantes",
+          "Seaborn est construit au-dessus de Matplotlib, avec une syntaxe plus concise pour les graphiques statistiques",
+          "Matplotlib est construit au-dessus de Seaborn",
+          "Elles ne peuvent pas être utilisées ensemble"
+        ],
+        "correct": 1,
+        "explanation": "Seaborn simplifie la création de graphiques statistiques tout en restant compatible avec Matplotlib.",
+        "difficulty": "medium",
+        "tags": [
+          "visualisation"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "À quoi sert la fonction `resample` de Pandas ?",
+        "options": [
+          "À supprimer des doublons",
+          "À regrouper des événements par intervalle de temps",
+          "À entraîner un modèle",
+          "À calculer une corrélation"
+        ],
+        "correct": 1,
+        "explanation": "resample regroupe les événements par heure, jour, etc., avant analyse temporelle.",
+        "difficulty": "medium",
+        "tags": [
+          "resample"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que représente la visualisation produite par sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm') ?",
+        "options": [
+          "La matrice de corrélation entre les colonnes numériques du DataFrame",
+          "La distribution des durées de connexion sous forme d'histogramme",
+          "Le nombre de valeurs manquantes par colonne",
+          "L'évolution du volume de connexions dans le temps"
+        ],
+        "correct": 0,
+        "explanation": "Le code du chapitre présente cette ligne comme affichant la matrice de corrélation du DataFrame.",
+        "difficulty": "easy",
+        "tags": [
+          "seaborn",
+          "correlation"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle fonction Pandas regroupe les événements par intervalle de temps (par exemple par heure), avant de visualiser un volume de connexions ?",
+        "options": [
+          "resample('1H')",
+          "groupby('timestamp')",
+          "value_counts()",
+          "sort_values('timestamp')"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout indique que resample est l'outil central pour regrouper automatiquement les événements par intervalle de temps.",
+        "difficulty": "medium",
+        "tags": [
+          "pandas",
+          "resample",
+          "serie-temporelle"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est la relation entre Matplotlib et Seaborn décrite dans le chapitre ?",
+        "options": [
+          "Seaborn est construit directement au-dessus de Matplotlib, avec une syntaxe plus concise",
+          "Matplotlib et Seaborn sont deux bibliothèques totalement indépendantes et incompatibles",
+          "Seaborn remplace entièrement Matplotlib et ne peut pas l'utiliser",
+          "Matplotlib est construit au-dessus de Seaborn"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout précise que Seaborn est construit directement au-dessus de Matplotlib tout en restant compatible avec ses fonctions.",
+        "difficulty": "easy",
+        "tags": [
+          "matplotlib",
+          "seaborn"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi une distribution de valeurs très étalées peut-elle nécessiter une échelle logarithmique, selon le chapitre ?",
+        "options": [
+          "Pour rester lisible malgré le grand écart entre les valeurs",
+          "Parce que Matplotlib ne trace pas de valeurs négatives sans échelle logarithmique",
+          "Parce que Seaborn impose une échelle logarithmique par défaut",
+          "Pour convertir automatiquement les valeurs en pourcentages"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique qu'une distribution très étalée peut nécessiter une échelle logarithmique pour rester lisible.",
+        "difficulty": "hard",
+        "tags": [
+          "visualisation",
+          "echelle"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que montre sns.boxplot(data=df, x='port', y='duree') dans l'exemple du chapitre ?",
+        "options": [
+          "La distribution des durées de connexion, regroupée par port",
+          "La corrélation entre le port et le volume en octets",
+          "Le nombre total de connexions par port",
+          "L'évolution du port utilisé au fil du temps"
+        ],
+        "correct": 0,
+        "explanation": "Le boxplot est décrit comme un boxplot par catégorie, ici la durée de connexion regroupée par port.",
+        "difficulty": "medium",
+        "tags": [
+          "seaborn",
+          "boxplot"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans l'exemple plt.hist(durees, bins=10) du chapitre, à quoi correspond le paramètre bins=10 ?",
+        "options": [
+          "Au nombre d'intervalles (barres) utilisés pour découper la distribution",
+          "Au nombre de valeurs manquantes tolérées",
+          "À la couleur des barres de l'histogramme",
+          "Au nombre de colonnes affichées côte à côte"
+        ],
+        "correct": 0,
+        "explanation": "Dans un histogramme, bins définit le nombre d'intervalles utilisés pour regrouper les valeurs de durees.",
+        "difficulty": "easy",
+        "tags": [
+          "matplotlib",
+          "histogramme"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Analyse exploratoire d’un jeu de données de sécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelles sont les premières commandes à exécuter face à un nouveau jeu de données ?",
+        "options": [
+          "Entraîner directement un modèle",
+          "shape, head, dtypes, isnull().sum()",
+          "Supprimer toutes les colonnes numériques",
+          "Créer immédiatement un graphique complexe"
+        ],
+        "correct": 1,
+        "explanation": "Ces commandes répondent à \"à quoi ai-je affaire ?\" avant toute analyse.",
+        "difficulty": "easy",
+        "tags": [
+          "eda"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi \"les données ont été analysées\" n’est-elle pas une observation exploitable ?",
+        "options": [
+          "Elle est toujours fausse",
+          "Elle n’est ni spécifique ni vérifiable, contrairement à une observation chiffrée précise",
+          "Elle est trop longue",
+          "Les observations ne doivent jamais être écrites"
+        ],
+        "correct": 1,
+        "explanation": "Une observation exploitable doit être spécifique et vérifiable, comme au cours Rédaction de Rapports.",
+        "difficulty": "medium",
+        "tags": [
+          "observations"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelles sont les quatre commandes du 'premier réflexe' systématique face à un nouveau jeu de données, selon le chapitre ?",
+        "options": [
+          "df.shape, df.head(), df.dtypes, df.isnull().sum()",
+          "df.describe(), df.corr(), df.plot(), df.info()",
+          "df.groupby(), df.sort_values(), df.nlargest(), df.value_counts()",
+          "df.dropna(), df.fillna(), df.drop_duplicates(), df.to_csv()"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre présente ces quatre lignes comme le premier réflexe systématique répondant à la question 'à quoi ai-je affaire ?'.",
+        "difficulty": "easy",
+        "tags": [
+          "eda",
+          "pandas"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans l'exemple d'observations du chapitre, quel port est identifié comme méritant une investigation manuelle ?",
+        "options": [
+          "Le port 6667, souvent associé à IRC",
+          "Le port 443, souvent associé à HTTPS",
+          "Le port 22, souvent associé à SSH",
+          "Le port 80, souvent associé à HTTP"
+        ],
+        "correct": 0,
+        "explanation": "L'exemple d'observation mentionne explicitement le port 6667, souvent associé à IRC, comme méritant une investigation manuelle.",
+        "difficulty": "medium",
+        "tags": [
+          "eda",
+          "observations"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle valeur de corrélation est donnée entre le volume de données et la durée de connexion dans l'exemple d'observations du chapitre ?",
+        "options": [
+          "r = 0.82",
+          "r = 0.28",
+          "r = 0.99",
+          "r = 0.50"
+        ],
+        "correct": 0,
+        "explanation": "L'exemple d'observation précise que le volume est fortement corrélé à la durée de connexion (r = 0.82).",
+        "difficulty": "hard",
+        "tags": [
+          "eda",
+          "correlation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que permet de faire plt.subplots(1, 2, figsize=(12, 4)) dans l'exemple du chapitre ?",
+        "options": [
+          "Créer une figure contenant deux graphiques côte à côte pour les comparer visuellement",
+          "Fusionner deux DataFrames en un seul",
+          "Calculer la corrélation entre deux colonnes",
+          "Diviser un jeu de données en deux échantillons d'entraînement et de test"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise que combiner plusieurs graphiques dans une même figure via plt.subplots permet de comparer visuellement plusieurs aspects du jeu de données côte à côte.",
+        "difficulty": "medium",
+        "tags": [
+          "eda",
+          "visualisation"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi la phrase 'les données ont été analysées' n'est-elle pas une observation exploitable, selon le chapitre ?",
+        "options": [
+          "Parce qu'elle n'est ni spécifique ni vérifiable, contrairement à une observation chiffrée",
+          "Parce qu'elle contient une erreur grammaticale",
+          "Parce qu'elle ne mentionne pas le nom de l'analyste",
+          "Parce qu'elle est trop longue pour un rapport"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout oppose une observation spécifique et vérifiable (comme '95% des connexions...') à une formulation vague comme 'les données ont été analysées'.",
+        "difficulty": "medium",
+        "tags": [
+          "eda",
+          "rapport"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Par quelle valeur les données manquantes numériques de la colonne octets sont-elles imputées dans l'étape 2 du chapitre ?",
+        "options": [
+          "La médiane de la colonne",
+          "La moyenne de la colonne",
+          "Zéro",
+          "La valeur précédente (ffill)"
+        ],
+        "correct": 0,
+        "explanation": "Le code de l'étape 2 utilise df['octets'].fillna(df['octets'].median()), soit une imputation par la médiane.",
+        "difficulty": "easy",
+        "tags": [
+          "eda",
+          "nettoyage"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Introduction à scikit-learn",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelles sont les deux méthodes communes à la plupart des modèles scikit-learn ?",
+        "options": [
+          ".load() et .save()",
+          ".fit() et .predict()",
+          ".clean() et .visualize()",
+          ".train() et .test()"
+        ],
+        "correct": 1,
+        "explanation": "Cette API commune permet de changer d’algorithme facilement.",
+        "difficulty": "easy",
+        "tags": [
+          "api"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi ne faut-il jamais évaluer un modèle sur ses données d’entraînement ?",
+        "options": [
+          "Ce n’est pas grave de le faire",
+          "Cela donne une estimation trompeusement optimiste de sa performance réelle",
+          "Cela rend le modèle plus rapide",
+          "train_test_split n’existe pas pour cette raison"
+        ],
+        "correct": 1,
+        "explanation": "Le modèle a déjà \"vu\" ces données, faussant l’évaluation de sa capacité de généralisation.",
+        "difficulty": "medium",
+        "tags": [
+          "evaluation"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelles sont les deux méthodes communes à presque tous les modèles scikit-learn, selon le chapitre ?",
+        "options": [
+          ".fit() et .predict()",
+          ".train() et .test()",
+          ".load() et .save()",
+          ".clean() et .explore()"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise que presque tous les modèles scikit-learn partagent .fit(X, y) pour entraîner et .predict(X) pour prédire.",
+        "difficulty": "easy",
+        "tags": [
+          "scikit-learn",
+          "api"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi train_test_split sépare-t-il systématiquement les données en jeu d'entraînement et jeu de test, selon le chapitre ?",
+        "options": [
+          "Pour évaluer le modèle sur des données jamais utilisées pendant l'entraînement, et éviter une estimation trompeusement optimiste",
+          "Pour accélérer l'entraînement du modèle",
+          "Pour réduire automatiquement le nombre de colonnes du jeu de données",
+          "Pour équilibrer artificiellement les classes déséquilibrées"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout indique qu'évaluer un modèle sur les données ayant servi à l'entraîner donnerait une estimation trompeusement optimiste.",
+        "difficulty": "medium",
+        "tags": [
+          "scikit-learn",
+          "evaluation"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans le rapport de classification d'exemple du chapitre, quel est le rappel (recall) de la classe 1 (phishing) ?",
+        "options": [
+          "0.72",
+          "0.97",
+          "0.85",
+          "0.99"
+        ],
+        "correct": 0,
+        "explanation": "Le rapport de classification affiché dans le chapitre indique un recall de 0.72 pour la classe 1.",
+        "difficulty": "hard",
+        "tags": [
+          "scikit-learn",
+          "classification-report"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi l'accuracy globale de 0.97 est-elle jugée trompeuse dans l'exemple du jeu de données déséquilibré du chapitre ?",
+        "options": [
+          "Parce qu'elle masque le fait que 28% des emails de phishing réels ne sont pas détectés",
+          "Parce qu'elle est calculée uniquement sur le jeu d'entraînement",
+          "Parce qu'elle ne prend en compte que la classe majoritaire dans son calcul",
+          "Parce qu'elle dépend du nombre de colonnes du jeu de données"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout précise qu'un recall de 0.72 sur la classe phishing signifie que 28% des phishings réels échappent à la détection, une information masquée par l'accuracy globale.",
+        "difficulty": "hard",
+        "tags": [
+          "scikit-learn",
+          "metriques"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que fait une forêt aléatoire (Random Forest), selon le chapitre ?",
+        "options": [
+          "Elle combine de nombreux arbres de décision entraînés sur des sous-échantillons différents, puis fait voter leurs prédictions",
+          "Elle entraîne un seul arbre de décision très profond pour maximiser la précision",
+          "Elle remplace le besoin de séparer les données en jeu d'entraînement et de test",
+          "Elle transforme automatiquement les variables catégorielles en variables numériques"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout décrit la forêt aléatoire comme combinant de nombreux arbres entraînés sur des sous-échantillons différents, dont les prédictions sont ensuite votées.",
+        "difficulty": "medium",
+        "tags": [
+          "scikit-learn",
+          "random-forest"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans l'exemple de détection de phishing du chapitre, quelles caractéristiques (features) sont utilisées pour entraîner le modèle ?",
+        "options": [
+          "nb_liens, contient_urgence, domaine_recent, nb_fautes",
+          "ip_source, port, duree_s, octets",
+          "timestamp, ip, port",
+          "precision, recall, f1-score, support"
+        ],
+        "correct": 0,
+        "explanation": "Le code de l'exemple définit X = df[['nb_liens', 'contient_urgence', 'domaine_recent', 'nb_fautes']] comme les features du modèle.",
+        "difficulty": "medium",
+        "tags": [
+          "scikit-learn",
+          "phishing"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Synthèse pipeline Python complet",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi structurer un pipeline en fonctions distinctes plutôt qu’en script linéaire ?",
+        "options": [
+          "Ce n’est pas utile",
+          "Chaque étape devient testable et réutilisable indépendamment",
+          "Cela ralentit toujours l’exécution",
+          "Python interdit les longs scripts"
+        ],
+        "correct": 1,
+        "explanation": "Des fonctions séparées (charger, nettoyer, explorer, entraîner) facilitent maintenance et réutilisation.",
+        "difficulty": "medium",
+        "tags": [
+          "pipeline"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un modèle déployé en production nécessite-t-il un réentraînement régulier ?",
+        "options": [
+          "Ce n’est jamais nécessaire une fois déployé",
+          "La dérive de concept rend un modèle statique obsolète face à des données qui évoluent",
+          "Les modèles scikit-learn expirent automatiquement",
+          "Uniquement pour des raisons de licence"
+        ],
+        "correct": 1,
+        "explanation": "Rappel du cours Data Science Complète : la dérive de concept impose un suivi continu.",
+        "difficulty": "medium",
+        "tags": [
+          "derive-concept"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelles sont les quatre fonctions qui structurent le pipeline présenté dans ce chapitre ?",
+        "options": [
+          "charger_donnees, nettoyer, explorer, entrainer_modele",
+          "import, export, train, test",
+          "read, clean, plot, save",
+          "load_data, split_data, fit_model, score_model"
+        ],
+        "correct": 0,
+        "explanation": "Le pipeline du chapitre est structuré en quatre fonctions distinctes : charger_donnees, nettoyer, explorer, entrainer_modele.",
+        "difficulty": "easy",
+        "tags": [
+          "pipeline",
+          "synthese"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi le chapitre recommande-t-il de versionner le code du pipeline avec Git ?",
+        "options": [
+          "Pour pouvoir revenir à une version antérieure si un changement dégrade les résultats",
+          "Pour accélérer automatiquement l'exécution du pipeline",
+          "Parce que scikit-learn exige un dépôt Git pour fonctionner",
+          "Pour partager automatiquement les données brutes avec toute l'équipe"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre indique qu'un pipeline évolue et que le versionner permet de revenir à une version antérieure en cas de dégradation des résultats.",
+        "difficulty": "medium",
+        "tags": [
+          "pipeline",
+          "bonnes-pratiques"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi le chapitre recommande-t-il de ne jamais écraser les données brutes originales ?",
+        "options": [
+          "Pour toujours pouvoir revenir à la source si une étape de nettoyage s'avère incorrecte",
+          "Parce que Pandas ne permet pas de modifier un DataFrame en place",
+          "Parce que les données brutes servent uniquement à l'entraînement du modèle",
+          "Parce que MinIO impose un stockage en lecture seule pour tous les fichiers"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre recommande de séparer données brutes et nettoyées, en travaillant toujours sur une copie distincte des données brutes originales.",
+        "difficulty": "medium",
+        "tags": [
+          "pipeline",
+          "bonnes-pratiques"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi un modèle de détection déployé en production nécessite-t-il un suivi et un réentraînement réguliers, selon le chapitre ?",
+        "options": [
+          "À cause de la dérive de concept, qui impose un suivi plutôt qu'un déploiement figé indéfiniment",
+          "Parce que scikit-learn désactive automatiquement les modèles après 30 jours",
+          "Parce que les nouvelles versions de Python rendent les anciens modèles incompatibles",
+          "Parce que RandomForestClassifier perd en précision avec le temps même sans nouvelles données"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre rappelle, en référence au cours Data Science Complète, que la dérive de concept impose un suivi et un réentraînement réguliers.",
+        "difficulty": "hard",
+        "tags": [
+          "pipeline",
+          "production"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans l'appel entrainer_modele(df, ['duree_s', 'octets', 'port'], 'est_suspect') du chapitre, que représente 'est_suspect' ?",
+        "options": [
+          "La colonne cible (étiquette) à prédire par le modèle",
+          "Une des caractéristiques (features) utilisées pour l'entraînement",
+          "Le nom du fichier CSV source",
+          "Le nom de l'algorithme de classification utilisé"
+        ],
+        "correct": 0,
+        "explanation": "Dans la fonction entrainer_modele, le dernier argument correspond à colonne_cible, ici 'est_suspect', la variable à prédire.",
+        "difficulty": "medium",
+        "tags": [
+          "pipeline",
+          "scikit-learn"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Vers quel cours le chapitre oriente-t-il pour approfondir les réseaux de neurones et les agents autonomes ?",
+        "options": [
+          "IA & Agents en Cybersécurité",
+          "Analyse SOC",
+          "Cybersécurité Offensive",
+          "Cryptographie Avancée"
+        ],
+        "correct": 0,
+        "explanation": "La section 'Où aller ensuite' indique explicitement le cours IA & Agents en Cybersécurité pour approfondir réseaux de neurones et agents autonomes.",
+        "difficulty": "easy",
+        "tags": [
+          "synthese",
+          "roadmap"
+        ]
+      }
+    ]
+  }
+}

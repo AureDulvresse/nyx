@@ -1,0 +1,818 @@
+{
+  "title": "Examen final — Fichiers et Bases de Données",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "systeme-fichiers"
+      ],
+      "correct": 1,
+      "options": [
+        "Chiffrer les données stockées",
+        "Organiser le stockage, le nommage et la recherche des données sur un support physique",
+        "Compresser automatiquement chaque fichier",
+        "Exécuter les programmes stockés"
+      ],
+      "question": "Quel est le rôle principal d'un système de fichiers ?",
+      "difficulty": "easy",
+      "explanation": "Un système de fichiers organise la façon dont les données sont stockées, nommées et retrouvées sur un support physique."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "mft",
+        "ntfs"
+      ],
+      "correct": 1,
+      "options": [
+        "L'inode",
+        "La MFT (Master File Table)",
+        "Le superbloc",
+        "Le registre Windows"
+      ],
+      "question": "Sur NTFS, quelle structure centrale indexe chaque fichier du volume et ses métadonnées ?",
+      "difficulty": "medium",
+      "explanation": "La MFT recense chaque fichier du volume NTFS et ses métadonnées."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "macb",
+        "forensique"
+      ],
+      "correct": 1,
+      "options": [
+        "Nom et extension",
+        "Les dates (Modified/Accessed/Created/entry Modified)",
+        "Les permissions uniquement",
+        "La taille du fichier"
+      ],
+      "question": "Quelles métadonnées MACB sont les plus utiles pour établir une chronologie d'incident en forensique ?",
+      "difficulty": "medium",
+      "explanation": "Les horodatages MACB permettent de reconstituer une chronologie d'événements sur un fichier."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "inode",
+        "hard-links"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que chaque hard link duplique le contenu",
+        "Parce que le nom n'est qu'une référence vers l'inode, qui porte le contenu réel",
+        "Parce que les hard links ne fonctionnent qu'avec des dossiers",
+        "Parce que l'inode change à chaque nouveau lien créé"
+      ],
+      "question": "Pourquoi la séparation entre le nom d'un fichier et son inode permet-elle plusieurs hard links vers un même contenu physique ?",
+      "difficulty": "hard",
+      "explanation": "Le nom est une référence vers l'inode ; plusieurs noms peuvent référencer le même inode sans dupliquer le contenu."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "magic-bytes"
+      ],
+      "correct": 1,
+      "options": [
+        "Les derniers octets d'un fichier chiffré",
+        "Une séquence d'octets caractéristique en début de fichier identifiant son vrai type",
+        "Le nom du fichier encodé en hexadécimal",
+        "Une extension alternative acceptée par le système"
+      ],
+      "question": "Que sont les \"magic bytes\" d'un fichier ?",
+      "difficulty": "easy",
+      "explanation": "Les magic bytes sont une signature en début de fichier permettant d'identifier fiablement son vrai type."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "extension",
+        "malware"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que .jpg est toujours bloqué par défaut",
+        "Parce que sa signature binaire et son comportement à l'exécution restent inchangés",
+        "Parce que Windows refuse de renommer les exécutables",
+        "Parce que les fichiers .jpg ne peuvent jamais être exécutés sur aucun système"
+      ],
+      "question": "Pourquoi renommer un exécutable malveillant en .jpg ne le rend-il pas inoffensif ?",
+      "difficulty": "medium",
+      "explanation": "Le renommage ne modifie ni la signature binaire réelle ni le comportement du fichier à l'exécution."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "csv",
+        "formats-texte"
+      ],
+      "correct": 1,
+      "options": [
+        "PDF",
+        "CSV",
+        "Un exécutable compilé",
+        "Une base de données compilée"
+      ],
+      "question": "Quel format est décrit comme lisible directement par un humain et facilement modifiable avec un simple éditeur de texte ?",
+      "difficulty": "medium",
+      "explanation": "Le CSV est un format texte, directement lisible et modifiable sans outil spécialisé."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "parquet",
+        "formats-binaires"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'il est toujours plus lisible que CSV",
+        "Parce qu'il offre de meilleures performances de traitement",
+        "Parce qu'il ne peut pas être utilisé avec Pandas",
+        "Parce qu'il ne contient aucune structure interne"
+      ],
+      "question": "Pourquoi Parquet, un format binaire, est-il préféré à CSV pour de très grands volumes de données malgré la perte de lisibilité humaine directe ?",
+      "difficulty": "hard",
+      "explanation": "Les formats binaires spécialisés comme Parquet offrent de meilleures performances au prix de la lisibilité humaine directe."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "select",
+        "sql"
+      ],
+      "correct": 1,
+      "options": [
+        "Elle supprime des lignes d'une table",
+        "Elle sélectionne et affiche des données",
+        "Elle modifie la structure d'une table",
+        "Elle crée une nouvelle base de données"
+      ],
+      "question": "Que fait l'instruction SQL SELECT ?",
+      "difficulty": "easy",
+      "explanation": "SELECT est l'instruction utilisée pour interroger et afficher des données d'une table."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "cle-primaire"
+      ],
+      "correct": 1,
+      "options": [
+        "Une valeur toujours chiffrée",
+        "Une identification unique de la ligne",
+        "Une relation automatique avec toutes les autres tables",
+        "Une suppression automatique après usage"
+      ],
+      "question": "Que garantit une clé primaire pour chaque ligne d'une table ?",
+      "difficulty": "medium",
+      "explanation": "La clé primaire identifie de façon unique chaque ligne d'une table."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "injection-sql"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que le mot de passe est automatiquement validé par défaut",
+        "Parce que le -- commente la suite de la requête, neutralisant la condition sur le mot de passe",
+        "Parce que admin est un compte sans mot de passe par défaut",
+        "Parce que le -- chiffre la requête SQL"
+      ],
+      "question": "Dans l'entrée `admin' --` soumise comme nom d'utilisateur, pourquoi la vérification du mot de passe est-elle contournée ?",
+      "difficulty": "medium",
+      "explanation": "Le -- commente le reste de la requête SQL, ce qui neutralise la vérification du mot de passe."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "sql",
+        "injection-sql"
+      ],
+      "correct": 1,
+      "options": [
+        "Elle n'aide pas réellement à comprendre les injections",
+        "Elle permet de comprendre comment une entrée non validée peut modifier la logique prévue d'une requête",
+        "Elle remplace le besoin de valider les entrées utilisateur",
+        "Elle ne concerne que les bases NoSQL"
+      ],
+      "question": "Pourquoi une bonne compréhension de la syntaxe SQL légitime (JOIN, WHERE, UNION) aide-t-elle à comprendre les injections SQL ?",
+      "difficulty": "hard",
+      "explanation": "Comprendre la syntaxe SQL normale rend explicite comment une entrée peut détourner la logique d'une requête."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "nosql"
+      ],
+      "correct": 1,
+      "options": [
+        "Pour remplacer totalement SQL",
+        "Pour répondre à des besoins de schéma flexible, de volume ou de performance spécifique",
+        "Parce que le modèle relationnel a été abandonné",
+        "Parce que le NoSQL est toujours plus sécurisé que le relationnel"
+      ],
+      "question": "Pourquoi le NoSQL a-t-il émergé en complément du modèle relationnel ?",
+      "difficulty": "easy",
+      "explanation": "Le NoSQL répond à des besoins où la rigidité du schéma relationnel devient un frein."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "mongodb",
+        "document"
+      ],
+      "correct": 1,
+      "options": [
+        "Clé-valeur",
+        "Document",
+        "Colonne large",
+        "Graphe"
+      ],
+      "question": "Quelle famille de bases NoSQL stocke des documents structurés au schéma flexible, comme MongoDB ?",
+      "difficulty": "medium",
+      "explanation": "La famille document, illustrée par MongoDB, stocke des documents structurés à schéma flexible."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "cap",
+        "nosql"
+      ],
+      "correct": 1,
+      "options": [
+        "La possibilité de stocker des données",
+        "Une part des garanties de cohérence forte au profit de la performance ou de la disponibilité",
+        "Le support du chiffrement",
+        "La compatibilité avec un système de cache"
+      ],
+      "question": "Que sacrifient certaines bases NoSQL par rapport au relationnel, selon le compromis CAP ?",
+      "difficulty": "medium",
+      "explanation": "Le compromis CAP amène certaines bases NoSQL à sacrifier une part de cohérence pour la performance ou la disponibilité."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "nosql-injection",
+        "injection-sql"
+      ],
+      "correct": 1,
+      "options": [
+        "Les deux nécessitent un accès administrateur préalable",
+        "Une entrée non validée modifie la structure logique de la requête plutôt que d'être traitée comme une simple valeur",
+        "Les deux ne fonctionnent que sur des mots de passe vides",
+        "Les deux sont impossibles à corriger durablement"
+      ],
+      "question": "Quel est le point commun entre l'injection SQL classique et la NoSQL injection illustrée avec l'opérateur $ne de MongoDB ?",
+      "difficulty": "hard",
+      "explanation": "Dans les deux cas, une entrée non validée est interprétée comme une structure de requête plutôt que comme une valeur simple."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "moindre-privilege"
+      ],
+      "correct": 1,
+      "options": [
+        "Le compromis CAP",
+        "Le principe du moindre privilège",
+        "La normalisation des données",
+        "L'atomicité des transactions"
+      ],
+      "question": "Quel principe de sécurité limite un compte applicatif aux seules permissions dont il a réellement besoin ?",
+      "difficulty": "easy",
+      "explanation": "Le moindre privilège restreint un compte aux permissions strictement nécessaires à son usage."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "durcissement",
+        "zonage-reseau"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que cela accélère les requêtes",
+        "Parce que cela réduit la surface d'attaque exposée à des acteurs malveillants",
+        "Parce que cela remplace le besoin de chiffrement",
+        "Parce que cela évite d'avoir à gérer des comptes utilisateurs"
+      ],
+      "question": "Pourquoi restreindre l'accès réseau d'une base de données (ne jamais l'exposer directement sur Internet) est-il une mesure de durcissement essentielle ?",
+      "difficulty": "medium",
+      "explanation": "Limiter l'exposition réseau d'une base de données réduit directement sa surface d'attaque."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "chiffrement-en-transit"
+      ],
+      "correct": 1,
+      "options": [
+        "Le vol physique du disque",
+        "L'interception des données pendant leur transmission réseau",
+        "La corruption accidentelle de fichiers",
+        "L'accès par un compte administrateur légitime"
+      ],
+      "question": "Quelle menace le chiffrement en transit protège-t-il spécifiquement, que le chiffrement au repos ne couvre pas ?",
+      "difficulty": "medium",
+      "explanation": "Le chiffrement en transit protège les données pendant leur transmission, un scénario que le chiffrement au repos seul ne couvre pas."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "moindre-privilege",
+        "injection-sql"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que l'injection SQL devient alors techniquement impossible",
+        "Parce que les permissions restreintes du compte bornent ce que l'attaquant peut lire ou modifier",
+        "Parce que le chiffrement bloque automatiquement toute injection",
+        "Parce que la base de données détecte et bloque toute requête suspecte automatiquement"
+      ],
+      "question": "Une application souffrant d'une injection SQL se connecte avec un compte en lecture seule sur les tables strictement nécessaires. Pourquoi l'impact d'une exploitation reste-t-il limité ?",
+      "difficulty": "hard",
+      "explanation": "Le moindre privilège limite ce qu'un attaquant peut faire même en cas d'injection réussie."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "blind-sqli"
+      ],
+      "correct": 1,
+      "options": [
+        "Elle affiche directement les données volées à l'écran",
+        "Elle ne renvoie aucune donnée exploitable directement, l'attaquant doit déduire l'information indirectement",
+        "Elle ne fonctionne que sur des bases NoSQL",
+        "Elle nécessite un accès physique au serveur"
+      ],
+      "question": "Qu'est-ce qui caractérise une injection SQL \"en aveugle\" (blind) ?",
+      "difficulty": "easy",
+      "explanation": "Une injection blind ne renvoie aucune donnée directement exploitable ; l'information est déduite via un signal indirect."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "evasion-filtre"
+      ],
+      "correct": 1,
+      "options": [
+        "Variation de casse",
+        "Encodage alternatif",
+        "Commentaires SQL insérés",
+        "Injection time-blind"
+      ],
+      "question": "Quelle technique d'évasion de filtre consiste à insérer des représentations hexadécimales ou URL de caractères filtrés ?",
+      "difficulty": "medium",
+      "explanation": "L'encodage alternatif utilise des représentations encodées, décodées par la base mais non reconnues par le filtre."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "union-based"
+      ],
+      "correct": 1,
+      "options": [
+        "Ce n'est jamais nécessaire pour ce type d'injection",
+        "Parce que UNION SELECT doit renvoyer le même nombre de colonnes que la requête originale pour être combiné correctement",
+        "Parce que UNION ne fonctionne qu'avec une seule colonne au total",
+        "Parce que le nombre de colonnes détermine directement le mot de passe recherché"
+      ],
+      "question": "Pourquoi une injection SQL union-based nécessite-t-elle que l'attaquant connaisse le nombre de colonnes de la requête originale ?",
+      "difficulty": "medium",
+      "explanation": "UNION SELECT exige une correspondance du nombre de colonnes pour combiner correctement les deux jeux de résultats."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "prepared-statements"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'elles chiffrent systématiquement les entrées utilisateur",
+        "Parce qu'elles séparent structurellement le code SQL des données, empêchant toute donnée d'être interprétée comme du code",
+        "Parce qu'elles filtrent une liste de mots interdits plus complète que les blocklists classiques",
+        "Parce qu'elles bloquent uniquement les caractères saisis en majuscules"
+      ],
+      "question": "Pourquoi les requêtes préparées neutralisent-elles à la fois la variation de casse, les commentaires insérés et l'encodage alternatif ?",
+      "difficulty": "hard",
+      "explanation": "La séparation structurelle du code et des données rend inopérantes toutes les techniques d'évasion de filtres basées sur le contenu."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "acid",
+        "durabilite"
+      ],
+      "correct": 3,
+      "options": [
+        "Atomicité",
+        "Cohérence",
+        "Isolation",
+        "Durabilité"
+      ],
+      "question": "Quelle garantie ACID assure qu'une transaction validée survit même à une panne immédiatement après ?",
+      "difficulty": "easy",
+      "explanation": "La durabilité garantit qu'une transaction validée persiste même en cas de panne survenant juste après."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "sauvegarde-a-chaud"
+      ],
+      "correct": 1,
+      "options": [
+        "Sauvegarde à froid",
+        "Sauvegarde à chaud",
+        "Sauvegarde incrémentale uniquement",
+        "Sauvegarde différentielle uniquement"
+      ],
+      "question": "Quel type de sauvegarde de base de données n'interrompt pas le service, mais nécessite un mécanisme spécifique pour garantir la cohérence malgré les écritures en cours ?",
+      "difficulty": "medium",
+      "explanation": "La sauvegarde à chaud maintient la disponibilité du service, au prix d'un mécanisme de cohérence plus complexe."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "acid",
+        "atomicite"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'elles garantissent une exécution plus rapide de la transaction",
+        "Parce que l'atomicité empêche qu'un débit soit appliqué sans son crédit correspondant en cas d'échec",
+        "Parce qu'elles chiffrent automatiquement le montant transféré",
+        "Parce qu'elles ne s'appliquent qu'aux bases de données NoSQL"
+      ],
+      "question": "Pourquoi les garanties ACID sont-elles particulièrement importantes pour une transaction bancaire impliquant un débit et un crédit simultanés ?",
+      "difficulty": "medium",
+      "explanation": "L'atomicité garantit que le débit et le crédit sont appliqués ensemble ou pas du tout, évitant une incohérence financière."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "integrite",
+        "hachage"
+      ],
+      "correct": 1,
+      "options": [
+        "Elle chiffre la sauvegarde pour la première fois",
+        "Elle permet de détecter toute altération ou corruption survenue depuis la création de la sauvegarde, comme une chaîne de custody",
+        "Elle remplace le besoin de réaliser des sauvegardes régulières",
+        "Elle accélère systématiquement la restauration des données"
+      ],
+      "question": "En quoi la vérification du hash d'une sauvegarde avant restauration applique-t-elle un principe déjà rencontré en cryptographie et en forensique ?",
+      "difficulty": "hard",
+      "explanation": "Comparer le hash avant restauration applique le même principe de chaîne de custody qu'en cryptographie et en forensique."
+    },
+    {
+      "id": "e29",
+      "question": "Sur un système de fichiers Unix/Linux, que se passe-t-il quand on renomme un fichier avec la commande `mv`, sans le déplacer vers un autre système de fichiers ?",
+      "options": [
+        "Un nouvel inode est créé pour le fichier renommé",
+        "Le contenu du fichier est dupliqué avant le renommage",
+        "Seul le nom associé à l'inode dans le répertoire change ; l'inode et le contenu physique restent identiques",
+        "Les métadonnées MACB du fichier sont réinitialisées à zéro"
+      ],
+      "correct": 2,
+      "explanation": "L'inode stocke les métadonnées et le contenu physique séparément du nom du fichier. Renommer un fichier ne fait que modifier l'entrée de répertoire associant un nom à cet inode, sans toucher à l'inode lui-même ni dupliquer les données.",
+      "difficulty": "easy",
+      "tags": [
+        "systemes-fichiers",
+        "inodes"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "D'après le lab du chapitre sur les systèmes de fichiers, quelle commande Linux affiche les métadonnées complètes d'un fichier, y compris son numéro d'inode ?",
+      "options": [
+        "ls -l",
+        "file",
+        "stat",
+        "du -h"
+      ],
+      "correct": 2,
+      "explanation": "La commande `stat` affiche l'ensemble des métadonnées d'un fichier (taille, dates MACB, permissions, numéro d'inode), contrairement à `ls -l` qui n'en montre qu'un sous-ensemble.",
+      "difficulty": "medium",
+      "tags": [
+        "systemes-fichiers",
+        "linux"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Quelle séquence d'octets constitue la signature (magic bytes) d'un fichier PNG, indépendamment de son extension ?",
+      "options": [
+        "25 50 44 46",
+        "89 50 4E 47",
+        "FF D8 FF E0",
+        "50 4B 03 04"
+      ],
+      "correct": 1,
+      "explanation": "Un fichier PNG commence toujours par les octets 89 50 4E 47. Les autres séquences correspondent à d'autres formats : %PDF (PDF), le début typique d'un JPEG, et l'en-tête d'une archive ZIP.",
+      "difficulty": "easy",
+      "tags": [
+        "formats-fichiers",
+        "magic-bytes"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Pourquoi le format PDF est-il historiquement une source fréquente de vulnérabilités pour les logiciels qui l'analysent ?",
+      "options": [
+        "Parce que c'est un format texte trivial à falsifier",
+        "Parce qu'il combine texte, images et mise en page dans une structure binaire interne complexe",
+        "Parce qu'il ne supporte aucune forme de compression",
+        "Parce qu'il est toujours signé numériquement, ce qui complique son analyse"
+      ],
+      "correct": 1,
+      "explanation": "Le PDF est un format binaire complexe combinant plusieurs types de contenus (texte, images, mise en page) dans une même structure, ce qui a historiquement multiplié les surfaces d'attaque pour les analyseurs PDF.",
+      "difficulty": "medium",
+      "tags": [
+        "formats-fichiers",
+        "forensics"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Quel mot-clé SQL permet de combiner des lignes de deux tables en fonction d'une relation entre elles ?",
+      "options": [
+        "GROUP BY",
+        "JOIN",
+        "ORDER BY",
+        "HAVING"
+      ],
+      "correct": 1,
+      "explanation": "JOIN combine les lignes de deux tables en s'appuyant sur une condition de relation, typiquement entre une clé primaire et une clé étrangère.",
+      "difficulty": "easy",
+      "tags": [
+        "sql",
+        "bases-relationnelles"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Quel principe de conception d'une base relationnelle vise à organiser les données afin d'éviter la duplication et les incohérences ?",
+      "options": [
+        "L'indexation",
+        "La normalisation",
+        "La réplication",
+        "La dénormalisation"
+      ],
+      "correct": 1,
+      "explanation": "La normalisation consiste à organiser les tables et leurs relations de façon à limiter la duplication des données et à préserver la cohérence entre elles.",
+      "difficulty": "medium",
+      "tags": [
+        "sql",
+        "bases-relationnelles"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Pour une table employes(id, nom, id_service) et une table services(id, nom_service), quelle requête affiche correctement le nom de chaque employé avec le nom de son service ?",
+      "options": [
+        "SELECT e.nom, s.nom_service FROM employes e JOIN services s ON e.id_service = s.id;",
+        "SELECT e.nom, s.nom_service FROM employes e JOIN services s ON e.id = s.id;",
+        "SELECT e.nom, s.nom_service FROM employes e, services s WHERE e.id = s.nom_service;",
+        "SELECT e.nom, s.nom_service FROM services s JOIN employes e ON s.nom_service = e.nom;"
+      ],
+      "correct": 0,
+      "explanation": "La clé étrangère id_service de la table employes référence la clé primaire id de la table services : la jointure correcte relie donc e.id_service à s.id.",
+      "difficulty": "hard",
+      "tags": [
+        "sql",
+        "bases-relationnelles"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "À quelle famille de bases NoSQL appartient Cassandra, optimisée pour d'immenses volumes de données réparties sur de nombreux serveurs ?",
+      "options": [
+        "Document",
+        "Clé-valeur",
+        "Colonne large",
+        "Graphe"
+      ],
+      "correct": 2,
+      "explanation": "Les bases orientées colonne large, comme Cassandra, sont conçues pour gérer d'immenses volumes de données distribuées sur de nombreux serveurs.",
+      "difficulty": "easy",
+      "tags": [
+        "nosql"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quelle famille de bases NoSQL, illustrée par Neo4j, applique un principe similaire à celui de BloodHound pour représenter des relations complexes entre entités ?",
+      "options": [
+        "Colonne large",
+        "Graphe",
+        "Clé-valeur",
+        "Document"
+      ],
+      "correct": 1,
+      "explanation": "Les bases orientées graphe, comme Neo4j, sont optimisées pour représenter et parcourir des relations complexes entre entités, le même principe que BloodHound pour cartographier les relations Active Directory.",
+      "difficulty": "medium",
+      "tags": [
+        "nosql"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Parmi les affirmations suivantes sur le compromis CAP appliqué aux bases NoSQL, lesquelles sont vraies ? (2 réponses)",
+      "options": [
+        "Le compromis CAP porte sur la Cohérence, la Disponibilité et la Tolérance au partitionnement",
+        "Une base NoSQL peut sacrifier une part de cohérence forte pour gagner en disponibilité ou en performance",
+        "Le compromis CAP ne s'applique qu'aux bases de données relationnelles",
+        "Redis, en tant que base clé-valeur, est un exemple de base de données orientée graphe"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le compromis CAP (Cohérence, Disponibilité, Tolérance au partitionnement) explique pourquoi certaines bases NoSQL acceptent de sacrifier une cohérence forte au profit de la disponibilité ou de la performance. Il ne s'applique pas qu'au relationnel, et Redis est une base clé-valeur, pas une base orientée graphe.",
+      "difficulty": "hard",
+      "tags": [
+        "nosql",
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Quelle mesure de durcissement consiste à remplacer les comptes et mots de passe documentés publiquement fournis par défaut sur une base de données ?",
+      "options": [
+        "Le chiffrement en transit",
+        "Le changement des identifiants par défaut",
+        "La normalisation des tables",
+        "La réplication multi-site"
+      ],
+      "correct": 1,
+      "explanation": "De nombreuses bases de données conservent des comptes par défaut documentés publiquement ; les changer est une mesure de durcissement de base, distincte du chiffrement ou de la normalisation.",
+      "difficulty": "easy",
+      "tags": [
+        "securite-bdd",
+        "durcissement"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "En lien avec le cours Analyse SOC, quelle pratique est recommandée pour les requêtes touchant des tables sensibles d'une base de données ?",
+      "options": [
+        "Les journaliser et les surveiller comme tout événement critique",
+        "Les exécuter uniquement en heures creuses",
+        "Les chiffrer avant de les journaliser",
+        "Désactiver toute journalisation pour réduire la charge du serveur"
+      ],
+      "correct": 0,
+      "explanation": "Les requêtes vers des tables sensibles devraient être journalisées et surveillées comme n'importe quel autre événement critique, permettant de détecter des accès anormaux.",
+      "difficulty": "medium",
+      "tags": [
+        "securite-bdd",
+        "durcissement"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Parmi les mesures suivantes, lesquelles relèvent du durcissement d'une base de données selon ce chapitre ? (2 réponses)",
+      "options": [
+        "Changer les identifiants par défaut documentés publiquement",
+        "Désactiver les fonctionnalités d'exécution de commandes système non utilisées",
+        "Exposer directement la base de données sur Internet pour simplifier son administration",
+        "Utiliser un compte unique aux droits complets pour toutes les applications de l'organisation"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Changer les identifiants par défaut et désactiver les fonctionnalités inutiles (comme l'exécution de commandes système) sont des mesures de durcissement recommandées. Exposer la base sur Internet et partager un compte à droits complets entre applications sont au contraire des pratiques à éviter.",
+      "difficulty": "hard",
+      "tags": [
+        "securite-bdd",
+        "durcissement"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Parmi ces types d'injection SQL, lesquels reposent sur l'observation d'un signal indirect (comportement ou délai), sans message d'erreur ni résultat affiché directement ? (2 réponses)",
+      "options": [
+        "Union-based",
+        "Boolean-blind",
+        "Error-based",
+        "Time-blind"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Boolean-blind et time-blind sont les deux techniques d'injection en aveugle : elles déduisent l'information via un signal indirect (comportement vrai/faux ou délai de réponse), contrairement à union-based et error-based qui exploitent un résultat ou un message d'erreur directement visible.",
+      "difficulty": "medium",
+      "tags": [
+        "injection-sql",
+        "blind-injection"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Que cherche précisément à déterminer la requête `' AND SUBSTRING((SELECT motdepasse FROM utilisateurs WHERE nom='admin'),1,1) = 'a' --` dans une injection boolean-blind ?",
+      "options": [
+        "Le nombre total de colonnes de la requête originale",
+        "Le premier caractère du mot de passe de l'utilisateur admin",
+        "La version du système de gestion de base de données",
+        "Le nom de la table contenant les mots de passe"
+      ],
+      "correct": 1,
+      "explanation": "SUBSTRING(...,1,1) extrait le premier caractère du mot de passe d'admin et le compare à 'a' ; selon que la page se comporte différemment ou non, l'attaquant déduit si ce caractère est correct, puis répète le processus caractère par caractère.",
+      "difficulty": "medium",
+      "tags": [
+        "injection-sql",
+        "blind-injection"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "D'après le lab de ce chapitre, quelle option de sqlmap permet de cibler spécifiquement une technique d'injection, comme boolean-blind ou time-blind ?",
+      "options": [
+        "--dbs",
+        "--technique",
+        "--batch",
+        "--level"
+      ],
+      "correct": 1,
+      "explanation": "L'option --technique de sqlmap permet de restreindre l'outil à une ou plusieurs techniques précises (par exemple B pour boolean-blind, T pour time-blind), plutôt que de toutes les tester.",
+      "difficulty": "medium",
+      "tags": [
+        "injection-sql",
+        "sqlmap"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Quelle technique d'évasion de filtre consiste à insérer un commentaire SQL au sein même d'un mot-clé, pour contourner une correspondance de motif exacte ?",
+      "options": [
+        "L'encodage hexadécimal des caractères filtrés",
+        "L'insertion de commentaires SQL à l'intérieur du mot-clé",
+        "L'utilisation exclusive de requêtes préparées",
+        "La normalisation systématique des tables"
+      ],
+      "correct": 1,
+      "explanation": "Insérer des commentaires SQL au milieu d'un mot-clé peut casser la correspondance exacte recherchée par un filtre basé sur une liste de mots interdits, tout en restant interprétable par le moteur SQL. C'est une technique distincte de l'encodage hexadécimal/URL.",
+      "difficulty": "hard",
+      "tags": [
+        "injection-sql",
+        "evasion-filtres"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Quelle garantie ACID assure qu'une transaction s'exécute entièrement, ou pas du tout, jamais partiellement en cas d'échec en cours de route ?",
+      "options": [
+        "Isolation",
+        "Durabilité",
+        "Atomicité",
+        "Cohérence"
+      ],
+      "correct": 2,
+      "explanation": "L'atomicité garantit qu'une transaction est traitée comme une unité indivisible : soit toutes ses opérations sont appliquées, soit aucune ne l'est.",
+      "difficulty": "easy",
+      "tags": [
+        "acid",
+        "transactions"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Quel type de sauvegarde de base de données garantit une cohérence totale et une mise en œuvre simple, au prix d'une interruption du service ?",
+      "options": [
+        "La sauvegarde à chaud",
+        "La sauvegarde incrémentale",
+        "La sauvegarde à froid",
+        "La réplication en temps réel"
+      ],
+      "correct": 2,
+      "explanation": "La sauvegarde à froid s'effectue base arrêtée, ce qui garantit une cohérence totale et simplifie la mise en œuvre, mais implique une interruption de service, contrairement à la sauvegarde à chaud.",
+      "difficulty": "medium",
+      "tags": [
+        "sauvegarde",
+        "integrite"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Pourquoi une base de données relationnelle avec garanties ACID reste-t-elle généralement préférée à une base NoSQL pour des données critiques comme des dossiers médicaux ?",
+      "options": [
+        "Parce que les bases NoSQL ne supportent aucune forme de chiffrement",
+        "Parce que certaines bases NoSQL sacrifient délibérément une part des garanties de cohérence au profit de la performance ou de la disponibilité (compromis CAP)",
+        "Parce que le modèle relationnel est toujours plus rapide que le NoSQL pour tout type de requête",
+        "Parce que les bases NoSQL ne peuvent pas stocker de données structurées"
+      ],
+      "correct": 1,
+      "explanation": "Le compromis CAP amène certaines bases NoSQL à sacrifier une part de cohérence forte pour gagner en disponibilité ou en performance, ce qui les rend moins adaptées que le relationnel ACID pour des données critiques où la cohérence est primordiale.",
+      "difficulty": "hard",
+      "tags": [
+        "acid",
+        "nosql",
+        "synthese"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

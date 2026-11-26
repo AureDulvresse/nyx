@@ -1,0 +1,87 @@
+[
+  {
+    "id": "reseaux-001",
+    "front": "Que signifie TCP ?",
+    "back": "Transmission Control Protocol"
+  },
+  {
+    "id": "reseaux-002",
+    "front": "Quel port utilise HTTPS par défaut ?",
+    "back": "443"
+  },
+  {
+    "id": "reseaux-003",
+    "front": "Combien de couches compte le modèle OSI ?",
+    "back": "7 couches : Application, Présentation, Session, Transport, Réseau, Liaison de données, Physique."
+  },
+  {
+    "id": "reseaux-004",
+    "front": "À quelle couche OSI se situe l'attaque ARP spoofing ?",
+    "back": "Couche 2 (liaison de données) — ARP associe IP et MAC sans aucune authentification."
+  },
+  {
+    "id": "reseaux-005",
+    "front": "Formule du nombre d'hôtes utilisables d'un sous-réseau",
+    "back": "2^(32 - préfixe) - 2, en retirant l'adresse réseau et l'adresse de broadcast."
+  },
+  {
+    "id": "reseaux-006",
+    "front": "Quelles sont les plages d'adresses privées RFC 1918 ?",
+    "back": "10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16 — jamais routées sur Internet public."
+  },
+  {
+    "id": "reseaux-007",
+    "front": "Quelles sont les 3 étapes du three-way handshake TCP ?",
+    "back": "SYN, puis SYN-ACK, puis ACK — la connexion est alors établie."
+  },
+  {
+    "id": "reseaux-008",
+    "front": "Sur quel port standard tourne le service SMB ?",
+    "back": "Port 445 (TCP), utilisé pour le partage de fichiers Windows."
+  },
+  {
+    "id": "reseaux-009",
+    "front": "Que signifie l'acronyme DORA en DHCP ?",
+    "back": "Discover, Offer, Request, Ack — les 4 étapes de l'attribution automatique d'une adresse IP."
+  },
+  {
+    "id": "reseaux-010",
+    "front": "Quel type d'enregistrement DNS indique le serveur de messagerie d'un domaine ?",
+    "back": "L'enregistrement MX (Mail Exchange)."
+  },
+  {
+    "id": "reseaux-011",
+    "front": "Qu'est-ce que le VLAN hopping ?",
+    "back": "Attaque exploitant le double tagging 802.1Q pour faire passer une trame d'un VLAN vers un autre sans routeur."
+  },
+  {
+    "id": "reseaux-012",
+    "front": "À quelle couche opère un switch, et à quelle couche un routeur ?",
+    "back": "Le switch en couche 2 (adresses MAC), le routeur en couche 3 (adresses IP)."
+  },
+  {
+    "id": "reseaux-013",
+    "front": "Différence entre pare-feu stateless et stateful ?",
+    "back": "Le stateless filtre chaque paquet isolément ; le stateful suit l'état des connexions et autorise le trafic retour légitime."
+  },
+  {
+    "id": "reseaux-014",
+    "front": "Le NAT est-il à lui seul une mesure de sécurité ?",
+    "back": "Non — il masque l'adressage interne mais ne filtre rien ; un port forwarding mal configuré expose la machine."
+  },
+  {
+    "id": "reseaux-015",
+    "front": "Quelle option tcpdump enregistre une capture au format pcap ?",
+    "back": "-w fichier.pcap, réutilisable ensuite dans Wireshark pour une analyse graphique."
+  },
+  {
+    "id": "reseaux-016",
+    "front": "Comment les SYN cookies neutralisent-ils un SYN flood ?",
+    "back": "En encodant l'état de la connexion dans le numéro de séquence du SYN-ACK, sans mémoriser de demi-connexion."
+  },
+  {
+    "id": "reseaux-017",
+    "front": "Différence entre DoS et DDoS ?",
+    "back": "Un DoS provient d'une seule source ; un DDoS est distribué depuis de multiples sources simultanément."
+  }
+]

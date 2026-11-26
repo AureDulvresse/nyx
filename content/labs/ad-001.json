@@ -1,0 +1,31 @@
+{
+  "title": "Le Domaine Compromis",
+  "category": "ad",
+  "difficulty": "advanced",
+  "estimatedTime": 60,
+  "totalPoints": 650,
+  "description": "Un petit domaine Active Directory d'entreprise, volontairement mal configuré, doit être compromis jusqu'à l'obtention des droits Domain Admin, en enchaînant Kerberoasting et un chemin d'attaque BloodHound.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "dc01",
+      "image": "nyx/lab-ad-corp",
+      "ip": "10.10.0.10",
+      "hostname": "dc01.corp.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Un compte de service dispose d’un SPN — récupère et casse son ticket Kerberos",
+      "value": "FLAG{kerberoasting_service_account}",
+      "points": 250
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "BloodHound révèle un chemin d’attaque complet jusqu’à Domain Admin",
+      "value": "FLAG{domain_admin_obtained}",
+      "points": 400
+    }
+  ]
+}

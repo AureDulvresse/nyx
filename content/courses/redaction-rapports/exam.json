@@ -1,0 +1,856 @@
+{
+  "title": "Examen final — Rédaction de Rapports et Documentation Technique",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "livrable",
+        "chapitre-1"
+      ],
+      "correct": 2,
+      "options": [
+        "L'exploit technique utilisé",
+        "L'accès root obtenu",
+        "Le rapport",
+        "Le script d'automatisation"
+      ],
+      "question": "Quel est, selon le cours, le vrai livrable d'une mission de sécurité ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 1 pose que le rapport, et non l'exploit, est le vrai livrable d'une mission de sécurité."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "publics",
+        "chapitre-1"
+      ],
+      "correct": 1,
+      "options": [
+        "Le détail exact des requêtes HTTP",
+        "Une synthèse en une page avec le niveau de risque global et la décision à prendre",
+        "Le code source corrigé",
+        "La liste complète des CVE de l'année"
+      ],
+      "question": "Que veut lire en priorité un RSSI ou un membre de la direction dans un rapport de pentest ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau des publics du chapitre 1 associe à la direction/RSSI une synthèse en une page, niveau de risque global, décision à prendre."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "documentation-figee",
+        "chapitre-1"
+      ],
+      "correct": 1,
+      "options": [
+        "Un runbook SOC",
+        "Un rapport de pentest signé",
+        "Un playbook de réponse au phishing",
+        "Une procédure de durcissement"
+      ],
+      "question": "Quel document reste inchangé après sa livraison, selon la distinction du chapitre 1 ?",
+      "difficulty": "easy",
+      "explanation": "Le rapport de pentest, une fois livré et signé, fait partie de la documentation figée : il ne change plus."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "documentation-figee",
+        "chapitre-1"
+      ],
+      "correct": 1,
+      "options": [
+        "Il devient automatiquement un runbook",
+        "Il perd toute valeur probatoire en cas de litige",
+        "Son score CVSS change chaque jour",
+        "Il ne peut plus être signé par le client"
+      ],
+      "question": "Quelle conséquence peut avoir un rapport de pentest laissé « en brouillon » indéfiniment modifiable ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 1 avertit qu'un rapport jamais figé perd toute valeur probatoire en cas de litige."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "publics",
+        "chapitre-1"
+      ],
+      "correct": 1,
+      "options": [
+        "Une synthèse d'une page sans jargon",
+        "Le détail exact de la faille, requêtes, code vulnérable, correctif précis",
+        "Le périmètre exact testé et les autorisations légales",
+        "Le contexte suffisant pour comprendre la mission six mois plus tard"
+      ],
+      "question": "Que doit attendre l'équipe technique/DevOps d'un rapport de pentest, selon le tableau des publics du chapitre 1 ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau des publics associe à l'équipe technique le détail exact de la faille, des requêtes, du code vulnérable et du correctif précis."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "plan-type",
+        "chapitre-2"
+      ],
+      "correct": 1,
+      "options": [
+        "Avant la page de garde",
+        "Après la synthèse exécutive",
+        "Après les annexes techniques",
+        "Avant la synthèse exécutive"
+      ],
+      "question": "Dans le plan type du rapport de pentest, où se situe « Méthodologie et périmètre » par rapport à la synthèse exécutive ?",
+      "difficulty": "easy",
+      "explanation": "Le diagramme du chapitre 2 place la méthodologie et le périmètre juste après la synthèse exécutive."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "synthese-executive",
+        "chapitre-2"
+      ],
+      "correct": 1,
+      "options": [
+        "Cinq pages",
+        "Une page maximum",
+        "Dix lignes maximum",
+        "Il n'y a pas de limite recommandée"
+      ],
+      "question": "Quelle est la longueur maximale recommandée pour la synthèse exécutive ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 2 recommande explicitement une synthèse exécutive d'une page maximum."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "synthese-executive",
+        "chapitre-2"
+      ],
+      "correct": 1,
+      "options": [
+        "Le nom des testeurs, la durée de la mission, le prix, la date de livraison",
+        "Ce qui a été testé, le niveau de risque global, le nombre de vulnérabilités par sévérité, la recommandation prioritaire",
+        "Le score CVSS de chaque faille, le vecteur, l'impact, la recommandation",
+        "La liste des outils utilisés, les IP testées, les identifiants compromis, les captures d'écran"
+      ],
+      "question": "Dans quel ordre une bonne synthèse exécutive doit-elle répondre aux questions, selon le chapitre 2 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 2 liste ces quatre questions dans cet ordre précis pour la synthèse exécutive."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "synthese-executive",
+        "exemple",
+        "chapitre-2"
+      ],
+      "correct": 2,
+      "options": [
+        "24 heures",
+        "30 jours",
+        "5 jours ouvrés",
+        "Immédiatement, sans délai précisé"
+      ],
+      "question": "Dans l'exemple de synthèse exécutive du chapitre 2, quel délai maximal est donné pour corriger la vulnérabilité critique ?",
+      "difficulty": "hard",
+      "explanation": "L'exemple précise : « dans un délai maximal de 5 jours ouvrés »."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "corps-du-rapport",
+        "chapitre-2"
+      ],
+      "correct": 3,
+      "options": [
+        "En annexe technique",
+        "Dans la page de garde",
+        "Dans le glossaire",
+        "Dans le corps du rapport"
+      ],
+      "question": "Selon le tableau corps/annexe du chapitre 2, où placer une capture d'écran illustrant l'impact ?",
+      "difficulty": "medium",
+      "explanation": "Le CompareTable place la capture d'écran illustrant l'impact dans le corps du rapport, à l'inverse des sorties brutes complètes."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "resume-findings",
+        "chapitre-2"
+      ],
+      "correct": 2,
+      "options": [
+        "Les sorties brutes complètes des outils utilisés",
+        "Le vecteur CVSS détaillé de chaque faille",
+        "Un tableau récapitulatif : titre, sévérité, statut, composant concerné",
+        "La biographie des auteurs du rapport"
+      ],
+      "question": "Que contient la section « Résumé des findings » du plan type de rapport de pentest ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 2 décrit cette section comme un tableau récapitulatif titre/sévérité/statut/composant."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "fiche-vulnerabilite",
+        "chapitre-3"
+      ],
+      "correct": 2,
+      "options": [
+        "Titre, date, auteur, client, prix, signature",
+        "CVE, CVSS, CWE, CPE, vecteur CVSS, exploit public",
+        "Titre, sévérité/CVSS, description, PoC, impact, recommandation",
+        "Résumé, timeline, cause racine, impact, actions, leçons apprises"
+      ],
+      "question": "Quels sont les six éléments d'une fiche de vulnérabilité complète, selon le chapitre 3 ?",
+      "difficulty": "easy",
+      "explanation": "L'anatomie de la fiche de vulnérabilité du chapitre 3 comprend ces six éléments dans cet ordre."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "poc",
+        "chapitre-3"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'elle ne mentionne pas le nom de l'outil utilisé",
+        "Parce que le client ne peut ni la vérifier ni confirmer sa correction après coup",
+        "Parce qu'elle est trop courte pour un rapport professionnel",
+        "Parce qu'elle doit obligatoirement contenir un score CVSS"
+      ],
+      "question": "Pourquoi l'affirmation « Le paramètre id est vulnérable à une injection SQL » sans requête exacte n'est-elle pas une PoC valide ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 3 explique qu'une affirmation sans requête exacte ne peut être ni vérifiée ni revalidée après correction par le client."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "cvss",
+        "chapitre-3"
+      ],
+      "correct": 3,
+      "options": [
+        "3",
+        "10",
+        "4",
+        "8"
+      ],
+      "question": "Combien de métriques de base compose le score CVSS v3.1 ?",
+      "difficulty": "easy",
+      "explanation": "CVSS v3.1 compte huit métriques de base : AV, AC, PR, UI, S (Scope) et les trois impacts C, I, A. (CVSS 4.0 en compte onze.)"
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "cvss",
+        "metriques",
+        "chapitre-3"
+      ],
+      "correct": 1,
+      "options": [
+        "Si un compte est nécessaire pour exploiter la faille",
+        "D'où l'attaque est lançable (réseau, local, physique)",
+        "L'impact sur la confidentialité",
+        "Si une victime doit cliquer ou agir"
+      ],
+      "question": "Que mesure la métrique AV (Attack Vector) du CVSS ?",
+      "difficulty": "medium",
+      "explanation": "Le tableau des métriques CVSS du chapitre 3 associe AV à la question : d'où l'attaque est-elle lançable ?"
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "cvss",
+        "outils",
+        "chapitre-3"
+      ],
+      "correct": 2,
+      "options": [
+        "sqlmap",
+        "Un tableur Excel personnalisé",
+        "Un calculateur CVSS officiel (first.org)",
+        "L'estimation à l'instinct du pentester expérimenté"
+      ],
+      "question": "Quel outil le chapitre 3 recommande-t-il pour générer un score CVSS et son vecteur de façon fiable ?",
+      "difficulty": "easy",
+      "explanation": "Le TipCallout du chapitre 3 recommande d'utiliser un calculateur officiel comme celui de first.org."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "erreurs-frequentes",
+        "chapitre-3"
+      ],
+      "correct": 3,
+      "options": [
+        "Utiliser un vecteur CVSS complet",
+        "Rédiger une PoC reproductible",
+        "Distinguer sévérité technique et impact métier",
+        "Copier-coller une sortie brute de 100 lignes de sqlmap sans extraire la ligne pertinente"
+      ],
+      "question": "Quelle erreur fréquente le chapitre 3 pointe-t-il concernant les sorties d'outils dans un rapport ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 3 liste cette pratique parmi les erreurs fréquentes de rédaction des fiches de vulnérabilité."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "post-mortem",
+        "chapitre-4"
+      ],
+      "correct": 2,
+      "options": [
+        "Titre, CVSS, description, PoC, impact, recommandation",
+        "Garde, synthèse, méthodologie, résumé, détail, annexes",
+        "Résumé, timeline détaillée, cause racine, impact réel, actions correctives, leçons apprises",
+        "Détection, confinement, éradication, remédiation, clôture, archivage"
+      ],
+      "question": "Quelles sont les six sections d'un rapport d'incident post-mortem, selon le chapitre 4 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 4 décrit ces six sections pour un rapport d'incident post-mortem."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "eradication",
+        "chapitre-4"
+      ],
+      "correct": 1,
+      "options": [
+        "Arrêter la propagation de l'incident",
+        "Supprimer la cause de l'incident",
+        "Corriger durablement pour éviter la récidive",
+        "Notifier les autorités compétentes"
+      ],
+      "question": "Que représente l'« éradication » dans la réponse à incident, par opposition au confinement ?",
+      "difficulty": "medium",
+      "explanation": "Le CehCallout du chapitre 4 distingue confinement (arrêter la propagation), éradication (supprimer la cause) et remédiation (corriger durablement)."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "timeline",
+        "chapitre-4"
+      ],
+      "correct": 2,
+      "options": [
+        "14:02",
+        "14:25",
+        "14:18",
+        "16:10"
+      ],
+      "question": "Dans l'exemple de timeline du chapitre 4, à quelle heure le compte admin compromis a-t-il été désactivé (containment) ?",
+      "difficulty": "hard",
+      "explanation": "La timeline d'exemple indique : « 14:18 — Décision : désactivation immédiate du compte (containment) »."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "runbook",
+        "chapitre-4"
+      ],
+      "correct": 1,
+      "options": [
+        "Une rédaction uniquement après l'incident",
+        "Des commandes exactes, des seuils numériques précis, des critères de décision binaires",
+        "Un format figé jamais mis à jour",
+        "Des instructions générales laissant de la place à l'interprétation"
+      ],
+      "question": "Quelle est la caractéristique principale d'un bon runbook, selon le chapitre 4 ?",
+      "difficulty": "medium",
+      "explanation": "Le WarningCallout du chapitre 4 précise qu'un bon runbook donne des commandes exactes, des seuils numériques et des critères binaires."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "runbook",
+        "chapitre-4"
+      ],
+      "correct": 3,
+      "options": [
+        "Il est écrit uniquement après l'incident",
+        "Il est rédigé une seule fois puis archivé",
+        "Il est rédigé exclusivement par le juridique",
+        "Il est écrit et maintenu avant l'incident"
+      ],
+      "question": "Quand un runbook est-il écrit et maintenu, selon la comparaison du chapitre 4 ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau comparatif oppose le rapport (écrit après l'incident) au runbook (écrit et maintenu avant l'incident)."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "impact-reel",
+        "chapitre-4"
+      ],
+      "correct": 1,
+      "options": [
+        "Uniquement le nom de l'attaquant identifié",
+        "Systèmes touchés, données concernées, durée d'indisponibilité, éventuelle obligation de notification",
+        "Le score CVSS de la vulnérabilité exploitée",
+        "La liste des outils SIEM utilisés"
+      ],
+      "question": "Que doit contenir la section « Impact réel » d'un rapport d'incident, selon le chapitre 4 ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 4 décrit la section « Impact réel » avec ces quatre éléments précis."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "outils",
+        "chapitre-5"
+      ],
+      "correct": 1,
+      "options": [
+        "Serpico / Dradis / PlexTrac",
+        "Notion / Confluence",
+        "Markdown + Pandoc",
+        "Word/LibreOffice"
+      ],
+      "question": "Quel outil le chapitre 5 associe-t-il à la documentation vivante collaborative comme les runbooks et wikis SOC ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau des outils du chapitre 5 associe Notion/Confluence à la documentation vivante collaborative."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "outils",
+        "gabarit",
+        "chapitre-5"
+      ],
+      "correct": 2,
+      "options": [
+        "Calculer automatiquement le score CVSS sans vecteur",
+        "Remplacer entièrement la restitution orale",
+        "Industrialiser la logique de gabarit via une bibliothèque de findings réutilisables",
+        "Générer des exploits automatiquement"
+      ],
+      "question": "Que permettent les plateformes comme PlexTrac ou Dradis, selon le chapitre 5 ?",
+      "difficulty": "medium",
+      "explanation": "Le CehCallout du chapitre 5 explique que ces plateformes industrialisent la logique de gabarit avec des findings réutilisables."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "restitution-orale",
+        "chapitre-5"
+      ],
+      "correct": 1,
+      "options": [
+        "Sortie brute complète de l'outil utilisé",
+        "Titre, impact en une phrase, capture d'écran, recommandation",
+        "Le code source intégral de l'application testée",
+        "La liste de tous les tests effectués, réussis ou non"
+      ],
+      "question": "Par quoi une bonne slide de restitution consacrée à une vulnérabilité critique doit-elle se composer, selon le chapitre 5 ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 5 recommande une slide par vulnérabilité critique/élevée avec titre, impact en une phrase, capture d'écran et recommandation."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "restitution-orale",
+        "objections",
+        "chapitre-5"
+      ],
+      "correct": 1,
+      "options": [
+        "« Le score CVSS est-il certifié ISO 27001 ? »",
+        "« Ce n'est pas exploitable en pratique », « ça coûte trop cher à corriger », « on le savait déjà »",
+        "« Pourquoi le rapport est-il en Markdown ? »",
+        "« Le pentester a-t-il utilisé Kali Linux ? »"
+      ],
+      "question": "Quelles objections le chapitre 5 recommande-t-il d'anticiper lors d'une restitution orale ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 5 liste ces trois objections fréquentes à anticiper lors d'une restitution orale."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "plan-action",
+        "chapitre-5"
+      ],
+      "correct": 2,
+      "options": [
+        "Remplacer la synthèse exécutive écrite",
+        "Éviter de calculer le score CVSS",
+        "Transformer le rapport en engagement concret plutôt qu'en simple constat",
+        "Dispenser de rédiger un rapport écrit"
+      ],
+      "question": "Que doit permettre un plan d'action daté en clôture de restitution orale, selon le chapitre 5 ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 5 conclut qu'un plan d'action daté transforme le rapport en engagement concret plutôt qu'en simple constat."
+    },
+    {
+      "id": "e29",
+      "question": "Selon le chapitre 1, quel est le premier élément, par ordre d'importance, que paie réellement un client lors d'un audit de sécurité ?",
+      "options": [
+        "Savoir où il est exposé",
+        "Avoir la preuve technique",
+        "Savoir comment corriger",
+        "Obtenir un accès root documenté"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 1 liste dans l'ordre : 1) savoir où l'on est exposé, 2) savoir comment corriger, 3) avoir la preuve technique. L'exploit lui-même n'est qu'un moyen d'y parvenir.",
+      "difficulty": "easy",
+      "tags": [
+        "redaction",
+        "documentation",
+        "communication"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Que veut lire en priorité le public « Juridique / Conformité » dans un rapport de pentest, selon le tableau des publics du chapitre 1 ?",
+      "options": [
+        "Le détail exact de la faille et le code vulnérable",
+        "Le périmètre exact testé, l'autorisation, et les obligations réglementaires éventuelles",
+        "Le niveau de risque global et la décision à prendre",
+        "Le contexte suffisant pour comprendre la mission sans tout retester"
+      ],
+      "correct": 1,
+      "explanation": "Le tableau du chapitre 1 attribue au public Juridique/Conformité l'attente du périmètre exact testé, de l'autorisation, et des éventuelles obligations réglementaires déclenchées.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "documentation",
+        "communication"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Que doit permettre le contexte fourni dans un rapport pour « toi-même, 6 mois plus tard », selon le tableau des publics du chapitre 1 ?",
+      "options": [
+        "Refaire entièrement le test pour vérifier les résultats",
+        "Comprendre sa propre mission sans devoir tout re-tester",
+        "Convaincre la direction de l'urgence des corrections",
+        "Justifier le score CVSS calculé"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 1 identifie ce public comme ayant besoin d'un contexte suffisant pour comprendre sa propre mission passée sans tout re-tester.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "documentation",
+        "communication"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Parmi ces documents, lesquels relèvent de la documentation « vivante », selon la distinction du chapitre 1 ? (2 réponses)",
+      "options": [
+        "Un rapport de pentest signé",
+        "Un runbook de réponse à incident",
+        "Une procédure de durcissement mise à jour en continu",
+        "Un rapport d'incident final"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Le chapitre 1 classe les runbooks et les procédures de durcissement, mis à jour en continu, comme documentation vivante ; les rapports de pentest et d'incident, une fois livrés, sont figés.",
+      "difficulty": "hard",
+      "tags": [
+        "redaction",
+        "documentation",
+        "communication"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Que doit préciser la section « Méthodologie et périmètre » d'un rapport de pentest, selon le chapitre 2 ?",
+      "options": [
+        "Le tableau récapitulatif des findings par sévérité",
+        "Ce qui a été testé, ce qui ne l'a pas été, les dates et le type de test",
+        "Le score CVSS détaillé de chaque vulnérabilité",
+        "Les recommandations générales de fin de mission"
+      ],
+      "correct": 1,
+      "explanation": "Selon le plan type du chapitre 2, cette section précise ce qui a été testé (et ce qui ne l'a PAS été), les dates, les IP/domaines, et le type de test (boîte noire/grise/blanche).",
+      "difficulty": "easy",
+      "tags": [
+        "redaction",
+        "pentest",
+        "structure"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Dans l'exemple de synthèse exécutive du chapitre 2, quel type de test d'intrusion a été réalisé sur l'application de gestion commerciale ?",
+      "options": [
+        "Boîte noire",
+        "Boîte grise",
+        "Boîte blanche",
+        "Test d'ingénierie sociale"
+      ],
+      "correct": 1,
+      "explanation": "L'exemple du chapitre 2 mentionne un « test d'intrusion en boîte grise sur l'application web de gestion commerciale ».",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "pentest",
+        "structure"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Selon le tableau corps/annexe du chapitre 2, où doit-on placer l'intégralité des requêtes et réponses HTTP capturées durant le test ?",
+      "options": [
+        "Dans la synthèse exécutive",
+        "Dans le corps du rapport, à côté de la capture d'écran",
+        "En annexe technique",
+        "Dans la section recommandations générales"
+      ],
+      "correct": 2,
+      "explanation": "Le tableau du chapitre 2 place l'intégralité des requêtes/réponses HTTP capturées en annexe technique, à l'opposé d'une simple capture d'écran illustrant l'impact qui reste dans le corps.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "pentest",
+        "structure"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Selon le tableau corps/annexe du chapitre 2, quel élément doit rester dans le corps du rapport plutôt qu'en annexe ?",
+      "options": [
+        "La sortie brute complète de sqlmap",
+        "L'intégralité des requêtes/réponses HTTP capturées",
+        "Le score CVSS et sa justification résumée",
+        "Le détail complet du calcul vectoriel CVSS"
+      ],
+      "correct": 2,
+      "explanation": "Le chapitre 2 place le score CVSS et sa justification résumée dans le corps du rapport ; le détail complet du calcul vectoriel, lui, va en annexe.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "pentest",
+        "structure"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Que mesure la métrique PR (Privileges Required) du CVSS, selon le chapitre 3 ?",
+      "options": [
+        "La possibilité qu'une victime doive cliquer ou agir",
+        "S'il faut déjà un compte pour exploiter la faille",
+        "D'où l'attaque peut être lancée",
+        "L'impact sur la disponibilité du système"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 définit PR comme répondant à la question : « Faut-il déjà un compte pour exploiter la faille ? ».",
+      "difficulty": "easy",
+      "tags": [
+        "redaction",
+        "poc",
+        "cvss"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Que mesure la métrique UI (User Interaction) du CVSS, selon le chapitre 3 ?",
+      "options": [
+        "S'il faut des conditions particulières pour réussir l'attaque",
+        "S'il faut qu'une victime clique ou agisse pour que l'attaque réussisse",
+        "Le niveau de privilège nécessaire avant exploitation",
+        "L'impact sur la confidentialité des données"
+      ],
+      "correct": 1,
+      "explanation": "UI répond à la question « Faut-il qu'une victime clique/agisse ? », par opposition à AC qui porte sur les conditions particulières de réussite.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "poc",
+        "cvss"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Selon l'exemple du chapitre 3, quel score CVSS approximatif obtient une injection SQL exploitable à distance, sans authentification, sans interaction utilisateur, donnant un accès complet à la base de données ?",
+      "options": [
+        "Environ 4.3 (moyen)",
+        "Environ 9.8 (critique)",
+        "Environ 6.5 (élevé)",
+        "Environ 2.1 (faible)"
+      ],
+      "correct": 1,
+      "explanation": "Le vecteur AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:H donné en exemple correspond à un score proche de 9.8, niveau Critique.",
+      "difficulty": "hard",
+      "tags": [
+        "redaction",
+        "poc",
+        "cvss"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Quelles erreurs le chapitre 3 identifie-t-il comme fréquentes dans la rédaction des PoC et du scoring CVSS ? (2 réponses)",
+      "options": [
+        "Copier-coller une sortie d'outil brute sans en extraire la ligne pertinente",
+        "Toujours inclure le vecteur CVSS complet dans le rapport",
+        "Donner un score CVSS sans le vecteur qui le justifie",
+        "Utiliser systématiquement le calculateur officiel first.org"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le chapitre 3 pointe comme erreurs fréquentes le copier-coller de sorties brutes non filtrées et l'attribution d'un score CVSS sans vecteur justificatif — les deux autres options sont au contraire des bonnes pratiques recommandées.",
+      "difficulty": "hard",
+      "tags": [
+        "redaction",
+        "poc",
+        "cvss"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Que doit contenir la section « Cause racine (root cause) » d'un rapport d'incident post-mortem, selon le chapitre 4 ?",
+      "options": [
+        "Le symptôme observé par les utilisateurs",
+        "Le mécanisme technique précis ayant permis l'incident",
+        "La liste des personnes impliquées dans la réponse",
+        "Le budget nécessaire à la remédiation"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 précise que la cause racine décrit le mécanisme technique précis ayant permis l'incident, pas juste le symptôme observé.",
+      "difficulty": "easy",
+      "tags": [
+        "redaction",
+        "incident",
+        "soc"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Dans l'exemple de timeline du chapitre 4, à quelle heure le vecteur initial de l'incident (le phishing) a-t-il été identifié ?",
+      "options": [
+        "14:18",
+        "14:25",
+        "15:40",
+        "16:10"
+      ],
+      "correct": 2,
+      "explanation": "La timeline de l'exemple indique « 15:40 — Identification du vecteur initial : phishing reçu le jour précédent à 09:12 ».",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "incident",
+        "soc"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Pourquoi le chapitre 4 recommande-t-il de toujours horodater une timeline en heure locale ET fuseau explicite (ou en UTC) ?",
+      "options": [
+        "Pour respecter une norme ISO 27001 obligatoire",
+        "Pour éviter des timelines incohérentes qui ralentissent l'investigation lors d'un incident multi-équipes/pays",
+        "Parce que les outils SIEM l'exigent techniquement",
+        "Pour faciliter uniquement la facturation du client"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 explique qu'un incident impliquant plusieurs équipes ou pays sans fuseau clair génère des timelines incohérentes qui ralentissent l'investigation elle-même.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "incident",
+        "soc"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Que distingue la « remédiation » de l'« éradication », selon le chapitre 4 ?",
+      "options": [
+        "La remédiation corrige durablement la faille, alors que l'éradication supprime seulement la cause immédiate de l'incident",
+        "La remédiation arrête la propagation, alors que l'éradication corrige durablement",
+        "Elles désignent exactement la même action, à des moments différents",
+        "La remédiation ne concerne que les incidents avec obligation de notification CNIL"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 4 distingue confinement (arrêter la propagation), éradication (supprimer la cause) et remédiation (corriger durablement) comme trois temporalités différentes.",
+      "difficulty": "hard",
+      "tags": [
+        "redaction",
+        "incident",
+        "soc"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Quel avantage le chapitre 5 met-il en avant pour la rédaction d'un rapport en Markdown puis export en PDF via Pandoc ?",
+      "options": [
+        "Il devient impossible à modifier une fois publié",
+        "Il peut être versionné dans Git comme du code, avec un historique clair des révisions",
+        "Il élimine le besoin de relecture avant livraison",
+        "Il est automatiquement traduit dans plusieurs langues"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 souligne que rédiger en Markdown permet de versionner le rapport dans Git comme du code, avec un historique clair des révisions.",
+      "difficulty": "easy",
+      "tags": [
+        "redaction",
+        "outils",
+        "markdown"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Selon le chapitre 5, quand privilégier Word/LibreOffice avec un gabarit plutôt que Markdown ou une plateforme dédiée ?",
+      "options": [
+        "Quand le client impose un format spécifique en entreprise",
+        "Quand la mission ne comporte aucune vulnérabilité critique",
+        "Quand le rapport doit être versionné avec Git",
+        "Quand la restitution orale a déjà eu lieu"
+      ],
+      "correct": 0,
+      "explanation": "Le tableau des outils du chapitre 5 réserve Word/LibreOffice avec gabarit au cas où le client impose un format spécifique en entreprise.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "outils",
+        "markdown"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Que définit la « charte graphique minimale » d'un gabarit de rapport, selon le chapitre 5 ?",
+      "options": [
+        "Les champs de la fiche de vulnérabilité type",
+        "Le code couleur par sévérité, la pagination et la mention de confidentialité en pied de page",
+        "La liste des outils autorisés pendant le test",
+        "Le glossaire des termes techniques récurrents"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 définit la charte graphique minimale comme le code couleur par sévérité, la pagination, et la mention de confidentialité en pied de page.",
+      "difficulty": "medium",
+      "tags": [
+        "redaction",
+        "outils",
+        "presentation"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Que doit définir un gabarit de rapport de pentest réutilisable, selon le chapitre 5 ? (2 réponses)",
+      "options": [
+        "La structure figée des sections qui ne changent jamais d'une mission à l'autre",
+        "Le score CVSS final déjà calculé pour la mission en cours",
+        "Un gabarit de fiche de vulnérabilité avec les champs types",
+        "La liste des CVE publiées durant le mois de la mission"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le chapitre 5 liste la structure figée des sections et le gabarit de fiche de vulnérabilité (avec ses champs types) parmi les éléments à définir à l'avance dans un gabarit réutilisable.",
+      "difficulty": "hard",
+      "tags": [
+        "redaction",
+        "outils",
+        "presentation"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

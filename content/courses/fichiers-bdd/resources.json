@@ -1,0 +1,51 @@
+{
+  "1": [
+    {
+      "title": "Sleuth Kit & Autopsy — Documentation officielle",
+      "url": "https://www.sleuthkit.org/autopsy/",
+      "type": "tool"
+    }
+  ],
+  "2": [
+    {
+      "title": "Gary Kessler — File Signatures Table",
+      "url": "https://www.garykessler.net/library/file_sigs.html",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "PostgreSQL — Documentation officielle",
+      "url": "https://www.postgresql.org/docs/",
+      "type": "tool"
+    }
+  ],
+  "4": [
+    {
+      "title": "MongoDB — Documentation officielle",
+      "url": "https://www.mongodb.com/docs/",
+      "type": "tool"
+    }
+  ],
+  "5": [
+    {
+      "title": "OWASP Cheat Sheet — Database Security",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "sqlmap — Documentation officielle",
+      "url": "https://sqlmap.org/",
+      "type": "tool"
+    }
+  ],
+  "7": [
+    {
+      "title": "Veeam — La règle 3-2-1 de sauvegarde",
+      "url": "https://www.veeam.com/blog/321-backup-rule.html",
+      "type": "article"
+    }
+  ]
+}

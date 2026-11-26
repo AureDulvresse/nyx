@@ -1,0 +1,77 @@
+[
+  {
+    "id": "psychologie-001",
+    "front": "Qu'est-ce que l'ingénierie sociale ?",
+    "back": "Manipuler une personne pour qu'elle réalise une action ou divulgue une information qu'elle n'aurait pas faite dans des circonstances normales, en exploitant des mécanismes psychologiques universels."
+  },
+  {
+    "id": "psychologie-002",
+    "front": "Pourquoi une vulnérabilité humaine ne peut-elle jamais être corrigée définitivement ?",
+    "back": "Les biais cognitifs exploités sont universels et permanents, contrairement à un correctif logiciel qui referme durablement une faille technique."
+  },
+  {
+    "id": "psychologie-003",
+    "front": "Biais d'autorité",
+    "back": "Réflexe qui pousse à obéir plus facilement à une figure perçue comme légitime (supérieur, technicien), sans remettre en question sa demande."
+  },
+  {
+    "id": "psychologie-004",
+    "front": "Biais de réciprocité",
+    "back": "Offrir un petit service ou une information avant de demander quelque chose en retour, créant chez la victime un sentiment d'obligation."
+  },
+  {
+    "id": "psychologie-005",
+    "front": "Pourquoi dire qu'une victime de phishing a \"manqué de vigilance\" est-il contre-productif ?",
+    "back": "Les biais cognitifs exploités affectent tout le monde, y compris des professionnels expérimentés, surtout sous pression de temps."
+  },
+  {
+    "id": "psychologie-006",
+    "front": "Différence entre spear phishing et whaling ?",
+    "back": "Le spear phishing cible une personne précise avec des informations personnalisées ; le whaling est un spear phishing visant spécifiquement des dirigeants à haute responsabilité."
+  },
+  {
+    "id": "psychologie-007",
+    "front": "Qu'est-ce que le vishing ?",
+    "back": "Le phishing pratiqué par appel téléphonique, où la voix humaine en direct ajoute une pression sociale immédiate propice aux demandes urgentes."
+  },
+  {
+    "id": "psychologie-008",
+    "front": "Pourquoi demander un code de vérification SMS à une victime est-il un piège dangereux ?",
+    "back": "L'attaquant a lui-même initié la connexion ou la réinitialisation ; le code sert en réalité à l'authentifier lui, pas à protéger la victime."
+  },
+  {
+    "id": "psychologie-009",
+    "front": "Prétexting",
+    "back": "Construire un scénario complet et crédible (faux rôle, faux badge) maintenu de façon cohérente sur plusieurs interactions pour justifier une demande."
+  },
+  {
+    "id": "psychologie-010",
+    "front": "Tailgating",
+    "back": "Suivre de près une personne autorisée pour franchir un accès physique sécurisé, en comptant sur la politesse naturelle qui pousse à tenir la porte."
+  },
+  {
+    "id": "psychologie-011",
+    "front": "Quelle politique simple limite le risque de tailgating ?",
+    "back": "La règle \"un badge, une personne\" : chacun badge individuellement son accès, même en arrivant en groupe."
+  },
+  {
+    "id": "psychologie-012",
+    "front": "Pourquoi une formation annuelle générique échoue-t-elle souvent ?",
+    "back": "Les biais cognitifs restent actifs sous pression réelle, même chez des personnes qui connaissent la théorie hors contexte de stress."
+  },
+  {
+    "id": "psychologie-013",
+    "front": "Quel est l'objectif éthique d'une simulation de phishing interne ?",
+    "back": "Mesurer et améliorer le comportement réel des employés dans un cadre autorisé, jamais sanctionner ou humilier ceux qui cliquent."
+  },
+  {
+    "id": "psychologie-014",
+    "front": "Pourquoi l'autorisation écrite d'un test d'ingénierie sociale doit-elle être plus précise qu'un pentest technique ?",
+    "back": "Elle doit définir explicitement les techniques autorisées (phishing, vishing, tailgating) et exclure les sujets personnels sensibles."
+  },
+  {
+    "id": "psychologie-015",
+    "front": "Pourquoi un débriefing de test ne doit-il jamais nommer publiquement les employés ayant échoué ?",
+    "back": "Cela nuit à la confiance envers l'équipe sécurité et décourage le signalement spontané d'erreurs réelles."
+  }
+]

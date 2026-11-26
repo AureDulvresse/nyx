@@ -20,3 +20,14 @@ export interface TP {
   notes?: string | null
   completedAt?: Date | null
 }
+
+/** A TP with the chapter it practices — for listings that group or recommend TPs. */
+export interface TPWithContext extends TP {
+  chapterNumber: number
+  chapterTitle: string
+  chapterStatus: 'not_started' | 'in_progress' | 'completed'
+  courseSlug: string
+  courseTitle: string
+  courseColor: string
+  courseOrder: number
+}

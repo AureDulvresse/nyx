@@ -27,11 +27,11 @@ export function useTerminal(
 
     const term = new XTerm({
       theme: {
-        background: '#0d1117',
+        background: '#0d0f15', // = --code-bg (thème sombre) : le terminal reste sombre dans les deux thèmes
         foreground: '#c9d1d9',
         cursor: '#3fb950',
         selectionBackground: '#3fb95033',
-        black: '#0d1117',
+        black: '#0d0f15',
         brightBlack: '#8b949e',
         green: '#3fb950',
         brightGreen: '#56d364',

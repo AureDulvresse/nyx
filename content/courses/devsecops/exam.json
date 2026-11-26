@@ -1,0 +1,494 @@
+{
+  "title": "Examen final — DevSecOps Avancé",
+  "questions": [
+    {
+      "id": "e1",
+      "question": "Quel type de document le chapitre 1 suggère-t-il pour écrire noir sur blanc qui possède quelle étape du pipeline ?",
+      "options": [
+        "Un rapport d'incident post-mortem",
+        "Un fichier CODEOWNERS ou un document de gouvernance",
+        "Un ticket Jira générique sans propriétaire",
+        "Un changelog de release"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 1 propose un document de gouvernance ou un CODEOWNERS pour répondre aux trois questions de responsabilité du pipeline.",
+      "difficulty": "easy",
+      "tags": [
+        "gouvernance",
+        "chapitre1"
+      ]
+    },
+    {
+      "id": "e2",
+      "question": "Sur le schéma du chapitre 1 représentant le coût de correction d'un défaut selon la phase, quelle étape suit immédiatement le Développement ?",
+      "options": [
+        "Conception / Design",
+        "Tests / Recette",
+        "Production",
+        "Incident de sécurité en production"
+      ],
+      "correct": 1,
+      "explanation": "Le schéma du chapitre 1 progresse Design (x1) puis Développement (x6) puis Tests (x15) puis Production (x30+).",
+      "difficulty": "medium",
+      "tags": [
+        "shift-left",
+        "chapitre1"
+      ]
+    },
+    {
+      "id": "e3",
+      "question": "Dans le tableau STRIDE du chapitre 1, quelle défense correspond à la menace Denial of Service par épuisement des runners partagés ?",
+      "options": [
+        "Signature GPG des commits",
+        "Quotas de ressources et de durée par job, isolation des runners par niveau de confiance",
+        "Coffre-fort de secrets centralisé",
+        "Logs d'audit immuables et centralisés"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 1 associe à la menace DoS sur les runners partagés les quotas de ressources/durée et l'isolation par niveau de confiance.",
+      "difficulty": "medium",
+      "tags": [
+        "stride",
+        "chapitre1"
+      ]
+    },
+    {
+      "id": "e4",
+      "question": "Parmi les propositions suivantes, lesquelles correspondent à des questions que le chapitre 1 juge indispensables pour donner un sens concret à « la sécurité est l'affaire de tous » ? (2 réponses)",
+      "options": [
+        "Qui possède la définition du pipeline (le fichier .yml) ?",
+        "Quel framework de test unitaire est utilisé par l'équipe ?",
+        "Qui peut approuver un changement sur les runners ou les secrets ?",
+        "Quelle est la charte graphique du produit ?"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le chapitre 1 liste trois questions de gouvernance ; celles sur le propriétaire du pipeline et l'approbation des changements sur runners/secrets en font partie.",
+      "difficulty": "hard",
+      "tags": [
+        "gouvernance",
+        "chapitre1"
+      ]
+    },
+    {
+      "id": "e5",
+      "question": "Quel type d'authentification élimine le besoin de stocker un AWS_SECRET_ACCESS_KEY statique dans un pipeline CI, selon le chapitre 2 ?",
+      "options": [
+        "LDAP",
+        "OIDC (OpenID Connect)",
+        "Kerberos",
+        "SAML"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 présente l'OIDC comme le mécanisme qui élimine le besoin de clés statiques via un token temporaire par run.",
+      "difficulty": "easy",
+      "tags": [
+        "oidc",
+        "chapitre2"
+      ]
+    },
+    {
+      "id": "e6",
+      "question": "Quel outil le chapitre 2 présente-t-il comme bloquant les commits contenant des motifs de secrets connus via un pre-commit hook ?",
+      "options": [
+        "trufflehog",
+        "git-secrets",
+        "semgrep",
+        "trivy"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 décrit git-secrets comme l'outil de pre-commit hook bloquant les motifs de secrets connus, à la différence de trufflehog qui scanne l'historique complet.",
+      "difficulty": "medium",
+      "tags": [
+        "git-secrets",
+        "chapitre2"
+      ]
+    },
+    {
+      "id": "e7",
+      "question": "Que garantit la combinaison de la protection de branche et de l'obligation de signer les commits (GPG), selon le chapitre 2 ?",
+      "options": [
+        "Qu'aucun secret ne peut jamais être committé par erreur",
+        "Qu'un compte compromis sans la clé privée correspondante ne peut pas faire atteindre du code non vérifié à la production",
+        "Que le pipeline s'exécute systématiquement plus vite",
+        "Que le registry d'images est automatiquement scanné à chaque push"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 explique que cette combinaison empêche qu'un compte compromis sans la clé privée fasse atteindre du code non vérifié à la production.",
+      "difficulty": "medium",
+      "tags": [
+        "gpg",
+        "chapitre2"
+      ]
+    },
+    {
+      "id": "e8",
+      "question": "Que révèle une compromission d'un runner CI éphémère par rapport à un runner persistant, en matière de contamination croisée entre projets, selon le chapitre 2 ?",
+      "options": [
+        "Le risque de contamination croisée est identique dans les deux cas",
+        "Un runner éphémère élimine la persistance d'une compromission et la contamination croisée, car il est détruit après chaque job",
+        "Un runner éphémère est toujours plus lent à provisionner qu'un runner persistant",
+        "La contamination croisée ne concerne que les runners persistants utilisant Kubernetes"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 oppose runner persistant (résidu qui survit d'un build à l'autre) et runner éphémère (environnement propre détruit après le job).",
+      "difficulty": "hard",
+      "tags": [
+        "runners",
+        "chapitre2"
+      ]
+    },
+    {
+      "id": "e9",
+      "question": "Quel code de sortie un job CI doit-il renvoyer pour qu'un scan de sécurité bloque effectivement un merge, selon le chapitre 3 ?",
+      "options": [
+        "0",
+        "Un code non nul (par exemple 1)",
+        "-1",
+        "Peu importe, la plateforme CI détecte automatiquement les vulnérabilités sans code de sortie"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 explique qu'un code de sortie non nul est le mécanisme qui transforme un scan en gate bloquant.",
+      "difficulty": "easy",
+      "tags": [
+        "quality-gate",
+        "chapitre3"
+      ]
+    },
+    {
+      "id": "e10",
+      "question": "Quelle action le chapitre 3 associe-t-il à une découverte de sévérité Low/Info dans la politique de sévérité graduée ?",
+      "options": [
+        "Bloque le build immédiatement",
+        "Bloque le build avec possibilité d'exception documentée",
+        "N'échoue pas le build ; visible uniquement dans le rapport complet, pour audit ou tendance",
+        "Génère automatiquement une nouvelle baseline"
+      ],
+      "correct": 2,
+      "explanation": "Selon la politique de sévérité du chapitre 3, Low/Info n'échoue pas le build et n'apparaît que dans le rapport complet.",
+      "difficulty": "medium",
+      "tags": [
+        "severity-policy",
+        "chapitre3"
+      ]
+    },
+    {
+      "id": "e11",
+      "question": "Quel mode natif de plusieurs scanners modernes (Semgrep, Snyk, Trivy) est recommandé par le chapitre 3 pour comparer un scan à un commit de référence plutôt qu'à un fichier de baseline statique ?",
+      "options": [
+        "Un mode --diff-only générique",
+        "Un mode --baseline natif comparé à un commit de référence",
+        "Un mode --strict sans comparaison",
+        "Un mode --exit-zero qui ignore tous les findings"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 recommande le mode --baseline natif, préférable à un fichier de baseline statique qui peut se désynchroniser du code.",
+      "difficulty": "medium",
+      "tags": [
+        "baseline",
+        "chapitre3"
+      ]
+    },
+    {
+      "id": "e12",
+      "question": "Parmi les affirmations suivantes sur la cadence des scans de sécurité en CI, lesquelles sont vraies selon le chapitre 3 ? (2 réponses)",
+      "options": [
+        "Le scan à chaque commit privilégie la vitesse de feedback sur un scope réduit",
+        "Le scan nocturne complet privilégie l'exhaustivité (DAST complet, SAST exhaustif)",
+        "Le scan nocturne bloque systématiquement le merge de la pull request en cours",
+        "Un DAST complet dure généralement moins de 5 minutes"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le chapitre 3 oppose scan par commit (feedback rapide, scope réduit) et scan nocturne (exhaustif, sans bloquer le merge en temps réel).",
+      "difficulty": "hard",
+      "tags": [
+        "cadence",
+        "chapitre3"
+      ]
+    },
+    {
+      "id": "e13",
+      "question": "Quel projet est à l'origine des images distroless mentionnées au chapitre 4 ?",
+      "options": [
+        "Docker Inc.",
+        "Google",
+        "Red Hat",
+        "La CNCF"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 présente les images distroless comme un projet Google.",
+      "difficulty": "easy",
+      "tags": [
+        "distroless",
+        "chapitre4"
+      ]
+    },
+    {
+      "id": "e14",
+      "question": "Que se passe-t-il par défaut si aucune instruction USER n'est spécifiée dans un Dockerfile, selon le chapitre 4 ?",
+      "options": [
+        "Le conteneur refuse de démarrer",
+        "Le conteneur s'exécute avec l'utilisateur root",
+        "Le conteneur s'exécute avec un utilisateur aléatoire non privilégié",
+        "Docker attribue automatiquement un utilisateur distroless dédié"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 précise qu'un conteneur Docker s'exécute par défaut en root si aucun USER n'est spécifié.",
+      "difficulty": "medium",
+      "tags": [
+        "dockerfile",
+        "chapitre4"
+      ]
+    },
+    {
+      "id": "e15",
+      "question": "Quelle différence de comportement distingue ADD de COPY vis-à-vis d'une archive locale reconnue (.tar.gz, .zip), selon le chapitre 4 ?",
+      "options": [
+        "COPY l'extrait automatiquement, ADD ne fait que la copier",
+        "ADD l'extrait automatiquement, COPY ne fait que la copier",
+        "Les deux instructions l'extraient automatiquement de façon identique",
+        "Aucune des deux instructions ne peut traiter une archive"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 explique qu'ADD décompresse automatiquement les archives reconnues, contrairement à COPY.",
+      "difficulty": "medium",
+      "tags": [
+        "add-vs-copy",
+        "chapitre4"
+      ]
+    },
+    {
+      "id": "e16",
+      "question": "Pourquoi lancer systématiquement un conteneur en --privileged pour « éviter les erreurs de permission » est-il déconseillé selon le chapitre 4 ?",
+      "options": [
+        "Parce que cela ralentit sensiblement le temps de build de l'image",
+        "Parce que cela désactive quasiment toute l'isolation du conteneur, donnant accès à tous les périphériques de l'hôte",
+        "Parce que cela empêche la génération du SBOM de l'image",
+        "Parce que cela bloque automatiquement l'exécution du scan Trivy"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 avertit que --privileged désactive la plupart des restrictions de sécurité et donne accès à tous les périphériques de l'hôte.",
+      "difficulty": "hard",
+      "tags": [
+        "privileged",
+        "chapitre4"
+      ]
+    },
+    {
+      "id": "e17",
+      "question": "Quel objet Kubernetes associe un Role à un ServiceAccount dans un namespace donné, selon le chapitre 5 ?",
+      "options": [
+        "ClusterRole",
+        "RoleBinding",
+        "NetworkPolicy",
+        "ConstraintTemplate"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 décrit le RoleBinding comme l'objet qui associe un Role à un ServiceAccount, utilisateur ou groupe.",
+      "difficulty": "easy",
+      "tags": [
+        "rbac",
+        "chapitre5"
+      ]
+    },
+    {
+      "id": "e18",
+      "question": "Quelle politique NetworkPolicy le chapitre 5 recommande-t-il comme point de départ sur tout namespace sensible ?",
+      "options": [
+        "Une politique allow-all sans restriction",
+        "Une politique default-deny-all (podSelector vide, Ingress et Egress bloqués)",
+        "Une politique allow-frontend-only générique",
+        "Une politique monitoring-only réservée à l'observabilité"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 recommande une politique deny-all comme point de départ, complétée ensuite par des exceptions ciblées.",
+      "difficulty": "medium",
+      "tags": [
+        "networkpolicy",
+        "chapitre5"
+      ]
+    },
+    {
+      "id": "e19",
+      "question": "Quel composant du cluster doit implémenter les NetworkPolicies pour qu'elles soient réellement appliquées, selon le chapitre 5 ?",
+      "options": [
+        "Le kube-apiserver seul",
+        "Le CNI (Container Network Interface), par exemple Calico, Cilium ou Weave Net",
+        "Le kubelet uniquement",
+        "etcd"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 5 précise qu'une NetworkPolicy ne fonctionne que si le CNI du cluster l'implémente.",
+      "difficulty": "medium",
+      "tags": [
+        "cni",
+        "chapitre5"
+      ]
+    },
+    {
+      "id": "e20",
+      "question": "Parmi les réglages suivants du securityContext, lesquels font partie de la combinaison présentée au chapitre 5 comme l'une des plus dangereuses qu'un cluster puisse héberger ? (2 réponses)",
+      "options": [
+        "runAsUser: 0",
+        "readOnlyRootFilesystem: true",
+        "hostNetwork: true",
+        "capabilities.drop: ['ALL']"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le chapitre 5 identifie privileged: true, runAsUser: 0 et hostNetwork: true comme la combinaison la plus dangereuse ; readOnlyRootFilesystem et capabilities.drop sont au contraire des mesures de durcissement.",
+      "difficulty": "hard",
+      "tags": [
+        "securitycontext",
+        "chapitre5"
+      ]
+    },
+    {
+      "id": "e21",
+      "question": "En quelle année et contre combien d'entreprises le chercheur Alex Birsan a-t-il démontré la technique de dependency confusion, selon le chapitre 6 ?",
+      "options": [
+        "2018, contre 10 entreprises",
+        "2021, contre plus de 35 entreprises (Apple, Microsoft, Tesla, PayPal, Uber...)",
+        "2023, contre 5 entreprises",
+        "2019, contre 100 entreprises"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 6 cite la démonstration d'Alex Birsan en 2021 contre plus de 35 entreprises.",
+      "difficulty": "easy",
+      "tags": [
+        "dependency-confusion",
+        "chapitre6"
+      ]
+    },
+    {
+      "id": "e22",
+      "question": "Quel paquet compromis en 2018 illustre, selon le chapitre 6, une attaque où la maintenance a été transférée à un inconnu qui a injecté une dépendance malveillante ciblant des wallets de cryptomonnaie ?",
+      "options": [
+        "left-pad",
+        "event-stream",
+        "colors.js",
+        "node-ipc"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 6 cite event-stream (2018) comme exemple de typosquatting/maintenance transférée ciblant des wallets de cryptomonnaie.",
+      "difficulty": "medium",
+      "tags": [
+        "typosquatting",
+        "chapitre6"
+      ]
+    },
+    {
+      "id": "e23",
+      "question": "Dans quel registre transparent et immuable, basé sur un arbre de Merkle, une signature keyless Sigstore est-elle journalisée selon le chapitre 6 ?",
+      "options": [
+        "Fulcio",
+        "Rekor",
+        "Le Cosign Registry",
+        "La NVD"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 6 décrit Rekor comme le log de transparence public basé sur un arbre de Merkle qui journalise les signatures keyless.",
+      "difficulty": "medium",
+      "tags": [
+        "rekor",
+        "chapitre6"
+      ]
+    },
+    {
+      "id": "e24",
+      "question": "Quelle affirmation sur les formats SBOM est correcte selon le chapitre 6 ?",
+      "options": [
+        "SPDX est un standard ISO/IEC 5962:2021 orienté conformité licence, tandis que CycloneDX est orienté sécurité applicative et porté par l'OWASP",
+        "CycloneDX est un format exclusivement binaire, non lisible en JSON",
+        "SPDX ne peut être généré qu'après le déploiement en production",
+        "Les deux formats sont strictement interchangeables et identiques"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 6 distingue SPDX (Linux Foundation, ISO/IEC 5962:2021, conformité licence) de CycloneDX (OWASP, sécurité applicative, JSON natif).",
+      "difficulty": "hard",
+      "tags": [
+        "sbom-formats",
+        "chapitre6"
+      ]
+    },
+    {
+      "id": "e25",
+      "question": "En Rego, que retourne le résultat observé via opa eval lorsqu'une politique est violée, selon le chapitre 7 ?",
+      "options": [
+        "Un message d'erreur système générique",
+        "Un tableau result contenant les messages définis par sprintf dans la règle deny",
+        "Un code HTTP 403 uniquement",
+        "Rien, le résultat n'est visible que dans les logs de Gatekeeper"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 7 montre que opa eval retourne un result JSON contenant les messages construits avec sprintf dans les règles deny.",
+      "difficulty": "easy",
+      "tags": [
+        "rego",
+        "chapitre7"
+      ]
+    },
+    {
+      "id": "e26",
+      "question": "Quel niveau de maturité DevSecOps correspond, selon le chapitre 7, à des contrôles automatisés (SAST/DAST/SCA) qui tournent en CI, mais dont chaque alerte reste isolée et souvent ignorée faute de contexte ?",
+      "options": [
+        "Niveau 1",
+        "Niveau 2",
+        "Niveau 3",
+        "Niveau 4"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 7 décrit le niveau 2 comme des contrôles automatisés mais cloisonnés, avec des alertes isolées souvent ignorées.",
+      "difficulty": "medium",
+      "tags": [
+        "maturite-devsecops",
+        "chapitre7"
+      ]
+    },
+    {
+      "id": "e27",
+      "question": "Quelle limite le chapitre 7 attribue-t-il à un contrôle de conformité exécuté uniquement via conftest en pipeline CI/CD ?",
+      "options": [
+        "Il ne supporte pas le langage Rego",
+        "Il ne protège pas contre une modification directe des ressources en cluster (par exemple via kubectl edit)",
+        "Il est incompatible avec les plans Terraform",
+        "Il ne peut évaluer que des manifestes Kubernetes"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 7 précise que conftest en pipeline ne protège pas contre une modification directe des ressources en cluster, contrairement à l'admission controller.",
+      "difficulty": "medium",
+      "tags": [
+        "conftest",
+        "chapitre7"
+      ]
+    },
+    {
+      "id": "e28",
+      "question": "Parmi les traductions d'exigences de conformité en contrôle automatisé présentées au chapitre 7, lesquelles sont correctement associées ? (2 réponses)",
+      "options": [
+        "PCI-DSS exigence 2.2 (pas de comptes par défaut) → scan d'image bloquant toute image construite avec un utilisateur root par défaut",
+        "ISO 27001 A.8.24 (chiffrement au repos) → règle Rego rejetant tout bucket/volume créé sans chiffrement activé",
+        "ISO 27001 A.8.24 → une revue manuelle annuelle uniquement, sans automatisation",
+        "PCI-DSS exigence 10 → l'absence totale de journalisation des accès aux données de cartes"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le tableau du chapitre 7 associe PCI-DSS 2.2 au scan d'image anti-root et ISO 27001 A.8.24 à une règle Rego de chiffrement obligatoire.",
+      "difficulty": "hard",
+      "tags": [
+        "compliance-as-code",
+        "chapitre7"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

@@ -9,7 +9,7 @@ ceh_modules: []
 objectives:
   - Comprendre le principe de séparation par hyperplan à marge maximale des SVM, en version stricte et souple (paramètre C)
   - Comprendre l'astuce du noyau (kernel trick) et le rôle du paramètre gamma du noyau RBF
-  - Approfondir le fonctionnement de k-NN au-delà de son usage appliqué : distances, choix de k, pondération, coût
+  - "Approfondir le fonctionnement de k-NN au-delà de son usage appliqué : distances, choix de k, pondération, coût"
   - Savoir pourquoi ces deux algorithmes exigent des données normalisées
   - Utiliser une One-Class SVM pour la détection d'anomalies
 ---

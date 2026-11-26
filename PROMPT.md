@@ -1,6 +1,6 @@
 # Nyx — Spécification projet
 
-> **Nyx** — plateforme personnelle d'apprentissage de la cybersécurité.
+> **Nyx** — plateforme d'apprentissage de la cybersécurité et de l'IA (multi-comptes, comptes créés par un admin).
 > *"Master the night, own the light."* — Aure, Pointe-Noire, Congo.
 
 Ce document est la référence pour toute contribution (humaine ou IA). Il décrit **ce qui existe et
@@ -11,16 +11,35 @@ mettre ce fichier à jour quand une règle ou un choix d'architecture change.
 
 ## 1. Périmètre
 
-| Module | Description |
+Tout est au service d'une boucle d'apprentissage unique :
+**lire → valider par le quiz → réviser (répétition espacée) → pratiquer → examen final**.
+
+| Navigation | Contenu |
 | --- | --- |
-| **Cours** | ~25 cours Markdown/MDX (`content/courses/<slug>/`), chapitres avec progression, lecture audio (Piper, voix neuronale locale), commentaires, ressources, examen de fin de cours |
-| **Apprentissage** | Quiz par chapitre, flashcards (SM-2), travaux pratiques (TP) |
-| **Nyx Labs** | Missions Docker isolées (Kali + cibles), terminal web, flags, indices |
-| **Outils** | Cheatsheet, certifications, parcours, dépendances entre cours, notes, projets, portfolio |
-| **Dashboard** | Progression, streak, points, crédits |
+| **Aujourd'hui** (`/`) | Séance du jour ordonnée (révision → reprise du chapitre → consolidation), série de jours, maîtrise, cours en cours, pratique débloquée |
+| **Cours** (`/courses`) | Parcours recommandés + catalogue ; page chapitre = lecture (audio Piper), quiz intégré qui **valide** le chapitre, note personnelle, ressources ; examen final débloqué quand tous les chapitres sont validés |
+| **Révision** (`/flashcards`) | Séance mélangeant tous les cours (SM-2) : révisions dues + au plus 15 nouvelles cartes (cours entamés uniquement) ; une carte ratée revient en fin de séance |
+| **Pratique** (`/practice`) | TP par chapitre, Nyx Labs (Docker, terminal web, flags), mémo des commandes (`/cheatsheet`) |
+
+Règles de la boucle (ne pas casser) :
+- Un chapitre n'est **validé que par son quiz** (seuil `QUIZ_PASS_RATIO` = 70 %, identique à l'examen et au seuil « chapitre faible ») ; pas de bouton « marquer terminé ».
+- Chaque mauvaise réponse de quiz/examen devient une flashcard (`contentKey` `mistake:…`), réinitialisée si l'erreur se répète.
+- Gamification limitée à la **série de jours** et à la **maîtrise** (chapitres validés, examens) : pas de points, crédits ni niveaux.
+- **Prérequis** : un cours s'ouvre quand tous les cours de son `dependsOn` sont terminés (chapitres + examen). Exceptions : un cours déjà entamé reste ouvert, les admins voient tout. Vérifié côté serveur (`resolveCourseAccess`) sur chapitre, examen, quiz et ouverture de chapitre.
+- **Lecture audio** : le texte lu est préparé par `stripMarkdownForSpeech` (composants `Steps`/tableaux lus, encadrés annoncés, code remplacé par un repère) ; prononciations corrigées dans `content/speech-lexicon.json` ; lecteur flottant toujours visible (Espace = pause, Échap = arrêt).
+
+### Comptes
+
+- Pas d'inscription publique : un admin crée les comptes (`/admin/users`), avec mot de passe provisoire généré et affiché une seule fois ; il peut changer le rôle, désactiver, réinitialiser ou supprimer (jamais son propre compte, et il reste toujours un admin actif).
+- Chaque apprenant a sa propre progression : `ChapterProgress`, `FlashcardReview`, `TPProgress`, `CheatFavorite`, tentatives de quiz/examen, sessions de lab, ressources perso, cartes d'erreur (`Flashcard.ownerId`). Le contenu reste partagé.
+- `getCurrentUser()` relit le compte en base à chaque requête (désactivation/rôle effectifs immédiatement) ; pages : `requireUser()` / `requireAdmin()` (→ 403 via `forbidden()`) ; actions : `runUserAction()` — **toute action touchant des données d'apprenant passe par lui**, et vérifie la propriété (sessions de lab/TP, ressources, examens).
+- Le WebSocket du terminal authentifie le cookie Auth.js et vérifie que la session Docker appartient à l'utilisateur.
+- Caches Redis de progression indexés par utilisateur (`u:<userId>:…`).
 
 **Hors périmètre (supprimé volontairement — ne pas réintroduire sans décision explicite)** :
-assistant IA « Ask Nyx » (Ollama), reconnaissance vocale (Whisper), stockage objet MinIO/S3.
+assistant IA « Ask Nyx » (Ollama), reconnaissance vocale (Whisper), stockage objet MinIO/S3,
+portfolio, projets, suivi de certifications, graphe de dépendances, notes globales, commentaires,
+points/crédits/niveaux, upload de couverture de cours.
 Objectif : une application légère — **PostgreSQL + Redis** (+ **Piper** pour la lecture audio, facultatif).
 
 ---
@@ -33,9 +52,9 @@ Objectif : une application légère — **PostgreSQL + Redis** (+ **Piper** pour
 - **PostgreSQL 16** via **Prisma 7** (`@prisma/adapter-pg`)
 - **Redis 7** (`ioredis`) : cache, sessions de labs, rate-limit
 - **Docker** (`dockerode`) : environnements de labs
-- **Auth** : NextAuth v5 (JWT, page `/login`), routes protégées par `src/proxy.ts`
-- **UI** : Tailwind 4, composants shadcn-like (`src/components/ui`), **hugeicons-react** (jamais Lucide), framer-motion, recharts, xterm.js, Mermaid
-- **Validation / état** : zod, zustand
+- **Auth** : NextAuth v5 (JWT, page `/login`), routes protégées par `src/proxy.ts`, rôles `admin` / `learner` ; pages d'erreur `not-found.tsx` (404) et `forbidden.tsx` (403, `experimental.authInterrupts`)
+- **UI** : Tailwind 4, composants [shadcn/ui](https://ui.shadcn.com/docs/) dans `src/components/ui` (Radix via `radix-ui`, `components.json` configuré), **hugeicons-react** (jamais Lucide — adapter les icônes des composants shadcn ajoutés), framer-motion, xterm.js, Mermaid. Avant de créer un composant d'interface, vérifier s'il existe dans shadcn.
+- **Validation** : zod · **Notifications** : Sonner (`components/ui/sonner.tsx`, hook `useToast`), en haut à droite sous l'en-tête (le bas est occupé par le lecteur audio et la barre mobile)
 - **Synthèse vocale** : Piper (`infra/piper`, FastAPI) appelé par `src/app/api/tts/route.ts` (auth + rate-limit), audio mis en cache sur disque (bucket `tts`), lecture continue côté client via Web Audio API (`useTextToSpeech`)
 - **Fichiers uploadés** : disque local (`STORAGE_DIR`, défaut `./storage`), servis par `src/app/uploads/[...path]/route.ts`
 
@@ -71,6 +90,9 @@ DOCKER_SOCKET="/var/run/docker.sock"
 LAB_SESSION_TIMEOUT_HOURS="2"
 LAB_MAX_CONCURRENT_SESSIONS="3"
 PIPER_URL="http://localhost:8082"
+NYX_ADMIN_EMAIL="…"          # compte admin créé par db:seed si aucun utilisateur n'existe
+NYX_ADMIN_PASSWORD="…"
+# NYX_ADMIN_NAME="…"         # optionnel
 # STORAGE_DIR="./storage"   # optionnel
 ```
 
@@ -145,8 +167,11 @@ Les schémas zod vivent dans `src/lib/schemas/` et sont partagés entre actions 
 
 ### Style / thème
 
-- Couleurs uniquement via les variables CSS / tokens Tailwind de `src/app/globals.css` — jamais de hex en dur dans un composant.
-- Palette : fond `#0d1117`, surface `#161b22`, bordure `#30363d`, texte `#e6edf3` / `#8b949e`, violet Nyx `#7c3aed`, vert terminal `#3fb950`, bleu `#58a6ff`, rouge `#f85149`, orange `#e3b341`, violet `#a371f7`, teal `#2dd4bf`.
+- Couleurs uniquement via les tokens de `src/app/globals.css` — jamais de hex en dur dans un composant (seule exception : le thème xterm, aligné sur `--code-bg`).
+- Identité : **cadre nuit** (`frame`, navigation) autour d'un **canevas de lecture** ; un seul violet de marque (`violet-nyx`, texte d'accent `purple`) ; police de titres Plus Jakarta Sans (`font-display`), texte Geist.
+- Deux thèmes, clair « papier » et sombre « nuit douce », pensés pour de longues sessions : jamais de blanc ni de noir purs, couleurs sémantiques désaturées, pastels (`lime`, `lavender`, `coral`, `sky`, `sand`) réservés aux fonds d'encarts. Thème choisi via `data-theme` sur `<html>` (clair / sombre / système), appliqué avant le premier rendu ; la variante `dark:` suit ce choix.
+- Tokens shadcn (`primary`, `muted`, `accent`, `popover`, `ring`…) mappés sur les tokens Nyx dans `@theme` : les composants du registre s'utilisent tels quels.
+- Les blocs de code et le terminal restent sombres dans les deux thèmes ; `prefers-reduced-motion` est respecté.
 - Icônes : `hugeicons-react` uniquement.
 
 ### Général
@@ -185,9 +210,16 @@ Les schémas zod vivent dans `src/lib/schemas/` et sont partagés entre actions 
 
 ---
 
-## 10. Contenu Markdown
+## 10. Contenu (`content/`)
 
-Chaque cours : `content/courses/<slug>/meta.json` + `NN-titre.md`. Chaque lab : `content/labs/<slug>.md`.
+Tout le contenu pédagogique vit dans `content/` et est importé par `npm run db:seed`
+(`prisma/seed.ts`, schémas zod dans `prisma/content/`) : import **idempotent** qui met à jour le
+contenu sans jamais toucher à l'état de l'apprenant. Ne jamais remettre de contenu dans le code.
+
+- Cours : `content/courses/<slug>/` — `course.json` (métadonnées + chapitres), `NN-titre.md`,
+  `quizzes.json`, `exam.json`, `flashcards.json` (`id` stables), `resources.json`, `tps.json`.
+- Labs : `content/labs/<slug>.json` (métadonnées, cibles, flags) + `content/labs/<slug>.md` (énoncé).
+- Mémo des commandes : `content/cheatsheet.json`.
 
 ```markdown
 ---
@@ -221,7 +253,7 @@ Images statiques : `public/images/courses/<slug>/`.
 ```bash
 docker compose up -d postgres redis piper    # dépendances
 npx prisma generate && npm run db:push       # schéma
-npm run db:seed                              # ⚠️ réinitialise toutes les données (dev uniquement)
+npm run db:seed                              # importe content/ (idempotent, progression conservée)
 npm run dev                                  # serveur custom + hot reload (tsx watch)
 npm run lint && npx tsc --noEmit             # qualité
 docker compose up -d --build                 # tout dans Docker (dev)

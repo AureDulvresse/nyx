@@ -1,0 +1,77 @@
+[
+  {
+    "id": "machine-learning-001",
+    "front": "Apprentissage par renforcement : comment un agent apprend-il ?",
+    "back": "Il explore un environnement, reçoit une récompense ou une pénalité après chaque action, et ajuste sa stratégie pour maximiser la récompense cumulée."
+  },
+  {
+    "id": "machine-learning-002",
+    "front": "Fonction sigmoïde en régression logistique",
+    "back": "probabilité = 1 / (1 + e^-(ax+b)) ; transforme une régression linéaire en probabilité entre 0 et 1, classée selon un seuil (souvent 0,5)."
+  },
+  {
+    "id": "machine-learning-003",
+    "front": "Que minimise l'entraînement d'une régression linéaire ?",
+    "back": "L'erreur quadratique moyenne (MSE), la moyenne des écarts au carré entre valeurs prédites et valeurs réelles observées."
+  },
+  {
+    "id": "machine-learning-004",
+    "front": "Critère de division d'un nœud dans un arbre de décision",
+    "back": "La question choisie est celle qui réduit le plus l'entropie, maximisant la pureté des groupes résultants à chaque étape."
+  },
+  {
+    "id": "machine-learning-005",
+    "front": "Bagging (Random Forest)",
+    "back": "Entraîne de nombreux arbres en parallèle sur des sous-échantillons aléatoires (bootstrap), puis combine leurs votes ; réduit surtout la variance."
+  },
+  {
+    "id": "machine-learning-006",
+    "front": "Boosting (Gradient Boosting)",
+    "back": "Entraîne les arbres séquentiellement, chaque nouvel arbre corrigeant les erreurs du précédent ; réduit le biais mais plus sensible aux réglages."
+  },
+  {
+    "id": "machine-learning-007",
+    "front": "Vecteurs de support (SVM)",
+    "back": "Les points les plus proches de l'hyperplan séparateur ; ils déterminent seuls sa position, les autres points n'influencent pas le résultat."
+  },
+  {
+    "id": "machine-learning-008",
+    "front": "À quoi sert l'astuce du noyau (kernel trick) ?",
+    "back": "Elle projette implicitement les données dans un espace de dimension supérieure pour les rendre linéairement séparables, sans calculer cette projection explicitement."
+  },
+  {
+    "id": "machine-learning-009",
+    "front": "Pourquoi k-NN est-il qualifié d'apprentissage \"paresseux\" ?",
+    "back": "Il ne construit aucun modèle à l'entraînement : il mémorise simplement les données et calcule les distances au moment de classer un nouveau point."
+  },
+  {
+    "id": "machine-learning-010",
+    "front": "Étapes principales de l'algorithme k-means",
+    "back": "Initialiser k centroïdes, assigner chaque point au plus proche, recalculer les centroïdes comme moyenne du groupe, répéter jusqu'à stabilisation."
+  },
+  {
+    "id": "machine-learning-011",
+    "front": "Pourquoi DBSCAN convient-il à la détection d'anomalies ?",
+    "back": "Il regroupe les points par densité et marque les points isolés comme \"bruit\", sans forcer chaque point dans un groupe, contrairement à k-means."
+  },
+  {
+    "id": "machine-learning-012",
+    "front": "Que représentent les composantes principales d'une ACP (PCA) ?",
+    "back": "Les vecteurs propres de la matrice de covariance des données, ordonnés par variance expliquée décroissante."
+  },
+  {
+    "id": "machine-learning-013",
+    "front": "Différence entre ACP et sélection de caractéristiques",
+    "back": "L'ACP crée de nouvelles variables combinées, difficiles à interpréter ; la sélection conserve un sous-ensemble des variables originales, interprétable."
+  },
+  {
+    "id": "machine-learning-014",
+    "front": "Qu'est-ce que la fuite de données (data leakage) ?",
+    "back": "Des informations de l'ensemble de test s'infiltrent dans l'entraînement, par exemple en normalisant avant le split, ce qui surestime la performance."
+  },
+  {
+    "id": "machine-learning-015",
+    "front": "Qu'est-ce que la dérive de concept (concept drift) ?",
+    "back": "La dégradation progressive d'un modèle en production car les données réelles évoluent, particulièrement critique face à des attaques en constante évolution."
+  }
+]

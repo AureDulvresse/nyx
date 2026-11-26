@@ -6,69 +6,123 @@ datasource db {
   provider = "postgresql"
 }
 
+// Comptes créés par un admin (pas d'inscription publique). Toute la progression est rattachée à un
+// utilisateur ; le contenu (cours, quiz, cartes, TP, labs) reste partagé.
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String    @id @default(cuid())
+  email        String    @unique
   passwordHash String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  name         String    @default("")
+  role         String    @default("learner") // "admin" | "learner"
+  disabledAt   DateTime?
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  chapterProgress  ChapterProgress[]
+  quizAttempts     QuizAttempt[]
+  examAttempts     ExamAttempt[]
+  flashcardReviews FlashcardReview[]
+  mistakeCards     Flashcard[]
+  tpProgress       TPProgress[]
+  cheatFavorites   CheatFavorite[]
+  labSessions      LabSession[]
+  resources        Resource[]
+}
+
+model ChapterProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId   String
+  chapter     Chapter   @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  status      String    @default("not_started")
+  completedAt DateTime?
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, chapterId])
+  @@index([userId, status])
+  @@index([userId, completedAt])
+}
+
+model FlashcardReview {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  flashcardId    String
+  flashcard      Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+  interval       Int       @default(1)
+  easeFactor     Float     @default(2.5)
+  nextReview     DateTime  @default(now())
+  reviewCount    Int       @default(0)
+  lastReviewedAt DateTime?
+
+  @@unique([userId, flashcardId])
+  @@index([userId, nextReview])
+}
+
+model TPProgress {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tpId           String
+  tp             TP        @relation(fields: [tpId], references: [id], onDelete: Cascade)
+  // Titres des étapes cochées : survit à un réordonnancement des étapes dans content/.
+  completedSteps Json      @default("[]")
+  notes          String?
+  completedAt    DateTime?
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([userId, tpId])
+}
+
+model CheatFavorite {
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cheatEntryId String
+  cheatEntry   CheatEntry @relation(fields: [cheatEntryId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@id([userId, cheatEntryId])
 }
 
 model Course {
-  id          String    @id @default(cuid())
-  slug        String    @unique
+  id          String      @id @default(cuid())
+  slug        String      @unique
   title       String
   description String
   category    String
   icon        String
   color       String
   order       Int
-  credits     Int       @default(0)
   coverImage  String?
-  dependsOn   Json      @default("[]")
+  dependsOn   Json        @default("[]")
   chapters    Chapter[]
   exam        CourseExam?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 
   @@index([category])
   @@index([order])
 }
 
 model Chapter {
-  id             String      @id @default(cuid())
-  courseId       String
-  course         Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  number         Int
-  title          String
-  status         String      @default("not_started")
-  completedAt    DateTime?
-  notes          String?
-  lastReviewedAt DateTime?
-  tp             TP?
-  quizzes        Quiz[]
-  flashcards     Flashcard[]
-  comments       Comment[]
-  resources      Resource[]
-  updatedAt      DateTime    @updatedAt
+  id         String            @id @default(cuid())
+  courseId   String
+  course     Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  number     Int
+  title      String
+  tp         TP?
+  quizzes    Quiz[]
+  flashcards Flashcard[]
+  progress   ChapterProgress[]
+  resources  Resource[]
+  updatedAt  DateTime          @updatedAt
 
   @@unique([courseId, number])
   @@index([courseId])
-  @@index([status])
-  @@index([courseId, status])
-  @@index([completedAt])
-}
-
-model Comment {
-  id        String   @id @default(cuid())
-  chapterId String
-  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
-  author    String   @default("Aure")
-  content   String
-  createdAt DateTime @default(now())
-
-  @@index([chapterId])
-  @@index([createdAt])
 }
 
 model Resource {
@@ -80,6 +134,9 @@ model Resource {
   type      String   @default("link")
   note      String?
   isCurated Boolean  @default(false)
+  // Ressource ajoutée par un apprenant (null pour les ressources curées de content/).
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
 
   @@index([chapterId])
@@ -99,6 +156,8 @@ model QuizAttempt {
   id        String   @id @default(cuid())
   quizId    String
   quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   score     Int
   total     Int
   answers   Json
@@ -109,9 +168,6 @@ model QuizAttempt {
   @@index([createdAt])
 }
 
-// Examen final de fin de cours (façon certification) — distinct des quiz de chapitre : un seul
-// par cours, couvre l'ensemble des chapitres, et sa réussite conditionne le statut "terminé" du
-// cours (voir chapterRepo.getProgressByCourse).
 model CourseExam {
   id                String        @id @default(cuid())
   courseId          String        @unique
@@ -127,6 +183,8 @@ model ExamAttempt {
   id        String     @id @default(cuid())
   examId    String
   exam      CourseExam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   score     Int
   total     Int
   passed    Boolean
@@ -139,21 +197,21 @@ model ExamAttempt {
 }
 
 model TP {
-  id          String    @id @default(cuid())
-  chapterId   String    @unique
-  chapter     Chapter   @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  id          String       @id @default(cuid())
+  chapterId   String       @unique
+  chapter     Chapter      @relation(fields: [chapterId], references: [id], onDelete: Cascade)
   title       String
   environment String
   objectives  Json
   steps       Json
-  targets     Json      @default("[]")
-  notes       String?
-  completedAt DateTime?
-  updatedAt   DateTime  @updatedAt
+  targets     Json         @default("[]")
+  progress    TPProgress[]
+  updatedAt   DateTime     @updatedAt
 }
 
 model CheatEntry {
-  id          String   @id @default(cuid())
+  id          String          @id @default(cuid())
+  contentKey  String?         @unique
   category    String
   subcategory String?
   title       String
@@ -161,65 +219,32 @@ model CheatEntry {
   description String
   example     String?
   tags        Json
-  isFavorite  Boolean  @default(false)
-  createdAt   DateTime @default(now())
+  favorites   CheatFavorite[]
+  createdAt   DateTime        @default(now())
 
   @@index([category])
   @@index([title, command, description])
 }
 
+// Deux origines, distinguées par contentKey :
+//   "content:<id>"                                   — carte de content/courses/<slug>/flashcards.json (partagée)
+//   "mistake:<userId>:<quiz|exam>:<sourceId>:<qid>"  — carte d'un apprenant, née d'une erreur (ownerId)
+// L'état SM-2 de chaque apprenant vit dans FlashcardReview.
 model Flashcard {
-  id          String   @id @default(cuid())
-  deck        String
-  chapterId   String?
-  chapter     Chapter? @relation(fields: [chapterId], references: [id], onDelete: SetNull)
-  front       String
-  back        String
-  interval    Int      @default(1)
-  easeFactor  Float    @default(2.5)
-  nextReview  DateTime @default(now())
-  reviewCount Int      @default(0)
-  createdAt   DateTime @default(now())
+  id         String            @id @default(cuid())
+  contentKey String?           @unique
+  deck       String
+  chapterId  String?
+  chapter    Chapter?          @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  // Carte née d'une erreur : appartient à un apprenant (null pour les cartes de content/).
+  ownerId    String?
+  owner      User?             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  reviews    FlashcardReview[]
+  front      String
+  back       String
+  createdAt  DateTime          @default(now())
 
   @@index([deck])
-  @@index([deck, nextReview])
-  @@index([nextReview])
-}
-
-model Certification {
-  id            String    @id @default(cuid())
-  slug          String    @unique
-  name          String
-  provider      String
-  status        String    @default("not_started")
-  targetDate    DateTime?
-  completedDate DateTime?
-  notes         String?
-  linkedCourses Json
-  priority      Int       @default(0)
-
-  @@index([priority])
-  @@index([status])
-}
-
-model Project {
-  id            String    @id @default(cuid())
-  title         String
-  description   String
-  type          String    @default("proposed")
-  category      String
-  status        String    @default("idea")
-  linkedCourses Json
-  steps         Json      @default("[]")
-  notes         String?
-  resourceUrl   String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  completedAt   DateTime?
-
-  @@index([type])
-  @@index([status])
-  @@index([category])
 }
 
 model Lab {
@@ -263,6 +288,8 @@ model LabSession {
   id          String        @id @default(cuid())
   labId       String
   lab         Lab           @relation(fields: [labId], references: [id])
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   kaliId      String
   networkId   String
   status      String        @default("active")
@@ -283,22 +310,19 @@ model FlagCapture {
   flagId     String
   flag       LabFlag    @relation(fields: [flagId], references: [id])
   sessionId  String
-  session    LabSession @relation(fields: [sessionId], references: [id])
+  session    LabSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   capturedAt DateTime   @default(now())
 
   @@unique([flagId, sessionId])
   @@index([sessionId])
 }
 
-// Débloque l'indice DB d'un flag (distinct des indices déjà lisibles gratuitement dans le
-// contenu MDX du lab) contre une pénalité de points prélevée sur le score de la session — voir
-// LabService.unlockHint.
 model HintUnlock {
   id         String     @id @default(cuid())
   flagId     String
   flag       LabFlag    @relation(fields: [flagId], references: [id])
   sessionId  String
-  session    LabSession @relation(fields: [sessionId], references: [id])
+  session    LabSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   unlockedAt DateTime   @default(now())
 
   @@unique([flagId, sessionId])

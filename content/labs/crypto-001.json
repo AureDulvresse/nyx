@@ -1,0 +1,31 @@
+{
+  "title": "Le Message Chiffré",
+  "category": "crypto",
+  "difficulty": "beginner",
+  "estimatedTime": 25,
+  "totalPoints": 300,
+  "description": "Une série de messages chiffrés avec des algorithmes faibles ou mal implémentés doit être cassée pour révéler un flag final.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "crypto-server",
+      "image": "kalilinux/kali-rolling",
+      "ip": "10.10.0.10",
+      "hostname": "vault.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Le premier message est chiffré en base64 puis ROT13",
+      "value": "FLAG{classic_encoding_broken}",
+      "points": 100
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Le hash trouvé est un MD5 issu d’un dictionnaire courant",
+      "value": "FLAG{weak_hash_cracked}",
+      "points": 200
+    }
+  ]
+}

@@ -1,0 +1,851 @@
+{
+  "title": "Examen final — Forensics & DFIR",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "nist",
+        "chapitre-1"
+      ],
+      "correct": 1,
+      "options": [
+        "Le modèle OSI",
+        "Le modèle NIST (SP 800-61)",
+        "Le modèle MITRE ATT&CK",
+        "Le modèle CIA"
+      ],
+      "question": "Quel modèle est utilisé pour structurer la réponse à incident, avec les phases préparation/détection/confinement/post-incident ?",
+      "difficulty": "easy",
+      "explanation": "Le modèle NIST SP 800-61r2 structure la réponse à incident en quatre phases (la révision 3 de 2025 l'aligne sur les fonctions du CSF 2.0)."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "volatilite",
+        "chapitre-1"
+      ],
+      "correct": 1,
+      "options": [
+        "Le principe de non-répudiation",
+        "L'ordre de volatilité",
+        "Le principe du moindre privilège",
+        "La chaîne de custody"
+      ],
+      "question": "Quel principe forensique impose de collecter la mémoire vive avant le disque dur ?",
+      "difficulty": "easy",
+      "explanation": "L'ordre de volatilité impose de collecter d'abord les preuves les plus fragiles, comme la mémoire vive."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "corroboration",
+        "chapitre-1"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que cela ralentit l'investigation sans bénéfice",
+        "Parce qu'une hypothèse non corroborée risque de biaiser toute la suite de l'analyse",
+        "Parce que la loi l'interdit explicitement",
+        "Parce que les outils forensiques l'empêchent techniquement"
+      ],
+      "question": "Pourquoi ne faut-il jamais formuler une conclusion d'investigation avant d'avoir croisé plusieurs sources de preuve ?",
+      "difficulty": "medium",
+      "explanation": "Le principe de corroboration protège l'analyste contre un biais de confirmation précoce."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "acquisition",
+        "chapitre-2"
+      ],
+      "correct": 1,
+      "options": [
+        "L'acquisition logique",
+        "L'acquisition physique bit-à-bit",
+        "La capture réseau",
+        "L'analyse de la mémoire vive"
+      ],
+      "question": "Quelle méthode d'acquisition permet de récupérer des fichiers supprimés et l'espace non alloué d'un disque ?",
+      "difficulty": "easy",
+      "explanation": "Seule l'acquisition physique bit-à-bit capture l'espace non alloué et permet de récupérer des fichiers supprimés."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "write-blocker",
+        "chapitre-2"
+      ],
+      "correct": 1,
+      "options": [
+        "Chiffrer l'image obtenue",
+        "Empêcher toute écriture accidentelle sur le support original",
+        "Compresser les données pour gagner de l'espace",
+        "Accélérer le transfert réseau"
+      ],
+      "question": "Quel est le rôle d'un write-blocker lors d'une acquisition forensique ?",
+      "difficulty": "easy",
+      "explanation": "Le write-blocker empêche toute modification accidentelle du support original pendant l'acquisition."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "hash",
+        "chapitre-2"
+      ],
+      "correct": 1,
+      "options": [
+        "Uniquement en cas de litige judiciaire ultérieur",
+        "Immédiatement après l'acquisition, avant toute analyse",
+        "Une fois le rapport final rédigé",
+        "Ce n'est jamais nécessaire si un write-blocker a été utilisé"
+      ],
+      "question": "À quel moment doit-on calculer le hash SHA-256 d'une image disque acquise ?",
+      "difficulty": "medium",
+      "explanation": "Le hash doit être calculé immédiatement après acquisition, avant toute analyse, pour servir de référence d'intégrité."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "fileless",
+        "chapitre-3"
+      ],
+      "correct": 1,
+      "options": [
+        "Il chiffre systématiquement le disque entier",
+        "Il s'exécute entièrement en mémoire sans jamais écrire de fichier sur le disque",
+        "Il se cache dans le firmware du BIOS",
+        "Il désactive l'antivirus avant de s'installer"
+      ],
+      "question": "Pourquoi un malware \"fileless\" échappe-t-il à une analyse disque classique ?",
+      "difficulty": "easy",
+      "explanation": "Un malware fileless vit exclusivement en mémoire, sans jamais écrire de fichier exécutable sur le disque."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "volatility",
+        "chapitre-3"
+      ],
+      "correct": 1,
+      "options": [
+        "windows.pslist",
+        "windows.malfind",
+        "windows.cmdline",
+        "windows.netscan"
+      ],
+      "question": "Quel plugin Volatility recherche des injections de code dans des zones mémoire normalement non exécutables ?",
+      "difficulty": "medium",
+      "explanation": "windows.malfind détecte le code exécutable présent dans des zones mémoire normalement non exécutables, signe d'injection."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "volatility",
+        "chapitre-3"
+      ],
+      "correct": 1,
+      "options": [
+        "psscan analyse le trafic réseau, pas les processus",
+        "psscan parcourt la mémoire physique brute plutôt que les structures du noyau, que les rootkits peuvent manipuler",
+        "pslist est un outil obsolète remplacé par psscan",
+        "Les deux plugins donnent toujours un résultat identique"
+      ],
+      "question": "Pourquoi `psscan` peut-il révéler des processus cachés que `pslist` ne montre pas ?",
+      "difficulty": "hard",
+      "explanation": "psscan parcourt la mémoire physique brute, révélant des processus qu'un rootkit peut masquer aux structures normales du noyau utilisées par pslist."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "ioc",
+        "chapitre-3"
+      ],
+      "correct": 1,
+      "options": [
+        "Un comportement totalement normal à ignorer",
+        "Un indicateur de compromission fiable méritant investigation immédiate",
+        "Une simple erreur de configuration système",
+        "Un artefact sans lien avec la sécurité"
+      ],
+      "question": "Un processus enfant inattendu, comme un lecteur de document lançant un interpréteur de commandes, est considéré comme quoi en analyse mémoire ?",
+      "difficulty": "medium",
+      "explanation": "Un processus enfant inattendu est l'un des signaux les plus fiables et simples à repérer en analyse mémoire."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "prefetch",
+        "chapitre-4"
+      ],
+      "correct": 0,
+      "options": [
+        "Le fichier Prefetch",
+        "Le fichier hosts",
+        "Le cache DNS",
+        "Le presse-papiers système"
+      ],
+      "question": "Quel artefact Windows conserve une trace d'exécution d'un programme même après sa suppression ?",
+      "difficulty": "easy",
+      "explanation": "Le Prefetch reste présent après la suppression du programme et conserve l'historique d'exécution."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "file-carving",
+        "chapitre-4"
+      ],
+      "correct": 1,
+      "options": [
+        "Le timestomping",
+        "Le file carving",
+        "Le beaconing",
+        "Le pslist"
+      ],
+      "question": "Quelle technique permet de retrouver des fichiers même sur un système de fichiers corrompu, en se basant sur les signatures binaires ?",
+      "difficulty": "medium",
+      "explanation": "Le file carving reconnaît des signatures binaires directement dans les données brutes, indépendamment du système de fichiers."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "registre",
+        "chapitre-4"
+      ],
+      "correct": 1,
+      "options": [
+        "L'historique de navigation web",
+        "Les programmes configurés pour démarrer automatiquement, vecteur de persistance classique",
+        "La liste des périphériques USB connectés",
+        "Les mots de passe stockés en clair"
+      ],
+      "question": "Que révèle la clé de registre Run/RunOnce dans une investigation disque ?",
+      "difficulty": "easy",
+      "explanation": "Run/RunOnce révèle les programmes configurés pour démarrer automatiquement, un vecteur de persistance classique."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "timestomping",
+        "chapitre-4"
+      ],
+      "correct": 1,
+      "options": [
+        "Les métadonnées MACB n'existent que sous Linux",
+        "Un attaquant expérimenté peut manipuler ces métadonnées (timestomping) pour masquer la date réelle d'un dépôt de fichier",
+        "Les métadonnées MACB sont toujours chiffrées et illisibles",
+        "Elles ne concernent que les fichiers systèmes protégés"
+      ],
+      "question": "Pourquoi une timeline construite uniquement à partir des métadonnées MACB peut-elle induire un analyste en erreur ?",
+      "difficulty": "hard",
+      "explanation": "Le timestomping permet de manipuler les métadonnées MACB ; la timeline doit donc être corroborée par d'autres sources."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "event-id",
+        "chapitre-5"
+      ],
+      "correct": 1,
+      "options": [
+        "4624",
+        "4688",
+        "7045",
+        "1102"
+      ],
+      "question": "Quel Event ID Windows correspond à la création d'un processus, incluant potentiellement la ligne de commande complète ?",
+      "difficulty": "medium",
+      "explanation": "L'Event ID 4688 correspond à la création de processus, avec la ligne de commande si l'audit avancé est activé."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "fuseaux-horaires",
+        "chapitre-5"
+      ],
+      "correct": 1,
+      "options": [
+        "Pour respecter une norme esthétique de présentation",
+        "Sans cela, un événement peut sembler antérieur à sa cause réelle, faussant la chronologie",
+        "Cela n'a aucun impact sur la corrélation",
+        "Les logs non synchronisés sont rejetés automatiquement par les SIEM"
+      ],
+      "question": "Pourquoi faut-il synchroniser les fuseaux horaires avant de corréler des logs multi-sources ?",
+      "difficulty": "medium",
+      "explanation": "Une désynchronisation des fuseaux horaires peut inverser l'ordre apparent des événements et fausser toute l'analyse."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "event-id",
+        "chapitre-5"
+      ],
+      "correct": 2,
+      "options": [
+        "4624",
+        "4688",
+        "1102",
+        "4104"
+      ],
+      "question": "Quel Event ID est généré lorsqu'un journal d'audit est effacé, souvent par un attaquant cherchant à masquer ses traces ?",
+      "difficulty": "hard",
+      "explanation": "L'Event ID 1102 signale l'effacement du journal d'audit, un indicateur de compromission fréquent."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "correlation-causalite",
+        "chapitre-5"
+      ],
+      "correct": 1,
+      "options": [
+        "Oui, toujours, par définition de la corrélation",
+        "Non, une hypothèse de lien doit être corroborée par d'autres preuves",
+        "Oui, mais uniquement si les deux proviennent du même serveur",
+        "Non, sauf si les événements portent le même Event ID"
+      ],
+      "question": "Deux événements proches dans le temps constituent-ils automatiquement une preuve de lien causal ?",
+      "difficulty": "easy",
+      "explanation": "La proximité temporelle ne suffit pas ; une hypothèse de lien causal doit toujours être corroborée."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "capture-reseau",
+        "chapitre-6"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'elle est automatiquement sauvegardée sur un cloud tiers",
+        "Parce qu'elle est collectée indépendamment de la machine compromise",
+        "Parce que les attaquants ne savent jamais qu'une sonde existe",
+        "Parce que le trafic réseau ne peut techniquement jamais être supprimé"
+      ],
+      "question": "Pourquoi une capture réseau collectée par une sonde externe résiste-t-elle à un nettoyage local effectué par l'attaquant ?",
+      "difficulty": "medium",
+      "explanation": "La sonde réseau étant indépendante de la machine compromise, elle échappe à toute action de nettoyage de l'attaquant."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "beaconing",
+        "chapitre-6"
+      ],
+      "correct": 1,
+      "options": [
+        "Une technique de compression du trafic",
+        "Des connexions sortantes à intervalles très réguliers vers la même destination, typiques d'un malware C2",
+        "Un protocole de chiffrement TLS 1.3",
+        "Une méthode de scan de ports"
+      ],
+      "question": "Qu'est-ce que le \"beaconing\" en analyse réseau ?",
+      "difficulty": "easy",
+      "explanation": "Le beaconing désigne des connexions périodiques très régulières vers la même destination, un signe classique de malware C2."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "tls",
+        "chapitre-6"
+      ],
+      "correct": 0,
+      "options": [
+        "Le SNI (Server Name Indication)",
+        "Le corps du message HTTP",
+        "Le contenu du cookie de session",
+        "La clé privée du serveur"
+      ],
+      "question": "Quelle métadonnée du handshake TLS reste exploitable pour identifier le domaine visé malgré le chiffrement ?",
+      "difficulty": "medium",
+      "explanation": "Le SNI révèle le domaine visé même si le contenu de la session TLS reste chiffré."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "wireshark",
+        "chapitre-6"
+      ],
+      "correct": 2,
+      "options": [
+        "dns and ip.addr",
+        "http.request",
+        "tcp.analysis.retransmission",
+        "tcp.port == 443"
+      ],
+      "question": "Quel filtre Wireshark permet d'identifier des retransmissions TCP, parfois révélatrices d'un tunnel C2 mal implémenté ?",
+      "difficulty": "hard",
+      "explanation": "Le filtre tcp.analysis.retransmission isole les retransmissions, parfois liées à un tunnel C2 instable."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "analyse-statique",
+        "chapitre-7"
+      ],
+      "correct": 1,
+      "options": [
+        "L'exécuter directement en sandbox",
+        "L'analyse statique (hash, chaînes, imports, signature), sans exécution",
+        "La suppression immédiate du fichier",
+        "L'envoi du fichier par email à toute l'équipe"
+      ],
+      "question": "Quelle est la première étape recommandée face à un fichier exécutable suspect ?",
+      "difficulty": "easy",
+      "explanation": "L'analyse statique, sans exécution, doit toujours précéder toute autre étape car elle ne présente aucun risque."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "packing",
+        "chapitre-7"
+      ],
+      "correct": 1,
+      "options": [
+        "Le packing supprime le fichier du disque",
+        "Les chaînes et imports visibles ne reflètent que la couche d'emballage, pas le comportement réel révélé à l'exécution",
+        "Un malware packé ne peut pas être analysé en sandbox",
+        "Le packing empêche tout calcul de hash"
+      ],
+      "question": "Pourquoi un malware \"packé\" limite-t-il l'efficacité de l'analyse statique seule ?",
+      "difficulty": "medium",
+      "explanation": "Le packing masque le comportement réel du malware, visible seulement lors de l'analyse dynamique."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "evasion-sandbox",
+        "chapitre-7"
+      ],
+      "correct": 1,
+      "options": [
+        "Une méthode pour supprimer une sandbox du système",
+        "La capacité d'un malware à détecter la virtualisation et à masquer son comportement malveillant en conséquence",
+        "Un bug connu affectant tous les antivirus",
+        "Une technique de chiffrement du trafic réseau"
+      ],
+      "question": "Qu'est-ce que l'évasion de sandbox ?",
+      "difficulty": "hard",
+      "explanation": "L'évasion de sandbox permet à un malware sophistiqué de détecter un environnement virtualisé et de s'abstenir d'agir."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "fait-hypothese",
+        "chapitre-8"
+      ],
+      "correct": 1,
+      "options": [
+        "Pour respecter uniquement une convention de mise en forme",
+        "Pour préserver la crédibilité du rapport, notamment en cas de contestation juridique",
+        "Parce que les hypothèses sont interdites par la loi",
+        "Parce que les faits établis ne nécessitent aucune preuve"
+      ],
+      "question": "Pourquoi un rapport DFIR doit-il distinguer explicitement les faits établis des hypothèses non confirmées ?",
+      "difficulty": "medium",
+      "explanation": "Confondre fait et hypothèse expose l'organisation à un risque de crédibilité majeur en cas de contestation."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "post-mortem",
+        "chapitre-8"
+      ],
+      "correct": 0,
+      "options": [
+        "Une réunion post-mortem",
+        "Un comité budgétaire annuel",
+        "Une revue de code",
+        "Un audit PCI-DSS"
+      ],
+      "question": "Quel type de réunion post-incident permet de partager la chronologie complète et d'identifier les enseignements avec toutes les équipes impliquées ?",
+      "difficulty": "easy",
+      "explanation": "La réunion post-mortem rassemble toutes les équipes impliquées pour partager la chronologie et les enseignements."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "retour-experience",
+        "chapitre-8"
+      ],
+      "correct": 1,
+      "options": [
+        "Quel est le montant de l'amende potentielle ?",
+        "Pourquoi l'incident n'a-t-il pas été détecté plus tôt ?",
+        "Qui a écrit le rapport ?",
+        "Combien de temps a duré l'acquisition disque ?"
+      ],
+      "question": "Selon la méthodologie de clôture d'investigation, quelle question va au-delà du simple \"comment corriger la faille exploitée\" ?",
+      "difficulty": "hard",
+      "explanation": "La question la plus utile interroge les défaillances de détection, au-delà du simple correctif de la faille exploitée."
+    },
+    {
+      "id": "e29",
+      "question": "Un serveur de production semble compromis par un ransomware en cours de chiffrement. L'équipe IT veut le redémarrer immédiatement. Quel est le principal risque pour l'investigation forensique ?",
+      "options": [
+        "Le redémarrage entraîne la perte de la mémoire vive et des preuves volatiles qu'elle contient",
+        "Le redémarrage accélère le chiffrement des fichiers restants",
+        "Le redémarrage invalide automatiquement la licence de l'OS",
+        "Le redémarrage empêche toute réinstallation ultérieure du système"
+      ],
+      "correct": 0,
+      "explanation": "Redémarrer efface la mémoire vive, qui peut contenir des preuves critiques (processus injectés, clés de chiffrement, connexions C2) impossibles à récupérer ensuite.",
+      "difficulty": "easy",
+      "tags": [
+        "dfir",
+        "methodologie",
+        "volatilite"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Selon la distinction entre réponse à incident et forensique numérique, quel élément est correct ?",
+      "options": [
+        "La réponse à incident vise à contenir rapidement la menace, quitte à accepter des compromis, tandis que la forensique exige la préservation stricte de l'intégrité des preuves",
+        "La forensique numérique doit toujours être réalisée avant la réponse à incident",
+        "La réponse à incident est pilotée exclusivement par des analystes DFIR spécialisés",
+        "La forensique numérique se mesure toujours en minutes, comme la réponse à incident"
+      ],
+      "correct": 0,
+      "explanation": "La réponse à incident est rapide et orientée confinement, quitte à accepter des compromis, tandis que la forensique numérique exige rigueur et préservation stricte des preuves, sur une échelle de temps plus longue.",
+      "difficulty": "easy",
+      "tags": [
+        "dfir",
+        "methodologie",
+        "ir"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Quel est l'avantage des outils forensiques dc3dd ou dcfldd par rapport à un `dd` classique suivi d'un `sha256sum` séparé ?",
+      "options": [
+        "Ils calculent le hash directement pendant l'acquisition, réduisant le risque d'erreur humaine lié à une étape séparée",
+        "Ils compressent automatiquement l'image pour réduire l'espace de stockage",
+        "Ils chiffrent l'image disque avec une clé propre à l'enquêteur",
+        "Ils permettent de se passer totalement d'un write-blocker"
+      ],
+      "correct": 0,
+      "explanation": "dc3dd et dcfldd sont des variantes forensiques de dd qui calculent le hash pendant l'acquisition, évitant une étape séparée et le risque d'erreur humaine associé.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "acquisition",
+        "outils"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Dans une fiche de collecte d'acquisition forensique, quel élément constitue le premier maillon de la chaîne de custody ?",
+      "options": [
+        "L'identité du collecteur et l'horodatage précis de l'acquisition",
+        "Le numéro de série du support uniquement",
+        "La version du système d'exploitation du poste d'analyse",
+        "Le nom de l'antivirus installé sur le poste compromis"
+      ],
+      "correct": 0,
+      "explanation": "L'identité du collecteur et un horodatage précis constituent le premier maillon documenté de la chaîne de custody, indispensable à la recevabilité de la preuve.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "acquisition",
+        "chaine-de-custody"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Concernant l'acquisition physique (bit-à-bit) d'un support de stockage, lesquelles de ces affirmations sont vraies ? (2 réponses)",
+      "options": [
+        "Elle capture également l'espace non alloué du disque",
+        "Elle est plus rapide qu'une acquisition logique dans tous les cas",
+        "Elle permet de récupérer des fichiers supprimés non encore écrasés",
+        "Elle ne nécessite jamais de write-blocker, contrairement à l'acquisition logique"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "L'acquisition physique copie tout le support y compris l'espace non alloué, ce qui permet de récupérer des fichiers supprimés non encore écrasés. Elle est en réalité plus lente qu'une acquisition logique, et le write-blocker s'applique aux deux méthodes.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "acquisition",
+        "imagerie"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Pourquoi Volatility doit-il identifier précisément le profil (version de l'OS) du système avant d'analyser un dump mémoire ?",
+      "options": [
+        "Pour interpréter correctement les structures internes de la mémoire, qui diffèrent selon la version de l'OS",
+        "Pour vérifier que la licence Windows du poste analysé est valide",
+        "Pour compresser automatiquement le dump mémoire avant analyse",
+        "Pour désactiver les protections antivirus du poste d'analyse"
+      ],
+      "correct": 0,
+      "explanation": "Les structures internes du noyau et de la mémoire varient selon la version de l'OS ; Volatility doit la connaître exactement pour les interpréter (profil choisi à la main dans Volatility 2, tables de symboles détectées automatiquement dans Volatility 3).",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "memoire",
+        "volatility"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Une ligne de commande extraite via `windows.cmdline` contient un argument encodé en Base64 précédé de `-enc`. Que suggère typiquement cet indicateur ?",
+      "options": [
+        "Une technique classique d'obfuscation PowerShell utilisée par de nombreux malwares",
+        "Une simple mise à jour automatique de Windows",
+        "Un test de performance réseau lancé par l'administrateur",
+        "Une sauvegarde planifiée du registre système"
+      ],
+      "correct": 0,
+      "explanation": "L'argument `-enc` suivi de contenu Base64 est une technique classique d'obfuscation PowerShell, très fréquemment utilisée par des malwares pour masquer leur commande réelle.",
+      "difficulty": "easy",
+      "tags": [
+        "dfir",
+        "memoire",
+        "powershell"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Un analyste souhaite vérifier si un malware communique actuellement avec un serveur externe. Pourquoi cette information ne serait-elle pas visible via une simple analyse disque, contrairement à un dump mémoire analysé avec `windows.netscan` ?",
+      "options": [
+        "Les connexions réseau actives n'existent que dans l'état volatile de la mémoire au moment de l'incident, sans trace persistante équivalente sur le disque",
+        "Le disque ne peut techniquement pas stocker d'adresses IP",
+        "L'analyse disque est toujours plus lente que l'analyse mémoire",
+        "Les connexions réseau sont automatiquement chiffrées sur le disque"
+      ],
+      "correct": 0,
+      "explanation": "Les connexions réseau actives sont un état volatile capturé uniquement au moment du dump mémoire ; le disque ne conserve pas d'équivalent persistant de cet état en temps réel.",
+      "difficulty": "hard",
+      "tags": [
+        "dfir",
+        "memoire",
+        "reseau"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Que peut révéler l'examen des métadonnées du dossier $Recycle.Bin sur un système Windows, même après un vidage apparent de la corbeille ?",
+      "options": [
+        "Le nom original et la date de suppression de fichiers, souvent conservés dans les métadonnées",
+        "Le mot de passe du compte utilisateur ayant supprimé les fichiers",
+        "La liste complète des périphériques USB connectés",
+        "Le contenu intégral et immédiat des fichiers supprimés, sans aucune récupération nécessaire"
+      ],
+      "correct": 0,
+      "explanation": "Le dossier $Recycle.Bin conserve des métadonnées (nom original, date de suppression) même après un vidage apparent, utiles pour reconstituer les actions d'un attaquant.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "disque",
+        "artefacts-windows"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Que contient la $MFT (Master File Table) d'un volume NTFS, exploitée en investigation disque ?",
+      "options": [
+        "Les métadonnées de tous les fichiers du volume, y compris certaines traces de fichiers supprimés récemment",
+        "Uniquement la liste des programmes installés",
+        "Les mots de passe stockés en clair du système",
+        "Le contenu chiffré de la mémoire vive au moment de l'extinction"
+      ],
+      "correct": 0,
+      "explanation": "La $MFT recense les métadonnées de tous les fichiers d'un volume NTFS, y compris des traces de fichiers supprimés récemment, avant écrasement de leur espace.",
+      "difficulty": "easy",
+      "tags": [
+        "dfir",
+        "disque",
+        "ntfs"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Un fichier malveillant présente une date de création antérieure à l'installation du système d'exploitation, ce qui suggère un timestomping. Lesquelles de ces sources permettraient de corroborer cette hypothèse ? (2 réponses)",
+      "options": [
+        "Les journaux d'événements Windows (EVTX)",
+        "Les artefacts Prefetch du système",
+        "La couleur de l'icône du fichier dans l'explorateur",
+        "Le fond d'écran configuré sur le poste"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Les journaux d'événements et les artefacts Prefetch sont des sources indépendantes des métadonnées de fichiers, permettant de corroborer ou d'infirmer une incohérence temporelle suspecte comme un timestomping.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "disque",
+        "timestomping"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Quel Event ID Windows correspond à l'installation d'un nouveau service, souvent utilisé comme vecteur de persistance par un attaquant ?",
+      "options": [
+        "7045",
+        "4624",
+        "1102",
+        "4104"
+      ],
+      "correct": 0,
+      "explanation": "L'Event ID 7045 (journal System) signale l'installation d'un nouveau service, un vecteur de persistance classique exploité par les attaquants.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "logs",
+        "event-id"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Un Event ID 4624 avec un type de connexion \"3\" (réseau) est suivi, quelques secondes plus tard sur la même machine, d'un Event ID 4688. Que suggère fortement cette séquence corrélée ?",
+      "options": [
+        "Un mouvement latéral réussi de l'attaquant vers cette machine",
+        "Une simple mise à jour automatique planifiée",
+        "Un échec d'authentification sans conséquence",
+        "Une déconnexion normale de l'utilisateur légitime"
+      ],
+      "correct": 0,
+      "explanation": "Une connexion réseau (type 3) immédiatement suivie d'une création de processus sur la même machine est un motif classique de mouvement latéral réussi.",
+      "difficulty": "hard",
+      "tags": [
+        "dfir",
+        "logs",
+        "mouvement-lateral"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Lors de l'analyse d'une capture réseau, des requêtes DNS vers des domaines générés algorithmiquement (DGA) constituent un indicateur de quoi ?",
+      "options": [
+        "Une communication potentielle avec une infrastructure de commande et contrôle (C2)",
+        "Une simple erreur de configuration DNS locale",
+        "Une mise en cache normale du navigateur",
+        "Une synchronisation d'horloge NTP"
+      ],
+      "correct": 0,
+      "explanation": "Les domaines générés algorithmiquement (DGA) sont une technique utilisée par des malwares pour joindre dynamiquement leur infrastructure C2, et constituent un indicateur de compromission réseau classique.",
+      "difficulty": "easy",
+      "tags": [
+        "dfir",
+        "reseau",
+        "dns"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Que révèle l'empreinte JA3/JA3S calculée lors d'un handshake TLS, même si le contenu de la session reste chiffré ?",
+      "options": [
+        "Une signature de la bibliothèque TLS utilisée par le client, parfois caractéristique d'un outil offensif connu",
+        "Le contenu exact des requêtes HTTP échangées",
+        "Le mot de passe utilisé pour établir la connexion",
+        "La géolocalisation précise du serveur distant"
+      ],
+      "correct": 0,
+      "explanation": "JA3/JA3S est une empreinte de la bibliothèque TLS du client, exploitable même sur trafic chiffré, et parfois caractéristique d'outils offensifs connus.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "reseau",
+        "tls"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Même lorsque le trafic est entièrement chiffré en TLS, lesquelles de ces métadonnées restent exploitables par un analyste réseau ? (2 réponses)",
+      "options": [
+        "Le SNI (Server Name Indication) du handshake",
+        "La taille et le timing des paquets échangés",
+        "Le contenu déchiffré des en-têtes HTTP",
+        "Le mot de passe applicatif transmis dans la session"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le SNI et les motifs de taille/timing des paquets restent observables malgré le chiffrement TLS, contrairement au contenu applicatif qui reste protégé.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "reseau",
+        "chiffrement"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Lors d'une analyse statique, un binaire suspect importe les fonctions Windows `CreateRemoteThread` et `VirtualAllocEx`. Quelle capacité ces imports suggèrent-ils fortement ?",
+      "options": [
+        "Une capacité d'injection de code dans un autre processus",
+        "Une simple fonction d'impression de documents",
+        "Une capacité de compression de fichiers",
+        "Une fonction de mise à jour automatique du binaire"
+      ],
+      "correct": 0,
+      "explanation": "`CreateRemoteThread` et `VirtualAllocEx` sont des fonctions classiquement utilisées pour allouer de la mémoire dans un processus distant et y injecter du code, une technique d'injection de processus.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "malware",
+        "analyse-statique"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Dans une méthodologie raisonnable d'analyse malware, quelle étape intervient typiquement entre l'analyse statique et l'analyse dynamique en sandbox ?",
+      "options": [
+        "La recherche de renseignement (threat intel) pour vérifier si le hash ou l'infrastructure sont déjà documentés",
+        "Le reverse engineering complet du binaire",
+        "La suppression définitive du fichier suspect",
+        "L'exécution directe sur un poste de production"
+      ],
+      "correct": 0,
+      "explanation": "Après l'analyse statique, la recherche de renseignement (threat intel) permet de vérifier si le hash ou l'infrastructure sont déjà documentés publiquement, avant de passer à l'analyse dynamique si nécessaire.",
+      "difficulty": "hard",
+      "tags": [
+        "dfir",
+        "malware",
+        "methodologie"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Dans la structure d'un rapport d'investigation DFIR, que doit préciser la section \"vecteur d'accès initial\" ?",
+      "options": [
+        "Comment l'attaquant est entré : phishing, exploitation d'une vulnérabilité, identifiants compromis",
+        "Le budget alloué à la remédiation",
+        "La liste des congés de l'équipe SOC pendant l'incident",
+        "Le nom commercial de l'antivirus installé"
+      ],
+      "correct": 0,
+      "explanation": "Le vecteur d'accès initial décrit précisément comment l'attaquant est entré : phishing, exploitation d'une vulnérabilité, ou identifiants compromis.",
+      "difficulty": "easy",
+      "tags": [
+        "dfir",
+        "rapport",
+        "structure"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Selon la méthodologie de clôture d'investigation, pourquoi une réunion post-mortem qui se limite à conclure \"nous avons corrigé la vulnérabilité\" rate-t-elle l'essentiel de sa valeur ?",
+      "options": [
+        "Parce qu'elle n'interroge pas pourquoi la détection de l'incident a été tardive",
+        "Parce qu'elle prend toujours plus de deux heures",
+        "Parce qu'elle doit obligatoirement se tenir en présence d'un avocat",
+        "Parce qu'elle remplace automatiquement le rapport écrit"
+      ],
+      "correct": 0,
+      "explanation": "Se contenter de corriger la vulnérabilité exploitée sans interroger les défaillances de détection fait manquer l'essentiel de la valeur du retour d'expérience.",
+      "difficulty": "medium",
+      "tags": [
+        "dfir",
+        "rapport",
+        "retour-experience"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

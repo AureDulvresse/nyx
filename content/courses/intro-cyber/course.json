@@ -1,0 +1,31 @@
+{
+  "title": "Introduction Cybersécurité",
+  "category": "Fondamentaux",
+  "color": "#a371f7",
+  "order": 4,
+  "icon": "ShieldKeyIcon",
+  "dependsOn": [],
+  "description": "Les fondations avant tout le reste : triade CIA, cadre légal du hacking éthique, méthodologie de pentest et gestion des risques.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Fondamentaux de la cybersécurité"
+    },
+    {
+      "number": 2,
+      "title": "Cadre légal et éthique du hacking"
+    },
+    {
+      "number": 3,
+      "title": "Méthodologie d'un test d'intrusion"
+    },
+    {
+      "number": 4,
+      "title": "Gestion des risques et normes de sécurité"
+    },
+    {
+      "number": 5,
+      "title": "Construire son parcours et choisir ses certifications"
+    }
+  ]
+}

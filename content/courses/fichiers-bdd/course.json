@@ -1,0 +1,42 @@
+{
+  "title": "Fichiers et Bases de Données",
+  "category": "Fondamentaux",
+  "color": "#0891b2",
+  "order": 20,
+  "icon": "Database01Icon",
+  "dependsOn": [
+    "linux",
+    "web-security"
+  ],
+  "description": "Des systèmes de fichiers aux bases relationnelles et NoSQL : structure interne, sécurité, injection SQL en profondeur et intégrité des données.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Systèmes de fichiers — structure et métadonnées"
+    },
+    {
+      "number": 2,
+      "title": "Formats de fichiers — structure interne"
+    },
+    {
+      "number": 3,
+      "title": "Fondamentaux des bases de données relationnelles"
+    },
+    {
+      "number": 4,
+      "title": "Bases de données NoSQL"
+    },
+    {
+      "number": 5,
+      "title": "Sécurité des bases de données"
+    },
+    {
+      "number": 6,
+      "title": "Injection SQL en profondeur — au-delà des bases"
+    },
+    {
+      "number": 7,
+      "title": "Sauvegarde et intégrité des données"
+    }
+  ]
+}

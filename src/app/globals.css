@@ -1,27 +1,153 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* `dark:` suit le thème choisi (data-theme), ou le système quand aucun n'est forcé. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Nyx — cadre nuit, canevas de lecture.
+ * La navigation vit dans le cadre sombre ; le contenu est posé sur un canevas clair (papier) ou
+ * sombre (nuit douce) selon le thème. Pensé pour de longues sessions : contrastes AA sans blanc
+ * pur ni noir pur, un seul violet de marque, pastels réservés aux fonds d'encarts. Les blocs de
+ * code et le terminal restent sombres dans les deux thèmes.
+ */
 :root {
-  --background: #0d1117;
-  --surface: #161b22;
-  --border: #30363d;
-  --text-primary: #e6edf3;
-  --text-secondary: #8b949e;
-  --green: #3fb950;
-  --blue: #58a6ff;
-  --red: #f85149;
-  --orange: #e3b341;
-  --purple: #a371f7;
-  --teal: #2dd4bf;
-  --violet-nyx: #7c3aed;
+  /* Clair « papier » : pas de blanc pur ni de noir pur, pour limiter l'éblouissement. */
+  --frame: #151826;
+  --frame-raised: #232739;
+  --frame-text: #eceaf4;
+  --frame-muted: #9196ad;
+  --frame-active: #fbfaf7;
+  --frame-active-text: #151826;
+
+  --background: #f1f0ec;
+  --surface: #fbfaf7;
+  --surface-raised: #ecebe6;
+  --border: #e1dfd8;
+  --border-strong: #c9c6bd;
+  --text-primary: #1c1e27;
+  --text-secondary: #4b4f5e;
+  --text-muted: #80838f;
+
+  /* Marque Nyx : un seul violet nuit, décliné par thème. */
+  --violet-nyx: #5b47e0;
+  --purple: #4936c4;
+  --green: #2c7d50;
+  --blue: #2d5cc4;
+  --red: #b9423c;
+  --orange: #a35d0d;
+  --teal: #197c72;
+
+  --lime: #e4efd3;
+  --lavender: #e8e5f8;
+  --coral: #f5e0db;
+  --sky: #dfe7f5;
+  --sand: #f3e9d4;
+
+  --code-bg: #171a26;
+  --code-text: #e3e1db;
+  --shadow: rgba(28, 30, 39, 0.06);
+}
+
+/* Sombre « nuit douce » : fond indigo profond, texte ivoire atténué (pas de #fff). */
+:root[data-theme='dark'] {
+  --frame: #0b0d13;
+  --frame-raised: #1b1e2b;
+  --frame-text: #e4e2dc;
+  --frame-muted: #858a9f;
+  --frame-active: #2c3044;
+  --frame-active-text: #ece9f8;
+
+  --background: #12141c;
+  --surface: #191c26;
+  --surface-raised: #21242f;
+  --border: #2a2e3a;
+  --border-strong: #3a3f4e;
+  --text-primary: #e4e2dc;
+  --text-secondary: #a8aab4;
+  --text-muted: #747887;
+
+  --violet-nyx: #7f6ef5;
+  --purple: #ab9ffb;
+  --green: #73c495;
+  --blue: #86a9ee;
+  --red: #ec8c84;
+  --orange: #e1af67;
+  --teal: #62c9bc;
+
+  --lime: #1d2a20;
+  --lavender: #25223b;
+  --coral: #33211f;
+  --sky: #1b2436;
+  --sand: #2f2818;
+
+  --code-bg: #0d0f15;
+  --code-text: #e1dfd8;
+  --shadow: rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --frame: #0b0d13;
+    --frame-raised: #1b1e2b;
+    --frame-text: #e4e2dc;
+    --frame-muted: #858a9f;
+  --frame-active: #2c3044;
+  --frame-active-text: #ece9f8;
+
+    --background: #12141c;
+    --surface: #191c26;
+    --surface-raised: #21242f;
+    --border: #2a2e3a;
+    --border-strong: #3a3f4e;
+    --text-primary: #e4e2dc;
+    --text-secondary: #a8aab4;
+    --text-muted: #747887;
+
+    --violet-nyx: #7f6ef5;
+    --purple: #ab9ffb;
+    --green: #73c495;
+    --blue: #86a9ee;
+    --red: #ec8c84;
+    --orange: #e1af67;
+    --teal: #62c9bc;
+
+    --lime: #1d2a20;
+    --lavender: #25223b;
+    --coral: #33211f;
+    --sky: #1b2436;
+    --sand: #2f2818;
+
+    --code-bg: #0d0f15;
+    --code-text: #e1dfd8;
+    --shadow: rgba(0, 0, 0, 0.25);
+  }
 }
 
 @theme inline {
+  --color-frame: var(--frame);
+  --color-frame-raised: var(--frame-raised);
+  --color-frame-text: var(--frame-text);
+  --color-frame-muted: var(--frame-muted);
+  --color-frame-active: var(--frame-active);
+  --color-frame-active-text: var(--frame-active-text);
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
   --color-green: var(--green);
   --color-blue: var(--blue);
   --color-red: var(--red);
@@ -29,17 +155,86 @@
   --color-purple: var(--purple);
   --color-teal: var(--teal);
   --color-violet-nyx: var(--violet-nyx);
+  --color-lime: var(--lime);
+  --color-lavender: var(--lavender);
+  --color-coral: var(--coral);
+  --color-sky: var(--sky);
+  --color-sand: var(--sand);
+  --color-code-bg: var(--code-bg);
+  --color-code-text: var(--code-text);
+  --shadow-card: 0 1px 2px var(--shadow);
+
+  /* Noms sémantiques shadcn/ui → tokens Nyx, pour utiliser les composants du registre tels quels. */
+  --color-foreground: var(--text-primary);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--violet-nyx);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--surface-raised);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--surface-raised);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--lavender);
+  --color-accent-foreground: var(--purple);
+  --color-destructive: var(--red);
+  --color-input: var(--border-strong);
+  --color-ring: var(--violet-nyx);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-jakarta);
 }
 
 * {
   border-color: var(--border);
 }
 
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+    color-scheme: dark;
+  }
+}
+
+/* Confort : on respecte « réduire les animations » du système. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 body {
-  background: var(--background);
+  background: var(--frame);
   color: var(--text-primary);
+}
+
+/* Canevas de contenu : fin quadrillage de points, comme une feuille de travail. */
+.canvas {
+  background-color: var(--background);
+  background-image: radial-gradient(color-mix(in srgb, var(--text-muted) 22%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet-nyx);
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {
@@ -48,16 +243,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--border-strong);
   border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 input:-webkit-autofill,
@@ -67,4 +260,131 @@ input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text-primary);
   caret-color: var(--text-primary);
   transition: background-color 9999s ease-in-out 0s;
+}
+
+.font-display {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Corps de chapitre : colonne de lecture ~70 caractères, interlignage généreux. */
+.reading {
+  --tw-prose-body: var(--text-secondary);
+  --tw-prose-headings: var(--text-primary);
+  --tw-prose-bold: var(--text-primary);
+  --tw-prose-links: var(--purple);
+  --tw-prose-code: var(--purple);
+  --tw-prose-quotes: var(--text-secondary);
+  --tw-prose-quote-borders: var(--violet-nyx);
+  --tw-prose-bullets: var(--text-muted);
+  --tw-prose-counters: var(--text-muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--border-strong);
+  --tw-prose-td-borders: var(--border);
+  --tw-prose-pre-bg: var(--code-bg);
+  --tw-prose-pre-code: var(--code-text);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  /* Long tokens (URLs, hashes, commands in inline code) wrap instead of overflowing the column. */
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.reading :where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.reading :where(h2, h3) {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 6rem;
+}
+
+.reading :where(h2) {
+  font-size: 1.6rem;
+  margin-top: 3.25rem;
+}
+
+.reading :where(h2 a, h3 a) {
+  text-decoration: none;
+  color: inherit;
+}
+
+.reading :where(pre) {
+  border-radius: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.reading :where(:not(pre) > code) {
+  background: var(--lavender);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.35em;
+  font-weight: 500;
+}
+
+.reading :where(:not(pre) > code)::before,
+.reading :where(:not(pre) > code)::after {
+  content: none;
+}
+
+/* Coloration syntaxique (rehype-highlight) — sur fond de code sombre. */
+pre .hljs-comment,
+pre .hljs-quote {
+  color: #7c869e;
+  font-style: italic;
+}
+pre .hljs-keyword,
+pre .hljs-selector-tag,
+pre .hljs-built_in {
+  color: #b9a7ff;
+}
+pre .hljs-string,
+pre .hljs-attr,
+pre .hljs-addition {
+  color: #9be38d;
+}
+pre .hljs-number,
+pre .hljs-literal,
+pre .hljs-variable,
+pre .hljs-template-variable {
+  color: #f6c177;
+}
+pre .hljs-title,
+pre .hljs-section,
+pre .hljs-function {
+  color: #8ab4ff;
+}
+pre .hljs-deletion,
+pre .hljs-meta {
+  color: #ff8f8f;
+}
+pre .hljs-type,
+pre .hljs-params {
+  color: #6fe0d2;
+}
+
+/* Squelette de chargement : reflet lent et peu contrasté (pas de clignotement). */
+@keyframes skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-raised) 25%,
+    color-mix(in srgb, var(--border) 70%, var(--surface-raised)) 50%,
+    var(--surface-raised) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.8s ease-in-out infinite;
 }

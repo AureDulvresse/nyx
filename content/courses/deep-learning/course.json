@@ -1,0 +1,42 @@
+{
+  "title": "Deep Learning",
+  "category": "IA / Cyber",
+  "color": "#fb923c",
+  "order": 22,
+  "icon": "Layers01Icon",
+  "dependsOn": [
+    "machine-learning",
+    "algebre-lineaire"
+  ],
+  "description": "Des réseaux de neurones aux Transformers : rétropropagation, CNN, RNN, attention, entraînement et limites en cybersécurité.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Le perceptron et la descente de gradient"
+    },
+    {
+      "number": 2,
+      "title": "Réseaux de neurones profonds et rétropropagation"
+    },
+    {
+      "number": 3,
+      "title": "Réseaux de neurones convolutifs (CNN)"
+    },
+    {
+      "number": 4,
+      "title": "Réseaux de neurones récurrents et séquences (RNN/LSTM)"
+    },
+    {
+      "number": 5,
+      "title": "Les Transformers et l'attention"
+    },
+    {
+      "number": 6,
+      "title": "Entraîner un modèle deep learning — GPU, batchs, régularisation"
+    },
+    {
+      "number": 7,
+      "title": "Déploiement et limites du deep learning en sécurité"
+    }
+  ]
+}

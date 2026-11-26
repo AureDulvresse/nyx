@@ -1,0 +1,822 @@
+{
+  "title": "Examen final — Linux pour la Cybersécurité",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "filesystem"
+      ],
+      "correct": 0,
+      "options": [
+        "/",
+        "C:\\",
+        "/root",
+        "/home"
+      ],
+      "question": "Quel répertoire constitue la racine unique de l'arborescence Linux, sans lettres de lecteur comme sous Windows ?",
+      "difficulty": "easy",
+      "explanation": "Sous Linux, tout part d'une racine unique `/`, contrairement à Windows qui utilise des lettres de lecteur."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "kali"
+      ],
+      "correct": 0,
+      "options": [
+        "Plus de 600",
+        "Environ 50",
+        "Plus de 5000",
+        "Environ 20"
+      ],
+      "question": "Combien d'outils de pentest, d'audit et de forensique embarque approximativement Kali Linux ?",
+      "difficulty": "easy",
+      "explanation": "Kali Linux embarque plus de 600 outils dédiés au pentest, à l'audit et à la forensique."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "permissions"
+      ],
+      "correct": 0,
+      "options": [
+        "chmod 755 script.sh",
+        "chown 755 script.sh",
+        "chmod +x 755",
+        "chgrp 755 script.sh"
+      ],
+      "question": "Quelle commande attribue les permissions 755 à un script nommé script.sh ?",
+      "difficulty": "medium",
+      "explanation": "`chmod` modifie les permissions d'un fichier ; 755 correspond à rwxr-xr-x."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "suid"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'ils s'exécutent avec les droits de leur propriétaire, souvent root, ce qui en fait un vecteur d'élévation de privilèges",
+        "Parce qu'ils consomment plus de mémoire que les autres binaires",
+        "Parce qu'ils sont automatiquement supprimés lors des mises à jour",
+        "Parce qu'ils ne peuvent être exécutés que directement par root"
+      ],
+      "question": "Pourquoi les binaires SUID constituent-ils un point d'attention particulier en audit de sécurité ?",
+      "difficulty": "medium",
+      "explanation": "Un binaire SUID tourne avec les droits de son propriétaire (souvent root), ce qui en fait un vecteur classique d'élévation de privilèges."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "wordlists"
+      ],
+      "correct": 0,
+      "options": [
+        "/usr/share/wordlists",
+        "/var/wordlists",
+        "/etc/wordlists",
+        "/opt/wordlists"
+      ],
+      "question": "Quel répertoire contient typiquement les dictionnaires (wordlists) utilisés pour le bruteforce sous Kali ?",
+      "difficulty": "hard",
+      "explanation": "`/usr/share/wordlists` est l'emplacement standard des dictionnaires de bruteforce sur Kali Linux."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "permissions"
+      ],
+      "correct": 0,
+      "options": [
+        "Propriétaire, groupe, autres",
+        "Root, admin, invité",
+        "Lecture, écriture, exécution",
+        "Local, réseau, distant"
+      ],
+      "question": "Quelles sont les trois catégories concernées par les permissions rwx d'un fichier Linux ?",
+      "difficulty": "easy",
+      "explanation": "Les permissions rwx s'appliquent à trois catégories distinctes : le propriétaire, le groupe, et les autres."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "sticky-bit"
+      ],
+      "correct": 0,
+      "options": [
+        "Le sticky bit",
+        "Le bit SUID",
+        "Le bit SGID",
+        "Le bit d'exécution"
+      ],
+      "question": "Quel bit spécial garantit que seul le propriétaire d'un fichier peut le supprimer dans un répertoire partagé comme /tmp ?",
+      "difficulty": "medium",
+      "explanation": "Le sticky bit (`chmod +t`) restreint la suppression d'un fichier à son seul propriétaire dans un répertoire partagé."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "suid",
+        "find"
+      ],
+      "correct": 0,
+      "options": [
+        "find / -perm -4000 -type f 2>/dev/null",
+        "find / -name suid",
+        "ls -la /usr/bin/suid",
+        "chmod -R 4000 /"
+      ],
+      "question": "Quelle commande recherche tous les binaires disposant du bit SUID sur un système ?",
+      "difficulty": "medium",
+      "explanation": "`find / -perm -4000 -type f` recherche tous les fichiers disposant du bit SUID activé."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "iso27001"
+      ],
+      "correct": 0,
+      "options": [
+        "A.9.4.4",
+        "A.5.1.1",
+        "A.12.6.1",
+        "A.8.2.3"
+      ],
+      "question": "Quel contrôle ISO 27001 concerne la gestion des droits d'accès privilégiés, en lien avec l'audit des binaires SUID ?",
+      "difficulty": "medium",
+      "explanation": "Le contrôle A.9.4.4 de la norme ISO 27001 impose une gestion stricte des droits d'accès privilégiés."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "capabilities"
+      ],
+      "correct": 0,
+      "options": [
+        "Un découpage fin des privilèges root, assignable à un binaire sans lui donner tous les droits root via SUID",
+        "Un chiffrement supplémentaire des binaires concernés",
+        "Une suppression totale du besoin de permissions",
+        "Une compatibilité exclusive avec SELinux"
+      ],
+      "question": "Qu'apportent les Linux capabilities (par exemple CAP_NET_RAW) par rapport au bit SUID classique ?",
+      "difficulty": "hard",
+      "explanation": "Les capabilities permettent d'assigner une permission root précise (comme CAP_NET_RAW) sans donner tous les droits root via un SUID complet."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "acl"
+      ],
+      "correct": 0,
+      "options": [
+        "getfacl fichier",
+        "setfacl fichier",
+        "ls -acl fichier",
+        "chmod -acl fichier"
+      ],
+      "question": "Quelle commande liste les ACL appliquées à un fichier ?",
+      "difficulty": "medium",
+      "explanation": "`getfacl` affiche les ACL en place sur un fichier, tandis que `setfacl` sert à les modifier."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "processus"
+      ],
+      "correct": 0,
+      "options": [
+        "1",
+        "0",
+        "100",
+        "root"
+      ],
+      "question": "Quel est le PID du tout premier processus lancé au démarrage d'un système Linux ?",
+      "difficulty": "easy",
+      "explanation": "Le processus `init` (ou systemd) démarre avec le PID 1, à la racine de l'arborescence des processus."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "systemd"
+      ],
+      "correct": 0,
+      "options": [
+        "systemctl list-units --type=service --state=running",
+        "ps auxf --systemd",
+        "journalctl --active",
+        "systemctl status all"
+      ],
+      "question": "Quelle commande affiche les services systemd actuellement actifs ?",
+      "difficulty": "medium",
+      "explanation": "`systemctl list-units --type=service --state=running` liste tous les services actuellement en cours d'exécution."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "signaux"
+      ],
+      "correct": 0,
+      "options": [
+        "SIGKILL (9)",
+        "SIGTERM (15)",
+        "SIGHUP (1)",
+        "SIGSTOP"
+      ],
+      "question": "Quel signal Unix termine immédiatement un processus, sans possibilité de nettoyage ?",
+      "difficulty": "medium",
+      "explanation": "SIGKILL (9) termine un processus immédiatement et ne peut pas être intercepté ou ignoré, contrairement à SIGTERM."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "reseau",
+        "processus"
+      ],
+      "correct": 0,
+      "options": [
+        "ss -tulpn",
+        "ps aux",
+        "ip route",
+        "nmap -sV"
+      ],
+      "question": "Quelle commande permet de croiser les processus en cours avec les ports réseau qu'ils utilisent ?",
+      "difficulty": "medium",
+      "explanation": "`ss -tulpn` affiche les ports en écoute avec le processus correspondant, utile pour détecter un service suspect."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "forensics",
+        "ppid"
+      ],
+      "correct": 0,
+      "options": [
+        "Cela indique que le processus a été détaché de son terminal d'origine, une technique utilisée pour faire persister un reverse shell",
+        "Cela signifie que le processus a été lancé par root",
+        "Cela indique une erreur de compilation du binaire",
+        "Cela signifie que le processus consomme trop de CPU"
+      ],
+      "question": "Pourquoi un PPID égal à 1 sur un processus habituellement lancé depuis un terminal est-il un signal suspect ?",
+      "difficulty": "hard",
+      "explanation": "Un PPID à 1 signale un processus orphelin, souvent détaché volontairement de son terminal pour faire persister un reverse shell."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "cron",
+        "persistence"
+      ],
+      "correct": 0,
+      "options": [
+        "/etc/cron.d/ et /etc/crontab",
+        "/var/log/cron.log uniquement",
+        "/usr/share/cron/",
+        "/root/.crontab"
+      ],
+      "question": "Où faut-il chercher en priorité les tâches planifiées système lors d'une réponse à incident ?",
+      "difficulty": "medium",
+      "explanation": "`/etc/cron.d/` et `/etc/crontab` sont les emplacements systématiquement vérifiés lors de l'inspection des tâches planifiées système."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "bash"
+      ],
+      "correct": 0,
+      "options": [
+        "set -euo pipefail",
+        "set -x",
+        "set +e",
+        "set --debug"
+      ],
+      "question": "Quelle option Bash doit systématiquement figurer en tête de script pour arrêter l'exécution à la première erreur ?",
+      "difficulty": "easy",
+      "explanation": "`set -euo pipefail` arrête le script à la première erreur, signale les variables non définies, et propage les erreurs dans les pipes."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "injection",
+        "eval"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce que cela peut permettre l'exécution de commandes arbitraires injectées par l'utilisateur",
+        "Parce que eval ralentit fortement l'exécution du script",
+        "Parce que eval n'existe pas dans les versions récentes de Bash",
+        "Parce que eval nécessite toujours les droits root"
+      ],
+      "question": "Pourquoi ne faut-il jamais utiliser `eval` sur une entrée utilisateur non filtrée ?",
+      "difficulty": "medium",
+      "explanation": "`eval` exécute littéralement la chaîne fournie comme une commande Bash, ce qui ouvre la porte à l'injection de commandes si l'entrée n'est pas filtrée."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "awk"
+      ],
+      "correct": 0,
+      "options": [
+        "awk",
+        "grep",
+        "sed",
+        "cat"
+      ],
+      "question": "Quel outil du trio grep/sed/awk sert à extraire des colonnes et à faire des calculs sur du texte structuré ?",
+      "difficulty": "medium",
+      "explanation": "`awk` est conçu pour traiter du texte structuré en colonnes et effectuer des calculs simples dessus."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "path-hijacking"
+      ],
+      "correct": 0,
+      "options": [
+        "Un détournement d'exécution via manipulation de la variable $PATH",
+        "Un ralentissement du script uniquement",
+        "Une erreur de syntaxe systématique à l'exécution",
+        "Une incompatibilité totale avec systemd"
+      ],
+      "question": "Que risque un script privilégié qui appelle ses commandes sans utiliser de chemin absolu ?",
+      "difficulty": "medium",
+      "explanation": "Sans chemin absolu, un attaquant contrôlant le $PATH peut substituer un binaire malveillant à la commande légitime (PATH hijacking)."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "trap"
+      ],
+      "correct": 0,
+      "options": [
+        "trap ... EXIT",
+        "kill -HUP $$",
+        "set -euo pipefail",
+        "exec cleanup"
+      ],
+      "question": "Quel mécanisme Bash permet d'exécuter du code de nettoyage même si le script est interrompu par Ctrl+C ?",
+      "difficulty": "hard",
+      "explanation": "`trap` associe une commande de nettoyage à un événement (comme EXIT), garantissant son exécution même en cas d'interruption."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "confidentialite",
+        "bash"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'il devient visible dans la sortie de ps aux pour d'autres utilisateurs du système",
+        "Parce que Bash le chiffre automatiquement mais mal",
+        "Parce que cela ralentit l'exécution du script",
+        "Parce que les arguments de ligne de commande sont limités à 8 caractères"
+      ],
+      "question": "Pourquoi un mot de passe passé en argument de ligne de commande représente-t-il un risque de sécurité ?",
+      "difficulty": "medium",
+      "explanation": "Les arguments de ligne de commande d'un processus sont visibles par d'autres utilisateurs via `ps aux`, exposant un mot de passe en clair."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "iproute2"
+      ],
+      "correct": 0,
+      "options": [
+        "iproute2",
+        "nettools2",
+        "netfilter",
+        "iproutex"
+      ],
+      "question": "Quelle suite d'outils modernes (ip, ss) remplace progressivement net-tools (ifconfig, netstat) ?",
+      "difficulty": "easy",
+      "explanation": "`iproute2` (avec les commandes ip et ss) remplace progressivement l'ancienne suite net-tools sur les distributions modernes."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "firewall",
+        "hardening"
+      ],
+      "correct": 0,
+      "options": [
+        "Bloquer tout le trafic par défaut et n'autoriser explicitement que ce qui est nécessaire",
+        "Autoriser tout le trafic et bloquer uniquement les IP connues comme malveillantes",
+        "Bloquer uniquement le trafic sortant du système",
+        "Autoriser tout le trafic interne et bloquer tout le trafic externe"
+      ],
+      "question": "Quel est le principe de base d'une politique de pare-feu deny-by-default ?",
+      "difficulty": "medium",
+      "explanation": "Le principe deny-by-default consiste à tout bloquer par défaut et à n'autoriser explicitement que les flux nécessaires."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "ssh",
+        "hardening"
+      ],
+      "correct": 0,
+      "options": [
+        "Authentification par clé uniquement et mise en place de fail2ban",
+        "Changer uniquement le port d'écoute SSH",
+        "Désactiver complètement le service SSH",
+        "Utiliser exclusivement des mots de passe complexes sans autre mesure"
+      ],
+      "question": "Quelles sont les deux mesures principales recommandées pour durcir l'accès SSH ?",
+      "difficulty": "medium",
+      "explanation": "Désactiver l'authentification par mot de passe (clé SSH uniquement) et déployer fail2ban sont les deux mesures principales de durcissement SSH évoquées."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "mac",
+        "apparmor",
+        "selinux"
+      ],
+      "correct": 0,
+      "options": [
+        "Restreindre les actions d'un processus selon un profil défini, même pour root",
+        "Remplacer complètement le système de fichiers",
+        "Chiffrer automatiquement tous les fichiers du système",
+        "Accélérer les appels système réseau"
+      ],
+      "question": "Que permettent les modules de sécurité MAC comme AppArmor ou SELinux, au-delà des permissions Unix classiques (DAC) ?",
+      "difficulty": "hard",
+      "explanation": "Le contrôle d'accès obligatoire (MAC) impose des restrictions selon un profil, limitant même ce que root peut faire, au-delà des permissions Unix classiques."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "lynis",
+        "audit"
+      ],
+      "correct": 0,
+      "options": [
+        "Lynis",
+        "Nmap",
+        "Wireshark",
+        "Metasploit"
+      ],
+      "question": "Quel outil audite automatiquement un système Linux et fournit un score de durcissement avec des recommandations priorisées ?",
+      "difficulty": "medium",
+      "explanation": "Lynis audite automatiquement un système Linux et propose un score de durcissement accompagné de recommandations priorisées."
+    },
+    {
+      "id": "e29",
+      "question": "Quelle commande ramène instantanément dans le répertoire précédent, très utile lorsqu'on navigue entre plusieurs dossiers de travail pendant un audit ?",
+      "options": [
+        "cd -",
+        "cd ..",
+        "cd ~",
+        "cd !$"
+      ],
+      "correct": 0,
+      "explanation": "Le raccourci `cd -` bascule immédiatement vers le répertoire précédent, sans avoir à retaper son chemin complet.",
+      "difficulty": "easy",
+      "tags": [
+        "linux",
+        "terminal"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Que faut-il exécuter avant `apt install` pour éviter l'erreur « Unable to locate package » ?",
+      "options": [
+        "apt update",
+        "apt upgrade",
+        "apt autoremove",
+        "apt clean"
+      ],
+      "correct": 0,
+      "explanation": "`apt update` synchronise la liste locale des paquets disponibles avec les dépôts. Sans cette étape, `apt install` peut échouer car le paquet demandé n'est pas encore référencé localement.",
+      "difficulty": "easy",
+      "tags": [
+        "linux",
+        "kali"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Quelle édition de Kali Linux est orientée défense et SOC, en ajoutant des outils Blue Team au cœur d'outils habituel ?",
+      "options": [
+        "Kali NetHunter",
+        "Kali Purple",
+        "Kali Everything",
+        "Kali Cloud"
+      ],
+      "correct": 1,
+      "explanation": "Kali Purple conserve le socle d'outils de Kali tout en y ajoutant des outils orientés défense et SOC, contrairement à NetHunter (pentest mobile) ou aux images cloud (déploiement à grande échelle).",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "kali"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Lesquelles de ces commandes APT servent à rechercher ou installer un outil, plutôt qu'à mettre à jour le système ? (2 réponses)",
+      "options": [
+        "apt search",
+        "apt install",
+        "apt update",
+        "apt upgrade"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "`apt search` recherche un paquet par mot-clé et `apt install` l'installe. `apt update` et `apt upgrade` servent respectivement à synchroniser la liste des paquets et à mettre à jour ceux déjà installés.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "kali"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Que fait le bit SGID (`chmod g+s`) appliqué à un binaire ?",
+      "options": [
+        "Le binaire s'exécute avec les droits du groupe propriétaire",
+        "Le binaire s'exécute systématiquement avec les droits de root",
+        "Seul le propriétaire peut supprimer le fichier dans un répertoire partagé",
+        "Le binaire devient exécutable par tous les utilisateurs du système"
+      ],
+      "correct": 0,
+      "explanation": "Le SGID fait qu'un exécutable s'exécute avec les droits de son groupe propriétaire, de la même façon que le SUID le fait avec les droits du propriétaire.",
+      "difficulty": "easy",
+      "tags": [
+        "linux",
+        "permissions"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Quel signe apparaît en fin de ligne dans la sortie de `ls -l` pour indiquer qu'un fichier possède des ACL en plus des permissions classiques ?",
+      "options": [
+        "*",
+        "@",
+        "+",
+        "#"
+      ],
+      "correct": 2,
+      "explanation": "Un fichier avec des ACL affiche un `+` en fin de ligne des permissions (ex. `-rw-r--r--+`), signal souvent oublié lors des audits de permissions classiques.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "permissions",
+        "filesystem"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "À quoi sert le site GTFOBins une fois qu'un binaire SUID inhabituel a été identifié sur une cible ?",
+      "options": [
+        "Il liste les CVE publiques associées au binaire",
+        "Il indique la commande exacte permettant d'abuser du binaire pour élever ses privilèges",
+        "Il calcule le hash du binaire pour vérifier son intégrité",
+        "Il propose une version recompilée et corrigée du binaire"
+      ],
+      "correct": 1,
+      "explanation": "GTFOBins référence, pour des centaines de binaires Unix courants, la commande précise permettant d'en abuser pour élever ses privilèges, contourner des restrictions ou exfiltrer des fichiers.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "permissions"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Quelle commande liste tous les binaires disposant de capabilities Linux sur l'ensemble du système ?",
+      "options": [
+        "getcap -r /",
+        "find / -perm -4000 -type f",
+        "ls -la /proc/*/exe",
+        "setcap -r /"
+      ],
+      "correct": 0,
+      "explanation": "`getcap -r /` parcourt récursivement le système pour lister tous les binaires auxquels des capabilities ont été assignées, à distinguer de `find / -perm -4000` qui cible les binaires SUID.",
+      "difficulty": "hard",
+      "tags": [
+        "linux",
+        "permissions"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quelle est la différence entre `systemctl start ssh` et `systemctl enable ssh` ?",
+      "options": [
+        "start démarre le service immédiatement, enable l'active au démarrage du système",
+        "start l'active au démarrage du système, enable le démarre immédiatement",
+        "Les deux commandes sont strictement équivalentes",
+        "enable nécessite les droits root, contrairement à start"
+      ],
+      "correct": 0,
+      "explanation": "`start` déclenche le lancement immédiat du service, tandis que `enable` configure son démarrage automatique aux prochains boots — les deux commandes sont souvent combinées mais ne font pas la même chose.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "systemd"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Quel signal Unix est habituellement utilisé pour recharger la configuration d'un service sans l'arrêter ?",
+      "options": [
+        "SIGKILL",
+        "SIGTERM",
+        "SIGHUP",
+        "SIGSTOP"
+      ],
+      "correct": 2,
+      "explanation": "SIGHUP est traditionnellement utilisé par de nombreux services (comme nginx) pour recharger leur configuration à chaud, sans interrompre le service.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "processus"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Quel outil centralise les journaux de tous les services systemd dans un format binaire interrogeable, plus riche que les fichiers texte classiques de /var/log ?",
+      "options": [
+        "dmesg",
+        "journalctl",
+        "syslog-ng",
+        "auditd"
+      ],
+      "correct": 1,
+      "explanation": "journalctl interroge le journal centralisé de systemd, avec des filtres par service (`-u`), par période (`--since`) ou en flux continu (`-f`).",
+      "difficulty": "easy",
+      "tags": [
+        "linux",
+        "systemd"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Lesquels de ces emplacements doivent être vérifiés en priorité lors d'une réponse à incident pour détecter une persistance via tâche planifiée ? (2 réponses)",
+      "options": [
+        "/etc/cron.d/",
+        "/etc/crontab",
+        "/usr/share/doc/",
+        "/var/spool/mail/"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "/etc/cron.d/ et /etc/crontab hébergent les tâches planifiées système, un vecteur de persistance classique à inspecter systématiquement, au même titre que les crontabs individuelles dans /var/spool/cron/.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "processus"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Quelle commande Bash permet de créer un fichier temporaire de façon sûre dans un script ?",
+      "options": [
+        "mktemp",
+        "touch /tmp/file",
+        "echo > tempfile",
+        "mkdir /tmp/tmp"
+      ],
+      "correct": 0,
+      "explanation": "`mktemp` génère un nom de fichier temporaire unique et sûr, évitant les collisions ou les attaques par prédiction de nom de fichier dans /tmp.",
+      "difficulty": "easy",
+      "tags": [
+        "linux",
+        "bash",
+        "scripting"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Dans un script Bash, quelle instruction garantit l'exécution d'une commande de nettoyage même si le script est interrompu par Ctrl+C ?",
+      "options": [
+        "trap 'cleanup' EXIT",
+        "on_exit cleanup",
+        "defer cleanup",
+        "finally { cleanup }"
+      ],
+      "correct": 0,
+      "explanation": "`trap` associé au signal EXIT exécute la commande indiquée quelle que soit la façon dont le script se termine (fin normale, erreur, interruption), ce qui permet de toujours nettoyer les fichiers temporaires.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "bash",
+        "scripting"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Quelle commande awk extrait la deuxième colonne d'un fichier CSV séparé par des virgules ?",
+      "options": [
+        "awk -F',' '{print $2}' fichier.csv",
+        "awk '{print col2}' fichier.csv",
+        "awk -d',' '{print $1}' fichier.csv",
+        "sed -F',' 2 fichier.csv"
+      ],
+      "correct": 0,
+      "explanation": "L'option `-F` définit le séparateur de champs (ici la virgule), et `$2` désigne la deuxième colonne dans le flux traité par awk.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "bash",
+        "scripting"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Dans une boucle `while IFS= read -r ip; do ... done < targets.txt`, à quoi sert `IFS=` ?",
+      "options": [
+        "Elle force la lecture du fichier en UTF-8",
+        "Elle empêche `read` de découper la ligne selon les espaces et tabulations",
+        "Elle définit le séparateur de champs utilisé ensuite par awk",
+        "Elle active le mode debug du script"
+      ],
+      "correct": 1,
+      "explanation": "Vider IFS empêche `read` de tronquer ou découper la ligne lue sur les espaces/tabulations, garantissant que chaque ligne du fichier (par exemple une adresse IP) est lue telle quelle.",
+      "difficulty": "hard",
+      "tags": [
+        "linux",
+        "bash",
+        "scripting"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Quel outil de pare-feu est le successeur officiel d'iptables sur les distributions Linux modernes ?",
+      "options": [
+        "ufw",
+        "nftables",
+        "firewalld",
+        "tcpwrappers"
+      ],
+      "correct": 1,
+      "explanation": "nftables remplace progressivement iptables comme mécanisme de filtrage de paquets natif du noyau Linux, tout en restant conceptuellement proche (tables, chaînes, politiques par défaut).",
+      "difficulty": "easy",
+      "tags": [
+        "linux",
+        "réseau",
+        "firewall"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Quel paramètre `sysctl` protège spécifiquement contre les attaques de type SYN flooding ?",
+      "options": [
+        "net.ipv4.ip_forward=1",
+        "net.ipv4.tcp_syncookies=1",
+        "net.ipv4.conf.all.accept_redirects=1",
+        "net.ipv4.icmp_echo_ignore_all=1"
+      ],
+      "correct": 1,
+      "explanation": "Activer `net.ipv4.tcp_syncookies` permet au noyau de répondre aux connexions SYN sans réserver de ressources tant que la poignée de main TCP n'est pas complète, ce qui atténue les attaques SYN flood.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "réseau",
+        "hardening"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Sous AppArmor, quel mode journalise les violations d'un profil sans bloquer l'exécution, utile pendant une phase de test ?",
+      "options": [
+        "enforce",
+        "complain",
+        "audit",
+        "disable"
+      ],
+      "correct": 1,
+      "explanation": "Le mode `complain` (activé via `aa-complain`) enregistre les actions qui violeraient le profil sans les bloquer, permettant de valider un profil avant de le passer en mode `enforce` bloquant.",
+      "difficulty": "medium",
+      "tags": [
+        "linux",
+        "hardening"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Lesquelles de ces mesures font partie des recommandations de durcissement SSH évoquées dans le chapitre réseau ? (2 réponses)",
+      "options": [
+        "Désactiver PasswordAuthentication au profit de l'authentification par clé",
+        "Changer le port SSH chaque jour",
+        "Mettre en place fail2ban contre le bruteforce",
+        "Autoriser PermitRootLogin yes pour simplifier l'administration"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le durcissement SSH repose sur l'authentification par clé (PasswordAuthentication no, PermitRootLogin no) combinée à fail2ban pour bloquer les tentatives de bruteforce répétées.",
+      "difficulty": "easy",
+      "tags": [
+        "linux",
+        "réseau",
+        "hardening"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

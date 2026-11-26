@@ -1,0 +1,31 @@
+{
+  "title": "Linux pour la Cybersécurité",
+  "category": "Offensif",
+  "color": "#3fb950",
+  "order": 1,
+  "icon": "ComputerTerminal01Icon",
+  "dependsOn": [],
+  "description": "Maîtrise le système d'exploitation de référence en pentest : Kali Linux, permissions, processus, scripting Bash et durcissement réseau.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction à Linux et Kali"
+    },
+    {
+      "number": 2,
+      "title": "Système de fichiers et permissions"
+    },
+    {
+      "number": 3,
+      "title": "Gestion des processus et services"
+    },
+    {
+      "number": 4,
+      "title": "Scripting Bash pour la sécurité"
+    },
+    {
+      "number": 5,
+      "title": "Linux réseau et durcissement"
+    }
+  ]
+}

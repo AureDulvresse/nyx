@@ -1,7 +1,9 @@
 import type { CheatEntry } from '@/domain'
 
 export interface ICheatRepository {
-  search(query?: string, category?: string): Promise<CheatEntry[]>
+  /** Entries with `isFavorite` for the given learner. */
+  search(userId: string, query?: string, category?: string): Promise<CheatEntry[]>
   listCategories(): Promise<string[]>
-  toggleFavorite(id: string): Promise<CheatEntry>
+  /** Returns the new favorite state. */
+  toggleFavorite(userId: string, cheatEntryId: string): Promise<boolean>
 }

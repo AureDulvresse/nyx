@@ -1,0 +1,856 @@
+{
+  "title": "Examen final — Analyse SOC",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "soc",
+        "definition"
+      ],
+      "correct": 0,
+      "options": [
+        "Surveiller en continu le système d'information pour détecter, analyser et répondre aux incidents de sécurité",
+        "Développer exclusivement de nouveaux logiciels de sécurité",
+        "Former les utilisateurs finaux aux bonnes pratiques une fois par an",
+        "Auditer uniquement la conformité réglementaire de l'organisation"
+      ],
+      "question": "Quelle est la mission principale d'un SOC telle que définie au chapitre 1 ?",
+      "difficulty": "easy",
+      "explanation": "Le SOC est l'équipe et l'infrastructure chargées de surveiller en continu le système d'information pour détecter, analyser et répondre aux incidents le plus rapidement possible."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "soc",
+        "niveaux"
+      ],
+      "correct": 0,
+      "options": [
+        "N3 / Threat Hunter",
+        "N1",
+        "N2",
+        "Aucun niveau ne réalise cette tâche"
+      ],
+      "question": "Quel niveau d'analyste SOC est typiquement chargé de la recherche proactive de menaces non détectées ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 1 attribue la recherche proactive de menaces non détectées et l'amélioration des règles de détection au niveau N3 / Threat Hunter."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "soc",
+        "fatigue-alerte"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'il favorise la fatigue d'alerte, pouvant conduire à ignorer une alerte réellement malveillante",
+        "Parce qu'il empêche techniquement le SIEM de fonctionner correctement",
+        "Parce qu'il concerne uniquement les analystes N3",
+        "Parce qu'il n'a aucun lien avec la qualité des décisions prises"
+      ],
+      "question": "Pourquoi le volume élevé d'alertes quotidiennes est-il présenté comme un risque de sécurité en soi, au chapitre 1 ?",
+      "difficulty": "medium",
+      "explanation": "Un volume élevé d'alertes favorise la fatigue d'alerte, un risque professionnel documenté derrière plusieurs incidents majeurs où une alerte légitime avait été ignorée."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "soc",
+        "triage"
+      ],
+      "correct": 0,
+      "options": [
+        "Comprendre ce que signale l'alerte, quelle règle s'est déclenchée et sur quel comportement",
+        "Décider immédiatement d'escalader sans rassembler de contexte",
+        "Clôturer l'alerte par défaut avant toute analyse",
+        "Évaluer la plausibilité avant de comprendre l'alerte"
+      ],
+      "question": "Quelle est la première étape de la méthodologie de triage structuré présentée au chapitre 2 ?",
+      "difficulty": "easy",
+      "explanation": "La méthodologie de triage commence par comprendre précisément ce que signale l'alerte avant de rassembler le contexte, évaluer la plausibilité, puis décider."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "soc",
+        "priorisation"
+      ],
+      "correct": 0,
+      "options": [
+        "L'investiguer rapidement pour lever le doute, car l'impact potentiel reste important",
+        "La clôturer directement, la faible confiance suffisant à l'écarter",
+        "La traiter en tout dernier parmi toutes les alertes du jour",
+        "L'ignorer tant qu'aucune autre alerte similaire n'apparaît"
+      ],
+      "question": "Selon le chapitre 2, comment prioriser une alerte à criticité élevée mais confiance faible ?",
+      "difficulty": "medium",
+      "explanation": "Une alerte à criticité élevée mais confiance faible mérite d'être investiguée rapidement, le risque potentiel devant orienter la priorisation autant que la certitude."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "soc",
+        "fatigue-alerte"
+      ],
+      "correct": 0,
+      "options": [
+        "Réviser les règles générant un volume disproportionné de faux positifs",
+        "Augmenter le nombre d'alertes traitées par heure sans autre changement",
+        "Supprimer systématiquement toute documentation des décisions prises",
+        "Confier l'intégralité du triage à un seul analyste isolé"
+      ],
+      "question": "Parmi les mesures suivantes, laquelle le chapitre 2 propose-t-il pour limiter la fatigue d'alerte ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 2 propose notamment de réviser les règles trop bruyantes, d'automatiser le tri des cas évidents et de faire des pauses pour limiter la fatigue d'alerte."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "soc",
+        "siem"
+      ],
+      "correct": 0,
+      "options": [
+        "La corrélation, qui relie des événements de sources différentes révélant ensemble une attaque",
+        "La capacité de chiffrement des flux réseau",
+        "La génération automatique de contrats de service",
+        "Le remplacement complet des pare-feux existants"
+      ],
+      "question": "Au chapitre 3, quelle est la valeur principale d'un SIEM au-delà du simple stockage de logs ?",
+      "difficulty": "easy",
+      "explanation": "Le SIEM tire sa valeur principale de la corrélation entre événements de sources différentes, qui pris isolément sembleraient anodins."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "soc",
+        "siem",
+        "event-id"
+      ],
+      "correct": 0,
+      "options": [
+        "4625 puis 4624",
+        "4624 puis 4625",
+        "4698 puis 4720",
+        "4672 puis 4698"
+      ],
+      "question": "Dans la règle de détection de bruteforce du chapitre 3, quels Event ID Windows interviennent respectivement pour l'échec puis le succès de connexion ?",
+      "difficulty": "medium",
+      "explanation": "La règle repose sur des échecs répétés (Event ID 4625) suivis d'un succès (Event ID 4624) sur le même compte, dans une fenêtre de temps limitée."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "soc",
+        "siem",
+        "limites"
+      ],
+      "correct": 0,
+      "options": [
+        "Un attaquant patient peut espacer ses tentatives pour rester sous le seuil ou hors de la fenêtre",
+        "Les Event ID Windows changent trop fréquemment pour être fiables",
+        "Le SIEM ne peut jamais appliquer plus d'une condition à la fois",
+        "La normalisation des logs empêche toute règle temporelle de fonctionner"
+      ],
+      "question": "Pourquoi une règle de détection basée sur un seuil exact et une fenêtre temporelle fixe peut-elle être contournée, selon le chapitre 3 ?",
+      "difficulty": "hard",
+      "explanation": "Un attaquant qui espace légèrement ses tentatives peut contourner une règle rigide, d'où l'intérêt de combiner plusieurs signaux plutôt qu'un seuil unique isolé."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "soc",
+        "kill-chain"
+      ],
+      "correct": 0,
+      "options": [
+        "Sept",
+        "Quatorze",
+        "Cinq",
+        "Trois"
+      ],
+      "question": "Combien de phases compte la Cyber Kill Chain présentée au chapitre 4 ?",
+      "difficulty": "easy",
+      "explanation": "La Cyber Kill Chain de Lockheed Martin modélise une attaque en sept phases séquentielles."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "soc",
+        "mitre-attack"
+      ],
+      "correct": 0,
+      "options": [
+        "Credential Access",
+        "Reconnaissance",
+        "Command and Control",
+        "Exfiltration"
+      ],
+      "question": "À quelle tactique MITRE ATT&CK le chapitre 4 rattache-t-il le Kerberoasting ?",
+      "difficulty": "medium",
+      "explanation": "Le Kerberoasting est documenté dans MITRE ATT&CK sous la tactique Credential Access, comme le rappelle le chapitre en lien avec le cours Active Directory & Windows."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "soc",
+        "kill-chain",
+        "mitre-attack"
+      ],
+      "correct": 0,
+      "options": [
+        "La Kill Chain offre une vue d'ensemble simple en 7 phases, tandis qu'ATT&CK détaille 15 tactiques et de nombreuses techniques précises",
+        "MITRE ATT&CK est toujours plus simple à communiquer que la Kill Chain",
+        "Les deux frameworks contiennent exactement le même niveau de détail",
+        "La Kill Chain contient davantage de techniques opérationnelles qu'ATT&CK"
+      ],
+      "question": "Quelle différence de niveau de détail le chapitre 4 établit-il entre la Cyber Kill Chain et MITRE ATT&CK ?",
+      "difficulty": "medium",
+      "explanation": "La Kill Chain propose une vue d'ensemble simple en 7 phases séquentielles, tandis qu'ATT&CK offre un niveau de détail opérationnel supérieur avec 15 tactiques (14 avant 2026) et de nombreuses techniques."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "soc",
+        "investigation"
+      ],
+      "correct": 0,
+      "options": [
+        "Reformuler l'hypothèse à vérifier, jamais partir d'une conclusion déjà décidée",
+        "Conclure et recommander une action immédiate",
+        "Documenter la chronologie complète avant toute collecte de preuve",
+        "Corroborer par plusieurs sources sans avoir formulé d'hypothèse"
+      ],
+      "question": "Quelle est la première étape de la méthodologie d'investigation structurée présentée au chapitre 5 ?",
+      "difficulty": "easy",
+      "explanation": "Une investigation part toujours d'une hypothèse à confirmer ou réfuter, avant de rassembler des preuves, les corroborer, documenter une chronologie, puis conclure."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "soc",
+        "investigation",
+        "volatilite"
+      ],
+      "correct": 0,
+      "options": [
+        "Les sources les plus éphémères, comme les connexions actives ou la mémoire d'un processus en cours",
+        "Les logs archivés les plus anciens disponibles",
+        "Uniquement les sauvegardes complètes du système",
+        "Les rapports d'incidents rédigés l'année précédente"
+      ],
+      "question": "Selon le principe de l'ordre de volatilité rappelé au chapitre 5, quelles preuves faut-il examiner en premier ?",
+      "difficulty": "medium",
+      "explanation": "L'ordre de volatilité impose d'examiner d'abord les sources les plus éphémères, pour ne pas perdre d'information qui disparaîtrait entre-temps."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "soc",
+        "investigation",
+        "dfir"
+      ],
+      "correct": 0,
+      "options": [
+        "L'investigation SOC vise une décision rapide et proportionnée, la DFIR complète a des exigences de preuve plus strictes",
+        "L'enquête DFIR complète ne s'appuie jamais sur des logs SIEM",
+        "L'investigation SOC est toujours plus longue que l'enquête DFIR",
+        "Les deux démarches sont interchangeables et suivent exactement les mêmes exigences"
+      ],
+      "question": "Quelle différence le chapitre 5 établit-il entre une investigation SOC de premier niveau et une enquête DFIR complète ?",
+      "difficulty": "hard",
+      "explanation": "L'investigation SOC de premier niveau vise une décision rapide et proportionnée, tandis qu'une enquête DFIR complète intervient avec des exigences de preuve plus strictes."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "soc",
+        "investigation",
+        "corroboration"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'il ne faut jamais se fier à une seule source de preuve pour une conclusion importante",
+        "Parce qu'une seule source suffit toujours si elle provient d'un SIEM",
+        "Parce que la corroboration remplace l'obligation de documenter une chronologie",
+        "Parce que les sources multiples permettent d'éviter toute conclusion écrite"
+      ],
+      "question": "Pourquoi le chapitre 5 insiste-t-il sur la corroboration par plusieurs sources indépendantes ?",
+      "difficulty": "medium",
+      "explanation": "Le principe de corroboration impose de ne jamais se fier à une seule source de preuve pour une conclusion importante."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "soc",
+        "playbook"
+      ],
+      "correct": 0,
+      "options": [
+        "Le playbook est écrit avant la crise et donne des instructions exactes, contrairement au rapport rédigé après",
+        "Le playbook est toujours rédigé après la résolution complète de l'incident",
+        "Le rapport donne des instructions plus précises que le playbook",
+        "Playbook et rapport désignent exactement le même document"
+      ],
+      "question": "Selon le chapitre 6, en quoi un playbook diffère-t-il fondamentalement d'un rapport d'incident ?",
+      "difficulty": "easy",
+      "explanation": "Un playbook est un document prescriptif écrit avant la crise, avec des instructions exactes, contrairement au rapport rédigé après."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "soc",
+        "soar"
+      ],
+      "correct": 0,
+      "options": [
+        "Que faire, et comment l'exécuter automatiquement ?",
+        "Que se passe-t-il sur le réseau en ce moment précis ?",
+        "Quelle règle de corrélation faut-il créer ensuite ?",
+        "Quel analyste doit être affecté à cette alerte ?"
+      ],
+      "question": "Au chapitre 6, à quelle question un SOAR répond-il principalement, par opposition au SIEM ?",
+      "difficulty": "medium",
+      "explanation": "Le SIEM répond à 'que se passe-t-il ?' tandis que le SOAR répond à 'que faire, et comment l'exécuter automatiquement ?', orchestrant les actions de réponse."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "soc",
+        "automatisation"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle expose à des dégâts collatéraux potentiellement pires que l'incident lui-même",
+        "Parce qu'un SOAR ne peut techniquement jamais exécuter d'actions sur des serveurs",
+        "Parce que toute automatisation est par nature réversible",
+        "Parce que la validation humaine ralentit toujours l'automatisation sans aucun bénéfice"
+      ],
+      "question": "Pourquoi le chapitre 6 déconseille-t-il d'automatiser sans validation humaine une action irréversible comme l'arrêt d'un serveur de production ?",
+      "difficulty": "medium",
+      "explanation": "Automatiser une action irréversible ou à fort impact métier sans validation humaine expose à des dégâts collatéraux potentiellement pires que l'incident initial."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "soc",
+        "threat-hunting"
+      ],
+      "correct": 0,
+      "options": [
+        "Le threat hunting cherche activement des signes de compromission sans attendre qu'une règle se déclenche",
+        "Le threat hunting est entièrement automatisable, contrairement à la détection réactive",
+        "La détection réactive précède toujours chronologiquement le threat hunting",
+        "Seul le threat hunting peut être pratiqué par un analyste N1"
+      ],
+      "question": "Quelle est la différence fondamentale entre le threat hunting et la détection réactive, selon le chapitre 7 ?",
+      "difficulty": "easy",
+      "explanation": "Le threat hunting cherche activement des signes de compromission, sans attendre qu'une règle de détection existante se déclenche, contrairement à la détection réactive."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "soc",
+        "threat-hunting",
+        "mitre-attack"
+      ],
+      "correct": 0,
+      "options": [
+        "T1053 (tâches planifiées) et l'Event ID 4698",
+        "T1110 (bruteforce) et l'Event ID 4625",
+        "T1566 (phishing) et l'Event ID 4720",
+        "T1078 (comptes valides) et l'Event ID 4672"
+      ],
+      "question": "Dans l'exemple de chasse du chapitre 7, quelle technique MITRE ATT&CK et quel Event ID Windows sont utilisés ensemble ?",
+      "difficulty": "hard",
+      "explanation": "L'exemple de chasse part de la technique T1053 (persistance par tâche planifiée) et interroge les logs de création via l'Event ID 4698."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "soc",
+        "threat-hunting",
+        "resultat"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle confirme, dans les limites des données disponibles, l'absence de ce vecteur d'attaque spécifique",
+        "Parce qu'elle prouve définitivement que l'organisation ne sera jamais compromise",
+        "Parce qu'elle dispense de formuler toute nouvelle hypothèse de chasse à l'avenir",
+        "Parce qu'elle permet de désactiver toutes les règles de détection existantes"
+      ],
+      "question": "Pourquoi une chasse qui ne trouve aucun signe de compromission reste-t-elle une information utile, selon le chapitre 7 ?",
+      "difficulty": "medium",
+      "explanation": "Un résultat négatif de chasse confirme, avec les limites des données disponibles, l'absence du vecteur d'attaque spécifiquement recherché."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "soc",
+        "synthese",
+        "n1-n2"
+      ],
+      "correct": 0,
+      "options": [
+        "Le N2 développe un jugement d'investigation autonome, au-delà de l'application correcte de procédures",
+        "Le N1 corrèle systématiquement plusieurs sources indépendantes, contrairement au N2",
+        "Le N2 ne traite jamais d'alertes escaladées par un N1",
+        "Le N1 est seul responsable du threat hunting dans une équipe SOC"
+      ],
+      "question": "Selon la synthèse du chapitre 8, qu'est-ce qui distingue fondamentalement un analyste N2 d'un analyste N1 ?",
+      "difficulty": "medium",
+      "explanation": "Le N1 applique correctement des procédures documentées ; le N2 développe un jugement d'investigation autonome, formulant des hypothèses au-delà des procédures écrites."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "soc",
+        "synthese"
+      ],
+      "correct": 0,
+      "options": [
+        "Forensics & DFIR",
+        "Droit et Réglementation",
+        "Psychologie & Ingénierie Sociale",
+        "Data Science Complète"
+      ],
+      "question": "D'après le tableau des cours complémentaires du chapitre 8, quel cours approfondit l'investigation jusqu'à l'analyse mémoire et disque ?",
+      "difficulty": "easy",
+      "explanation": "Le tableau attribue à Forensics & DFIR l'approfondissement de l'investigation au-delà du triage SOC, jusqu'à l'analyse mémoire et disque."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "soc",
+        "synthese",
+        "progression"
+      ],
+      "correct": 0,
+      "options": [
+        "Connaître les comportements normaux de l'organisation pour repérer un écart réel",
+        "Mémoriser l'intégralité des Event ID Windows sans les appliquer en contexte",
+        "Éviter systématiquement de pratiquer sur des cas simulés",
+        "Se limiter strictement aux procédures documentées sans jamais les questionner"
+      ],
+      "question": "Quel levier concret de progression N1 → N2 le chapitre 8 associe-t-il à la connaissance de son environnement surveillé ?",
+      "difficulty": "medium",
+      "explanation": "Connaître les comportements normaux de son organisation (rythmes, applications, comptes de service) est indispensable pour repérer un écart réel."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "soc",
+        "priorisation",
+        "kill-chain"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle combine une phase avancée et critique de la Kill Chain avec une confiance élevée dans la détection",
+        "Parce que toutes les alertes de reconnaissance sont automatiquement prioritaires",
+        "Parce que la confiance seule suffit à déterminer la priorité, indépendamment de la criticité",
+        "Parce que les alertes de commande et contrôle ne sont jamais fiables"
+      ],
+      "question": "En combinant les chapitres 2 et 4, pourquoi une alerte de 'commande et contrôle' à confiance élevée devrait-elle être traitée en priorité absolue ?",
+      "difficulty": "hard",
+      "explanation": "Une criticité élevée (phase avancée de la Kill Chain) combinée à une confiance élevée correspond, selon le diagramme du chapitre 2, à la priorité absolue de traitement."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "soc",
+        "siem",
+        "threat-hunting"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce que les règles classiques détectent des motifs déjà connus, alors que ce comportement précis n'avait généré aucune alerte existante",
+        "Parce que les règles de corrélation ne peuvent jamais traiter d'Event ID liés aux tâches planifiées",
+        "Parce que le machine learning remplace entièrement les règles de corrélation dans ce cas",
+        "Parce que l'exemple ne concerne pas une technique documentée dans MITRE ATT&CK"
+      ],
+      "question": "En reliant les chapitres 3 et 7, pourquoi une règle de corrélation classique ne suffirait-elle pas à détecter la persistance décrite dans l'exemple de threat hunting (tâche planifiée encodée en Base64) ?",
+      "difficulty": "hard",
+      "explanation": "Les règles de corrélation classiques couvrent des motifs déjà connus et bien définis ; le threat hunting cherche justement des écarts qui n'ont déclenché aucune règle existante, comme dans l'exemple T1053."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "soc",
+        "playbook",
+        "investigation"
+      ],
+      "correct": 0,
+      "options": [
+        "Le playbook prescrit les actions immédiates à froid, tandis que l'investigation apporte le jugement nécessaire aux cas non entièrement couverts par la procédure",
+        "Le playbook remplace totalement le besoin d'investiguer une alerte escaladée",
+        "L'investigation rigoureuse rend inutile toute procédure écrite à l'avance",
+        "Les deux démarches s'excluent mutuellement dans le fonctionnement d'un SOC"
+      ],
+      "question": "En synthèse des chapitres 5 et 6, pourquoi un playbook et une méthodologie d'investigation rigoureuse doivent-ils coexister dans une équipe SOC mature ?",
+      "difficulty": "hard",
+      "explanation": "Le playbook fournit des instructions précises écrites à l'avance pour les cas anticipés, tandis que l'investigation structurée du chapitre 5 apporte le jugement autonome nécessaire lorsque la situation dépasse ce que la procédure a prévu."
+    },
+    {
+      "id": "e29",
+      "question": "Quelle est la première tâche qu'effectue un analyste SOC N1 en prenant son poste, selon le chapitre 1 ?",
+      "options": [
+        "Lancer une chasse aux menaces proactive",
+        "Consulter les incidents en cours et les alertes non résolues de l'équipe précédente",
+        "Rédiger le rapport hebdomadaire de métriques SOC",
+        "Réviser les règles de corrélation du SIEM"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 1 décrit le quotidien N1 en commençant par la prise de poste et la passation : consulter les incidents en cours et les alertes non résolues laissées par l'équipe précédente, avant même le triage de la file d'alertes.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "quotidien",
+        "organisation"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Parmi les affirmations suivantes sur les niveaux d'analystes SOC décrits au chapitre 1, lesquelles sont vraies ? (2 réponses)",
+      "options": [
+        "Un analyste N1 escalade les cas ambigus qui dépassent le cadre des procédures documentées",
+        "Un analyste N3 se concentre exclusivement sur la rédaction de rapports réglementaires",
+        "Un analyste N3 / threat hunter améliore les règles de détection et répond aux incidents majeurs",
+        "Un analyste N1 prend seul les décisions de confinement sur les incidents majeurs"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le chapitre 1 précise que le N1 escalade les cas ambigus ou critiques, tandis que le N3/threat hunter recherche proactivement des menaces non détectées, améliore les règles de détection et répond aux incidents majeurs.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "roles",
+        "niveaux"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Selon le tableau de priorisation croisant criticité et confiance du chapitre 2, comment une alerte à criticité faible et confiance faible doit-elle typiquement être traitée ?",
+      "options": [
+        "En priorité absolue, avant toute autre alerte",
+        "Rapidement, pour lever le doute au plus vite",
+        "Selon la procédure standard, sans traitement particulier",
+        "En dernier, ou via une clôture automatisée"
+      ],
+      "correct": 3,
+      "explanation": "Le schéma du chapitre 2 place la combinaison criticité faible/confiance faible en dernière position, à traiter en dernier ou à automatiser pour la clôture.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "triage",
+        "priorisation"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Dans la méthodologie de triage structuré du chapitre 2, quelle étape consiste à s'appuyer sur la réputation de l'IP source et l'historique récent de l'utilisateur ou de la machine concernés ?",
+      "options": [
+        "Comprendre ce que signale l'alerte",
+        "Rassembler le contexte immédiat",
+        "Décider et documenter",
+        "Escalader vers un analyste N2"
+      ],
+      "correct": 1,
+      "explanation": "La deuxième étape de la méthodologie, « rassembler le contexte immédiat », mobilise l'utilisateur ou la machine concernés, l'historique récent et la réputation de l'IP source.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "triage",
+        "contexte"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Selon le rappel du cours Administration Systèmes et Réseaux cité au chapitre 2, quel est un effet documenté de la fatigue d'alerte, même chez des analystes expérimentés ?",
+      "options": [
+        "Une amélioration progressive de la vigilance à force de répétition",
+        "Une clôture machinale des alertes sans examen suffisant",
+        "Une réduction automatique du nombre d'alertes générées",
+        "Un transfert systématique des alertes vers le niveau N3"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 2 rappelle qu'un volume excessif d'alertes à faible valeur conduit à la fatigue d'alerte, où même des analystes expérimentés finissent par clôturer machinalement sans examen suffisant.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "fatigue-alerte"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Quelle est la première étape du principe de corrélation présentée au chapitre 3 ?",
+      "options": [
+        "Définir une fenêtre temporelle",
+        "Appliquer une règle de corrélation",
+        "Normaliser les formats de logs vers un schéma commun",
+        "Générer une alerte de criticité élevée"
+      ],
+      "correct": 2,
+      "explanation": "Le chapitre 3 place en premier la normalisation des formats de logs, qui convertit des sources hétérogènes vers un schéma commun exploitable uniformément.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "siem",
+        "correlation"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Selon le chapitre 3, à quoi sert la définition d'une fenêtre temporelle dans une règle de corrélation ?",
+      "options": [
+        "À stocker les logs plus longtemps sur le SIEM",
+        "À limiter la recherche de relations entre événements à un intervalle de temps limité",
+        "À réduire le nombre de sources de logs collectées",
+        "À remplacer la nécessité de normaliser les logs"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 précise que la corrélation cherche des relations entre événements survenus dans un intervalle de temps limité, et non sur l'ensemble de l'historique.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "siem",
+        "correlation"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Selon le chapitre 3, quel type de détection est le mieux adapté pour repérer des écarts inédits qu'aucune règle de corrélation explicite n'a anticipés ?",
+      "options": [
+        "Une règle de seuil fixe sur un Event ID unique",
+        "La détection d'anomalies par machine learning",
+        "Une simple alerte manuelle déclenchée par un utilisateur",
+        "L'augmentation du volume de logs collectés"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 explique que la détection d'anomalies par machine learning complète les règles de corrélation classiques en repérant des écarts inédits qu'aucune règle explicite n'a anticipés.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "siem",
+        "machine-learning"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quel est le principe défensif clé mis en avant par la Cyber Kill Chain, selon le chapitre 4 ?",
+      "options": [
+        "Toutes les phases doivent être bloquées simultanément pour être efficace",
+        "Plus une attaque est stoppée tôt dans la chaîne, moins l'impact final est important",
+        "Seule la phase d'exploitation mérite une attention défensive",
+        "La Kill Chain ne s'applique qu'aux attaques internes"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 4 souligne que plus une attaque est stoppée tôt (idéalement dès la reconnaissance ou la livraison), moins l'impact final est important, évitant les phases bien plus coûteuses d'installation et d'exfiltration.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "kill-chain"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Parmi les phases suivantes, lesquelles font partie de la Cyber Kill Chain présentée au chapitre 4 ? (2 réponses)",
+      "options": [
+        "Livraison",
+        "Triage",
+        "Installation",
+        "Corrélation"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "La Cyber Kill Chain comporte sept phases : reconnaissance, armement, livraison, exploitation, installation, commande et contrôle, actions sur objectifs. Triage et corrélation appartiennent au vocabulaire SOC mais ne sont pas des phases de la Kill Chain.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "kill-chain"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Selon le chapitre 4, quelle erreur fréquente commet-on souvent concernant la cartographie des règles de détection sur MITRE ATT&CK ?",
+      "options": [
+        "La réaliser uniquement après un incident, pour comprendre ce qui n'a pas été détecté",
+        "La réaliser trop souvent, ce qui surcharge les équipes",
+        "La partager publiquement avec des chercheurs externes",
+        "La limiter aux techniques déjà couvertes par des règles existantes"
+      ],
+      "correct": 0,
+      "explanation": "Le chapitre 4 met en garde contre une cartographie réalisée seulement après un incident ; une cartographie proactive, révisée régulièrement, permet d'identifier les angles morts avant qu'ils ne soient exploités.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "mitre-attack"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Selon le tableau des sources de preuve du chapitre 5, quelle source permet de confirmer si un comportement est cohérent avec l'activité habituelle d'un utilisateur ?",
+      "options": [
+        "La capture réseau en direct",
+        "L'historique de connexion de l'utilisateur",
+        "La réputation de l'IP ou du domaine impliqué",
+        "Les logs SIEM corrélés ayant déclenché l'alerte"
+      ],
+      "correct": 1,
+      "explanation": "Le tableau du chapitre 5 associe l'historique de connexion de l'utilisateur à la vérification de la cohérence du comportement avec son activité habituelle.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "investigation",
+        "preuves"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Selon la méthodologie d'investigation structurée du chapitre 5, quelle étape suit immédiatement la reformulation de l'hypothèse à vérifier ?",
+      "options": [
+        "Rassembler les preuves disponibles",
+        "Conclure et recommander",
+        "Documenter la chronologie complète",
+        "Corroborer par plusieurs sources indépendantes"
+      ],
+      "correct": 0,
+      "explanation": "La méthodologie du chapitre 5 place le rassemblement des preuves disponibles (logs SIEM, captures réseau, artefacts disque) juste après la reformulation de l'hypothèse à vérifier.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "investigation",
+        "methodologie"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Dans l'exemple de conclusion d'investigation présenté au chapitre 5, lequel de ces éléments est formulé comme un fait établi plutôt qu'une hypothèse ?",
+      "options": [
+        "La compromission probable du compte",
+        "La nécessité d'escalader vers l'équipe DFIR",
+        "La connexion du compte j.martin depuis une IP en Roumanie à 03:14 UTC",
+        "L'étendue exacte de l'accès obtenu par l'attaquant"
+      ],
+      "correct": 2,
+      "explanation": "L'exemple du chapitre 5 distingue le fait établi (connexion depuis une IP en Roumanie à 03:14 UTC, jamais observée pour ce compte) de l'hypothèse (compromission probable) et des recommandations qui en découlent.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "investigation",
+        "conclusion"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Dans l'extrait de playbook du chapitre 6 pour un compte potentiellement compromis, quelle action est recommandée immédiatement après confirmation d'une géolocalisation ou d'un horaire inhabituel ?",
+      "options": [
+        "Attendre 24 heures pour confirmer avant toute action",
+        "Désactiver immédiatement le compte",
+        "Envoyer un email automatique au titulaire du compte",
+        "Clôturer l'alerte comme faux positif par défaut"
+      ],
+      "correct": 1,
+      "explanation": "L'extrait de playbook du chapitre 6 prescrit de désactiver immédiatement le compte dès confirmation d'une géolocalisation ou d'un horaire inhabituel, avant de révoquer les sessions et de notifier le titulaire.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "playbook"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Selon le tableau du chapitre 6 distinguant actions automatisables et actions nécessitant une validation humaine, laquelle de ces actions est présentée comme typiquement automatisable ?",
+      "options": [
+        "Suppression définitive d'un compte utilisateur",
+        "Arrêt complet d'un serveur de production",
+        "Blocage d'une IP malveillante confirmée au pare-feu",
+        "Communication publique ou déclaration réglementaire"
+      ],
+      "correct": 2,
+      "explanation": "Le tableau du chapitre 6 classe le blocage d'une IP malveillante confirmée au pare-feu parmi les actions typiquement automatisables, à l'inverse des actions irréversibles ou à fort impact.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "soar",
+        "automatisation"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Selon le chapitre 7, lequel de ces exemples illustre une hypothèse de chasse mal formulée, non actionnable ?",
+      "options": [
+        "Chercher des tâches planifiées créées récemment par des comptes qui n'en créent habituellement jamais",
+        "Chercher des activités suspectes",
+        "Interroger les logs de création de tâches planifiées des 30 derniers jours",
+        "Rechercher un motif spécifique lié à une technique MITRE ATT&CK précise"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 7 oppose explicitement une hypothèse spécifique et vérifiable à une formulation vague comme « chercher des activités suspectes », qui n'est pas actionnable.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "threat-hunting"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Selon le tableau comparatif du chapitre 7, en quoi le processus du threat hunting diffère-t-il fondamentalement de celui de la détection réactive ?",
+      "options": [
+        "Il est largement automatisable, contrairement à la détection réactive",
+        "Il est fondamentalement exploratoire et guidé par l'expertise humaine",
+        "Il ne nécessite aucune donnée de log pour être mené",
+        "Il se limite strictement aux motifs déjà anticipés par une règle"
+      ],
+      "correct": 1,
+      "explanation": "Le tableau du chapitre 7 oppose un processus de détection réactive largement automatisable à un processus de threat hunting fondamentalement exploratoire, guidé par l'expertise humaine.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "threat-hunting"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Parmi les étapes suivantes, lesquelles font partie de la méthodologie de formulation d'une hypothèse de chasse présentée au chapitre 7 ? (2 réponses)",
+      "options": [
+        "Partir d'une technique MITRE ATT&CK précise",
+        "Documenter le résultat, positif ou négatif",
+        "Attendre qu'une règle de détection se déclenche",
+        "Ignorer les données disponibles pour gagner du temps"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "La méthodologie du chapitre 7 part d'une technique MITRE ATT&CK précise, détermine les données à interroger, puis documente le résultat de la recherche, qu'il soit positif ou négatif.",
+      "difficulty": "medium",
+      "tags": [
+        "soc",
+        "threat-hunting"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Selon le chapitre 8, quel cours Nyx complémentaire aide à comprendre les obligations légales déclenchées par certains types d'incidents ?",
+      "options": [
+        "Forensics & DFIR",
+        "Active Directory & Windows",
+        "IA & Agents en Cybersécurité",
+        "Droit et Réglementation"
+      ],
+      "correct": 3,
+      "explanation": "Le tableau des compétences complémentaires du chapitre 8 associe le cours Droit et Réglementation à la compréhension des obligations légales déclenchées par certains types d'incidents.",
+      "difficulty": "easy",
+      "tags": [
+        "soc",
+        "synthese",
+        "progression"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

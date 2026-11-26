@@ -1,0 +1,933 @@
+{
+  "1": {
+    "title": "Quiz — Des réseaux de neurones aux LLM",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est une différence clé entre ML classique et deep learning ?",
+        "options": [
+          "Le deep learning ne nécessite jamais de données",
+          "Le deep learning peut apprendre des caractéristiques directement à partir de données brutes, souvent au prix de l’interprétabilité",
+          "Le ML classique est toujours plus performant",
+          "Il n’y a aucune différence réelle"
+        ],
+        "correct": 1,
+        "explanation": "Le deep learning excelle sur de grands volumes mais reste souvent moins interprétable.",
+        "difficulty": "medium",
+        "tags": [
+          "deep-learning"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi l’IA générative est-elle qualifiée de \"dual-use\" en sécurité ?",
+        "options": [
+          "Elle ne sert qu’à la défense",
+          "Les mêmes capacités servent aussi bien la défense (résumés, rapports) que l’attaque (phishing, malware)",
+          "Elle ne sert qu’à l’attaque",
+          "Le terme ne s’applique pas à l’IA"
+        ],
+        "correct": 1,
+        "explanation": "La génération de texte convaincant sert autant l’analyste que l’attaquant.",
+        "difficulty": "medium",
+        "tags": [
+          "dual-use"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon ce chapitre, comment peut-on décrire un réseau de neurones ?",
+        "options": [
+          "Un empilement de transformations linéaires suivies de fonctions non linéaires",
+          "Une base de données de signatures d'attaques connues",
+          "Un algorithme de tri de données textuelles",
+          "Une simple règle de décision if/else"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit un réseau de neurones comme un empilement de transformations linéaires (multiplications matricielles) suivies de fonctions non linéaires.",
+        "difficulty": "easy",
+        "tags": [
+          "reseaux-de-neurones"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelles sont, dans l'ordre, les trois étapes menant à l'utilisation d'un LLM décrites dans ce chapitre ?",
+        "options": [
+          "Alignement, pré-entraînement, utilisation via prompt",
+          "Pré-entraînement, alignement (fine-tuning), utilisation via prompt",
+          "Utilisation via prompt, pré-entraînement, alignement",
+          "Fine-tuning, prompt, pré-entraînement"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre décrit ces trois étapes dans cet ordre : pré-entraînement sur d'immenses corpus, alignement/fine-tuning, puis utilisation via prompt.",
+        "difficulty": "easy",
+        "tags": [
+          "llm"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle affirmation illustre correctement la différence entre le machine learning classique et le deep learning concernant l'extraction de caractéristiques ?",
+        "options": [
+          "Le deep learning nécessite toujours une extraction manuelle de caractéristiques, contrairement au ML classique",
+          "Le ML classique nécessite souvent une extraction manuelle de caractéristiques, alors que le deep learning peut apprendre directement des caractéristiques pertinentes à partir de données brutes",
+          "Les deux approches nécessitent systématiquement une extraction manuelle identique",
+          "Aucune des deux approches ne travaille avec des caractéristiques"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau comparatif du chapitre oppose l'extraction manuelle du ML classique à l'apprentissage direct de caractéristiques du deep learning.",
+        "difficulty": "medium",
+        "tags": [
+          "machine-learning"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "D'après le tableau comparatif du chapitre, quel usage défensif est associé à l'IA générative ?",
+        "options": [
+          "Générer des emails de phishing personnalisés à grande échelle",
+          "Automatiser la reconnaissance et l'exploitation de vulnérabilités",
+          "Résumer automatiquement des alertes SOC",
+          "Générer du code malveillant ou des variantes de malware"
+        ],
+        "correct": 2,
+        "explanation": "Le tableau associe le résumé automatique d'alertes SOC à un usage défensif de l'IA générative.",
+        "difficulty": "medium",
+        "tags": [
+          "dual-use"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi les modèles de deep learning sont-ils souvent qualifiés de 'boîte noire' par rapport à un modèle comme un arbre de décision ?",
+        "options": [
+          "Parce qu'ils sont physiquement stockés dans des serveurs sécurisés",
+          "Parce que la complexité de leurs transformations empilées rend l'interprétation de leurs décisions beaucoup plus difficile",
+          "Parce qu'ils n'utilisent jamais de données d'entraînement",
+          "Parce qu'ils sont uniquement utilisés hors ligne"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre indique que les modèles de deep learning sont souvent peu interprétables, contrairement à des modèles comme l'arbre de décision.",
+        "difficulty": "hard",
+        "tags": [
+          "interpretabilite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi dit-on que la capacité générative d'un LLM est 'dual-use' ?",
+        "options": [
+          "Parce qu'elle nécessite deux modèles distincts pour fonctionner",
+          "Parce qu'elle ne fonctionne qu'en mode double authentification",
+          "Parce que la même capacité qui aide un analyste à résumer des alertes permet aussi à un attaquant de générer des messages de phishing convaincants à bas coût",
+          "Parce qu'elle double automatiquement la taille des corpus d'entraînement"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre insiste sur cette dualité fondamentale : la même capacité générative sert la défense comme l'attaque.",
+        "difficulty": "medium",
+        "tags": [
+          "dual-use"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Détection d’anomalies par deep learning",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Comment un autoencodeur détecte-t-il une anomalie ?",
+        "options": [
+          "Il compare directement à une liste de signatures connues",
+          "Une erreur de reconstruction élevée révèle un écart par rapport aux motifs normaux appris",
+          "Il nécessite des exemples étiquetés d’attaques",
+          "Il ne peut détecter que des anomalies déjà vues"
+        ],
+        "correct": 1,
+        "explanation": "L’autoencodeur reconstruit mal ce qui s’écarte du trafic normal appris.",
+        "difficulty": "medium",
+        "tags": [
+          "autoencodeur"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un autoencodeur entraîné sur des données non représentatives pose-t-il problème ?",
+        "options": [
+          "Cela n’a aucune conséquence",
+          "Il produira de nombreux faux positifs sur un trafic réel plus varié",
+          "Il ne pourra jamais s’entraîner",
+          "Cela le rend plus précis"
+        ],
+        "correct": 1,
+        "explanation": "La représentativité des données d’entraînement conditionne la fiabilité du modèle.",
+        "difficulty": "medium",
+        "tags": [
+          "donnees"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Sur quel type de données un autoencodeur destiné à la détection d'anomalies réseau est-il entraîné ?",
+        "options": [
+          "Uniquement sur des exemples d'attaques connues et étiquetées",
+          "Uniquement sur du trafic normal",
+          "Sur un mélange équilibré d'attaques et de trafic normal",
+          "Sur des données totalement aléatoires"
+        ],
+        "correct": 1,
+        "explanation": "L'autoencodeur apprend à compresser et reconstruire fidèlement les motifs typiques du trafic normal, sans exemples d'attaques.",
+        "difficulty": "easy",
+        "tags": [
+          "autoencodeur"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que représente la 'représentation compressée' au centre d'un autoencodeur ?",
+        "options": [
+          "Une copie exacte de la donnée d'entrée",
+          "Une version intermédiaire avec moins de dimensions que l'entrée originale",
+          "Le résultat final de la classification",
+          "Un seuil de détection d'anomalie"
+        ],
+        "correct": 1,
+        "explanation": "L'autoencodeur passe par une représentation intermédiaire fortement compressée, avec moins de dimensions que l'entrée.",
+        "difficulty": "easy",
+        "tags": [
+          "autoencodeur"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel autre concept, vu dans un autre cours, le principe de compression d'un autoencodeur rejoint-il directement ?",
+        "options": [
+          "L'algorithme du plus proche voisin (k-NN)",
+          "La réduction de dimension par PCA (cours Algèbre Linéaire)",
+          "La régression logistique",
+          "Le chiffrement symétrique AES"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre relie explicitement la compression de l'autoencodeur à la réduction de dimension par PCA vue en Algèbre Linéaire.",
+        "difficulty": "medium",
+        "tags": [
+          "algebre-lineaire"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi un seuil de détection trop bas pose-t-il problème pour un autoencodeur ?",
+        "options": [
+          "Il ralentit l'entraînement du modèle",
+          "Il génère de nombreux faux positifs",
+          "Il empêche totalement la détection d'anomalies",
+          "Il augmente la dimension des données d'entrée"
+        ],
+        "correct": 1,
+        "explanation": "Un seuil trop bas signale comme anomalies des variations mineures et normales, produisant des faux positifs.",
+        "difficulty": "medium",
+        "tags": [
+          "seuil"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "En quoi un autoencodeur diffère-t-il fondamentalement d'un clustering k-means pour la détection d'anomalies sur des données à très haute dimension comme des images ?",
+        "options": [
+          "Le clustering k-means gère mieux nativement les données à haute dimension non linéaires",
+          "L'autoencodeur peut apprendre des structures normales complexes et non linéaires alors que le clustering suppose des groupes de forme relativement simple",
+          "Les deux techniques sont strictement équivalentes en haute dimension",
+          "Le clustering nécessite plus de puissance de calcul que l'autoencodeur"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau comparatif du chapitre montre que l'autoencodeur gère mieux la haute dimension et les structures non linéaires complexes.",
+        "difficulty": "hard",
+        "tags": [
+          "clustering"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi un autoencodeur entraîné uniquement sur du trafic capturé pendant une période calme risque-t-il de mal fonctionner en production ?",
+        "options": [
+          "Parce qu'il ne pourra jamais démarrer",
+          "Parce que le trafic normal réel, plus varié, ne correspondra pas à ce qu'il a appris comme 'normal', provoquant de nombreux faux positifs",
+          "Parce que la période calme génère automatiquement plus de données",
+          "Parce que cela améliore mécaniquement la précision du modèle"
+        ],
+        "correct": 1,
+        "explanation": "Un jeu d'entraînement non représentatif conduit à de nombreux faux positifs une fois déployé sur un trafic réel plus varié.",
+        "difficulty": "medium",
+        "tags": [
+          "donnees"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — NLP appliqué à la sécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel avantage les embeddings ont-ils sur le simple sac de mots ?",
+        "options": [
+          "Aucun avantage réel",
+          "Ils capturent des relations de sens entre mots, pas seulement leur fréquence",
+          "Ils sont toujours plus rapides à calculer",
+          "Ils ne fonctionnent qu’en anglais"
+        ],
+        "correct": 1,
+        "explanation": "Les embeddings représentent le sens, permettant de mesurer une similarité sémantique.",
+        "difficulty": "medium",
+        "tags": [
+          "embeddings"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi le \"log parsing\" est-il nécessaire avant d’analyser des logs textuels ?",
+        "options": [
+          "Ce n’est jamais nécessaire",
+          "Des messages similaires varient en détail (identifiants, timestamps), rendant un comptage exact inefficace",
+          "Les logs sont toujours parfaitement structurés",
+          "Cela concerne uniquement les emails"
+        ],
+        "correct": 1,
+        "explanation": "Regrouper les messages similaires malgré leurs variations est une étape préalable indispensable.",
+        "difficulty": "medium",
+        "tags": [
+          "log-parsing"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que fait la technique du 'sac de mots' (bag of words) ?",
+        "options": [
+          "Elle capture les relations sémantiques entre les mots",
+          "Elle compte simplement la fréquence de chaque mot, sans tenir compte de l'ordre ni du sens",
+          "Elle chiffre le texte pour le sécuriser",
+          "Elle traduit automatiquement le texte dans une autre langue"
+        ],
+        "correct": 1,
+        "explanation": "Le sac de mots compte la fréquence de chaque mot sans tenir compte de l'ordre ni du sens.",
+        "difficulty": "easy",
+        "tags": [
+          "nlp"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que mesure la pondération TF-IDF pour chaque mot ?",
+        "options": [
+          "Sa position exacte dans la phrase",
+          "Sa fréquence dans le document ET sa rareté dans l'ensemble des documents",
+          "Sa longueur en nombre de caractères",
+          "Sa présence dans un dictionnaire de langue étrangère"
+        ],
+        "correct": 1,
+        "explanation": "TF-IDF pondère chaque mot selon sa fréquence dans le document et sa rareté dans l'ensemble des documents.",
+        "difficulty": "easy",
+        "tags": [
+          "tf-idf"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel outil est utilisé pour mesurer à quel point deux textes vectorisés sont proches sémantiquement ?",
+        "options": [
+          "Le déterminant de la matrice",
+          "La similarité cosinus",
+          "La valeur propre dominante",
+          "Le produit scalaire non normalisé"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre présente la similarité cosinus comme l'outil standard pour mesurer la proximité sémantique entre textes vectorisés.",
+        "difficulty": "medium",
+        "tags": [
+          "similarite-cosinus"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans l'application de détection de phishing par le contenu décrite dans ce chapitre, quelles caractéristiques structurelles vient-on combiner avec le texte vectorisé ?",
+        "options": [
+          "Uniquement la couleur de fond de l'email",
+          "Le nombre de liens, la présence de pièces jointes et le domaine de l'expéditeur",
+          "La météo du jour d'envoi",
+          "Le fuseau horaire du destinataire uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre combine le texte vectorisé avec des caractéristiques structurelles comme le nombre de liens, les pièces jointes et le domaine de l'expéditeur.",
+        "difficulty": "medium",
+        "tags": [
+          "phishing"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un simple comptage exact de fréquence est-il inefficace pour regrouper des messages de logs signalant la même erreur applicative ?",
+        "options": [
+          "Parce que les logs ne contiennent jamais de texte",
+          "Parce que des identifiants ou timestamps différents à chaque occurrence font varier légèrement le texte, empêchant un comptage exact de les reconnaître comme identiques",
+          "Parce que les logs sont toujours chiffrés",
+          "Parce que le comptage exact nécessite une base de données relationnelle"
+        ],
+        "correct": 1,
+        "explanation": "Les variations de détail (identifiants, timestamps) empêchent un comptage exact de regrouper des messages pourtant similaires, d'où le recours au log parsing.",
+        "difficulty": "hard",
+        "tags": [
+          "log-parsing"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle propriété remarquable des embeddings de mots est illustrée par l'exemple 'roi - homme + femme ≈ reine' ?",
+        "options": [
+          "Les embeddings permettent de chiffrer des données sensibles",
+          "Les opérations vectorielles sur les embeddings peuvent capturer des relations sémantiques entre mots",
+          "Les embeddings suppriment automatiquement les fautes d'orthographe",
+          "Les embeddings ne fonctionnent qu'avec des mots de vocabulaire royal"
+        ],
+        "correct": 1,
+        "explanation": "Cet exemple classique illustre que la distance et la direction entre vecteurs de mots peuvent refléter des relations de sens.",
+        "difficulty": "medium",
+        "tags": [
+          "embeddings"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Agents IA autonomes",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce qui distingue un agent d’un simple modèle de classification ?",
+        "options": [
+          "Rien, ce sont des synonymes",
+          "Un agent peut enchaîner plusieurs actions autonomes vers un objectif, avec accès à des outils",
+          "Un agent ne peut traiter qu’une seule entrée à la fois",
+          "Un agent n’a jamais de mémoire"
+        ],
+        "correct": 1,
+        "explanation": "Un agent perçoit, décide et agit sur plusieurs étapes, contrairement à un modèle simple.",
+        "difficulty": "medium",
+        "tags": [
+          "agents"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi l’accès à des outils capables d’agir introduit-il un risque opérationnel ?",
+        "options": [
+          "Cela n’introduit aucun risque",
+          "Un agent manipulé ou qui interprète mal une instruction peut causer des dommages réels",
+          "Les outils ralentissent toujours l’agent",
+          "Les agents n’ont jamais accès à des outils"
+        ],
+        "correct": 1,
+        "explanation": "Sans supervision, un agent avec des outils d’action peut causer des dommages au-delà d’une simple erreur textuelle.",
+        "difficulty": "hard",
+        "tags": [
+          "risques"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qu'est-ce qui caractérise un simple modèle de classification, par opposition à un agent, selon ce chapitre ?",
+        "options": [
+          "Il peut appeler des outils externes",
+          "Il reçoit une entrée et produit une sortie unique, sans mémoire entre deux appels",
+          "Il maintient un contexte sur plusieurs étapes",
+          "Il agit de façon autonome sur plusieurs actions successives"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau comparatif oppose le modèle simple, sans mémoire ni interaction externe, à l'agent capable d'enchaîner des actions.",
+        "difficulty": "easy",
+        "tags": [
+          "agents"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle est la première étape du cycle observation-décision-action d'un agent ?",
+        "options": [
+          "Agir",
+          "Boucler",
+          "Observer le contexte",
+          "Décider de la prochaine action"
+        ],
+        "correct": 2,
+        "explanation": "Le cycle décrit dans ce chapitre commence par l'observation du contexte initial.",
+        "difficulty": "easy",
+        "tags": [
+          "cycle-agent"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans l'exemple d'agent de triage d'alertes SOC donné en introduction du chapitre, quelles actions successives l'agent peut-il enchaîner ?",
+        "options": [
+          "Uniquement classer l'alerte comme suspecte ou normale, sans action supplémentaire",
+          "Interroger une base de threat intelligence, consulter l'historique de l'utilisateur, puis rédiger une recommandation",
+          "Supprimer automatiquement l'alerte sans aucune vérification",
+          "Envoyer un rapport mensuel de statistiques globales"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre illustre l'agent enchaînant plusieurs actions autonomes pour une seule alerte.",
+        "difficulty": "medium",
+        "tags": [
+          "soc"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que permet concrètement de faire une requête vers une base de vulnérabilités (CVE) par un agent, selon le tableau du chapitre ?",
+        "options": [
+          "Générer automatiquement un correctif logiciel",
+          "Vérifier si un logiciel mentionné dans une alerte est concerné par une vulnérabilité connue",
+          "Bloquer automatiquement tout le trafic réseau",
+          "Chiffrer les données de l'alerte"
+        ],
+        "correct": 1,
+        "explanation": "Le tableau associe la requête CVE à la vérification qu'un logiciel mentionné dans une alerte est concerné par une vulnérabilité connue.",
+        "difficulty": "medium",
+        "tags": [
+          "outils"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Selon ce chapitre, qu'est-ce qui transforme un simple générateur de texte en système réellement capable d'agir sur le monde réel ?",
+        "options": [
+          "L'augmentation de la taille du modèle uniquement",
+          "L'accès à des outils externes que l'agent peut appeler",
+          "La suppression de toute supervision humaine",
+          "Le passage à un format de réponse plus long"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre affirme que c'est l'accès à des outils externes qui transforme l'agent en système capable d'agir réellement.",
+        "difficulty": "hard",
+        "tags": [
+          "outils"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi donner à un agent IA un accès direct à des outils d'action sans supervision humaine ni garde-fou est-il risqué, d'après ce chapitre ?",
+        "options": [
+          "Cela ne présente aucun risque particulier",
+          "Un agent qui interprète mal une instruction ou est manipulé peut causer des dommages allant bien au-delà d'une réponse textuelle erronée",
+          "Cela ralentit uniquement les temps de réponse",
+          "Cela empêche systématiquement l'agent de fonctionner"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre met en garde contre le risque opérationnel réel d'un agent doté d'outils sans supervision adéquate.",
+        "difficulty": "medium",
+        "tags": [
+          "risques"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Agents IA pour l’automatisation SOC",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Sur quelle tâche SOC un agent IA apporte-t-il le plus de valeur typiquement ?",
+        "options": [
+          "La signature de contrats",
+          "Le triage initial et l’enrichissement de contexte des alertes",
+          "Le recrutement d’analystes",
+          "La gestion budgétaire du SOC"
+        ],
+        "correct": 1,
+        "explanation": "Le triage et l’enrichissement automatique de contexte libèrent du temps analyste pour les cas ambigus.",
+        "difficulty": "easy",
+        "tags": [
+          "soc"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi la traçabilité complète des décisions d’un agent est-elle indispensable ?",
+        "options": [
+          "Ce n’est qu’un détail administratif",
+          "Sans elle, une attaque réelle mal classée et clôturée pourrait passer complètement inaperçue",
+          "Elle ralentit inutilement l’agent",
+          "Elle n’est nécessaire que pour les gros SOC"
+        ],
+        "correct": 1,
+        "explanation": "La traçabilité permet l’audit a posteriori et la détection d’erreurs de l’agent.",
+        "difficulty": "medium",
+        "tags": [
+          "tracabilite"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon le tableau du chapitre, à quoi sert l'enrichissement de contexte réalisé par un agent IA en SOC ?",
+        "options": [
+          "À rédiger le contrat de travail des analystes",
+          "À interroger automatiquement plusieurs sources (threat intel, historique utilisateur) sans action manuelle répétée",
+          "À remplacer complètement le SIEM",
+          "À générer la facture mensuelle du SOC"
+        ],
+        "correct": 1,
+        "explanation": "L'enrichissement de contexte consiste à interroger automatiquement plusieurs sources sans intervention manuelle répétée.",
+        "difficulty": "easy",
+        "tags": [
+          "soc"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le cycle de triage assisté schématisé dans ce chapitre, que se passe-t-il en cas d'ambiguïté ou de fort enjeu ?",
+        "options": [
+          "L'alerte est clôturée automatiquement sans trace",
+          "L'alerte est escaladée vers un analyste humain",
+          "L'alerte est supprimée définitivement",
+          "L'agent redémarre le SIEM"
+        ],
+        "correct": 1,
+        "explanation": "Le diagramme du chapitre montre l'escalade vers un analyste humain en cas d'ambiguïté ou de fort enjeu.",
+        "difficulty": "easy",
+        "tags": [
+          "triage"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel garde-fou permet de détecter une dérive du comportement de l'agent dans le temps ?",
+        "options": [
+          "L'augmentation systématique du nombre d'alertes traitées",
+          "La revue périodique d'un échantillon des clôtures automatiques par un analyste",
+          "La suppression de tous les logs après traitement",
+          "La désactivation complète des seuils de confiance"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre recommande une revue périodique des décisions automatisées pour détecter une dérive du comportement de l'agent.",
+        "difficulty": "medium",
+        "tags": [
+          "garde-fous"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi un agent doit-il adopter des seuils de confiance conservateurs selon ce chapitre ?",
+        "options": [
+          "Pour clôturer le plus d'alertes possible sans vérification",
+          "Pour escalader systématiquement vers un humain en cas de doute plutôt que de clôturer par excès de confiance",
+          "Pour ralentir volontairement le traitement des alertes bénignes",
+          "Pour éviter d'utiliser des outils externes"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre indique qu'en cas de doute, l'agent doit systématiquement escalader vers un humain plutôt que clôturer par excès de confiance.",
+        "difficulty": "medium",
+        "tags": [
+          "garde-fous"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "En quoi le principe de garde-fous d'un agent SOC évoqué dans ce chapitre rejoint-il une exigence du RGPD ?",
+        "options": [
+          "Le RGPD interdit toute automatisation dans un SOC",
+          "Une décision automatisée à impact significatif doit rester encadrée, documentée et susceptible de révision humaine",
+          "Le RGPD impose de stocker les alertes indéfiniment",
+          "Le RGPD ne concerne que les données financières"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre relie explicitement ce principe de garde-fous à l'exigence du RGPD sur les décisions automatisées à impact significatif.",
+        "difficulty": "hard",
+        "tags": [
+          "rgpd"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel risque concret un agent qui clôture automatiquement 95% des alertes sans qu'aucun humain n'audite jamais un échantillon de ces clôtures fait-il courir ?",
+        "options": [
+          "Aucun risque, car l'automatisation est toujours fiable à 100%",
+          "Une attaque réelle mal classée pourrait passer complètement inaperçue, sans traçabilité vérifiée",
+          "Le SOC serait débordé de trop nombreuses escalades",
+          "Le SIEM cesserait de fonctionner"
+        ],
+        "correct": 1,
+        "explanation": "Sans audit ni traçabilité vérifiée, une attaque réelle mal classée et clôturée silencieusement peut passer inaperçue.",
+        "difficulty": "medium",
+        "tags": [
+          "risques"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — IA offensive et risques",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce que le prompt injection ?",
+        "options": [
+          "Une technique de chiffrement",
+          "Insérer des instructions cachées dans des données traitées par un agent pour détourner son comportement",
+          "Une méthode d’entraînement de modèle",
+          "Une attaque réseau classique"
+        ],
+        "correct": 1,
+        "explanation": "Le prompt injection manipule un agent via des instructions cachées dans les données qu’il traite.",
+        "difficulty": "medium",
+        "tags": [
+          "prompt-injection"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qu’est-ce qui distingue une attaque adversariale d’une simple erreur de modèle ?",
+        "options": [
+          "Rien, c’est la même chose",
+          "Elle modifie délibérément une entrée de façon minime pour tromper le modèle, sans changer sa perception humaine",
+          "Elle ne concerne que les images",
+          "Elle nécessite un accès physique au serveur"
+        ],
+        "correct": 1,
+        "explanation": "L’attaque adversariale est une manipulation intentionnelle et ciblée, pas une erreur aléatoire.",
+        "difficulty": "hard",
+        "tags": [
+          "adversarial"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qu'est-ce que le prompt injection, selon la définition de ce chapitre ?",
+        "options": [
+          "Une méthode de chiffrement des prompts utilisateurs",
+          "L'insertion d'instructions cachées dans une donnée traitée par un agent IA pour détourner son comportement",
+          "Une technique d'entraînement accéléré de modèles de langage",
+          "Un protocole réseau sécurisé"
+        ],
+        "correct": 1,
+        "explanation": "Le prompt injection insère des instructions cachées dans une donnée traitée par l'agent pour détourner son comportement.",
+        "difficulty": "easy",
+        "tags": [
+          "prompt-injection"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Qu'est-ce qu'un deepfake ajoute concrètement à une fraude par ingénierie sociale classique, selon ce chapitre ?",
+        "options": [
+          "Une preuve apparemment visuelle ou auditive imitant convaincamment une personne réelle",
+          "Une signature cryptographique vérifiable",
+          "Un ralentissement du processus d'attaque",
+          "Une notification automatique à la victime"
+        ],
+        "correct": 0,
+        "explanation": "Le deepfake ajoute une preuve apparemment visuelle ou auditive à un prétexte de fraude classique.",
+        "difficulty": "easy",
+        "tags": [
+          "deepfake"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle contre-mesure ce chapitre propose-t-il face à une fraude par deepfake audio imitant la voix d'un dirigeant ?",
+        "options": [
+          "Faire uniquement confiance à la voix entendue au téléphone",
+          "Un contre-appel sur un canal connu ou un mot de passe convenu à l'avance",
+          "Ignorer systématiquement tous les appels urgents",
+          "Publier la voix du dirigeant en ligne pour comparaison publique"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre recommande des procédures de vérification renforcées comme le contre-appel sur un canal connu ou un mot de passe convenu.",
+        "difficulty": "medium",
+        "tags": [
+          "deepfake"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Qu'est-ce qui définit une attaque adversariale contre un modèle de machine learning, d'après ce chapitre ?",
+        "options": [
+          "Une modification massive et visible de l'entrée du modèle",
+          "Une modification minime et souvent imperceptible pour un humain, mais suffisante pour tromper le modèle",
+          "Le remplacement complet du modèle par un autre",
+          "Une attaque qui vise uniquement l'infrastructure réseau"
+        ],
+        "correct": 1,
+        "explanation": "L'attaque adversariale modifie une entrée de façon minime et imperceptible pour un humain, mais suffisante pour tromper le modèle.",
+        "difficulty": "medium",
+        "tags": [
+          "adversarial"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un agent IA vulnérable au prompt injection et disposant d'outils capables d'agir est-il particulièrement dangereux, selon le rappel fait au chapitre 4 dans ce chapitre ?",
+        "options": [
+          "Parce qu'il consomme plus de ressources serveur",
+          "Parce qu'il peut être manipulé pour exécuter des actions nuisibles à l'insu de son utilisateur légitime",
+          "Parce qu'il devient automatiquement plus lent à répondre",
+          "Parce qu'il perd sa capacité de mémoire"
+        ],
+        "correct": 1,
+        "explanation": "Un agent doté d'outils d'action et vulnérable au prompt injection peut être manipulé pour agir contre l'intérêt de son utilisateur légitime.",
+        "difficulty": "hard",
+        "tags": [
+          "risques"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "En quoi le défi posé par les attaques adversariales rejoint-il celui de la détection de fraude vu au cours Data Science Complète ?",
+        "options": [
+          "Un modèle de sécurité basé sur l'IA ne doit jamais être considéré comme une défense infaillible face à un attaquant qui connaît ou devine son fonctionnement",
+          "Les deux domaines n'ont aucun point commun",
+          "La détection de fraude ne repose jamais sur du machine learning",
+          "Un attaquant ne peut jamais adapter son comportement face à un modèle"
+        ],
+        "correct": 0,
+        "explanation": "Dans un contexte adversarial comme dans la fraude, l'attaquant exploite activement le fonctionnement du modèle de détection.",
+        "difficulty": "medium",
+        "tags": [
+          "adversarial"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Gouvernance et limites de l’IA",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que classifie l’AI Act européen ?",
+        "options": [
+          "Uniquement les entreprises technologiques",
+          "Les systèmes d’IA selon leur niveau de risque",
+          "Uniquement les modèles de langage",
+          "Les salaires des ingénieurs IA"
+        ],
+        "correct": 1,
+        "explanation": "Un système à fort impact peut relever d’une catégorie à risque élevé avec des obligations renforcées.",
+        "difficulty": "medium",
+        "tags": [
+          "ai-act"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est le principal risque de gouvernance de l’IA en sécurité selon ce chapitre ?",
+        "options": [
+          "L’IA elle-même est toujours dangereuse",
+          "Une confiance excessive et non questionnée envers les décisions du modèle",
+          "Le coût des serveurs",
+          "L’absence totale d’IA dans les SOC"
+        ],
+        "correct": 1,
+        "explanation": "Traiter la sortie d’un modèle comme une vérité incontestable est l’erreur la plus coûteuse.",
+        "difficulty": "medium",
+        "tags": [
+          "gouvernance"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel principe de gouvernance de l'IA rappelle qu'aucune action de confinement critique ne doit être prise sans validation humaine, sauf règles très strictes validées au préalable ?",
+        "options": [
+          "La transparence sur les décisions automatisées",
+          "La supervision humaine sur les actions à conséquence réelle",
+          "L'audit régulier des modèles",
+          "La conformité réglementaire"
+        ],
+        "correct": 1,
+        "explanation": "Ce principe est un rappel direct du chapitre 5 sur la supervision humaine des actions à conséquence réelle.",
+        "difficulty": "easy",
+        "tags": [
+          "gouvernance"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que classifie l'AI Act européen selon ce chapitre ?",
+        "options": [
+          "Les salaires des développeurs IA",
+          "Les systèmes d'IA selon leur niveau de risque",
+          "Uniquement les modèles de langage open source",
+          "Les budgets des entreprises technologiques"
+        ],
+        "correct": 1,
+        "explanation": "L'AI Act classe les systèmes d'IA selon leur niveau de risque.",
+        "difficulty": "easy",
+        "tags": [
+          "ai-act"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi un modèle non réentraîné peut-il se dégrader dans le temps, selon la limite évoquée dans ce chapitre ?",
+        "options": [
+          "Parce que le matériel informatique s'use physiquement",
+          "À cause de la dérive de concept, face à des menaces qui évoluent",
+          "Parce que les modèles perdent automatiquement leurs paramètres après un an",
+          "Parce que le RGPD impose leur suppression périodique"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre cite la dérive de concept comme cause de dégradation d'un modèle non réentraîné face à des menaces qui évoluent.",
+        "difficulty": "medium",
+        "tags": [
+          "derive-concept"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi un modèle d'IA peut-il sous-performer sur des menaces ou contextes sous-représentés, selon le tableau des limites de ce chapitre ?",
+        "options": [
+          "Parce que les modèles reflètent les biais de leurs données d'entraînement",
+          "Parce que les modèles sont toujours plus performants sur les cas rares",
+          "Parce que le RGPD interdit ces contextes",
+          "Parce que ces menaces n'existent pas réellement"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau du chapitre indique que les modèles reflètent les biais de leurs données d'entraînement.",
+        "difficulty": "medium",
+        "tags": [
+          "biais"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Selon l'AI Act, qu'est-ce qui détermine si un système d'IA utilisé en cybersécurité (par exemple le blocage automatique de comptes) est classé « à haut risque » ?",
+        "options": [
+          "Son cas d'usage : le haut risque dépend des domaines listés (annexe III : emploi, biométrie, services essentiels…), pas du seul fait de faire de la cybersécurité",
+          "Parce que le blocage de comptes ne concerne jamais les utilisateurs",
+          "Parce que l'AI Act ne s'applique qu'aux entreprises non européennes",
+          "Parce que les comptes bloqués sont automatiquement supprimés"
+        ],
+        "correct": 0,
+        "explanation": "Un composant purement dédié à la cybersécurité n'est pas à haut risque par défaut (considérant 55) : c'est le cas d'usage, au regard de l'annexe III, qui le détermine. Un blocage automatique de comptes qui conditionne l'accès à un service essentiel ou à l'emploi peut en revanche y entrer.",
+        "difficulty": "hard",
+        "tags": [
+          "ai-act"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel est, selon ce chapitre, le principal risque de gouvernance lié à l'IA en cybersécurité ?",
+        "options": [
+          "Une confiance excessive et non questionnée envers les décisions du modèle",
+          "Le coût trop faible des modèles d'IA",
+          "L'absence totale d'utilisation de l'IA dans les SOC",
+          "Le manque de modèles disponibles sur le marché"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre conclut que le principal risque est une confiance excessive et non questionnée envers les décisions du modèle.",
+        "difficulty": "medium",
+        "tags": [
+          "gouvernance"
+        ]
+      }
+    ]
+  }
+}

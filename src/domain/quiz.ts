@@ -59,3 +59,11 @@ export interface WeakChapter {
   averagePercentage: number
   attemptCount: number
 }
+
+/** What the learner sees after submitting a chapter quiz. */
+export interface QuizOutcome extends QuizAttemptResult {
+  /** Wrong answers turned into flashcards. */
+  mistakesAdded: number
+  /** True when this attempt validated the chapter for the first time. */
+  chapterCompleted: boolean
+}

@@ -1,5 +1,5 @@
-import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton'
+import { CourseSkeleton } from '@/components/common/PageSkeletons'
 
 export default function Loading(): React.JSX.Element {
-  return <PageLoadingSkeleton variant="list" count={8} />
+  return <CourseSkeleton />
 }

@@ -1,57 +1,47 @@
-import { chapterRepo, courseRepo, quizRepo, flashcardRepo, statsRepo, labRepo } from '@/repositories'
-import { calculateSkillLevel, buildActivityHeatmap, findWeakChapters, calculateStreak } from '@/services'
-import { buildTodayPlan } from '@/services/today.service'
-import { DashboardPage } from '@/components/features/dashboard/DashboardPage'
+import { requireUser } from '@/lib/auth/current-user'
+import { chapterRepo, quizRepo, flashcardRepo, statsRepo, courseRepo, tpRepo } from '@/repositories'
+import { buildActivityHeatmap, findWeakChapters, calculateStreak, planSession, startedDecks } from '@/services'
+import { buildPracticeTasks, buildTodayPlan } from '@/services/today.service'
+import { TodayPage } from '@/components/features/dashboard/TodayPage'
+import { LEARNING_PATHS } from '@/lib/learning-paths'
 
 export default async function Page(): Promise<React.JSX.Element> {
-  const [
-    globalProgress,
-    courses,
-    recentAttempts,
-    flashcardsDue,
-    weeklyActivity,
-    labsCompleted,
-    progressionCounts,
-    activityDates,
-    quizAttemptsWithContext,
-    resume,
-  ] = await Promise.all([
-    chapterRepo.getGlobalProgress(),
+  const user = await requireUser()
+  const progresses = await chapterRepo.getAllCourseProgress(user.id)
+  const [due, deckStats, activityDates, quizAttempts, resume, courses, tps] = await Promise.all([
+    flashcardRepo.countDue(user.id, startedDecks(progresses)),
+    flashcardRepo.getDeckStats(user.id),
+    statsRepo.getActivityDates(user.id),
+    quizRepo.getAttemptsWithChapterContext(user.id),
+    chapterRepo.findResumePoint(user.id),
     courseRepo.findAll(),
-    quizRepo.getRecentAttempts(5),
-    flashcardRepo.countDueToday(),
-    statsRepo.getWeeklyChapterCompletions(),
-    labRepo.countCompletedSessions(),
-    statsRepo.getProgressionCounts(),
-    statsRepo.getActivityDates(),
-    quizRepo.getAttemptsWithChapterContext(),
-    chapterRepo.findResumePoint(),
+    tpRepo.findAllWithContext(user.id),
   ])
 
-  const skill = calculateSkillLevel(progressionCounts)
-  const activityHeatmap = buildActivityHeatmap(activityDates)
-  const weakChapters = findWeakChapters(quizAttemptsWithContext)
-  const today = buildTodayPlan({
-    flashcardsDue,
-    resume,
-    weakChapters,
-    activityDates,
-    streak: calculateStreak(activityDates),
-  })
+  const weakChapters = findWeakChapters(quizAttempts)
+  const session = planSession(due)
+  const plan = buildTodayPlan({ session, resume, weakChapters, activityDates, streak: calculateStreak(activityDates) })
+
+  // Courses in progress first; a fresh account sees the start of the first learning path instead.
+  const progressBySlug = new Map(progresses.map((p) => [p.slug, p]))
+  const started = courses.filter((c) => (progressBySlug.get(c.slug)?.completed ?? 0) > 0)
+  const shown = started.length > 0 ? started : courses.filter((c) => LEARNING_PATHS[0]?.courseSlugs.includes(c.slug))
 
   return (
-    <DashboardPage
-      globalProgress={globalProgress}
-      courses={courses}
-      recentAttempts={recentAttempts}
-      flashcardsDue={flashcardsDue}
-      weeklyActivity={weeklyActivity}
-      labsCompleted={labsCompleted}
-      skill={skill}
-      activityHeatmap={activityHeatmap}
-      weakChapters={weakChapters}
-      resume={resume}
-      today={today}
+    <TodayPage
+      plan={plan}
+      week={buildActivityHeatmap(activityDates, 1)}
+      cards={{ session: session.total, studied: deckStats.reduce((n, d) => n + d.total - d.fresh, 0), total: deckStats.reduce((n, d) => n + d.total, 0) }}
+      mastery={{
+        chapters: progresses.reduce((n, p) => n + p.completed, 0),
+        totalChapters: progresses.reduce((n, p) => n + p.total, 0),
+        coursesDone: progresses.filter((p) => p.courseCompleted).length,
+      }}
+      courses={shown.slice(0, 6).flatMap((c) => {
+        const progress = progressBySlug.get(c.slug)
+        return progress ? [{ course: c, progress }] : []
+      })}
+      practice={buildPracticeTasks({ tps, progresses, weakChapters: weakChapters.slice(1) })}
     />
   )
 }

@@ -3,7 +3,18 @@
 import { cn } from '@/lib/utils/cn'
 import type { Flashcard } from '@/domain'
 
-export function FlashCard({ card, flipped, onFlip }: { card: Flashcard; flipped: boolean; onFlip: () => void }): React.JSX.Element {
+export function FlashCard({
+  card,
+  deckTitle,
+  flipped,
+  onFlip,
+}: {
+  card: Flashcard
+  deckTitle: string
+  flipped: boolean
+  onFlip: () => void
+}): React.JSX.Element {
+  const fromMistake = card.contentKey?.startsWith('mistake:') ?? false
   return (
     <button
       type="button"
@@ -11,20 +22,28 @@ export function FlashCard({ card, flipped, onFlip }: { card: Flashcard; flipped:
       data-flashcard
       aria-label={flipped ? 'Réponse affichée — cliquer pour revoir la question' : 'Retourner la carte pour voir la réponse'}
       className={cn(
-        'flex min-h-72 w-full max-w-xl flex-col items-center justify-center gap-4 rounded-xl border p-8 text-center transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-nyx focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        flipped ? 'border-violet-nyx/40 bg-violet-nyx/10' : 'border-border bg-surface hover:border-violet-nyx/40'
+        'flex min-h-80 w-full flex-col rounded-3xl border p-8 text-left transition-colors md:p-10',
+        flipped ? 'border-violet-nyx/40 bg-surface-raised' : 'border-border bg-surface hover:border-border-strong'
       )}
     >
-      <span className="text-xs uppercase tracking-wider text-text-secondary">{flipped ? 'Réponse' : 'Question'}</span>
-      {/* aria-live so screen readers hear the answer when the card flips. */}
-      <p aria-live="polite" className="whitespace-pre-line text-xl font-medium text-text-primary">
-        {flipped ? card.back : card.front}
-      </p>
+      <span className="flex items-center justify-between gap-3 text-xs text-text-muted">
+        <span className="truncate">{deckTitle}</span>
+        {fromMistake && <span className="shrink-0 text-orange">Erreur passée</span>}
+      </span>
+      <span className="flex flex-1 flex-col justify-center py-8">
+        <span className="font-display text-2xl leading-snug text-text-primary md:text-[1.75rem]">{card.front}</span>
+        {/* aria-live so screen readers hear the answer when the card flips. */}
+        <span aria-live="polite">
+          {flipped && (
+            <span className="mt-6 block whitespace-pre-line border-t border-border pt-6 text-base leading-relaxed text-text-secondary">
+              {card.back}
+            </span>
+          )}
+        </span>
+      </span>
       {!flipped && (
-        <span className="text-xs text-text-secondary">
-          Clique ou appuie sur <kbd className="rounded border border-border bg-background px-1.5 font-mono">Espace</kbd> pour
-          révéler
+        <span className="text-xs text-text-muted">
+          Formule ta réponse dans ta tête, puis <kbd className="rounded border border-border px-1.5 font-mono">Espace</kbd> pour vérifier.
         </span>
       )}
     </button>

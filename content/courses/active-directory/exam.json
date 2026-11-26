@@ -1,0 +1,828 @@
+{
+  "title": "Examen final — Active Directory & Windows",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "forest"
+      ],
+      "correct": 1,
+      "options": [
+        "Une unité d'organisation (OU)",
+        "Une forêt",
+        "Un contrôleur de domaine",
+        "Un objet groupe"
+      ],
+      "question": "Dans Active Directory, quel élément peut contenir plusieurs domaines liés par des relations d'approbation ?",
+      "difficulty": "easy",
+      "explanation": "La forêt est le plus haut niveau de la hiérarchie AD et peut contenir plusieurs domaines liés par des trusts."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "chemin-attaque"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que les contrôleurs de domaine sont toujours patchés",
+        "Parce que ces mauvaises configurations, prises isolément, échappent souvent à la détection alors que leur combinaison ouvre un chemin d'attaque complet",
+        "Parce qu'aucune vulnérabilité n'a jamais été découverte sur AD",
+        "Parce que les attaquants n'ont jamais accès qu'à un seul objet à la fois"
+      ],
+      "question": "Pourquoi l'exploitation d'Active Directory repose-t-elle typiquement sur l'enchaînement de mauvaises configurations plutôt que sur une vulnérabilité unique ?",
+      "difficulty": "medium",
+      "explanation": "L'enchaînement de configurations mineures, chacune anodine isolément, ouvre souvent un chemin d'attaque complet vers le contrôle du domaine."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "ou"
+      ],
+      "correct": 1,
+      "options": [
+        "Le domaine",
+        "L'unité d'organisation (OU)",
+        "Le trust",
+        "Le contrôleur de domaine"
+      ],
+      "question": "Quel objet AD est un conteneur logique permettant d'organiser des objets et d'appliquer des GPO ?",
+      "difficulty": "easy",
+      "explanation": "L'OU est le conteneur logique dédié à l'organisation des objets et à l'application des stratégies de groupe."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "bloodhound"
+      ],
+      "correct": 1,
+      "options": [
+        "Wireshark",
+        "BloodHound",
+        "Nessus",
+        "Metasploit"
+      ],
+      "question": "Quel outil visualise les relations entre objets AD sous forme de graphe pour révéler des chemins d'attaque ?",
+      "difficulty": "medium",
+      "explanation": "BloodHound collecte les relations entre objets AD et les représente sous forme de graphe révélant des chemins d'attaque."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "powerview"
+      ],
+      "correct": 1,
+      "options": [
+        "Get-DomainComputer",
+        "Get-DomainUser -SPN",
+        "Find-DomainShare",
+        "Get-DomainGroupMember"
+      ],
+      "question": "Quelle commande PowerView identifie les comptes utilisateurs disposant d'un SPN ?",
+      "difficulty": "easy",
+      "explanation": "Get-DomainUser -SPN identifie les comptes utilisateurs disposant d'un SPN, cibles du Kerberoasting."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "bloodhound",
+        "chemin-attaque"
+      ],
+      "correct": 0,
+      "options": [
+        "Qu'aucune étape individuelle isolée ne semble critique, mais que leur enchaînement permet d'atteindre les privilèges du domaine",
+        "Que le compte support IT est automatiquement administrateur du domaine",
+        "Que ce chemin est purement théorique et jamais exploitable",
+        "Que seul un accès physique permettrait l'exploitation"
+      ],
+      "question": "Un utilisateur standard, membre d'un groupe support IT disposant du droit GenericAll sur un serveur où une session Administrateur du domaine est active. Que révèle ce type de chemin dans BloodHound ?",
+      "difficulty": "hard",
+      "explanation": "Ce chemin illustre qu'aucune étape isolée ne paraît critique, mais que leur combinaison permet d'atteindre les privilèges du domaine."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "delegation"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'elles n'ont jamais d'impact en sécurité",
+        "Parce qu'une délégation non contrainte mal configurée est un vecteur d'attaque majeur",
+        "Parce qu'elles remplacent les groupes de sécurité",
+        "Parce qu'elles sont toujours désactivées par défaut"
+      ],
+      "question": "Pourquoi les délégations Kerberos configurées sont-elles identifiées dès la phase d'énumération ?",
+      "difficulty": "medium",
+      "explanation": "Une délégation non contrainte mal configurée est un vecteur d'attaque majeur, ce qui justifie de l'identifier dès l'énumération."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "kerberos"
+      ],
+      "correct": 1,
+      "options": [
+        "Avec la clé publique du service",
+        "Avec le hash du mot de passe du compte de service",
+        "Avec une clé de session partagée aléatoire",
+        "Avec le hash du compte utilisateur demandeur"
+      ],
+      "question": "Dans le protocole Kerberos, avec quoi le ticket TGS (ticket de service) est-il chiffré ?",
+      "difficulty": "medium",
+      "explanation": "Le TGS est chiffré avec le hash du mot de passe du compte de service, ce qui rend le Kerberoasting possible."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "kerberoasting"
+      ],
+      "correct": 1,
+      "options": [
+        "AS-REP Roasting",
+        "Kerberoasting",
+        "DCSync",
+        "Pass-the-Hash"
+      ],
+      "question": "Quelle attaque cible spécifiquement les comptes de service disposant d'un SPN ?",
+      "difficulty": "easy",
+      "explanation": "Le Kerberoasting cible les comptes disposant d'un SPN, dont le TGS peut être demandé et craqué hors ligne."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "mitigation"
+      ],
+      "correct": 1,
+      "options": [
+        "Désactiver tous les comptes de service",
+        "La rotation régulière des mots de passe de service",
+        "Supprimer le protocole Kerberos",
+        "Augmenter la durée de vie des tickets TGS"
+      ],
+      "question": "Quelle mesure défensive réduit la fenêtre d'exploitation même si un hash de compte de service est extrait ?",
+      "difficulty": "medium",
+      "explanation": "La rotation régulière des mots de passe de service réduit la fenêtre d'exploitation même si un hash a été extrait."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "kerberoasting"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce que cette croyance mène souvent à des mots de passe plus faibles et rarement changés sur ces comptes",
+        "Parce que les comptes de service n'ont jamais de mot de passe",
+        "Parce que cette croyance empêche toute authentification Kerberos",
+        "Parce que les comptes de service sont toujours dans Domain Admins"
+      ],
+      "question": "Pourquoi une croyance répandue ('personne ne tape le mot de passe d'un compte de service') rend-elle le Kerberoasting particulièrement efficace ?",
+      "difficulty": "hard",
+      "explanation": "Cette croyance mène souvent à des mots de passe de service faibles et rarement changés, rendant le Kerberoasting redoutablement efficace."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "pass-the-hash"
+      ],
+      "correct": 1,
+      "options": [
+        "Un mot de passe en clair intercepté",
+        "Un hash NTLM, accepté directement par Windows comme preuve d'authentification",
+        "Un certificat numérique volé",
+        "Une clé de chiffrement AES"
+      ],
+      "question": "Que réutilise concrètement une attaque Pass-the-Hash ?",
+      "difficulty": "medium",
+      "explanation": "Le Pass-the-Hash réutilise un hash NTLM, que Windows accepte directement comme preuve d'authentification."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "laps"
+      ],
+      "correct": 1,
+      "options": [
+        "BitLocker",
+        "LAPS",
+        "Windows Defender",
+        "Group Policy Editor"
+      ],
+      "question": "Quel outil Microsoft neutralise le Pass-the-Hash à grande échelle en garantissant un mot de passe administrateur local unique par machine ?",
+      "difficulty": "easy",
+      "explanation": "LAPS (Local Administrator Password Solution) génère un mot de passe administrateur local unique et aléatoire par machine."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "psexec"
+      ],
+      "correct": 1,
+      "options": [
+        "WinRM",
+        "PsExec",
+        "WMI",
+        "RDP"
+      ],
+      "question": "Quelle technique d'exécution distante utilise le partage administratif ADMIN$ ?",
+      "difficulty": "medium",
+      "explanation": "PsExec, outil historique de Sysinternals, exécute des commandes à distance via le partage administratif ADMIN$."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "unquoted-path"
+      ],
+      "correct": 1,
+      "options": [
+        "AlwaysInstallElevated",
+        "Le chemin de service non quoté (unquoted service path)",
+        "Token impersonation",
+        "DCSync"
+      ],
+      "question": "Quel type de vecteur d'élévation de privilèges exploite un chemin de service contenant des espaces sans guillemets ?",
+      "difficulty": "medium",
+      "explanation": "Le chemin de service non quoté permet à Windows d'interpréter à tort un chemin intermédiaire comme l'exécutable à lancer."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "winpeas"
+      ],
+      "correct": 1,
+      "options": [
+        "BloodHound",
+        "WinPEAS",
+        "Hashcat",
+        "Responder"
+      ],
+      "question": "Quel outil automatise l'énumération des vecteurs d'élévation de privilèges Windows locaux ?",
+      "difficulty": "easy",
+      "explanation": "WinPEAS énumère automatiquement services, tâches planifiées, permissions et informations sensibles en clair."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "winpeas",
+        "faux-positifs"
+      ],
+      "correct": 1,
+      "options": [
+        "WinPEAS ne fonctionne jamais correctement",
+        "L'outil produit des faux positifs qu'il faut valider avant toute tentative d'exploitation",
+        "L'exploitation automatique est toujours interdite légalement",
+        "WinPEAS ne peut être utilisé que par un administrateur"
+      ],
+      "question": "Pourquoi un vecteur signalé par WinPEAS ne doit-il jamais être exploité sans vérification manuelle préalable ?",
+      "difficulty": "hard",
+      "explanation": "Les outils d'énumération automatisée produisent de nombreux faux positifs, nécessitant une vérification manuelle avant exploitation."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "delegation-non-contrainte"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce qu'elle est toujours désactivée par défaut",
+        "Parce que le TGT de tout utilisateur se connectant au service reste en mémoire, y compris celui d'un administrateur du domaine",
+        "Parce qu'elle ne concerne que les serveurs d'impression",
+        "Parce qu'elle empêche toute authentification Kerberos"
+      ],
+      "question": "Pourquoi la délégation Kerberos non contrainte est-elle considérée comme le type de délégation le plus dangereux ?",
+      "difficulty": "hard",
+      "explanation": "Une délégation non contrainte compromise expose le TGT de tout utilisateur s'y étant connecté, y compris un administrateur du domaine."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "acl"
+      ],
+      "correct": 1,
+      "options": [
+        "GenericWrite",
+        "ForceChangePassword",
+        "ReadProperty",
+        "ListContents"
+      ],
+      "question": "Quel droit ACL permet de réinitialiser le mot de passe d'un utilisateur cible sans connaître l'ancien ?",
+      "difficulty": "medium",
+      "explanation": "ForceChangePassword permet de réinitialiser directement le mot de passe d'une cible sans connaître son ancien mot de passe."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "gpo"
+      ],
+      "correct": 1,
+      "options": [
+        "Le redémarrage manuel de chaque machine par un administrateur",
+        "Le rafraîchissement périodique des GPO",
+        "L'expiration du mot de passe krbtgt",
+        "La rotation automatique des certificats"
+      ],
+      "question": "Quel mécanisme normal du domaine permet à un attaquant ayant compromis une GPO d'obtenir une exécution automatique sur les machines concernées ?",
+      "difficulty": "medium",
+      "explanation": "Le rafraîchissement périodique des GPO (toutes les 90-120 minutes par défaut) déclenche l'exécution du payload injecté sans action supplémentaire de l'attaquant."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "delegation-contrainte"
+      ],
+      "correct": 1,
+      "options": [
+        "Délégation non contrainte",
+        "Délégation contrainte",
+        "Délégation basée sur les ressources uniquement",
+        "Aucune délégation ne permet cela"
+      ],
+      "question": "Quel type de délégation Kerberos limite l'usurpation d'identité à des services spécifiquement listés ?",
+      "difficulty": "easy",
+      "explanation": "La délégation contrainte limite le service à usurper l'identité d'un utilisateur uniquement vers des services spécifiques listés."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "golden-ticket"
+      ],
+      "correct": 1,
+      "options": [
+        "Une seule fois suffit toujours",
+        "Deux fois, car AD conserve l'ancien et le nouveau hash simultanément",
+        "Il est impossible d'invalider un Golden Ticket",
+        "Il suffit de changer les mots de passe des utilisateurs standards"
+      ],
+      "question": "Combien de fois faut-il changer le mot de passe krbtgt pour invalider réellement un Golden Ticket déjà forgé, et pourquoi ?",
+      "difficulty": "hard",
+      "explanation": "AD conserve une génération précédente du hash krbtgt valide, d'où la nécessité d'un double changement pour invalider les Golden Tickets."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "dcsync"
+      ],
+      "correct": 1,
+      "options": [
+        "Un accès physique au contrôleur de domaine",
+        "Un compte disposant des droits de réplication (Replicating Directory Changes)",
+        "La connaissance préalable du mot de passe krbtgt",
+        "Un accès RDP administrateur au DC"
+      ],
+      "question": "Quelle condition est nécessaire pour réaliser une attaque DCSync ?",
+      "difficulty": "medium",
+      "explanation": "DCSync exploite le protocole de réplication AD, nécessitant un compte disposant des droits de réplication."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "golden-ticket",
+        "silver-ticket"
+      ],
+      "correct": 1,
+      "options": [
+        "Ils donnent exactement le même niveau d'accès",
+        "Le Golden Ticket donne accès à tout service du domaine, le Silver Ticket uniquement au service dont le hash a été utilisé",
+        "Le Silver Ticket donne un accès plus large que le Golden Ticket",
+        "Le Golden Ticket ne fonctionne que sur un seul service"
+      ],
+      "question": "Quelle est la principale différence entre un Golden Ticket et un Silver Ticket en termes d'accès obtenu ?",
+      "difficulty": "medium",
+      "explanation": "Le Golden Ticket, forgé avec le hash krbtgt, donne accès à tout service du domaine, tandis que le Silver Ticket se limite au service dont le hash de compte a été utilisé."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "tiering"
+      ],
+      "correct": 2,
+      "options": [
+        "Tier 2",
+        "Tier 1",
+        "Tier 0",
+        "Aucun tier spécifique"
+      ],
+      "question": "Dans le modèle de tiering, à quel niveau appartiennent les contrôleurs de domaine ?",
+      "difficulty": "easy",
+      "explanation": "Le Tier 0 regroupe les contrôleurs de domaine et les comptes disposant du contrôle total du domaine."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "tiering",
+        "pass-the-hash"
+      ],
+      "correct": 0,
+      "options": [
+        "Un administrateur Tier 1 se connectant avec son compte à privilèges sur un poste Tier 2 pour du dépannage",
+        "Le changement régulier du mot de passe krbtgt",
+        "L'utilisation de LAPS sur l'ensemble du parc",
+        "L'audit régulier des ACL avec BloodHound"
+      ],
+      "question": "Quelle violation courante du modèle de tiering permet directement le Pass-the-Hash et le mouvement latéral entre niveaux ?",
+      "difficulty": "hard",
+      "explanation": "Un compte à privilèges d'un niveau se connectant à une machine d'un niveau inférieur expose ses identifiants, permettant le Pass-the-Hash et le mouvement latéral."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "methodologie"
+      ],
+      "correct": 1,
+      "options": [
+        "L'énumération initiale",
+        "Le test de mouvement latéral",
+        "La cartographie BloodHound",
+        "La recherche de comptes Kerberoastables"
+      ],
+      "question": "Dans la méthodologie d'audit AD présentée, quelle phase suit l'audit des délégations et ACL dangereuses ?",
+      "difficulty": "medium",
+      "explanation": "La méthodologie enchaîne : énumération, cartographie, recherche de comptes Kerberoastables, audit des délégations/ACL, puis test de mouvement latéral."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "priorisation",
+        "durcissement"
+      ],
+      "correct": 1,
+      "options": [
+        "Parce que le tiering seul suffit toujours à sécuriser le domaine",
+        "Parce que le tiering est structurant mais organisationnellement coûteux, alors que d'autres mesures peuvent être déployées bien plus rapidement",
+        "Parce que LAPS ne fonctionne pas sans le tiering",
+        "Parce que la rotation krbtgt remplace totalement le besoin de tiering"
+      ],
+      "question": "Pourquoi un audit réaliste doit-il recommander à la fois des mesures à impact immédiat (LAPS, rotation krbtgt) et le déploiement du modèle de tiering ?",
+      "difficulty": "medium",
+      "explanation": "Le tiering est la mesure la plus structurante mais aussi la plus coûteuse organisationnellement, d'où l'intérêt de recommander en parallèle des mesures à impact immédiat plus rapides à déployer."
+    },
+    {
+      "id": "e29",
+      "question": "Quel protocole permet d'interroger et de modifier l'annuaire Active Directory ?",
+      "options": [
+        "Kerberos",
+        "LDAP",
+        "SMB",
+        "RDP"
+      ],
+      "correct": 1,
+      "explanation": "LDAP (Lightweight Directory Access Protocol) est le langage utilisé pour interroger et modifier l'annuaire AD.",
+      "difficulty": "easy",
+      "tags": [
+        "active-directory",
+        "ldap",
+        "fondamentaux"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Lesquelles de ces propositions sur les relations d'approbation (trusts) entre domaines sont vraies ? (2 réponses)",
+      "options": [
+        "Un trust peut être unidirectionnel ou bidirectionnel",
+        "Un trust unidirectionnel permet un accès dans les deux sens entre les deux domaines",
+        "Un trust transitif peut s'étendre implicitement à un troisième domaine",
+        "Tous les trusts AD sont transitifs par nature, sans exception"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Un trust peut être unidirectionnel (A fait confiance à B mais pas l'inverse) ou bidirectionnel, et un trust transitif s'étend implicitement (A fait confiance à B qui fait confiance à C, donc A fait confiance à C) — contrairement à un trust non transitif qui ne s'étend pas.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "trust",
+        "forest"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Quel outil est utilisé pour collecter les données AD (relations, sessions, ACL) ensuite importées et analysées dans BloodHound ?",
+      "options": [
+        "PowerUp",
+        "SharpHound",
+        "Mimikatz",
+        "WinPEAS"
+      ],
+      "correct": 1,
+      "explanation": "SharpHound est le collecteur qui interroge le domaine et exporte les relations sous forme de fichiers JSON, importés ensuite dans BloodHound.",
+      "difficulty": "easy",
+      "tags": [
+        "active-directory",
+        "bloodhound",
+        "enumeration"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Quelle commande PowerView permet d'identifier les partages réseau accessibles depuis le domaine, parfois mal restreints ?",
+      "options": [
+        "Get-DomainComputer",
+        "Get-DomainUser -SPN",
+        "Find-DomainShare",
+        "Get-DomainGroupMember"
+      ],
+      "correct": 2,
+      "explanation": "Find-DomainShare énumère les partages réseau accessibles, une source fréquente d'information sensible mal protégée.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "powerview",
+        "enumeration"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Pourquoi un pentester doit-il ajuster la vitesse et l'ampleur de la collecte SharpHound lors d'un test d'intrusion discret ?",
+      "options": [
+        "Parce que SharpHound modifie irrémédiablement les objets AD qu'il interroge",
+        "Parce que le volume de requêtes LDAP et de connexions généré peut être détecté par un SOC bien instrumenté",
+        "Parce que SharpHound nécessite obligatoirement des droits d'administrateur du domaine pour fonctionner",
+        "Parce que BloodHound refuse d'importer des données collectées trop rapidement"
+      ],
+      "correct": 1,
+      "explanation": "L'exécution de SharpHound génère un volume important de requêtes LDAP et de connexions, potentiellement détectable par un SOC bien instrumenté.",
+      "difficulty": "hard",
+      "tags": [
+        "active-directory",
+        "bloodhound",
+        "detection"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Quelle attaque permet d'obtenir un hash exploitable hors ligne sans même connaître d'identifiant valide au préalable, en ciblant des comptes ayant désactivé la pré-authentification Kerberos ?",
+      "options": [
+        "Kerberoasting",
+        "Pass-the-Ticket",
+        "AS-REP Roasting",
+        "DCSync"
+      ],
+      "correct": 2,
+      "explanation": "L'AS-REP Roasting exploite l'absence de vérification avant l'émission du TGT sur les comptes ayant désactivé la pré-authentification, sans nécessiter d'authentification préalable.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "kerberos",
+        "as-rep-roasting"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "En pratique, quel élément extrait lors d'un Kerberoasting doit-on soumettre à un outil de craquage hors ligne comme hashcat ?",
+      "options": [
+        "Le hash NTLM du compte utilisateur qui a demandé le ticket",
+        "La portion chiffrée du ticket TGS, chiffrée avec le hash du mot de passe du compte de service",
+        "Le hash du mot de passe krbtgt extrait du contrôleur de domaine",
+        "Le hash SHA-256 du certificat du contrôleur de domaine"
+      ],
+      "correct": 1,
+      "explanation": "Le TGS obtenu contient une portion chiffrée avec le hash du mot de passe du compte de service ciblé — c'est cette portion qui est extraite et soumise au craquage hors ligne.",
+      "difficulty": "hard",
+      "tags": [
+        "active-directory",
+        "kerberoasting",
+        "kerberos"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Parmi ces affirmations sur le Kerberoasting et l'AS-REP Roasting, lesquelles sont vraies ? (2 réponses)",
+      "options": [
+        "Le Kerberoasting nécessite un compte utilisateur déjà authentifié dans le domaine",
+        "L'AS-REP Roasting nécessite de connaître le mot de passe du compte ciblé avant l'attaque",
+        "L'AS-REP Roasting ne nécessite aucune authentification préalable au domaine",
+        "Les deux attaques exigent d'avoir préalablement compromis le contrôleur de domaine"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le Kerberoasting nécessite un compte authentifié pour demander un TGS, tandis que l'AS-REP Roasting ne nécessite aucune authentification préalable — aucune des deux n'exige d'avoir compromis le contrôleur de domaine au préalable.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "kerberoasting",
+        "as-rep-roasting"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quel protocole d'administration distante légitime, souvent disponible par défaut, permet d'ouvrir une session PowerShell distante avec des identifiants valides ou un hash réutilisé ?",
+      "options": [
+        "WinRM",
+        "SNMP",
+        "DNS",
+        "LDAP"
+      ],
+      "correct": 0,
+      "explanation": "WinRM (Windows Remote Management) est un protocole d'administration distante légitime détourné pour ouvrir des sessions PowerShell à distance.",
+      "difficulty": "easy",
+      "tags": [
+        "active-directory",
+        "mouvement-lateral",
+        "winrm"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Qu'est-ce qui limite dans le temps l'exploitabilité d'un ticket volé lors d'une attaque Pass-the-Ticket, contrairement à un hash NTLM volé lors d'un Pass-the-Hash ?",
+      "options": [
+        "Le ticket Kerberos a une durée de vie limitée, généralement 10 heures par défaut",
+        "Le hash NTLM expire automatiquement après chaque authentification réussie",
+        "Le ticket Kerberos ne peut être utilisé qu'une seule fois avant d'être révoqué",
+        "Le hash NTLM ne fonctionne que depuis la machine où il a été extrait"
+      ],
+      "correct": 0,
+      "explanation": "Un ticket Kerberos volé (TGT ou TGS) a une durée de vie limitée (10h par défaut), alors qu'un hash NTLM reste exploitable tant que le mot de passe associé n'est pas changé.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "pass-the-ticket",
+        "kerberos"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Que permet d'accomplir la clé de registre AlwaysInstallElevated lorsqu'elle est activée sans contrôle ?",
+      "options": [
+        "Installer n'importe quel package MSI avec des droits SYSTEM, quel que soit le compte exécutant",
+        "Contourner l'authentification Kerberos lors de la connexion à un service",
+        "Désactiver automatiquement le pare-feu Windows au démarrage",
+        "Accorder des droits d'administrateur du domaine à tout compte local"
+      ],
+      "correct": 0,
+      "explanation": "AlwaysInstallElevated, mal configurée, permet d'installer un package MSI avec des droits SYSTEM, indépendamment du compte qui lance l'installation.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "privesc",
+        "windows"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Un processus disposant du privilège SeImpersonatePrivilege peut être détourné pour obtenir quel niveau de droits sur une machine Windows ?",
+      "options": [
+        "Utilisateur standard uniquement",
+        "Administrateur local uniquement après redémarrage",
+        "SYSTEM",
+        "Administrateur du domaine directement"
+      ],
+      "correct": 2,
+      "explanation": "Un processus disposant de SeImpersonatePrivilege peut être détourné (token impersonation) pour obtenir des droits SYSTEM sur la machine locale.",
+      "difficulty": "hard",
+      "tags": [
+        "active-directory",
+        "privesc",
+        "token-impersonation"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Quel type de délégation Kerberos peut être configuré directement par le propriétaire de l'objet ordinateur cible, ouvrant un risque d'auto-délégation en cas de droits d'écriture excessifs ?",
+      "options": [
+        "Délégation non contrainte",
+        "Délégation contrainte classique",
+        "Délégation contrainte basée sur les ressources (RBCD)",
+        "Délégation Kerberos inversée"
+      ],
+      "correct": 2,
+      "explanation": "La délégation contrainte basée sur les ressources (RBCD) est configurable par le propriétaire de l'objet cible lui-même — un attaquant disposant de droits d'écriture sur l'objet peut potentiellement s'auto-déléguer un accès.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "delegation",
+        "rbcd"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "En quoi le droit ACL WriteDacl est-il structurellement plus dangereux qu'un simple GenericWrite sur le même objet ?",
+      "options": [
+        "WriteDacl permet de modifier les permissions de l'objet lui-même, donc de s'auto-accorder GenericAll ensuite",
+        "WriteDacl permet uniquement de lire les attributs sans jamais les modifier",
+        "GenericWrite donne un accès plus large que WriteDacl dans tous les cas",
+        "WriteDacl ne s'applique qu'aux objets ordinateur, jamais aux comptes utilisateurs"
+      ],
+      "correct": 0,
+      "explanation": "WriteDacl permet de modifier les permissions elles-mêmes de l'objet, ce qui permet à un attaquant de s'auto-accorder ensuite un droit plus large comme GenericAll.",
+      "difficulty": "hard",
+      "tags": [
+        "active-directory",
+        "acl",
+        "escalade"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Parmi ces droits ACL, lesquels permettent à un attaquant de prendre le contrôle du mot de passe d'un compte utilisateur cible sans connaître son mot de passe actuel ? (2 réponses)",
+      "options": [
+        "GenericAll",
+        "ForceChangePassword",
+        "ReadProperty",
+        "ListChildren"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "GenericAll (contrôle total, incluant la réinitialisation du mot de passe) et ForceChangePassword (droit dédié à la réinitialisation) permettent tous deux de changer le mot de passe d'un utilisateur cible sans connaître l'ancien.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "acl",
+        "escalade"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Quel indicateur de compromission classique permet souvent de détecter l'usage d'un Golden Ticket forgé ?",
+      "options": [
+        "Une durée de vie de ticket Kerberos anormalement supérieure à la politique du domaine",
+        "Un nombre inhabituel de tentatives de connexion échouées sur le compte krbtgt",
+        "Une modification du fichier hosts sur le contrôleur de domaine",
+        "Un changement de nom d'hôte du contrôleur de domaine"
+      ],
+      "correct": 0,
+      "explanation": "Un Golden Ticket forgé peut avoir une durée de vie bien supérieure à la politique Kerberos normale du domaine, un indicateur de compromission classique.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "golden-ticket",
+        "detection"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Pourquoi un Silver Ticket est-il souvent plus discret qu'un Golden Ticket, malgré un accès plus limité aux ressources du domaine ?",
+      "options": [
+        "Parce qu'il n'utilise jamais le protocole Kerberos pour l'authentification",
+        "Parce que le service cible ne revalide pas toujours le ticket auprès du contrôleur de domaine",
+        "Parce qu'il ne nécessite aucun hash de compte pour être forgé",
+        "Parce qu'il expire automatiquement après quelques secondes d'utilisation"
+      ],
+      "correct": 1,
+      "explanation": "Le service cible d'un Silver Ticket fait généralement confiance au ticket présenté sans le revalider systématiquement auprès du KDC, ce qui réduit la trace laissée dans les journaux.",
+      "difficulty": "hard",
+      "tags": [
+        "active-directory",
+        "silver-ticket",
+        "detection"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Pourquoi le compte krbtgt est-il qualifié de « clé de voûte » de l'authentification Kerberos dans un domaine Active Directory ?",
+      "options": [
+        "Parce qu'il gère l'attribution des adresses IP à tous les postes du domaine",
+        "Parce que son hash de mot de passe sert à chiffrer tous les TGT émis par le domaine",
+        "Parce qu'il stocke en clair les mots de passe de tous les utilisateurs",
+        "Parce qu'il est le seul compte autorisé à créer de nouveaux utilisateurs"
+      ],
+      "correct": 1,
+      "explanation": "Le hash du compte krbtgt sert à chiffrer tous les TGT émis par le domaine — sa compromission permet de forger des tickets valides pour n'importe quel utilisateur.",
+      "difficulty": "easy",
+      "tags": [
+        "active-directory",
+        "krbtgt",
+        "kerberos"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Que contient le Tier 1 dans le modèle de tiering appliqué à Active Directory ?",
+      "options": [
+        "Les postes de travail des utilisateurs finaux",
+        "Les serveurs applicatifs et leurs comptes d'administration",
+        "Les contrôleurs de domaine et les comptes Admins de l'entreprise",
+        "Les imprimantes réseau et objets IoT du domaine"
+      ],
+      "correct": 1,
+      "explanation": "Le Tier 1 regroupe les serveurs applicatifs et leurs administrateurs — des comptes qui ne doivent jamais se connecter à un poste Tier 2.",
+      "difficulty": "easy",
+      "tags": [
+        "active-directory",
+        "tiering",
+        "methodologie"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Parmi les mesures de durcissement suivantes, laquelle offre généralement l'impact le plus immédiat pour un effort de configuration relativement faible ?",
+      "options": [
+        "Déployer intégralement le modèle de tiering sur toute l'organisation",
+        "Éliminer les délégations Kerberos non contraintes",
+        "Réécrire l'ensemble des scripts de connexion des utilisateurs",
+        "Migrer tous les contrôleurs de domaine vers une nouvelle forêt"
+      ],
+      "correct": 1,
+      "explanation": "L'élimination des délégations non contraintes offre un impact maximal pour un effort de configuration généralement faible, contrairement au déploiement complet du tiering, plus structurant mais nettement plus coûteux organisationnellement.",
+      "difficulty": "medium",
+      "tags": [
+        "active-directory",
+        "durcissement",
+        "methodologie"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

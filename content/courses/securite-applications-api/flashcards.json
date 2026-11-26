@@ -1,0 +1,77 @@
+[
+  {
+    "id": "securite-applications-api-001",
+    "front": "Qu'est-ce que le SSDLC ?",
+    "back": "Le Secure Software Development Life Cycle intègre la sécurité à chaque étape du développement, plutôt qu'en test final, car une faille détectée tard coûte bien plus cher à corriger."
+  },
+  {
+    "id": "securite-applications-api-002",
+    "front": "Que signifient les six lettres de STRIDE ?",
+    "back": "Spoofing, Tampering, Repudiation, Information disclosure, Denial of Service, Elevation of privilege — les six catégories de menaces du modèle de threat modeling."
+  },
+  {
+    "id": "securite-applications-api-003",
+    "front": "Qu'est-ce que BOLA (API1:2023) ?",
+    "back": "Broken Object Level Authorization : l'API vérifie l'authentification mais pas le droit d'accès à l'objet précis demandé, permettant d'accéder aux données d'un autre utilisateur en changeant un identifiant."
+  },
+  {
+    "id": "securite-applications-api-004",
+    "front": "Différence entre BOLA et Excessive Data Exposure ?",
+    "back": "BOLA porte sur l'accès non autorisé à un objet entier ; l'Excessive Data Exposure survient quand l'API renvoie des champs sensibles en comptant, à tort, sur le client pour les filtrer."
+  },
+  {
+    "id": "securite-applications-api-005",
+    "front": "Rôle d'OAuth 2.0 ?",
+    "back": "Permettre à une application tierce d'accéder à des ressources pour le compte d'un utilisateur sans partager de mot de passe, via un token limité en portée (scope) et en durée."
+  },
+  {
+    "id": "securite-applications-api-006",
+    "front": "Pourquoi ne jamais mettre de données sensibles en clair dans un JWT ?",
+    "back": "La charge utile d'un JWT est seulement encodée en base64, pas chiffrée : elle est lisible par quiconque intercepte le jeton, seule la signature garantit l'intégrité."
+  },
+  {
+    "id": "securite-applications-api-007",
+    "front": "Pourquoi l'introspection GraphQL est-elle risquée en production ?",
+    "back": "Elle révèle instantanément le schéma complet de l'API (types, champs, opérations), équivalant à offrir gratuitement toute une phase de reconnaissance à un attaquant."
+  },
+  {
+    "id": "securite-applications-api-008",
+    "front": "Comment limiter le déni de service via des requêtes GraphQL imbriquées ?",
+    "back": "Limiter la profondeur d'imbrication, attribuer un coût de complexité par champ avec un seuil maximal, et appliquer un rate limiting sur le point d'entrée."
+  },
+  {
+    "id": "securite-applications-api-009",
+    "front": "Qu'est-ce que le mTLS ?",
+    "back": "Le mutual TLS où client ET serveur (chaque microservice) présentent un certificat, garantissant une authentification mutuelle plutôt qu'à sens unique."
+  },
+  {
+    "id": "securite-applications-api-010",
+    "front": "Pourquoi la confiance réseau interne implicite est-elle dangereuse en microservices ?",
+    "back": "Un service périphérique compromis (ex. notification) peut servir de pivot vers des services sensibles (paiement) si les appels internes ne sont pas authentifiés, comme un mouvement latéral en AD."
+  },
+  {
+    "id": "securite-applications-api-011",
+    "front": "Qu'est-ce qu'un SBOM ?",
+    "back": "Un Software Bill of Materials : inventaire exhaustif des composants logiciels et de leurs versions dans une application, permettant d'identifier immédiatement l'exposition à une nouvelle CVE."
+  },
+  {
+    "id": "securite-applications-api-012",
+    "front": "Qu'est-ce que le typosquatting de paquet ?",
+    "back": "Un attaquant publie un paquet malveillant au nom très proche d'un paquet légitime, espérant qu'une faute de frappe à l'installation le fasse utiliser à sa place."
+  },
+  {
+    "id": "securite-applications-api-013",
+    "front": "Différence entre DAST et SAST ?",
+    "back": "Le DAST teste l'application en cours d'exécution de l'extérieur, comme un pentest automatisé, sans accès au code source, contrairement au SAST qui analyse le code statique."
+  },
+  {
+    "id": "securite-applications-api-014",
+    "front": "Que recherche un outil SCA ?",
+    "back": "Le Software Composition Analysis identifie les dépendances tierces contenant des vulnérabilités connues (CVE), par opposition au code propre analysé par le SAST."
+  },
+  {
+    "id": "securite-applications-api-015",
+    "front": "Pourquoi une politique de blocage systématique en DevSecOps est-elle contre-productive ?",
+    "back": "Un pipeline qui bloque au moindre avertissement mineur finit par être contourné par les équipes sous pression de livraison ; seule une criticité graduée reste durablement respectée."
+  }
+]

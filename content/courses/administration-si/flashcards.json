@@ -1,0 +1,77 @@
+[
+  {
+    "id": "administration-si-001",
+    "front": "Pourquoi la DMZ est-elle isolée du LAN par un second pare-feu ?",
+    "back": "Pour qu'un serveur public compromis en DMZ n'ait aucun accès direct à la zone serveurs critiques (mouvement latéral bloqué)."
+  },
+  {
+    "id": "administration-si-002",
+    "front": "Briques constitutives d'un SI d'entreprise",
+    "back": "Annuaire, serveurs applicatifs/fichiers, infrastructure réseau, postes de travail, supervision et sauvegarde."
+  },
+  {
+    "id": "administration-si-003",
+    "front": "Pourquoi un domaine AD dispose-t-il presque toujours d'au moins deux contrôleurs de domaine ?",
+    "back": "Pour garantir la disponibilité de l'authentification si l'un des contrôleurs tombe en panne."
+  },
+  {
+    "id": "administration-si-004",
+    "front": "Unité d'organisation (OU) en Active Directory",
+    "back": "Élément hiérarchique de l'annuaire sur lequel s'appliquent les GPO — pas directement sur les utilisateurs."
+  },
+  {
+    "id": "administration-si-005",
+    "front": "journald",
+    "back": "Système de journalisation centralisée de systemd, consultable de façon unifiée pour tous les services gérés."
+  },
+  {
+    "id": "administration-si-006",
+    "front": "Quelle commande affiche les logs d'un service en temps réel avec systemd ?",
+    "back": "journalctl -u <service> -f — équivalent du tail -f pour un service géré par systemd."
+  },
+  {
+    "id": "administration-si-007",
+    "front": "Pourquoi un échappement de conteneur est-il potentiellement plus dangereux qu'un échappement de VM ?",
+    "back": "Les conteneurs partagent le noyau de l'hôte : s'en échapper donne un accès direct à l'hôte, contrairement à une VM isolée au niveau matériel."
+  },
+  {
+    "id": "administration-si-008",
+    "front": "Socket Docker (/var/run/docker.sock)",
+    "back": "Monté dans un conteneur non maîtrisé, il équivaut souvent à un accès root sur la machine hôte."
+  },
+  {
+    "id": "administration-si-009",
+    "front": "Règle 3-2-1 (sauvegarde)",
+    "back": "3 copies des données, sur 2 supports différents, dont 1 copie hors site (offsite)."
+  },
+  {
+    "id": "administration-si-010",
+    "front": "Quelle est la différence entre RTO et RPO ?",
+    "back": "Le RTO mesure la durée maximale d'indisponibilité acceptable ; le RPO mesure le volume de données qu'on accepte de perdre, en temps."
+  },
+  {
+    "id": "administration-si-011",
+    "front": "Les trois piliers de l'observabilité",
+    "back": "Métriques (tendances, seuils), logs (détail des événements) et traces (suivi d'une requête entre microservices)."
+  },
+  {
+    "id": "administration-si-012",
+    "front": "Fatigue d'alerte (alert fatigue)",
+    "back": "Effet d'une supervision trop bavarde : les équipes finissent par ignorer les notifications, y compris les incidents réels."
+  },
+  {
+    "id": "administration-si-013",
+    "front": "RBAC (Role-Based Access Control)",
+    "back": "Contrôle d'accès basé sur des rôles métier auxquels sont associés les utilisateurs, plutôt que des droits individuels."
+  },
+  {
+    "id": "administration-si-014",
+    "front": "Pourquoi le MFA par SMS est-il moins robuste que le MFA par application TOTP ?",
+    "back": "Il reste vulnérable au SIM swapping : l'attaquant fait transférer le numéro de la victime vers sa propre carte SIM."
+  },
+  {
+    "id": "administration-si-015",
+    "front": "CIS Benchmarks",
+    "back": "Référentiels publics de durcissement fournissant des checklists détaillées système par système (Windows Server, Linux, équipements réseau)."
+  }
+]

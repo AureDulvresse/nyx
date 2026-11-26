@@ -38,6 +38,7 @@ export interface LabFlag {
 export interface LabSession {
   id: string
   labId: string
+  userId: string | null
   kaliId: string
   networkId: string
   status: LabSessionStatus

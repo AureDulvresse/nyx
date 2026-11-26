@@ -1,5 +1,7 @@
 export interface SessionData {
   kaliId: string
+  /** User who started the session: only they may attach a terminal to it. */
+  ownerId: string
 }
 
 declare global {

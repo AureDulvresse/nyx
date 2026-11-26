@@ -1,0 +1,37 @@
+{
+  "title": "Au-delà de la Passerelle",
+  "category": "network",
+  "difficulty": "intermediate",
+  "estimatedTime": 55,
+  "totalPoints": 600,
+  "description": "Compromets une passerelle réseau puis utilise cet accès comme pivot pour atteindre une machine d'un segment interne autrement injoignable.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "gateway",
+      "image": "tleemcjr/metasploitable2",
+      "ip": "10.10.0.10",
+      "hostname": "gateway.lab"
+    },
+    {
+      "name": "internal-db",
+      "image": "vulnerables/web-dvwa",
+      "ip": "10.10.0.20",
+      "hostname": "internal-db.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Exploite le service FTP vulnérable de gateway.lab pour un accès initial",
+      "value": "FLAG{passerelle_compromise}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Pivote depuis la passerelle (tunnel SSH ou chisel) jusqu’à internal-db.lab",
+      "value": "FLAG{pivot_reussi}",
+      "points": 400
+    }
+  ]
+}

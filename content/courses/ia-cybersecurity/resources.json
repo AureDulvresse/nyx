@@ -1,0 +1,51 @@
+{
+  "1": [
+    {
+      "title": "Anthropic — Recherche et documentation",
+      "url": "https://www.anthropic.com/research",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "MITRE ATLAS — Menaces contre les systèmes IA",
+      "url": "https://atlas.mitre.org/",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "Hugging Face — NLP Course",
+      "url": "https://huggingface.co/learn/nlp-course",
+      "type": "article"
+    }
+  ],
+  "4": [
+    {
+      "title": "Anthropic — Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "MITRE ATT&CK — Framework complet",
+      "url": "https://attack.mitre.org/",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "OWASP — Top 10 for LLM Applications",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "type": "link"
+    }
+  ],
+  "7": [
+    {
+      "title": "Commission Européenne — AI Act",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "type": "link"
+    }
+  ]
+}

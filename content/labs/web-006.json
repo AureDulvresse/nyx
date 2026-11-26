@@ -1,0 +1,31 @@
+{
+  "title": "L'Import Piégé",
+  "category": "web",
+  "difficulty": "advanced",
+  "estimatedTime": 50,
+  "totalPoints": 600,
+  "description": "Une fonctionnalité d'import de fiche produit au format XML traite les entités externes sans les désactiver — de quoi lire des fichiers sensibles du serveur via une injection XXE.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "juice-shop",
+      "image": "bkimminich/juice-shop",
+      "ip": "10.10.0.10",
+      "hostname": "shop.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Confirme la vulnérabilité XXE en lisant /etc/passwd via une entité externe",
+      "value": "FLAG{xxe_entite_externe_confirmee}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Le fichier de configuration applicative référencé contient une clé d’API en clair",
+      "value": "FLAG{xxe_fichier_config_exfiltre}",
+      "points": 400
+    }
+  ]
+}

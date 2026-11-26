@@ -7,7 +7,7 @@ duration: 55
 tags: [python, numpy, vectorisation, broadcasting, algebre-lineaire, entropie]
 ceh_modules: []
 objectives:
-  - Comprendre la structure du tableau NumPy (ndarray) : forme, dimensions, type
+  - "Comprendre la structure du tableau NumPy (ndarray) : forme, dimensions, type"
   - Comprendre le principe de la vectorisation et mesurer son intérêt
   - Indexer, découper et filtrer des tableaux avec des masques booléens
   - Utiliser les axes et le broadcasting pour agréger des données multidimensionnelles

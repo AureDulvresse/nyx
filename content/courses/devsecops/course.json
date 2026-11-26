@@ -1,0 +1,42 @@
+{
+  "title": "DevSecOps Avancé",
+  "category": "Transversal",
+  "color": "#c026d3",
+  "order": 25,
+  "icon": "LockComputerIcon",
+  "dependsOn": [
+    "devops",
+    "securite-applications-api"
+  ],
+  "description": "Intégrer la sécurité dans chaque étape du pipeline : durcissement CI/CD, gestion des secrets, scan de conteneurs et d'images, sécurité Kubernetes, supply chain logicielle et conformité as code.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Fondamentaux du DevSecOps et shift-left"
+    },
+    {
+      "number": 2,
+      "title": "Sécurisation de la chaîne CI/CD"
+    },
+    {
+      "number": 3,
+      "title": "SAST, DAST et SCA en intégration continue"
+    },
+    {
+      "number": 4,
+      "title": "Sécurité des conteneurs et des images"
+    },
+    {
+      "number": 5,
+      "title": "Sécurité de Kubernetes — RBAC, network policies et admission controllers"
+    },
+    {
+      "number": 6,
+      "title": "Supply chain security — SBOM et signature"
+    },
+    {
+      "number": 7,
+      "title": "Conformité, policy as code et synthèse DevSecOps"
+    }
+  ]
+}

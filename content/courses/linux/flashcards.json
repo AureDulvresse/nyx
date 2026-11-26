@@ -1,0 +1,87 @@
+[
+  {
+    "id": "linux-001",
+    "front": "Quelle commande liste les processus en cours ?",
+    "back": "ps aux"
+  },
+  {
+    "id": "linux-002",
+    "front": "Quelle commande change les permissions d’un fichier ?",
+    "back": "chmod"
+  },
+  {
+    "id": "linux-003",
+    "front": "Qu'est-ce que Kali Linux ?",
+    "back": "Distribution basée sur Debian, maintenue par Offensive Security, embarquant plus de 600 outils de pentest, d'audit et de forensique."
+  },
+  {
+    "id": "linux-004",
+    "front": "Que contient le répertoire /usr/share/wordlists ?",
+    "back": "Les dictionnaires utilisés pour les attaques par bruteforce, comme les listes de mots de passe courantes."
+  },
+  {
+    "id": "linux-005",
+    "front": "Que fait le raccourci `cd -` dans un terminal ?",
+    "back": "Il ramène instantanément au répertoire précédent, utile pour naviguer entre plusieurs dossiers de travail."
+  },
+  {
+    "id": "linux-006",
+    "front": "Que fait le bit SGID (`chmod g+s`) sur un binaire ?",
+    "back": "Le binaire s'exécute avec les droits de son groupe propriétaire, plutôt que ceux de l'utilisateur qui le lance."
+  },
+  {
+    "id": "linux-007",
+    "front": "Commande pour trouver tous les binaires SUID d'un système",
+    "back": "`find / -perm -4000 -type f 2>/dev/null` — réflexe classique de post-exploitation et d'audit."
+  },
+  {
+    "id": "linux-008",
+    "front": "Qu'est-ce que GTFOBins ?",
+    "back": "Un catalogue en ligne listant, pour des binaires Unix courants, la commande exacte permettant d'en abuser pour élever ses privilèges."
+  },
+  {
+    "id": "linux-009",
+    "front": "Que signifie un PPID égal à 1 pour un processus suspect ?",
+    "back": "Le processus a été orphelinisé (détaché de son terminal), une technique souvent utilisée pour faire persister un reverse shell."
+  },
+  {
+    "id": "linux-010",
+    "front": "Commande pour lister les services systemd actuellement démarrés",
+    "back": "`systemctl list-units --type=service --state=running`"
+  },
+  {
+    "id": "linux-011",
+    "front": "Différence entre les signaux SIGTERM et SIGKILL",
+    "back": "SIGTERM (15) demande un arrêt propre du processus ; SIGKILL (9) le termine immédiatement, sans possibilité de nettoyage."
+  },
+  {
+    "id": "linux-012",
+    "front": "Que fait `set -euo pipefail` en tête d'un script Bash ?",
+    "back": "Arrête le script à la première erreur (-e), signale les variables non définies (-u), et propage les échecs dans les pipes (pipefail)."
+  },
+  {
+    "id": "linux-013",
+    "front": "Pourquoi éviter `eval` sur une entrée utilisateur non filtrée ?",
+    "back": "Cela permet l'exécution de code arbitraire injecté par l'utilisateur, un risque classique d'injection de commande."
+  },
+  {
+    "id": "linux-014",
+    "front": "Que fait la commande `trap` dans un script Bash ?",
+    "back": "Elle exécute du code de nettoyage même si le script est interrompu, par exemple supprimer un fichier temporaire à la sortie (EXIT)."
+  },
+  {
+    "id": "linux-015",
+    "front": "Quelle commande moderne remplace `ifconfig` ?",
+    "back": "`ip a`, issue de la suite iproute2, qui remplace net-tools devenu obsolète sur les distributions récentes."
+  },
+  {
+    "id": "linux-016",
+    "front": "Qu'est-ce qu'une politique de pare-feu deny-by-default ?",
+    "back": "Tout le trafic entrant est bloqué par défaut (`iptables -P INPUT DROP`) ; seules des règles explicites autorisent un trafic précis."
+  },
+  {
+    "id": "linux-017",
+    "front": "Quelles mesures durcissent l'accès SSH d'un serveur ?",
+    "back": "Désactiver l'authentification par mot de passe (clé SSH uniquement), interdire le login root direct, et installer fail2ban."
+  }
+]

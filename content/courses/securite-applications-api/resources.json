@@ -1,0 +1,58 @@
+{
+  "1": [
+    {
+      "title": "OWASP — Threat Modeling Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/www-project-api-security/",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "OAuth 2.0 — Documentation officielle",
+      "url": "https://oauth.net/2/",
+      "type": "link"
+    }
+  ],
+  "4": [
+    {
+      "title": "OWASP — GraphQL Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "NIST SP 800-207 — Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "type": "pdf"
+    }
+  ],
+  "6": [
+    {
+      "title": "CISA — Software Bill of Materials (SBOM)",
+      "url": "https://www.cisa.gov/sbom",
+      "type": "link"
+    }
+  ],
+  "7": [
+    {
+      "title": "OWASP — Vulnerable Dependency Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "OWASP DevSecOps Guideline",
+      "url": "https://owasp.org/www-project-devsecops-guideline/",
+      "type": "link"
+    }
+  ]
+}

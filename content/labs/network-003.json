@@ -1,0 +1,31 @@
+{
+  "title": "Le Partage Anonyme",
+  "category": "network",
+  "difficulty": "beginner",
+  "estimatedTime": 30,
+  "totalPoints": 350,
+  "description": "Un partage SMB accessible en session null révèle, après énumération méthodique, un fichier de sauvegarde oublié contenant des identifiants réutilisables sur un autre service.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "fileshare",
+      "image": "tleemcjr/metasploitable2",
+      "ip": "10.10.0.10",
+      "hostname": "fileshare.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Une session SMB null liste les partages puis révèle un fichier de sauvegarde oublié",
+      "value": "FLAG{smb_null_session_partage_trouve}",
+      "points": 150
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Les identifiants trouvés dans la sauvegarde fonctionnent sur un second service exposé",
+      "value": "FLAG{smb_identifiants_reutilises}",
+      "points": 200
+    }
+  ]
+}

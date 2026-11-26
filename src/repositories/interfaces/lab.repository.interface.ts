@@ -3,12 +3,13 @@ import type { CompletedLabSession, Lab, LabSession, LabSessionStatus } from '@/d
 export interface ILabRepository {
   findAll(): Promise<Lab[]>
   findById(id: string): Promise<Lab | null>
+  /** Platform-wide count (shared Docker capacity). */
   countActiveSessions(): Promise<number>
-  countCompletedSessions(): Promise<number>
-  findCompletedSessions(): Promise<CompletedLabSession[]>
+  findActiveSessionForUser(userId: string): Promise<LabSession | null>
+  findCompletedSessions(userId: string): Promise<CompletedLabSession[]>
   findStaleActiveSessions(olderThan: Date): Promise<LabSession[]>
-  findSessionsByLabId(labId: string): Promise<LabSession[]>
-  createSession(id: string, labId: string, kaliId: string, networkId: string): Promise<LabSession>
+  findSessionsByLabId(labId: string, userId: string): Promise<LabSession[]>
+  createSession(id: string, labId: string, userId: string, kaliId: string, networkId: string): Promise<LabSession>
   findSession(sessionId: string): Promise<LabSession | null>
   updateSessionStatus(sessionId: string, status: LabSessionStatus, score?: number, bonusPoints?: number): Promise<LabSession>
   captureFlag(sessionId: string, flagId: string): Promise<{ alreadyCaptured: boolean }>

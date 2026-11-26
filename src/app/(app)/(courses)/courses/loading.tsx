@@ -1,5 +1,5 @@
-import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton'
+import { CatalogSkeleton } from '@/components/common/PageSkeletons'
 
 export default function Loading(): React.JSX.Element {
-  return <PageLoadingSkeleton variant="grid" count={9} />
+  return <CatalogSkeleton />
 }

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "active-directory-001",
+    "front": "Qu'est-ce qu'un trust transitif entre domaines AD ?",
+    "back": "Une relation d'approbation qui s'étend implicitement : si A fait confiance à B et B à C, alors A fait automatiquement confiance à C."
+  },
+  {
+    "id": "active-directory-002",
+    "front": "Que collecte SharpHound pour alimenter BloodHound ?",
+    "back": "Les relations entre objets AD (appartenance aux groupes, droits délégués, sessions actives), exportées en JSON pour analyse sous forme de graphe."
+  },
+  {
+    "id": "active-directory-003",
+    "front": "Commande PowerView : Get-DomainUser -SPN",
+    "back": "Liste les comptes utilisateurs disposant d'un SPN — les cibles potentielles d'une attaque de Kerberoasting."
+  },
+  {
+    "id": "active-directory-004",
+    "front": "Avec quelle clé le ticket TGS de Kerberos est-il chiffré ?",
+    "back": "Avec le hash du mot de passe du compte de service ciblé, ce qui rend possible le craquage hors ligne via le Kerberoasting."
+  },
+  {
+    "id": "active-directory-005",
+    "front": "Qu'est-ce que l'AS-REP Roasting ?",
+    "back": "Attaque ciblant les comptes ayant désactivé la pré-authentification Kerberos, exploitable sans connaître au préalable un identifiant valide."
+  },
+  {
+    "id": "active-directory-006",
+    "front": "Principe du Pass-the-Hash",
+    "back": "Windows accepte un hash NTLM directement comme preuve d'authentification, permettant de s'authentifier ailleurs sans jamais connaître le mot de passe en clair."
+  },
+  {
+    "id": "active-directory-007",
+    "front": "Que neutralise LAPS à grande échelle ?",
+    "back": "Le Pass-the-Hash, en générant un mot de passe administrateur local unique et aléatoire par machine du parc."
+  },
+  {
+    "id": "active-directory-008",
+    "front": "Pourquoi un chemin de service non quoté est-il exploitable ?",
+    "back": "Windows peut interpréter mal les espaces dans un chemin sans guillemets et exécuter un binaire malveillant placé dans un dossier intermédiaire accessible en écriture."
+  },
+  {
+    "id": "active-directory-009",
+    "front": "Que permet la clé de registre AlwaysInstallElevated si activée ?",
+    "back": "Installer un package MSI avec des droits SYSTEM, sans contrôle supplémentaire."
+  },
+  {
+    "id": "active-directory-010",
+    "front": "Pourquoi la délégation Kerberos non contrainte est-elle si dangereuse ?",
+    "back": "Le TGT de tout utilisateur se connectant au service reste en cache mémoire, y compris celui d'un administrateur du domaine, et devient récupérable."
+  },
+  {
+    "id": "active-directory-011",
+    "front": "Droit ACL WriteDacl sur un objet AD",
+    "back": "Permet de modifier les permissions de l'objet lui-même, donc de s'auto-accorder ensuite un droit comme GenericAll dessus."
+  },
+  {
+    "id": "active-directory-012",
+    "front": "Quel est le rôle du compte krbtgt ?",
+    "back": "Son hash sert à chiffrer tous les TGT émis par le domaine ; le compromettre permet de forger un Golden Ticket pour n'importe quel utilisateur."
+  },
+  {
+    "id": "active-directory-013",
+    "front": "Pourquoi faut-il changer le mot de passe krbtgt deux fois de suite pour invalider un Golden Ticket ?",
+    "back": "Car Active Directory conserve simultanément l'ancien et le nouveau hash krbtgt ; un seul changement ne suffit pas à les invalider tous."
+  },
+  {
+    "id": "active-directory-014",
+    "front": "Condition requise pour réaliser une attaque DCSync",
+    "back": "Le compte utilisé doit disposer des droits de réplication (Replicating Directory Changes), normalement réservés aux contrôleurs de domaine."
+  },
+  {
+    "id": "active-directory-015",
+    "front": "Règle d'or du modèle de tiering AD (Tier 0/1/2)",
+    "back": "Un compte à privilèges d'un niveau donné ne doit jamais se connecter à une machine d'un niveau inférieur, sous peine d'ouvrir la voie au Pass-the-Hash."
+  }
+]

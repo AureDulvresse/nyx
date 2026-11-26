@@ -12,7 +12,7 @@ objectives:
   - Appliquer le framework STRIDE à la modélisation des menaces d'un pipeline CI/CD
   - Situer ce cours par rapport à DevOps Fondamentaux et à Sécurité des Applications et des API
   - Relier les attaques réelles contre les pipelines (SolarWinds, Codecov, tj-actions) à l'OWASP Top 10 CI/CD Security Risks
-  - Connaître les référentiels qui encadrent le DevSecOps : NIST SSDF, OWASP SAMM et DSOMM, Cyber Resilience Act
+  - "Connaître les référentiels qui encadrent le DevSecOps : NIST SSDF, OWASP SAMM et DSOMM, Cyber Resilience Act"
 ---
 
 ## Introduction

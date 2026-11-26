@@ -1,0 +1,830 @@
+{
+  "title": "Examen final — Data Science Complète",
+  "questions": [
+    {
+      "id": "e1",
+      "tags": [
+        "cycle-de-vie"
+      ],
+      "correct": 0,
+      "options": [
+        "Nettoyage et préparation",
+        "Déploiement et suivi",
+        "Évaluation",
+        "Modélisation"
+      ],
+      "question": "Quelle étape du cycle de vie d'un projet de data science suit directement la 'Collecte de données' ?",
+      "difficulty": "easy",
+      "explanation": "Le cycle de vie enchaîne définition du problème, collecte, nettoyage et préparation, exploration, modélisation, évaluation puis déploiement."
+    },
+    {
+      "id": "e2",
+      "tags": [
+        "vocabulaire"
+      ],
+      "correct": 0,
+      "options": [
+        "Le machine learning est un sous-ensemble de la data science",
+        "La data science est un sous-ensemble du machine learning",
+        "Ce sont deux disciplines totalement indépendantes",
+        "Le machine learning remplace entièrement la data science"
+      ],
+      "question": "Quelle affirmation décrit correctement la relation entre data science et machine learning selon le cours ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 1 décrit le machine learning comme un sous-ensemble de la data science, elle-même liée à l'intelligence artificielle, un champ plus large."
+    },
+    {
+      "id": "e3",
+      "tags": [
+        "donnees-representatives"
+      ],
+      "correct": 0,
+      "options": [
+        "Il peut donner une fausse impression de bonne performance en test avant d'échouer en production",
+        "Il s'entraîne toujours plus lentement",
+        "Il ne peut pas être déployé sur un serveur cloud",
+        "Il produit systématiquement plus de faux négatifs que de faux positifs, sans exception"
+      ],
+      "question": "Pourquoi un modèle de détection d'intrusion entraîné sur des logs non représentatifs du trafic réel de production est-il risqué ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 1 avertit que des données non représentatives donnent une fausse impression de performance avant d'échouer en production."
+    },
+    {
+      "id": "e4",
+      "tags": [
+        "valeurs-manquantes"
+      ],
+      "correct": 0,
+      "options": [
+        "L'imputation",
+        "La standardisation",
+        "Le clustering",
+        "Le test d'hypothèse"
+      ],
+      "question": "Quelle technique remplace une valeur manquante par une estimation (moyenne, médiane ou valeur prédite) ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 2 définit l'imputation comme le remplacement d'une valeur manquante par une valeur estimée."
+    },
+    {
+      "id": "e5",
+      "tags": [
+        "valeurs-aberrantes"
+      ],
+      "correct": 0,
+      "options": [
+        "Car elle peut correspondre à une attaque réelle et non à une simple erreur",
+        "Car toutes les valeurs aberrantes sont automatiquement des erreurs de capteur",
+        "Car la suppression d'une valeur aberrante augmente toujours la taille du jeu de données",
+        "Car le nettoyage des valeurs aberrantes est interdit par le RGPD"
+      ],
+      "question": "Pourquoi faut-il être prudent avant de 'nettoyer' une valeur aberrante dans un jeu de données de sécurité ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 2 précise qu'une valeur aberrante peut être une anomalie de sécurité réelle, à conserver et investiguer plutôt qu'à corriger."
+    },
+    {
+      "id": "e6",
+      "tags": [
+        "standardisation",
+        "distance"
+      ],
+      "correct": 0,
+      "options": [
+        "Parce qu'elle peut dominer numériquement une variable exprimée en unités plus petites",
+        "Parce que les octets ne peuvent pas être convertis en nombres décimaux",
+        "Parce que la distance euclidienne ignore automatiquement les grandes valeurs",
+        "Parce que cela transforme la variable en catégorie discrète"
+      ],
+      "question": "Sans standardisation, pourquoi une variable exprimée en octets peut-elle fausser un calcul de distance utilisé par un algorithme de classification ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 2 explique qu'une variable à grande échelle peut dominer les calculs de distance sans standardisation."
+    },
+    {
+      "id": "e7",
+      "tags": [
+        "visualisation"
+      ],
+      "correct": 0,
+      "options": [
+        "Un diagramme en boîte (boxplot)",
+        "Un histogramme à une seule variable",
+        "Une matrice de corrélation",
+        "Un diagramme en secteurs"
+      ],
+      "question": "Quel graphique permet de comparer la distribution d'une variable entre plusieurs groupes tout en repérant des valeurs aberrantes ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 3 décrit le boxplot comme l'outil permettant de comparer des distributions entre groupes et de repérer des valeurs aberrantes."
+    },
+    {
+      "id": "e8",
+      "tags": [
+        "correlation"
+      ],
+      "correct": 0,
+      "options": [
+        "Il pourrait y avoir une redondance entre ces variables, utile à simplifier via la réduction de dimension",
+        "Cela prouve automatiquement une relation de cause à effet entre elles",
+        "Ces variables doivent obligatoirement être supprimées du jeu de données",
+        "Cela signifie que les données contiennent une erreur de mesure"
+      ],
+      "question": "Une matrice de corrélation révèle qu'un ensemble de caractéristiques censées être indépendantes évoluent fortement ensemble. Que peut-on en déduire ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 3 précise qu'une forte corrélation peut signaler une redondance utile à simplifier, sans prouver de causalité."
+    },
+    {
+      "id": "e9",
+      "tags": [
+        "correlation-causalite"
+      ],
+      "correct": 0,
+      "options": [
+        "Les deux peuvent dépendre d'une troisième variable cachée, comme une heure de forte charge",
+        "Une corrélation implique toujours une causalité directe en data science",
+        "Le taux d'erreur ne peut jamais être corrélé au volume de trafic",
+        "Cela prouve nécessairement une erreur dans le calcul du graphique"
+      ],
+      "question": "Pourquoi une corrélation visuelle entre volume de trafic et taux d'erreur ne prouve-t-elle pas que l'un cause l'autre ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 3 illustre ce piège classique de sur-interprétation d'une corrélation visuelle comme preuve de causalité."
+    },
+    {
+      "id": "e10",
+      "tags": [
+        "test-hypothese"
+      ],
+      "correct": 0,
+      "options": [
+        "L'affirmation par défaut à réfuter",
+        "La conclusion que l'on cherche automatiquement à confirmer",
+        "La moyenne de l'échantillon observé",
+        "Le graphique choisi pour représenter les résultats"
+      ],
+      "question": "Que représente l'hypothèse nulle (H0) dans un test d'hypothèse ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 4 définit H0 comme l'affirmation par défaut à réfuter dans un test d'hypothèse."
+    },
+    {
+      "id": "e11",
+      "tags": [
+        "p-value"
+      ],
+      "correct": 0,
+      "options": [
+        "L'effet mesuré est statistiquement peu probable sous H0, mais pas forcément important en pratique",
+        "L'effet observé est nécessairement très important dans la réalité",
+        "L'hypothèse nulle est confirmée avec certitude",
+        "Le test d'hypothèse est invalide"
+      ],
+      "question": "Une p-value très faible (< 0,05) obtenue sur un très grand jeu de données signifie surtout que...",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 4 avertit qu'une p-value faible sur un grand échantillon ne garantit pas une importance pratique de l'effet."
+    },
+    {
+      "id": "e12",
+      "tags": [
+        "pearson"
+      ],
+      "correct": 0,
+      "options": [
+        "Car Pearson ne capture que les relations linéaires et peut manquer une relation forte mais non linéaire",
+        "Car Pearson proche de 0 signifie toujours une erreur de calcul",
+        "Car le nuage de points remplace le calcul de la p-value",
+        "Car Pearson ne peut être calculé que sur des données catégorielles"
+      ],
+      "question": "Pourquoi faut-il systématiquement compléter un coefficient de corrélation de Pearson proche de 0 par un nuage de points ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 4 précise que Pearson ne mesure que les relations linéaires, d'où la nécessité d'un nuage de points en complément."
+    },
+    {
+      "id": "e13",
+      "tags": [
+        "classification-regression"
+      ],
+      "correct": 0,
+      "options": [
+        "Régression",
+        "Classification",
+        "Clustering",
+        "Test d'hypothèse"
+      ],
+      "question": "'Estimer le temps avant qu'une vulnérabilité soit exploitée' est un exemple de...",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 5 cite cet exemple précis comme un problème de régression, qui prédit une valeur numérique continue."
+    },
+    {
+      "id": "e14",
+      "tags": [
+        "knn"
+      ],
+      "correct": 0,
+      "options": [
+        "En votant la classe majoritaire parmi les k exemples étiquetés les plus proches",
+        "En posant une série de questions successives sur ses caractéristiques",
+        "En calculant systématiquement une p-value",
+        "En regroupant les données sans utiliser d'étiquettes"
+      ],
+      "question": "Comment un modèle de k plus proches voisins (k-NN) classe-t-il une nouvelle donnée ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 5 décrit le k-NN comme votant la classe majoritaire parmi les k voisins les plus proches."
+    },
+    {
+      "id": "e15",
+      "tags": [
+        "arbres-decision",
+        "overfitting"
+      ],
+      "correct": 0,
+      "options": [
+        "Il peut mémoriser les particularités des exemples d'entraînement (surapprentissage) plutôt que d'apprendre des motifs transférables",
+        "Il devient automatiquement incapable de produire une classification",
+        "Il perd la capacité d'être interprété par un humain",
+        "Il se transforme en algorithme de clustering non supervisé"
+      ],
+      "question": "Pourquoi un arbre de décision trop profond risque-t-il de mal généraliser à de nouvelles données ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 5 avertit qu'un arbre trop profond peut mémoriser l'entraînement plutôt que de généraliser (surapprentissage)."
+    },
+    {
+      "id": "e16",
+      "tags": [
+        "non-supervise"
+      ],
+      "correct": 0,
+      "options": [
+        "Le non supervisé travaille sans étiquettes connues sur les données",
+        "Le supervisé ne peut jamais servir à la classification",
+        "Le non supervisé nécessite toujours un test d'hypothèse préalable",
+        "Le supervisé fonctionne uniquement sur des données textuelles"
+      ],
+      "question": "Quelle est la principale différence entre l'apprentissage supervisé et non supervisé ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 6 précise que l'apprentissage non supervisé travaille sur des données sans étiquette connue."
+    },
+    {
+      "id": "e17",
+      "tags": [
+        "kmeans"
+      ],
+      "correct": 0,
+      "options": [
+        "Il devient la moyenne de tous les points assignés à ce groupe",
+        "Il reste fixe une fois initialisé aléatoirement",
+        "Il devient le point le plus éloigné du groupe",
+        "Il est recalculé à partir d'une p-value"
+      ],
+      "question": "Dans l'algorithme k-means, comment le centre d'un groupe est-il recalculé à chaque itération ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 6 précise que le centre de chaque groupe devient la moyenne des points qui lui sont assignés."
+    },
+    {
+      "id": "e18",
+      "tags": [
+        "detection-anomalies",
+        "faux-positifs"
+      ],
+      "correct": 0,
+      "options": [
+        "Un comportement légitime mais rare peut s'écarter fortement des clusters normaux sans être une attaque",
+        "Le clustering ne peut jamais identifier de comportements normaux",
+        "Les faux positifs proviennent uniquement d'erreurs de standardisation des données",
+        "Le non supervisé ignore systématiquement les comportements rares"
+      ],
+      "question": "Pourquoi la détection d'anomalies non supervisée produit-elle inévitablement des faux positifs ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 6 explique qu'un comportement rare mais légitime peut être signalé à tort comme anomalie."
+    },
+    {
+      "id": "e19",
+      "tags": [
+        "matrice-confusion"
+      ],
+      "correct": 0,
+      "options": [
+        "Le modèle prédit une attaque alors qu'il s'agissait de trafic normal",
+        "Le modèle prédit correctement une attaque",
+        "Le modèle prédit du trafic normal alors qu'il s'agissait réellement d'une attaque",
+        "Le modèle prédit correctement du trafic normal"
+      ],
+      "question": "Dans la matrice de confusion, un faux positif (FP) correspond à...",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 7 définit le faux positif comme une fausse alerte : le modèle prédit une attaque qui n'en est pas une."
+    },
+    {
+      "id": "e20",
+      "tags": [
+        "accuracy",
+        "donnees-desequilibrees"
+      ],
+      "correct": 0,
+      "options": [
+        "Car l'accuracy globale ne reflète pas sa capacité (nulle) à détecter la classe minoritaire des attaques",
+        "Car ce modèle détecte en réalité correctement toutes les attaques",
+        "Car l'accuracy est calculée uniquement à partir des faux négatifs",
+        "Car un jeu de données déséquilibré rend l'accuracy impossible à calculer"
+      ],
+      "question": "Sur un jeu de données où seulement 1% du trafic est une attaque, pourquoi un modèle qui prédit toujours 'normal' obtient-il 99% d'accuracy tout en étant inutile ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 7 illustre ce piège classique de l'accuracy sur des données fortement déséquilibrées."
+    },
+    {
+      "id": "e21",
+      "tags": [
+        "precision"
+      ],
+      "correct": 0,
+      "options": [
+        "VP / (VP + FP)",
+        "VP / (VP + FN)",
+        "VN / (VN + FP)",
+        "(VP + VN) / total"
+      ],
+      "question": "Comment calcule-t-on la précision (precision) d'un modèle de classification ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 7 définit la précision comme VP / (VP + FP) : parmi les alertes déclenchées, la proportion réellement correcte."
+    },
+    {
+      "id": "e22",
+      "tags": [
+        "overfitting"
+      ],
+      "correct": 0,
+      "options": [
+        "Sa performance continue de s'améliorer sur l'entraînement tout en stagnant ou se dégradant sur la validation",
+        "Sa performance est identique sur l'entraînement et le test dans tous les cas",
+        "Il obtient systématiquement un F1-score de 0",
+        "Il ne peut être détecté qu'après le déploiement en production"
+      ],
+      "question": "Comment repère-t-on qu'un modèle est en situation de surapprentissage (overfitting) ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 7 précise que l'écart croissant entre performance d'entraînement et de validation signale le surapprentissage."
+    },
+    {
+      "id": "e23",
+      "tags": [
+        "intrusion-reseau"
+      ],
+      "correct": 0,
+      "options": [
+        "La détection d'intrusion réseau",
+        "La détection de phishing uniquement",
+        "Aucun cas d'usage ne combine les deux approches",
+        "Uniquement les modèles de régression"
+      ],
+      "question": "Quel cas d'usage combine souvent supervisé et non supervisé selon le chapitre sur les cas concrets ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 8 précise que la détection d'intrusion réseau combine souvent supervisé (attaques connues) et non supervisé (anomalies inédites)."
+    },
+    {
+      "id": "e24",
+      "tags": [
+        "fraude",
+        "adversarial"
+      ],
+      "correct": 0,
+      "options": [
+        "Les fraudeurs adaptent activement leurs techniques pour tromper délibérément le modèle",
+        "Les transactions frauduleuses sont toujours minoritaires dans le jeu de données",
+        "La détection de fraude ne nécessite jamais d'évaluation avec précision/rappel",
+        "Les modèles de fraude ne peuvent pas traiter des flux en temps réel"
+      ],
+      "question": "Qu'est-ce qui rend la détection de fraude financière particulièrement 'adversariale' ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 8 précise que le défi adversarial vient de fraudeurs cherchant activement à tromper le modèle."
+    },
+    {
+      "id": "e25",
+      "tags": [
+        "phishing",
+        "derive-concept"
+      ],
+      "correct": 0,
+      "options": [
+        "Les techniques de phishing évoluent constamment, provoquant une dérive de concept",
+        "Le modèle finit toujours par atteindre 100% d'accuracy puis se dégrade artificiellement",
+        "Les emails de phishing disparaissent naturellement avec le temps",
+        "Le modèle perd sa capacité de classification après un nombre fixe de prédictions"
+      ],
+      "question": "Pourquoi un modèle de détection de phishing entraîné une seule fois puis jamais réactualisé devient-il de moins en moins efficace ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 8 précise que la dérive de concept liée à l'évolution des techniques de phishing impose un réentraînement régulier."
+    },
+    {
+      "id": "e26",
+      "tags": [
+        "rgpd"
+      ],
+      "correct": 0,
+      "options": [
+        "Le principe de minimisation des données",
+        "Le principe de portabilité des données",
+        "Le principe de droit à l'oubli uniquement",
+        "Le principe de consentement explicite uniquement"
+      ],
+      "question": "Quel principe du RGPD s'applique directement au fait de ne conserver que les caractéristiques nécessaires à un modèle ?",
+      "difficulty": "easy",
+      "explanation": "Le chapitre 9 précise que le principe de minimisation des données du RGPD s'applique directement à la data science."
+    },
+    {
+      "id": "e27",
+      "tags": [
+        "biais-selection"
+      ],
+      "correct": 0,
+      "options": [
+        "Un biais de sélection",
+        "Un biais de mesure lié à un capteur défectueux",
+        "Un biais lié uniquement au surapprentissage",
+        "Un biais qui n'affecte que les modèles non supervisés"
+      ],
+      "question": "Un modèle entraîné uniquement sur du trafic provenant d'un seul pays illustre quel type de biais ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 9 cite précisément cet exemple comme un biais de sélection."
+    },
+    {
+      "id": "e28",
+      "tags": [
+        "biais",
+        "evaluation-sous-groupes"
+      ],
+      "correct": 0,
+      "options": [
+        "Car une performance globale moyenne peut masquer une mauvaise performance sur un sous-groupe spécifique non évalué séparément",
+        "Car les serveurs Windows ne génèrent techniquement aucun log exploitable",
+        "Car le RGPD interdit d'évaluer un modèle sur plusieurs types de serveurs",
+        "Car les métriques d'évaluation ne s'appliquent qu'aux données Linux"
+      ],
+      "question": "Pourquoi un modèle entraîné majoritairement sur des attaques ciblant des serveurs Linux peut-il sous-performer silencieusement sur des serveurs Windows sans que les métriques globales ne le révèlent ?",
+      "difficulty": "hard",
+      "explanation": "Le chapitre 9 avertit qu'une performance globale moyenne peut masquer une sous-performance sur un sous-groupe non évalué séparément."
+    },
+    {
+      "id": "e29",
+      "question": "Selon le schéma du cycle de vie présenté au chapitre 1, quelle étape suit directement l'exploration et la visualisation des données ?",
+      "options": [
+        "Déploiement et suivi",
+        "Modélisation",
+        "Collecte de données",
+        "Évaluation"
+      ],
+      "correct": 1,
+      "explanation": "Le cycle présenté est : définir le problème, collecte, nettoyage, exploration et visualisation, modélisation, évaluation, déploiement et suivi. L'exploration précède directement la modélisation.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "cycle-de-vie"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Un pare-feu bloque des connexions selon une liste fixe de règles codées en dur, sans jamais apprendre à partir de données. Lesquelles de ces affirmations sont vraies ? (2 réponses)",
+      "options": [
+        "Ce système relève de l'intelligence artificielle au sens large",
+        "Ce système relève du machine learning",
+        "Ce système n'apprend pas de motifs à partir d'exemples",
+        "Ce système effectue de la classification supervisée"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Un système à base de règles fixes relève de l'IA au sens large (il prend des décisions automatisées) mais pas du machine learning, car il n'apprend rien à partir de données étiquetées : il applique des règles préprogrammées.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "methodologie",
+        "machine-learning"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Parmi les sources de données citées au chapitre 2, laquelle est particulièrement utilisée pour l'investigation post-incident ?",
+      "options": [
+        "Bases de vulnérabilités publiques (CVE, NVD)",
+        "Logs applicatifs et système",
+        "Échantillons de phishing",
+        "Capture de trafic réseau (PCAP)"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre associe les logs applicatifs et système à la détection d'anomalies et à l'investigation post-incident, en lien direct avec le cours DFIR.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "collecte-donnees"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Quelle technique de mise à l'échelle recentre les données autour d'une moyenne de 0 avec un écart-type de 1 ?",
+      "options": [
+        "Normalisation min-max",
+        "Standardisation (z-score)",
+        "Imputation par la médiane",
+        "Suppression des doublons"
+      ],
+      "correct": 1,
+      "explanation": "La standardisation (z-score) recentre les données autour d'une moyenne de 0 avec un écart-type de 1, utile quand des variables ont des échelles très différentes.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "nettoyage",
+        "standardisation"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Quel type de graphique est le plus adapté pour visualiser l'évolution du volume de trafic réseau heure par heure ?",
+      "options": [
+        "Diagramme en boîte (boxplot)",
+        "Nuage de points",
+        "Graphique temporel (time series)",
+        "Matrice de corrélation"
+      ],
+      "correct": 2,
+      "explanation": "Le graphique temporel (time series) sert à visualiser l'évolution d'une variable dans le temps, comme le volume de trafic par heure.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "eda",
+        "visualisation"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Une distribution bimodale (deux pics) observée sur une variable de trafic réseau suggère le plus souvent quoi ?",
+      "options": [
+        "Une erreur de mesure systématique à corriger d'office",
+        "Le mélange de deux populations distinctes dans les données",
+        "Une corrélation parfaite avec une autre variable",
+        "Un surapprentissage du modèle"
+      ],
+      "correct": 1,
+      "explanation": "Une distribution bimodale peut indiquer que la variable mélange en réalité deux populations distinctes, par exemple trafic légitime et trafic automatisé.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "eda",
+        "distribution"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Dans la démarche d'un test d'hypothèse décrite au chapitre 4, que doit-on faire immédiatement après avoir formulé l'hypothèse nulle (H0) ?",
+      "options": [
+        "Rejeter automatiquement H0",
+        "Collecter des données et calculer une statistique de test",
+        "Calculer directement le F1-score",
+        "Standardiser toutes les variables"
+      ],
+      "correct": 1,
+      "explanation": "Après avoir formulé H0, l'étape suivante consiste à collecter des données et calculer une statistique de test, avant de dériver une p-value et de décider.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "statistiques",
+        "test-hypothese"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Pourquoi un test d'hypothèse rigoureux est-il préférable à une simple observation ponctuelle ('on a eu moins d'incidents ce mois-ci') pour juger de l'efficacité d'un nouvel outil de sécurité ?",
+      "options": [
+        "Parce qu'il élimine complètement le hasard des résultats obtenus",
+        "Parce qu'il protège contre une conclusion hâtive basée sur une variation qui pourrait être due au hasard ou à d'autres facteurs",
+        "Parce qu'il remplace le besoin de collecter des données avant et après le déploiement",
+        "Parce qu'il garantit que l'effet mesuré sera toujours important en pratique"
+      ],
+      "correct": 1,
+      "explanation": "Un test d'hypothèse rigoureux protège contre une conclusion hâtive fondée sur une observation ponctuelle qui pourrait n'être due qu'au hasard ou à d'autres facteurs non contrôlés.",
+      "difficulty": "hard",
+      "tags": [
+        "data-science",
+        "statistiques",
+        "test-hypothese"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Dans l'algorithme des k plus proches voisins (k-NN), comment chaque email, connexion ou fichier est-il représenté avant de calculer une distance ?",
+      "options": [
+        "Comme une chaîne de caractères brute",
+        "Comme un vecteur de caractéristiques",
+        "Comme une hypothèse nulle",
+        "Comme un centre de cluster"
+      ],
+      "correct": 1,
+      "explanation": "Chaque exemple est représenté comme un vecteur de caractéristiques, sur lequel une distance euclidienne ou une similarité cosinus est ensuite calculée.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "machine-learning",
+        "knn"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Pourquoi choisir k=1 dans un modèle k-NN de classification d'intrusions le rend-il particulièrement sensible au bruit ?",
+      "options": [
+        "Parce qu'un k=1 lisse excessivement les frontières entre classes",
+        "Parce que la prédiction dépend alors d'un seul exemple, qui peut être mal étiqueté",
+        "Parce qu'un k=1 nécessite obligatoirement une standardisation préalable",
+        "Parce qu'un k=1 transforme le problème en régression"
+      ],
+      "correct": 1,
+      "explanation": "Avec k=1, la prédiction repose sur un unique voisin le plus proche : si cet exemple est mal étiqueté ou constitue du bruit, la prédiction entière en est faussée.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "machine-learning",
+        "knn"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Concernant la classification et la régression en machine learning supervisé, lesquelles de ces affirmations sont correctes ? (2 réponses)",
+      "options": [
+        "Estimer le temps avant qu'une vulnérabilité soit exploitée est un problème de régression",
+        "Prédire si un email est du phishing ou légitime est un problème de régression",
+        "Prédire le type de malware (ransomware, spyware, ver) est un problème de classification",
+        "La régression prédit toujours une catégorie discrète parmi un ensemble fini"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Estimer un délai est une valeur numérique continue (régression), tandis qu'identifier un type de malware parmi des catégories est de la classification. Le tri phishing/légitime est de la classification, pas de la régression.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "machine-learning",
+        "classification",
+        "regression"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Pourquoi l'apprentissage non supervisé est-il particulièrement utile face à des attaques 'zero-day' en termes de comportement ?",
+      "options": [
+        "Il nécessite un jeu d'entraînement encore plus grand que le supervisé",
+        "Il ne repose pas sur des exemples déjà étiquetés d'attaques connues",
+        "Il élimine tout risque de faux positif",
+        "Il remplace entièrement le besoin d'un analyste SOC"
+      ],
+      "correct": 1,
+      "explanation": "Contrairement au supervisé, qui ne peut détecter que des attaques déjà vues et étiquetées, le non supervisé cherche des motifs sans étiquette préalable, ce qui permet de repérer des comportements inédits.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "non-supervise",
+        "anomalies"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Dans l'algorithme k-means, pourquoi relance-t-on souvent l'algorithme plusieurs fois avec des initialisations différentes ?",
+      "options": [
+        "Parce que k-means ne garantit pas de trouver la meilleure solution globale et le résultat dépend de l'initialisation aléatoire",
+        "Parce que le RGPD l'exige pour les données personnelles",
+        "Parce que chaque relance change automatiquement le nombre de clusters k",
+        "Parce qu'un seul passage produirait systématiquement un surapprentissage"
+      ],
+      "correct": 0,
+      "explanation": "k-means ne garantit pas la meilleure solution globale : le résultat final dépend des centres initiaux choisis au hasard, d'où l'usage courant de relancer l'algorithme plusieurs fois et de garder le meilleur résultat.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "clustering",
+        "k-means"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Le clustering appliqué au regroupement de malwares permet principalement de...",
+      "options": [
+        "Attribuer automatiquement un identifiant CVE officiel à chaque malware",
+        "Identifier des familles de malwares aux comportements similaires sans connaître leur nom au préalable",
+        "Calculer directement la p-value d'une attaque",
+        "Remplacer totalement la classification supervisée pour les malwares déjà connus"
+      ],
+      "correct": 1,
+      "explanation": "Le clustering regroupe les malwares par similarité de comportement, ce qui permet d'identifier des familles sans connaître leur nom au préalable — un usage typique du non supervisé.",
+      "difficulty": "hard",
+      "tags": [
+        "data-science",
+        "clustering",
+        "cybersecurite"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Que représente un vrai négatif (VN) dans la matrice de confusion appliquée à la détection d'intrusion ?",
+      "options": [
+        "Le modèle prédit une attaque, c'en est réellement une",
+        "Le modèle prédit du trafic normal, c'en est réellement",
+        "Le modèle prédit une attaque, mais c'était du trafic normal",
+        "Le modèle prédit du trafic normal, mais c'était une attaque"
+      ],
+      "correct": 1,
+      "explanation": "Un vrai négatif correspond au cas où le modèle prédit correctement du trafic normal, alors que c'en est effectivement.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "evaluation",
+        "metriques"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Pourquoi un SOC qui privilégie ne rater aucune attaque accepte-t-il en général un rappel élevé quitte à sacrifier de la précision ?",
+      "options": [
+        "Parce que le rappel mesure la proportion d'attaques réelles effectivement détectées, et manquer une attaque coûte généralement plus cher qu'une fausse alerte à trier",
+        "Parce que la précision et le rappel sont mathématiquement toujours égaux",
+        "Parce qu'un rappel élevé rend automatiquement l'accuracy globale fiable",
+        "Parce qu'un rappel élevé élimine le besoin d'un jeu de test distinct"
+      ],
+      "correct": 0,
+      "explanation": "Le rappel mesure la proportion d'attaques réelles effectivement détectées. En sécurité, un faux négatif (attaque manquée) coûte généralement bien plus cher qu'un faux positif (fausse alerte à trier), ce qui justifie de privilégier le rappel.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "evaluation",
+        "precision-rappel"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Concernant l'évaluation d'un modèle de classification déséquilibré (peu d'attaques parmi énormément de trafic normal), lesquelles de ces affirmations sont vraies ? (2 réponses)",
+      "options": [
+        "Une accuracy élevée peut être obtenue par un modèle qui ne détecte jamais aucune attaque",
+        "L'accuracy est toujours la métrique la plus fiable, quel que soit le déséquilibre des classes",
+        "La précision et le rappel se calculent tous deux à partir de la matrice de confusion",
+        "Le F1-score ignore complètement le nombre de faux négatifs"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Sur des données déséquilibrées, un modèle 'paresseux' qui prédit toujours 'normal' peut obtenir une accuracy très élevée sans détecter aucune attaque. La précision (VP/(VP+FP)) et le rappel (VP/(VP+FN)) se calculent tous deux à partir des quatre valeurs de la matrice de confusion.",
+      "difficulty": "hard",
+      "tags": [
+        "data-science",
+        "evaluation",
+        "metriques",
+        "deséquilibre"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Pourquoi la détection d'intrusion réseau combine-t-elle souvent une approche supervisée et une approche non supervisée ?",
+      "options": [
+        "Le supervisé couvre les attaques déjà connues et étiquetées, le non supervisé aide à repérer des anomalies inédites",
+        "Le non supervisé sert uniquement à remplacer l'étape de nettoyage des données",
+        "Le supervisé devient inutile dès qu'un pare-feu est en place",
+        "La combinaison sert uniquement à réduire le nombre de caractéristiques du modèle"
+      ],
+      "correct": 0,
+      "explanation": "Le supervisé détecte les attaques déjà connues et étiquetées, tandis que le non supervisé aide à repérer des anomalies inédites — la combinaison des deux couvre un spectre plus large de menaces.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "cybersecurite",
+        "cas-usage"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Parmi les caractéristiques citées au chapitre 8 pour la détection de phishing, laquelle concerne directement le contenu textuel de l'email ?",
+      "options": [
+        "Le volume de données transférées",
+        "L'urgence du langage employé",
+        "La durée de connexion",
+        "Les ports utilisés"
+      ],
+      "correct": 1,
+      "explanation": "L'urgence du langage employé dans l'email est une caractéristique textuelle utilisée pour la détection de phishing, souvent analysée via des techniques de NLP.",
+      "difficulty": "easy",
+      "tags": [
+        "data-science",
+        "phishing",
+        "cybersecurite"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Selon le chapitre 9, en quoi consiste un 'biais de mesure' affectant un jeu de données de sécurité ?",
+      "options": [
+        "Un modèle entraîné uniquement sur des décisions humaines passées reproduisant leurs biais",
+        "Un capteur réseau qui journalise mal certains types de paquets et sous-représente systématiquement une catégorie de trafic",
+        "Un modèle entraîné uniquement sur du trafic provenant d'un seul pays",
+        "Une p-value calculée sur un échantillon trop petit"
+      ],
+      "correct": 1,
+      "explanation": "Le biais de mesure survient quand l'instrument de collecte lui-même (ex : un capteur réseau) journalise mal certains types de paquets, sous-représentant systématiquement une catégorie de trafic dans les données.",
+      "difficulty": "medium",
+      "tags": [
+        "data-science",
+        "ethique",
+        "biais"
+      ]
+    }
+  ],
+  "passingPercentage": 70
+}

@@ -1,0 +1,1153 @@
+{
+  "1": {
+    "title": "Quiz — Le SOC, rôles et niveaux",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la mission principale d’un SOC ?",
+        "options": [
+          "Développer des logiciels",
+          "Surveiller en continu le SI pour détecter, analyser et répondre aux incidents",
+          "Gérer uniquement la paie des employés",
+          "Vendre des licences logicielles"
+        ],
+        "correct": 1,
+        "explanation": "Le SOC assure une surveillance continue du système d’information.",
+        "difficulty": "easy",
+        "tags": [
+          "soc"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence de rôle entre un analyste N1 et un N3 ?",
+        "options": [
+          "Aucune différence réelle",
+          "Le N1 applique des procédures documentées, le N3 recherche proactivement des menaces non détectées",
+          "Le N3 fait uniquement du support technique",
+          "Le N1 gère le budget du SOC"
+        ],
+        "correct": 1,
+        "explanation": "Le N3/threat hunter va au-delà du triage pour anticiper des menaces non détectées.",
+        "difficulty": "medium",
+        "tags": [
+          "niveaux"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon le quotidien décrit pour un analyste SOC N1, que doit-il faire en priorité lors de sa prise de poste ?",
+        "options": [
+          "Consulter les incidents en cours et les alertes non résolues de l'équipe précédente",
+          "Réviser immédiatement toutes les règles de détection du SIEM",
+          "Lancer une session de threat hunting sur les dernières 24 heures",
+          "Rédiger le rapport hebdomadaire destiné à la direction"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre présente la passation comme la première étape du quotidien N1 : consulter les incidents en cours et les alertes non résolues laissées par l'équipe précédente, avant tout autre traitement.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "quotidien",
+          "n1"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "D'après le tableau comparatif des niveaux d'analystes, quel rôle correspond le mieux à un analyste N2 ?",
+        "options": [
+          "Investigation approfondie des cas escaladés, corrélation de plusieurs sources et décisions de confinement",
+          "Triage initial des alertes selon des procédures documentées uniquement",
+          "Recherche proactive de menaces n'ayant déclenché aucune alerte",
+          "Amélioration exclusive des règles de détection sans jamais investiguer"
+        ],
+        "correct": 0,
+        "explanation": "Le N2 investigue en profondeur les cas escaladés par le N1, corrèle plusieurs sources et peut décider de mesures de confinement — un rôle plus autonome que le simple triage documenté du N1.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "niveaux",
+          "n2"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi le chapitre affirme-t-il que le volume élevé d'alertes quotidiennes constitue un risque de sécurité en soi, et pas seulement une charge de travail ?",
+        "options": [
+          "Parce qu'il favorise la fatigue d'alerte, qui peut conduire à ignorer une alerte pourtant légitime",
+          "Parce qu'il oblige à embaucher davantage d'analystes N3",
+          "Parce qu'il rend le SIEM instable techniquement au-delà d'un certain seuil",
+          "Parce qu'il empêche uniquement la rédaction correcte des rapports hebdomadaires"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre relie explicitement le volume élevé d'alertes à la fatigue d'alerte, un risque professionnel réel qui peut faire clôturer machinalement une alerte réellement malveillante.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "fatigue-alerte",
+          "risque"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Selon la définition donnée dans le chapitre, à quelle fréquence un SOC surveille-t-il typiquement le système d'information d'une organisation ?",
+        "options": [
+          "En continu, souvent 24h/24 et 7j/7",
+          "Uniquement pendant les heures ouvrées",
+          "Une fois par semaine lors d'un audit planifié",
+          "Seulement après le signalement d'un incident par un utilisateur"
+        ],
+        "correct": 0,
+        "explanation": "Le SOC est défini comme l'équipe et l'infrastructure surveillant en continu, souvent 24h/24 7j/7, l'ensemble du système d'information.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "definition"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans le quotidien de l'analyste N1 décrit au chapitre, que doit-on faire après le triage de la file d'alertes et avant l'escalade éventuelle ?",
+        "options": [
+          "Documenter systématiquement chaque alerte traitée, même bénigne, avec la décision prise et sa justification",
+          "Fermer immédiatement toutes les alertes restantes sans justification",
+          "Transférer automatiquement toutes les alertes au N3 sans analyse",
+          "Modifier directement les règles de corrélation du SIEM"
+        ],
+        "correct": 0,
+        "explanation": "La documentation systématique de chaque alerte, avec décision et justification, est présentée comme une étape à part entière du quotidien N1, avant l'escalade des cas ambigus.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "documentation",
+          "n1"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel parallèle le chapitre établit-il entre la progression N1 → N2 → N3 et le système de progression de Nyx ?",
+        "options": [
+          "Il la compare à la progression Novice → Apprenti → Intermédiaire de Nyx",
+          "Il affirme que les deux systèmes sont totalement indépendants",
+          "Il la compare uniquement au nombre de labs Docker complétés",
+          "Il la relie au score obtenu aux quiz de flashcards"
+        ],
+        "correct": 0,
+        "explanation": "Le TipCallout rapproche explicitement la progression N1 → N2 → N3 du système Novice → Apprenti → Intermédiaire de Nyx, en soulignant l'autonomie croissante à chaque niveau.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "progression",
+          "nyx"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Triage d’alertes, méthodologie",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quels sont les deux axes de priorisation d’une alerte ?",
+        "options": [
+          "Le coût et la durée",
+          "La criticité et la confiance",
+          "La couleur et la taille",
+          "Le nom de l’analyste et l’heure"
+        ],
+        "correct": 1,
+        "explanation": "Criticité (impact potentiel) et confiance (fiabilité de la détection) guident la priorisation.",
+        "difficulty": "easy",
+        "tags": [
+          "triage"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi la fatigue d’alerte est-elle un risque de sécurité en soi ?",
+        "options": [
+          "Elle n’a aucun impact réel",
+          "Un volume excessif d’alertes peut conduire à clôturer machinalement une alerte légitime",
+          "Elle ne concerne que les débutants",
+          "Elle améliore la vigilance des analystes"
+        ],
+        "correct": 1,
+        "explanation": "Des analystes expérimentés peuvent aussi être affectés par la fatigue d’alerte.",
+        "difficulty": "medium",
+        "tags": [
+          "fatigue-alerte"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la première étape de la méthodologie de triage structuré présentée dans le chapitre ?",
+        "options": [
+          "Comprendre ce que signale l'alerte, c'est-à-dire quelle règle s'est déclenchée et sur quel comportement",
+          "Décider immédiatement de clôturer ou d'escalader sans autre analyse",
+          "Rassembler le contexte immédiat avant toute autre considération",
+          "Évaluer la plausibilité du comportement observé"
+        ],
+        "correct": 0,
+        "explanation": "La méthodologie de triage commence par comprendre ce que signale l'alerte : quelle règle de détection s'est déclenchée et sur quel comportement précis.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "triage",
+          "methodologie"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "D'après le diagramme de priorisation du chapitre, comment traiter une alerte à criticité élevée mais confiance faible ?",
+        "options": [
+          "L'investiguer rapidement pour lever le doute",
+          "La clôturer immédiatement comme faux positif probable",
+          "La traiter en tout dernier, après toutes les autres alertes",
+          "L'automatiser sans intervention humaine"
+        ],
+        "correct": 0,
+        "explanation": "Le diagramme indique qu'une alerte à criticité élevée mais confiance faible doit être investiguée rapidement pour lever le doute, car l'impact potentiel reste important.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "priorisation",
+          "criticite"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon le même diagramme, comment traiter une alerte à criticité faible et confiance faible ?",
+        "options": [
+          "En dernier, voire en automatisant sa clôture",
+          "En priorité absolue avant toute autre alerte",
+          "En l'escaladant systématiquement à un analyste N3",
+          "En la traitant selon la procédure standard réservée à la confiance élevée"
+        ],
+        "correct": 0,
+        "explanation": "Le diagramme place la combinaison criticité faible/confiance faible en dernière priorité, voire candidate à une clôture automatisée.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "priorisation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Parmi les mesures proposées contre la fatigue d'alerte, laquelle consiste à agir directement sur la source du bruit plutôt que sur l'analyste ?",
+        "options": [
+          "Réviser une règle de détection qui génère un volume disproportionné de faux positifs",
+          "Faire des pauses régulières et alterner les tâches",
+          "Automatiser le tri des cas les plus évidents grâce à un agent IA",
+          "Escalader systématiquement toutes les alertes à un N2"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre distingue plusieurs mesures ; réviser une règle trop bruyante s'attaque directement à la cause du volume excessif, plutôt qu'aux effets sur l'analyste.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "fatigue-alerte"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans le tableau des axes de priorisation, à quelle question répond l'axe 'confiance' ?",
+        "options": [
+          "Quelle est la fiabilité de la règle de détection à l'origine de l'alerte ?",
+          "Quel serait l'impact si l'alerte s'avérait être une vraie attaque ?",
+          "Combien de temps faudrait-il pour investiguer complètement l'alerte ?",
+          "Quel niveau d'analyste doit obligatoirement traiter cette alerte ?"
+        ],
+        "correct": 0,
+        "explanation": "L'axe confiance interroge la fiabilité de la règle de détection à l'origine de l'alerte — génère-t-elle souvent des faux positifs ?",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "confiance",
+          "criticite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi le chapitre insiste-t-il sur le fait que la priorisation ne doit PAS reposer sur la seule confiance ?",
+        "options": [
+          "Parce qu'une alerte peu fiable mais à fort impact potentiel mérite quand même d'être investiguée en priorité",
+          "Parce que la confiance d'une règle de détection ne peut jamais être mesurée",
+          "Parce que seules les alertes à confiance élevée doivent être documentées",
+          "Parce que la criticité est toujours secondaire par rapport à la confiance"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre souligne que le risque potentiel, pas seulement la certitude, doit orienter la priorisation : une alerte critique mais peu fiable peut mériter d'être traitée avant une alerte fiable mais mineure.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "priorisation",
+          "criticite"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — SIEM, collecte et corrélation",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la valeur principale d’un SIEM au-delà du stockage de logs ?",
+        "options": [
+          "Le stockage à long terme uniquement",
+          "La corrélation d’événements de sources multiples pour révéler une attaque",
+          "La facturation des services cloud",
+          "La gestion des mots de passe"
+        ],
+        "correct": 1,
+        "explanation": "La corrélation relie des événements isolés qui, ensemble, révèlent une attaque.",
+        "difficulty": "medium",
+        "tags": [
+          "siem"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi une règle de détection à seuil rigide peut-elle être contournée ?",
+        "options": [
+          "Elle ne peut jamais être contournée",
+          "Un attaquant peut espacer ses tentatives pour rester sous le seuil",
+          "Les règles rigides sont toujours plus efficaces",
+          "Cela ne concerne que les très grandes entreprises"
+        ],
+        "correct": 1,
+        "explanation": "Un attaquant patient peut éviter de déclencher un seuil fixe en ralentissant ses actions.",
+        "difficulty": "medium",
+        "tags": [
+          "regles-detection"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans l'exemple de règle de détection du chapitre, quel Event ID signale un échec de connexion ?",
+        "options": [
+          "4625",
+          "4624",
+          "4698",
+          "4672"
+        ],
+        "correct": 0,
+        "explanation": "L'Event ID 4625 correspond à un échec de connexion, condition centrale de la règle de détection de bruteforce présentée dans le chapitre.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "siem",
+          "event-id"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Toujours dans cette règle de détection, quel Event ID doit suivre les échecs répétés pour caractériser un bruteforce réussi ?",
+        "options": [
+          "4624 (succès de connexion)",
+          "4625 (nouvel échec de connexion)",
+          "4698 (création de tâche planifiée)",
+          "4720 (création de compte utilisateur)"
+        ],
+        "correct": 0,
+        "explanation": "La règle exige qu'un Event ID 4624 (succès) survienne sur le même compte après les échecs répétés, signature typique d'un bruteforce ayant abouti.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "siem",
+          "event-id"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est la première étape du principe de corrélation décrite dans le chapitre ?",
+        "options": [
+          "Normaliser les formats de logs vers un schéma commun exploitable",
+          "Définir une fenêtre temporelle avant toute autre opération",
+          "Générer directement l'alerte finale",
+          "Appliquer immédiatement une règle de corrélation sans normalisation"
+        ],
+        "correct": 0,
+        "explanation": "La corrélation commence par la normalisation des formats de logs provenant de sources différentes vers un schéma commun.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "siem",
+          "correlation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi le chapitre affirme-t-il qu'une règle basée sur un seuil exact et une fenêtre temporelle fixe peut être contournée ?",
+        "options": [
+          "Parce qu'un attaquant patient peut espacer légèrement ses tentatives pour rester sous le seuil détecté",
+          "Parce que le SIEM ne peut techniquement pas appliquer de fenêtre temporelle",
+          "Parce que les Event ID Windows changent régulièrement de numérotation",
+          "Parce que la normalisation des logs rend toute règle temporelle inutile"
+        ],
+        "correct": 0,
+        "explanation": "Un attaquant qui espace légèrement ses tentatives peut passer sous le seuil ou hors de la fenêtre fixe, d'où l'intérêt de combiner plusieurs signaux plutôt qu'un seuil unique.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "siem",
+          "limites"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Selon le chapitre, qu'apporte la détection d'anomalies par machine learning en complément des règles de corrélation classiques ?",
+        "options": [
+          "Elle repère des écarts inédits qu'aucune règle explicite n'a anticipés",
+          "Elle remplace totalement le besoin de règles de corrélation",
+          "Elle ne fonctionne que sur des motifs déjà connus et documentés",
+          "Elle élimine la nécessité de normaliser les logs au préalable"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre présente la détection d'anomalies par machine learning comme un complément qui repère des écarts inédits, tandis que les règles classiques couvrent les motifs déjà connus.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "siem",
+          "machine-learning"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Au-delà du simple stockage de logs, quelle est la valeur principale d'un SIEM selon le chapitre ?",
+        "options": [
+          "La corrélation, qui relie des événements de sources différentes révélant ensemble une attaque",
+          "La capacité à stocker indéfiniment des volumes massifs de logs bruts",
+          "La génération automatique de rapports réglementaires",
+          "Le chiffrement des communications réseau de l'organisation"
+        ],
+        "correct": 0,
+        "explanation": "La valeur principale d'un SIEM vient de la corrélation : relier des événements de sources différentes qui, isolément, sembleraient anodins.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "siem",
+          "correlation"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Cyber Kill Chain et MITRE ATT&CK",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi stopper une attaque tôt dans la Kill Chain est-il préférable ?",
+        "options": [
+          "Cela n’a aucune importance",
+          "Moins l’attaque progresse dans la chaîne, moins l’impact final est important",
+          "Il faut toujours attendre la dernière phase pour agir",
+          "La Kill Chain ne sert qu’à la communication marketing"
+        ],
+        "correct": 1,
+        "explanation": "Bloquer tôt (reconnaissance, livraison) évite les phases plus coûteuses (installation, exfiltration).",
+        "difficulty": "medium",
+        "tags": [
+          "kill-chain"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est l’avantage principal de MITRE ATT&CK par rapport à la Kill Chain ?",
+        "options": [
+          "Aucun avantage réel",
+          "Un niveau de détail opérationnel supérieur avec des techniques précises documentées",
+          "Il est plus ancien",
+          "Il ne concerne que les attaques réseau"
+        ],
+        "correct": 1,
+        "explanation": "ATT&CK documente des techniques précises exploitables pour la détection concrète.",
+        "difficulty": "medium",
+        "tags": [
+          "attack"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Combien de phases compte la Cyber Kill Chain telle que présentée dans le chapitre ?",
+        "options": [
+          "Sept",
+          "Cinq",
+          "Dix",
+          "Quatorze"
+        ],
+        "correct": 0,
+        "explanation": "La Cyber Kill Chain, développée par Lockheed Martin, modélise une attaque en sept phases séquentielles, de la reconnaissance aux actions sur objectifs.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "kill-chain"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans l'ordre de la Cyber Kill Chain présenté, quelle phase suit directement la 'Livraison' ?",
+        "options": [
+          "Exploitation",
+          "Installation",
+          "Commande et contrôle",
+          "Reconnaissance"
+        ],
+        "correct": 0,
+        "explanation": "La séquence présentée est : Reconnaissance, Armement, Livraison, Exploitation, Installation, Commande et contrôle, Actions sur objectifs — l'Exploitation suit directement la Livraison.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "kill-chain"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Combien de tactiques compte la matrice MITRE ATT&CK Enterprise actuelle (v20) ?",
+        "options": [
+          "15",
+          "7",
+          "20",
+          "5"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau comparatif oppose les 7 phases générales de la Kill Chain aux 15 tactiques de MITRE ATT&CK (14 jusqu'en 2025, avant la scission de Defense Evasion en Stealth et Defense Impairment), chacune détaillée en de nombreuses techniques précises.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "mitre-attack"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "À quelle tactique MITRE ATT&CK le chapitre rattache-t-il le Kerberoasting (vu au cours Active Directory & Windows) ?",
+        "options": [
+          "Credential Access",
+          "Reconnaissance",
+          "Exfiltration",
+          "Persistence"
+        ],
+        "correct": 0,
+        "explanation": "Le Kerberoasting est documenté dans MITRE ATT&CK sous la tactique 'Credential Access', comme le rappelle explicitement le chapitre.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "mitre-attack",
+          "kerberoasting"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi une alerte de 'commande et contrôle' est-elle généralement considérée comme plus critique qu'une alerte de 'reconnaissance' ?",
+        "options": [
+          "Parce qu'elle correspond à une phase plus avancée de la chaîne, où l'attaquant a déjà progressé bien plus loin",
+          "Parce que la reconnaissance n'est jamais malveillante",
+          "Parce que le C2 est toujours plus facile à corréler techniquement",
+          "Parce que les alertes de reconnaissance ne sont jamais générées par un SIEM"
+        ],
+        "correct": 0,
+        "explanation": "Une alerte de commande et contrôle (phase 6) signale une attaque bien plus avancée qu'une alerte de reconnaissance (phase 1), même si les deux méritent attention.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "kill-chain",
+          "priorisation"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle erreur fréquente le chapitre met-il en garde concernant la cartographie des règles de détection sur MITRE ATT&CK ?",
+        "options": [
+          "Ne cartographier qu'après un incident, au lieu de le faire proactivement avant qu'un angle mort ne soit exploité",
+          "Cartographier trop souvent les règles de détection existantes",
+          "Utiliser MITRE ATT&CK uniquement pour les alertes de faible criticité",
+          "Cartographier uniquement les techniques déjà couvertes par des règles existantes"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout signale l'erreur fréquente de ne cartographier qu'après un incident, alors qu'une cartographie proactive et régulière permet d'identifier les angles morts avant leur exploitation.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "mitre-attack",
+          "detection"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Investigation d’une alerte",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Par quoi une investigation doit-elle toujours commencer ?",
+        "options": [
+          "Une conclusion déjà décidée",
+          "Une hypothèse à vérifier",
+          "La rédaction du rapport final",
+          "La clôture immédiate de l’alerte"
+        ],
+        "correct": 1,
+        "explanation": "Une investigation part d’une hypothèse à confirmer ou réfuter, jamais d’une conclusion préétablie.",
+        "difficulty": "easy",
+        "tags": [
+          "investigation"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi examine-t-on en priorité les sources de preuve les plus éphémères ?",
+        "options": [
+          "Ce n’est pas important",
+          "Elles risquent de disparaître avant que l’on puisse les examiner plus tard",
+          "Elles sont toujours moins fiables",
+          "Il n’existe pas de différence de volatilité entre les sources"
+        ],
+        "correct": 1,
+        "explanation": "Rappel du principe d’ordre de volatilité du cours Forensics & DFIR.",
+        "difficulty": "medium",
+        "tags": [
+          "volatilite"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la toute première étape de la méthodologie d'investigation structurée présentée dans le chapitre ?",
+        "options": [
+          "Reformuler l'hypothèse à vérifier, sans partir d'une conclusion déjà décidée",
+          "Documenter immédiatement la chronologie complète",
+          "Conclure et recommander une action avant de rassembler des preuves",
+          "Corroborer par plusieurs sources indépendantes"
+        ],
+        "correct": 0,
+        "explanation": "L'investigation part toujours d'une hypothèse à confirmer ou réfuter, jamais d'une conclusion déjà décidée, comme le rappelle le cours Forensics & DFIR cité en chapitre 1.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "investigation",
+          "hypothese"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon le principe de l'ordre de volatilité rappelé dans le chapitre, quelles sources de preuve faut-il examiner en premier ?",
+        "options": [
+          "Les sources les plus éphémères, comme les connexions actives ou la mémoire d'un processus en cours",
+          "Les logs archivés les plus anciens",
+          "Uniquement les artefacts disque, quelle que soit leur ancienneté",
+          "Les rapports d'incidents précédents non liés à l'alerte actuelle"
+        ],
+        "correct": 0,
+        "explanation": "Le principe de l'ordre de volatilité impose d'examiner d'abord les sources les plus éphémères, pour ne pas perdre d'information qui disparaîtrait entre-temps.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "investigation",
+          "volatilite"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "D'après le tableau des sources de preuve, que permet de confirmer ou d'infirmer l'historique de connexion de l'utilisateur ?",
+        "options": [
+          "Si le comportement observé est cohérent avec son activité habituelle",
+          "La nature exacte du trafic réseau échangé au moment présent",
+          "La séquence précise des événements ayant déclenché l'alerte",
+          "La réputation de l'IP ou du domaine impliqué"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau attribue à l'historique de connexion de l'utilisateur le rôle de vérifier si le comportement est cohérent avec son activité habituelle.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "investigation",
+          "preuves"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle différence le chapitre établit-il entre une investigation SOC de premier niveau et une enquête DFIR complète ?",
+        "options": [
+          "L'investigation SOC vise une décision rapide et proportionnée, tandis que l'enquête DFIR complète a des exigences de preuve plus strictes",
+          "L'investigation SOC n'utilise jamais de logs SIEM",
+          "L'enquête DFIR complète est toujours plus rapide que l'investigation SOC",
+          "Seule l'investigation SOC doit distinguer faits établis et hypothèses"
+        ],
+        "correct": 0,
+        "explanation": "Une investigation SOC de premier niveau vise à décider rapidement d'une action proportionnée, alors qu'une enquête DFIR complète intervient ensuite avec des exigences de preuve plus strictes.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "investigation",
+          "dfir"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans l'exemple de conclusion d'investigation du chapitre (compte j.martin), quelles actions sont recommandées suite à la compromission probable détectée ?",
+        "options": [
+          "Réinitialisation du mot de passe, révocation des sessions actives et escalade vers l'équipe DFIR",
+          "Suppression définitive du compte sans autre vérification",
+          "Aucune action, en attendant confirmation supplémentaire",
+          "Notification publique immédiate aux clients de l'organisation"
+        ],
+        "correct": 0,
+        "explanation": "L'exemple recommande la réinitialisation du mot de passe, la révocation des sessions actives et l'escalade vers l'équipe DFIR pour évaluer l'étendue de l'accès obtenu.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "investigation",
+          "conclusion"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi le chapitre insiste-t-il sur la corroboration par plusieurs sources indépendantes avant de conclure ?",
+        "options": [
+          "Parce qu'il ne faut jamais se fier à une seule source de preuve pour une conclusion importante",
+          "Parce qu'une seule source suffit toujours si elle provient du SIEM",
+          "Parce que la corroboration remplace la nécessité de documenter une chronologie",
+          "Parce que les sources multiples permettent d'éviter toute documentation écrite"
+        ],
+        "correct": 0,
+        "explanation": "Le principe de corroboration, rappelé du cours DFIR, impose de ne jamais se fier à une seule source de preuve pour une conclusion importante.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "investigation",
+          "corroboration"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Playbooks et SOAR",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence de rôle entre SIEM et SOAR ?",
+        "options": [
+          "Aucune différence",
+          "Le SIEM détecte et corrèle, le SOAR orchestre et automatise la réponse",
+          "Le SOAR remplace totalement le SIEM",
+          "Le SIEM ne sert qu’à la facturation"
+        ],
+        "correct": 1,
+        "explanation": "Le SOAR agit une fois que le SIEM a généré une alerte.",
+        "difficulty": "medium",
+        "tags": [
+          "soar"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi une action irréversible ne doit-elle pas être automatisée sans validation humaine ?",
+        "options": [
+          "Ce n’est jamais un problème",
+          "Elle pourrait causer des dégâts collatéraux pires que l’incident lui-même",
+          "Les actions irréversibles sont toujours souhaitables",
+          "L’automatisation est toujours plus sûre"
+        ],
+        "correct": 1,
+        "explanation": "Une action à fort impact mal déclenchée automatiquement peut aggraver la situation.",
+        "difficulty": "medium",
+        "tags": [
+          "automatisation"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon le chapitre, en quoi un playbook diffère-t-il fondamentalement d'un rapport d'incident ?",
+        "options": [
+          "Le playbook est écrit avant la crise et donne des instructions exactes, contrairement au rapport rédigé après",
+          "Le playbook n'est jamais documenté par écrit",
+          "Le rapport est toujours plus précis techniquement que le playbook",
+          "Le playbook et le rapport visent exactement le même objectif au même moment"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre rappelle qu'un playbook est un document vivant et prescriptif écrit AVANT la crise, avec des instructions exactes, à la différence du rapport rédigé après.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "playbook"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "D'après le tableau comparatif SIEM/SOAR, à quelle question le SOAR répond-il principalement ?",
+        "options": [
+          "Que faire, et comment l'exécuter automatiquement ?",
+          "Que se passe-t-il sur le réseau en ce moment ?",
+          "Quelle règle de corrélation doit être créée ?",
+          "Quel niveau d'analyste doit traiter l'alerte ?"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau oppose le SIEM, qui répond à 'que se passe-t-il ?', au SOAR, qui répond à 'que faire, et comment l'exécuter automatiquement ?'.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "soar"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Parmi les exemples du chapitre, laquelle de ces actions est présentée comme typiquement automatisable sans risque excessif ?",
+        "options": [
+          "L'isolation réseau temporaire d'une machine suspecte",
+          "L'arrêt complet d'un serveur de production",
+          "La suppression ou désactivation définitive d'un compte utilisateur",
+          "La communication publique ou déclaration réglementaire"
+        ],
+        "correct": 0,
+        "explanation": "L'isolation réseau temporaire d'une machine suspecte est une action réversible et à faible risque, présentée comme typiquement automatisable.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "automatisation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi le chapitre déconseille-t-il d'automatiser sans validation humaine une action irréversible ou à fort impact métier ?",
+        "options": [
+          "Parce qu'elle expose à des dégâts collatéraux potentiellement pires que l'incident lui-même",
+          "Parce qu'un SOAR ne peut techniquement jamais exécuter d'actions irréversibles",
+          "Parce que toute action automatisée est nécessairement réversible par définition",
+          "Parce que la validation humaine ralentit toujours l'automatisation sans aucun bénéfice"
+        ],
+        "correct": 0,
+        "explanation": "Automatiser une action irréversible ou à fort impact sans validation humaine expose à des dégâts collatéraux potentiellement pires que l'incident initial.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "automatisation",
+          "risque"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans l'exemple de playbook 'compte potentiellement compromis', comment le titulaire du compte doit-il être notifié ?",
+        "options": [
+          "Via le canal secondaire, comme le téléphone, plutôt que par email",
+          "Uniquement par email professionnel",
+          "Il n'est jamais nécessaire de le notifier directement",
+          "Par une annonce publique sur les réseaux internes de l'entreprise"
+        ],
+        "correct": 0,
+        "explanation": "Le playbook exemple précise explicitement de notifier le titulaire via le canal secondaire (téléphone, pas email), probablement compromis en même temps que le compte.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "playbook",
+          "notification"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel exemple le chapitre donne-t-il d'une action qu'un SOAR peut exécuter automatiquement dès qu'une alerte de criticité suffisante se déclenche ?",
+        "options": [
+          "Isoler automatiquement une machine du réseau dès la détection d'un comportement de ransomware caractéristique",
+          "Rédiger automatiquement un rapport réglementaire complet",
+          "Supprimer automatiquement tous les comptes utilisateurs du domaine",
+          "Contacter automatiquement la presse pour communiquer sur l'incident"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre cite l'isolation automatique d'une machine dès la détection d'un comportement de ransomware caractéristique comme exemple d'action exécutée par un SOAR avant même l'intervention humaine.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "soar",
+          "ransomware"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Threat hunting",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence fondamentale entre threat hunting et détection réactive ?",
+        "options": [
+          "Aucune différence",
+          "Le threat hunting cherche activement des menaces sans attendre qu’une alerte se déclenche",
+          "Le threat hunting est entièrement automatisé",
+          "La détection réactive est toujours plus efficace"
+        ],
+        "correct": 1,
+        "explanation": "Le threat hunting part du principe qu’un attaquant pourrait déjà être présent sans alerte.",
+        "difficulty": "medium",
+        "tags": [
+          "threat-hunting"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un résultat négatif de chasse reste-t-il utile ?",
+        "options": [
+          "Il ne l’est jamais",
+          "Il confirme, dans la limite des données disponibles, l’absence d’un vecteur d’attaque spécifique",
+          "Il prouve l’absence totale de risque",
+          "Seuls les résultats positifs comptent"
+        ],
+        "correct": 1,
+        "explanation": "Une chasse négative documente l’absence vérifiée d’un vecteur précis.",
+        "difficulty": "medium",
+        "tags": [
+          "resultat-negatif"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans l'exemple de chasse du chapitre, quelle technique MITRE ATT&CK sert de point de départ à l'hypothèse ?",
+        "options": [
+          "T1053 (tâches planifiées pour la persistance)",
+          "T1110 (bruteforce)",
+          "T1566 (phishing)",
+          "T1078 (comptes valides)"
+        ],
+        "correct": 0,
+        "explanation": "L'exemple de chasse part de la technique T1053, concernant l'usage de tâches planifiées pour maintenir une persistance.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "threat-hunting",
+          "mitre-attack"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel Event ID Windows le chapitre mentionne-t-il pour rechercher la création de tâches planifiées ?",
+        "options": [
+          "4698",
+          "4625",
+          "4720",
+          "4672"
+        ],
+        "correct": 0,
+        "explanation": "L'exemple de chasse interroge les logs de création de tâches planifiées via l'Event ID 4698 sur Windows.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "threat-hunting",
+          "event-id"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans le résultat de l'exemple de chasse, comment le script suspect exécuté par la tâche planifiée était-il dissimulé ?",
+        "options": [
+          "Encodé en Base64, une forme d'obfuscation PowerShell",
+          "Chiffré avec une clé RSA propre à l'attaquant",
+          "Stocké uniquement en mémoire sans jamais toucher le disque",
+          "Signé numériquement par un certificat légitime"
+        ],
+        "correct": 0,
+        "explanation": "Le script PowerShell exécuté par la tâche planifiée suspecte était encodé en Base64, une technique d'obfuscation rappelée du cours Forensics & DFIR.",
+        "difficulty": "hard",
+        "tags": [
+          "soc",
+          "threat-hunting",
+          "obfuscation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Selon le chapitre, quelle qualité doit absolument avoir une hypothèse de chasse pour être utile ?",
+        "options": [
+          "Être spécifique et vérifiable",
+          "Couvrir toutes les tactiques MITRE ATT&CK à la fois",
+          "Ne mentionner aucune technique précise pour rester ouverte",
+          "Être formulée uniquement après qu'une alerte se soit déclenchée"
+        ],
+        "correct": 0,
+        "explanation": "Une hypothèse de chasse bien formulée est spécifique et vérifiable, contrairement à une formulation vague comme 'chercher des activités suspectes'.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "threat-hunting",
+          "hypothese"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi le chapitre affirme-t-il qu'un résultat négatif de chasse (rien trouvé) reste une information précieuse ?",
+        "options": [
+          "Parce qu'il confirme, dans les limites des données disponibles, l'absence de ce vecteur d'attaque spécifique",
+          "Parce qu'il prouve que l'organisation n'a jamais été et ne sera jamais compromise",
+          "Parce qu'il dispense définitivement de formuler de nouvelles hypothèses de chasse",
+          "Parce qu'il permet de désactiver les règles de détection existantes"
+        ],
+        "correct": 0,
+        "explanation": "Une chasse qui ne trouve rien confirme, avec les limites des données disponibles, l'absence du vecteur d'attaque spécifiquement recherché — une information utile en soi.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "threat-hunting",
+          "resultat"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle est la différence fondamentale que le chapitre établit entre le threat hunting et la détection réactive ?",
+        "options": [
+          "Le threat hunting cherche activement des signes de compromission sans attendre qu'une règle se déclenche",
+          "Le threat hunting est entièrement automatisable, contrairement à la détection réactive",
+          "La détection réactive peut révéler des menaces totalement inconnues des règles existantes",
+          "Le threat hunting est réservé exclusivement aux analystes N1"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau comparatif oppose une détection réactive qui attend qu'une règle se déclenche à un threat hunting qui cherche activement, sans attendre d'alerte, guidé par l'expertise humaine.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "threat-hunting",
+          "detection-reactive"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Synthèse progression analyste N2",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce qui distingue fondamentalement un analyste N1 d’un analyste N2 ?",
+        "options": [
+          "Le salaire uniquement",
+          "Le N2 développe un jugement d’investigation autonome au-delà des procédures",
+          "Le N1 ne fait jamais d’erreur",
+          "Aucune différence de compétence"
+        ],
+        "correct": 1,
+        "explanation": "Le N2 formule des hypothèses et corrèle sans qu’un playbook ne le dicte à chaque étape.",
+        "difficulty": "medium",
+        "tags": [
+          "progression"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel cours Nyx complémentaire approfondit le plus l’investigation vue au chapitre 5 ?",
+        "options": [
+          "Psychologie et Ingénierie Sociale",
+          "Forensics & DFIR",
+          "Cheatsheet",
+          "Flashcards"
+        ],
+        "correct": 1,
+        "explanation": "Le cours DFIR approfondit l’investigation au-delà du triage SOC.",
+        "difficulty": "easy",
+        "tags": [
+          "synthese"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon la synthèse du chapitre, qu'est-ce qui distingue fondamentalement un analyste N2 d'un analyste N1 ?",
+        "options": [
+          "Le N2 développe un jugement d'investigation autonome, au-delà de l'application correcte de procédures",
+          "Le N2 n'a jamais besoin de documenter ses décisions",
+          "Le N1 corrèle plusieurs sources tandis que le N2 se limite à une seule source",
+          "Le N2 ne traite jamais d'alertes escaladées par le N1"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre distingue le N1, qui applique correctement des procédures documentées, du N2, qui développe un jugement d'investigation autonome capable de formuler des hypothèses au-delà des procédures écrites.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "synthese",
+          "n1-n2"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "D'après le tableau des cours complémentaires, quel cours Nyx approfondit l'investigation au-delà du triage SOC, jusqu'à l'analyse mémoire et disque ?",
+        "options": [
+          "Forensics & DFIR",
+          "Droit et Réglementation",
+          "IA & Agents en Cybersécurité",
+          "Psychologie & Ingénierie Sociale"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau attribue explicitement à Forensics & DFIR l'approfondissement de l'investigation jusqu'à l'analyse mémoire et disque.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "synthese",
+          "cours-complementaires"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel cours complémentaire le chapitre associe-t-il à l'approfondissement des techniques d'attaque en environnement Windows d'entreprise ?",
+        "options": [
+          "Active Directory & Windows",
+          "Data Science Complète",
+          "Cryptographie Avancée",
+          "Réseaux Informatiques"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des compétences complémentaires relie Active Directory & Windows à la compréhension approfondie des techniques d'attaque en environnement Windows d'entreprise.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "synthese",
+          "active-directory"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans le panorama des compétences par chapitre, quelle compétence pour la progression N1 → N2 est associée au chapitre 4 (Kill Chain et ATT&CK) ?",
+        "options": [
+          "Situer une alerte isolée dans une attaque plus large",
+          "Maîtriser la base du triage sans se fier à un seul critère",
+          "Comprendre les limites de l'automatisation",
+          "Développer la compétence la plus avancée, typique du N3"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau associe au chapitre 4 la compétence clé de situer une alerte isolée dans une attaque plus large, décrite comme centrale pour le N2.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "synthese",
+          "kill-chain"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel cours complémentaire le chapitre relie-t-il aux obligations légales déclenchées par certains types d'incidents ?",
+        "options": [
+          "Droit et Réglementation",
+          "Active Directory & Windows",
+          "IA & Agents en Cybersécurité",
+          "Forensics & DFIR"
+        ],
+        "correct": 0,
+        "explanation": "Le tableau des compétences complémentaires attribue à Droit et Réglementation la compréhension des obligations légales déclenchées par certains incidents.",
+        "difficulty": "easy",
+        "tags": [
+          "soc",
+          "synthese",
+          "droit"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Parmi les leviers concrets de progression N1 → N2 cités dans le chapitre, lequel concerne la connaissance de l'environnement surveillé ?",
+        "options": [
+          "Connaître les comportements normaux de son organisation pour repérer un écart réel",
+          "Mémoriser l'intégralité des 15 tactiques MITRE ATT&CK sans les appliquer",
+          "Éviter de pratiquer l'investigation sur des cas simulés",
+          "Se limiter strictement aux procédures écrites sans jamais les questionner"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre cite le développement de la connaissance de l'environnement surveillé — comportements normaux, rythmes, comptes de service — comme un levier indispensable pour repérer un écart réel.",
+        "difficulty": "medium",
+        "tags": [
+          "soc",
+          "synthese",
+          "progression"
+        ]
+      }
+    ]
+  }
+}

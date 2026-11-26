@@ -1,0 +1,699 @@
+{
+  "1": {
+    "title": "Quiz — Pourquoi documenter",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce qui constitue le véritable livrable d’une mission de sécurité ?",
+        "options": [
+          "L’exploit technique obtenu",
+          "Le rapport, qui rend la faille compréhensible et corrigible",
+          "Le nombre d’heures passées",
+          "La liste des outils utilisés"
+        ],
+        "correct": 1,
+        "explanation": "Un exploit non documenté ne permet ni de comprendre ni de corriger la faille — c’est le rapport qui donne sa valeur à la mission.",
+        "difficulty": "easy",
+        "tags": [
+          "redaction"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la différence entre documentation \"vivante\" et \"figée\" ?",
+        "options": [
+          "Aucune différence réelle",
+          "La vivante est mise à jour en continu (runbooks), la figée ne change plus une fois livrée (rapports)",
+          "La figée est toujours plus longue",
+          "La vivante ne concerne que le SOC"
+        ],
+        "correct": 1,
+        "explanation": "Un rapport de pentest est figé une fois livré, tandis qu’un runbook est mis à jour en continu.",
+        "difficulty": "easy",
+        "tags": [
+          "documentation"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Selon le chapitre, quelles sont, dans l'ordre, les trois choses que paie réellement un client d'un audit de sécurité ?",
+        "options": [
+          "Avoir la preuve technique, savoir comment corriger, savoir où il est exposé",
+          "Savoir où il est exposé, savoir comment corriger, avoir la preuve technique",
+          "Savoir comment corriger, avoir la preuve technique, savoir où il est exposé",
+          "Obtenir un accès root, avoir la preuve technique, savoir où il est exposé"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre liste ces trois attentes dans cet ordre précis d'importance : d'abord savoir où on est exposé, puis comment corriger, et enfin disposer de la preuve technique pour valider chaque vulnérabilité.",
+        "difficulty": "easy",
+        "tags": [
+          "livrable",
+          "client"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi une synthèse unique essayant de satisfaire tous les publics à la fois échoue-t-elle généralement, selon le chapitre ?",
+        "options": [
+          "Parce que la direction refuse de lire un document de plus d'une page",
+          "Parce que le juridique interdit de mélanger les sections techniques et de synthèse",
+          "Parce qu'elle ne satisfait en général aucun d'entre eux, d'où la nécessité de séparer les sections par public",
+          "Parce qu'un rapport ne peut légalement avoir qu'un seul destinataire"
+        ],
+        "correct": 2,
+        "explanation": "Le TipCallout du chapitre indique qu'un flux de texte unique visant tous les publics échoue en général à satisfaire aucun d'entre eux ; la solution est de séparer les sections selon le lecteur visé.",
+        "difficulty": "medium",
+        "tags": [
+          "publics",
+          "structure"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "D'après le chapitre, qu'est-ce qui rend un exploit technique sans valeur pour le client ?",
+        "options": [
+          "Le fait que l'exploit n'utilise pas d'outil payant",
+          "Le fait qu'il n'ait pas été réalisé en boîte noire",
+          "L'absence de score CVSS supérieur à 9.0",
+          "L'absence de preuve documentée empêchant la correction de la vulnérabilité"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre pose que la vulnérabilité trouvée ne sera jamais corrigée si personne ne la comprend : sans documentation, l'exploit n'a en pratique aucune valeur pour le client.",
+        "difficulty": "easy",
+        "tags": [
+          "rapport",
+          "valeur"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel type de document correspond à un « runbook SOC », selon la distinction vivante/figée du chapitre ?",
+        "options": [
+          "Documentation figée, ne changeant jamais après rédaction",
+          "Documentation vivante, mise à jour en continu",
+          "Un rapport de pentest signé",
+          "Un document exclusivement destiné au juridique"
+        ],
+        "correct": 1,
+        "explanation": "Les runbooks SOC, procédures de durcissement et playbooks font partie de la documentation vivante, mise à jour en continu, jamais « terminée ».",
+        "difficulty": "medium",
+        "tags": [
+          "documentation-vivante",
+          "runbook"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle erreur fréquente le chapitre identifie chez les débutants concernant la confusion vivant/figé ?",
+        "options": [
+          "Ne jamais mettre à jour les runbooks alors que la loi l'exigerait chaque jour",
+          "Considérer que seul le juridique peut modifier un rapport figé",
+          "Publier le rapport de pentest avant la fin de la mission",
+          "Traiter un runbook comme un document figé, ou laisser un rapport de pentest en brouillon indéfiniment modifiable"
+        ],
+        "correct": 3,
+        "explanation": "Le WarningCallout du chapitre décrit précisément ces deux erreurs symétriques : figer à tort un runbook, ou au contraire ne jamais figer un rapport, ce qui lui fait perdre sa valeur probatoire.",
+        "difficulty": "hard",
+        "tags": [
+          "erreurs-frequentes",
+          "documentation-figee"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "En CEH comme en OSCP, que doit impérativement inclure l'épreuve pratique en plus de l'obtention d'un accès ou d'un flag ?",
+        "options": [
+          "Un script d'automatisation de l'attaque",
+          "La production d'un rapport documentant la preuve de l'exploitation",
+          "Une présentation vidéo de l'exploitation",
+          "Un scan Nmap complet du périmètre"
+        ],
+        "correct": 1,
+        "explanation": "Le CehCallout précise qu'un exploit sans preuve documentée ne compte pas : l'épreuve inclut toujours la production d'un rapport.",
+        "difficulty": "medium",
+        "tags": [
+          "ceh",
+          "oscp",
+          "certification"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Structurer un rapport de pentest",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi vaut-il mieux rédiger la synthèse exécutive en dernier ?",
+        "options": [
+          "Par tradition uniquement",
+          "Pour qu’elle reflète fidèlement l’ensemble des findings, y compris ceux découverts tardivement",
+          "Parce qu’elle est la plus courte à écrire",
+          "Elle n’a pas besoin d’être précise"
+        ],
+        "correct": 1,
+        "explanation": "Rédigée en dernier, la synthèse exécutive peut intégrer l’intégralité des résultats de la mission.",
+        "difficulty": "medium",
+        "tags": [
+          "synthese"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Où doit-on placer la sortie brute complète d’un outil comme sqlmap ?",
+        "options": [
+          "Dans la synthèse exécutive",
+          "Dans le corps du rapport, telle quelle",
+          "En annexe technique",
+          "Elle ne doit jamais figurer dans le rapport"
+        ],
+        "correct": 2,
+        "explanation": "Les sorties brutes volumineuses vont en annexe technique, pour ne pas alourdir le corps du rapport.",
+        "difficulty": "easy",
+        "tags": [
+          "structure"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la première section du plan type d'un rapport de pentest présenté dans le chapitre ?",
+        "options": [
+          "Synthèse exécutive",
+          "Page de garde",
+          "Méthodologie et périmètre",
+          "Annexes techniques"
+        ],
+        "correct": 1,
+        "explanation": "Le diagramme du plan type place la page de garde en première étape, avant la synthèse exécutive.",
+        "difficulty": "easy",
+        "tags": [
+          "plan-type",
+          "structure"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi le chapitre recommande-t-il d'écrire la synthèse exécutive en dernier ?",
+        "options": [
+          "Parce que la direction ne la lit jamais avant la fin de la mission",
+          "Parce que le client l'exige contractuellement",
+          "Parce que c'est la section la plus facile à rédiger",
+          "Pour garantir qu'elle reflète fidèlement tous les findings, y compris ceux découverts tardivement"
+        ],
+        "correct": 3,
+        "explanation": "Le TipCallout explique que c'est la seule façon de garantir que la synthèse reflète fidèlement l'ensemble des findings, même ceux découverts tard dans la mission.",
+        "difficulty": "medium",
+        "tags": [
+          "synthese-executive",
+          "redaction"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que doit contenir la section « Méthodologie et périmètre » d'un rapport de pentest ?",
+        "options": [
+          "Ce qui a été testé et ce qui ne l'a PAS été, les dates, les IP/domaines, le type de test",
+          "Uniquement la liste des vulnérabilités critiques",
+          "Le détail complet du calcul vectoriel CVSS",
+          "Les recommandations générales de fin de mission"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre précise que cette section couvre le périmètre exact (testé et non testé), les dates, les IP/domaines et le type de test (boîte noire/grise/blanche).",
+        "difficulty": "easy",
+        "tags": [
+          "methodologie",
+          "perimetre"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Selon le tableau comparatif du chapitre, où doit-on placer la sortie brute complète de sqlmap ?",
+        "options": [
+          "Dans le corps du rapport, juste après le titre",
+          "Dans la synthèse exécutive",
+          "En annexe technique",
+          "Nulle part, elle doit être supprimée"
+        ],
+        "correct": 2,
+        "explanation": "Le CompareTable indique explicitement que la sortie brute complète de sqlmap/burp/nmap va en annexe technique, pas dans le corps du rapport.",
+        "difficulty": "medium",
+        "tags": [
+          "annexes",
+          "corps-du-rapport"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel parallèle le chapitre établit-il avec un audit ISO 27001 concernant la séparation corps/annexe ?",
+        "options": [
+          "L'auditeur ISO 27001 n'utilise jamais d'annexes",
+          "L'auditeur présente les non-conformités et leur impact dans le rapport tandis que les preuves d'audit sont archivées séparément et référencées",
+          "Les rapports ISO 27001 n'ont pas de synthèse exécutive",
+          "Les preuves d'audit ISO 27001 doivent toujours figurer dans le corps du texte"
+        ],
+        "correct": 1,
+        "explanation": "L'AuditCallout précise que l'auditeur ISO 27001 applique le même principe : non-conformités et impact dans le rapport, preuves archivées et référencées séparément.",
+        "difficulty": "hard",
+        "tags": [
+          "iso-27001",
+          "audit"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelles informations le tableau récapitulatif de la section « Résumé des findings » doit-il présenter ?",
+        "options": [
+          "Uniquement le score CVSS et le vecteur",
+          "La liste complète des requêtes HTTP capturées",
+          "Le nom des testeurs et leurs certifications",
+          "Titre, sévérité, statut (nouveau/déjà connu), composant concerné"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre décrit ce tableau récapitulatif comme contenant titre, sévérité, statut et composant concerné pour chaque finding.",
+        "difficulty": "medium",
+        "tags": [
+          "resume-findings",
+          "structure"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Preuves de concept et CVSS",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu’est-ce qui distingue une bonne preuve de concept d’une simple affirmation ?",
+        "options": [
+          "La longueur du texte",
+          "Le fait qu’elle soit reproductible telle quelle par un tiers",
+          "L’utilisation de mots techniques",
+          "La présence d’une capture d’écran uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Une PoC doit permettre à quelqu’un d’autre de reproduire exactement la faille observée.",
+        "difficulty": "medium",
+        "tags": [
+          "poc"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi ne faut-il jamais donner un score CVSS sans son vecteur complet ?",
+        "options": [
+          "Le vecteur est optionnel",
+          "Sans le vecteur, le score ne peut pas être vérifié ni justifié",
+          "Le vecteur ralentit la lecture",
+          "Le client ne le lit jamais"
+        ],
+        "correct": 1,
+        "explanation": "Le vecteur CVSS justifie et rend vérifiable le score attribué à une vulnérabilité.",
+        "difficulty": "medium",
+        "tags": [
+          "cvss"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que doit obligatoirement contenir une preuve de concept (PoC) pour être considérée reproductible ?",
+        "options": [
+          "Une description générale du mécanisme de la faille",
+          "La requête ou commande exacte permettant de reproduire la faille, avec la réponse observée",
+          "Le nom de l'outil utilisé, sans détail de la commande",
+          "Le score CVSS uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Le WarningCallout insiste : une PoC doit être copiable-collable telle quelle, avec la requête/commande exacte et la réponse observée.",
+        "difficulty": "easy",
+        "tags": [
+          "poc",
+          "reproductibilite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que mesure la métrique CVSS « PR » (Privileges Required) ?",
+        "options": [
+          "La complexité des conditions nécessaires à l'attaque",
+          "Si une victime doit cliquer ou agir",
+          "Si un compte est nécessaire pour exploiter la faille",
+          "L'impact sur la disponibilité du système"
+        ],
+        "correct": 2,
+        "explanation": "Le tableau des métriques CVSS indique que PR répond à la question : faut-il déjà un compte pour exploiter la faille ?",
+        "difficulty": "medium",
+        "tags": [
+          "cvss",
+          "metriques"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi le chapitre déconseille-t-il de calculer un score CVSS « à l'instinct » ?",
+        "options": [
+          "Parce que le calcul à l'instinct est illégal",
+          "Parce que seul le client a le droit de fixer le score",
+          "Parce que le score CVSS n'a aucune utilité dans un rapport",
+          "Parce qu'il faut toujours partir du vecteur explicite, généré par un calculateur officiel, pour rester vérifiable"
+        ],
+        "correct": 3,
+        "explanation": "Le TipCallout recommande d'utiliser un calculateur officiel (first.org) et d'inclure le vecteur exact dans le rapport pour justifier le chiffre.",
+        "difficulty": "medium",
+        "tags": [
+          "cvss",
+          "vecteur"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel vecteur/score CVSS correspond, selon l'exemple du chapitre, à une injection SQL exploitable sans authentification, à distance, sans interaction utilisateur, et donnant accès complet à la base ?",
+        "options": [
+          "AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:H, environ 9.8",
+          "AV:L/AC:H/PR:H/UI:R/C:L/I:L/A:L, environ 2.1",
+          "AV:N/AC:H/PR:L/UI:R/C:H/I:N/A:N, environ 5.4",
+          "AV:P/AC:L/PR:N/UI:N/C:H/I:H/A:H, environ 7.5"
+        ],
+        "correct": 0,
+        "explanation": "Le CehCallout donne exactement ce vecteur (AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:H) pour un score proche de 9.8, niveau critique.",
+        "difficulty": "hard",
+        "tags": [
+          "cvss",
+          "vecteur",
+          "exemple"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle erreur fréquente le chapitre pointe-t-il concernant la sévérité technique et l'impact métier ?",
+        "options": [
+          "Considérer qu'une faille critique est toujours plus grave qu'une faille moyenne",
+          "Confondre une faille critique CVSS sur un environnement de test isolé avec le même impact qu'en production",
+          "Donner un score CVSS trop bas systématiquement",
+          "Ne jamais inclure de score CVSS dans le rapport"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre liste explicitement cette confusion parmi les erreurs fréquentes : une faille « critique » sur un environnement de test isolé n'a pas le même impact métier qu'en production.",
+        "difficulty": "hard",
+        "tags": [
+          "impact-metier",
+          "erreurs-frequentes"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans l'anatomie de la fiche de vulnérabilité présentée par le chapitre, quel élément vient juste après la description ?",
+        "options": [
+          "Les recommandations générales",
+          "La page de garde",
+          "La preuve de concept (PoC)",
+          "Le glossaire"
+        ],
+        "correct": 2,
+        "explanation": "L'ordre donné par le chapitre est : titre, sévérité/CVSS, description, preuve de concept, impact, recommandation.",
+        "difficulty": "easy",
+        "tags": [
+          "fiche-vulnerabilite",
+          "structure"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Rapports d’incident et documentation SOC",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la différence entre confinement et remédiation dans un rapport d’incident ?",
+        "options": [
+          "Aucune différence",
+          "Le confinement arrête la propagation immédiate, la remédiation corrige durablement la cause",
+          "La remédiation précède toujours le confinement",
+          "Ce sont des synonymes"
+        ],
+        "correct": 1,
+        "explanation": "Le confinement est une action immédiate, la remédiation une correction structurelle à moyen terme.",
+        "difficulty": "medium",
+        "tags": [
+          "incident"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "En quoi un runbook diffère-t-il d’un rapport d’incident ?",
+        "options": [
+          "Un runbook est écrit après l’incident comme le rapport",
+          "Un runbook est une procédure prescriptive écrite avant la crise, mise à jour en continu",
+          "Un rapport est plus court qu’un runbook",
+          "Il n’y a pas de différence"
+        ],
+        "correct": 1,
+        "explanation": "Le runbook prescrit des actions à suivre en temps réel, contrairement au rapport qui décrit ce qui s’est passé.",
+        "difficulty": "easy",
+        "tags": [
+          "runbook"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle section du rapport d'incident est, selon le chapitre, « la plus souvent bâclée, pourtant la plus utile » ?",
+        "options": [
+          "Les leçons apprises",
+          "Le résumé de l'incident",
+          "La timeline détaillée",
+          "La cause racine"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre qualifie explicitement la section « leçons apprises » de section la plus souvent bâclée, pourtant la plus utile.",
+        "difficulty": "easy",
+        "tags": [
+          "post-mortem",
+          "lecons-apprises"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que désigne le « containment » dans la réponse à incident ?",
+        "options": [
+          "Supprimer définitivement la cause de l'incident",
+          "Arrêter la propagation de l'incident",
+          "Corriger durablement la vulnérabilité exploitée",
+          "Notifier la CNIL et les clients concernés"
+        ],
+        "correct": 1,
+        "explanation": "Le CehCallout distingue containment (arrêter la propagation), éradication (supprimer la cause) et remédiation (corriger durablement).",
+        "difficulty": "medium",
+        "tags": [
+          "containment",
+          "reponse-incident"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi faut-il toujours horodater une timeline d'incident avec un fuseau horaire explicite ?",
+        "options": [
+          "Parce que la loi l'exige dans tous les pays",
+          "Parce que le SIEM refuse les horodatages sans fuseau",
+          "Parce qu'un incident impliquant plusieurs équipes ou pays sans fuseau clair génère des timelines incohérentes qui ralentissent l'investigation",
+          "Parce que cela permet de calculer automatiquement le score CVSS"
+        ],
+        "correct": 2,
+        "explanation": "Le TipCallout précise que l'absence de fuseau clair génère des incohérences qui ralentissent l'investigation elle-même.",
+        "difficulty": "medium",
+        "tags": [
+          "timeline",
+          "horodatage"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans l'exemple de timeline du chapitre, à quelle heure le vecteur initial (phishing) a-t-il été identifié comme reçu ?",
+        "options": [
+          "Le jour même à 14:02",
+          "Le jour même à 14:18",
+          "La veille à 16:10",
+          "La veille à 09:12"
+        ],
+        "correct": 3,
+        "explanation": "La timeline d'exemple indique : « 15:40 — Identification du vecteur initial : phishing reçu le jour précédent à 09:12 ».",
+        "difficulty": "hard",
+        "tags": [
+          "timeline",
+          "exemple"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle est la différence fondamentale entre un rapport d'incident et un runbook, selon le tableau comparatif du chapitre ?",
+        "options": [
+          "Le rapport est un document vivant, le runbook est figé une fois validé",
+          "Le rapport est écrit après l'incident et figé, le runbook est écrit avant et mis à jour en continu",
+          "Le runbook est destiné uniquement à la direction, le rapport à l'équipe technique",
+          "Les deux documents sont interchangeables et suivent les mêmes règles"
+        ],
+        "correct": 1,
+        "explanation": "Le CompareTable oppose clairement : rapport écrit après l'incident et figé une fois validé, runbook écrit et maintenu avant l'incident, mis à jour en continu.",
+        "difficulty": "medium",
+        "tags": [
+          "runbook",
+          "rapport-incident"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi une instruction de runbook comme « analyser la situation et agir en conséquence » est-elle problématique ?",
+        "options": [
+          "Elle est trop vague pour être suivie sous pression par un analyste dont la charge cognitive est déjà saturée",
+          "Elle est trop longue à lire en situation d'urgence",
+          "Elle nécessite une signature de la direction avant d'être appliquée",
+          "Elle ne mentionne pas le score CVSS de l'incident"
+        ],
+        "correct": 0,
+        "explanation": "Le WarningCallout explique qu'un runbook aux instructions vagues est inutilisable en pleine crise, quand la charge cognitive de l'analyste est déjà saturée.",
+        "difficulty": "easy",
+        "tags": [
+          "runbook",
+          "instructions-actionnables"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Outils, gabarits et présentation",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel est l’avantage de rédiger un rapport en Markdown avant de l’exporter en PDF ?",
+        "options": [
+          "C’est plus joli automatiquement",
+          "Le rapport peut être versionné dans Git comme du code",
+          "Markdown est obligatoire pour l’OSCP",
+          "Cela évite d’avoir une synthèse exécutive"
+        ],
+        "correct": 1,
+        "explanation": "Le Markdown, versionnable via Git, facilite le suivi des révisions successives d’un rapport.",
+        "difficulty": "easy",
+        "tags": [
+          "outils"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Comment doit s’ouvrir une restitution orale devant un public mixte technique/direction ?",
+        "options": [
+          "Par le détail technique de la faille la plus complexe",
+          "Par le niveau de risque global, avant les preuves techniques",
+          "Par la liste des outils utilisés",
+          "Par une sortie brute de terminal"
+        ],
+        "correct": 1,
+        "explanation": "L’auditoire a besoin du verdict global avant le détail technique, en particulier la partie direction.",
+        "difficulty": "medium",
+        "tags": [
+          "presentation"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel est l'avantage principal de rédiger un rapport en Markdown plutôt que directement en Word, selon le chapitre ?",
+        "options": [
+          "Il se convertit automatiquement en score CVSS",
+          "Il peut être versionné dans Git comme du code, avec un historique clair des révisions",
+          "Il empêche toute modification après livraison",
+          "Il est illisible sans outil propriétaire"
+        ],
+        "correct": 1,
+        "explanation": "Le TipCallout souligne cet avantage souvent sous-estimé : le versionnage Git, précieux lors des relectures avant livraison finale.",
+        "difficulty": "easy",
+        "tags": [
+          "markdown",
+          "outils"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel outil le chapitre cite-t-il comme plateforme dédiée pentest permettant des gabarits de findings réutilisables ?",
+        "options": [
+          "Notion",
+          "LibreOffice",
+          "Dradis",
+          "Pandoc"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre cite Dradis et PlexTrac (ainsi que SysReptor et Ghostwriter) comme plateformes dédiées pentest avec gabarits de findings et export automatisé ; Serpico n’est plus maintenu.",
+        "difficulty": "medium",
+        "tags": [
+          "outils",
+          "plateformes"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que doit contenir un gabarit de rapport réutilisable, selon le chapitre ?",
+        "options": [
+          "Structure figée, gabarit de fiche de vulnérabilité, charte graphique, glossaire type",
+          "Uniquement la page de garde et la synthèse exécutive",
+          "Le détail de chaque CVE publiée cette année",
+          "La liste des clients précédents du cabinet"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre décrit ces quatre composants d'un gabarit : structure figée, fiche de vulnérabilité type, charte graphique minimale, glossaire type.",
+        "difficulty": "medium",
+        "tags": [
+          "gabarit",
+          "template"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Par quoi une restitution orale doit-elle commencer, selon le chapitre ?",
+        "options": [
+          "Le détail technique de la vulnérabilité la plus complexe",
+          "La liste complète des outils utilisés",
+          "La facture de la mission",
+          "Le niveau de risque global"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre recommande d'ouvrir par le niveau de risque global : l'auditoire a besoin du verdict avant les preuves.",
+        "difficulty": "easy",
+        "tags": [
+          "restitution-orale",
+          "presentation"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi est-il déconseillé de projeter une sortie brute de terminal (par exemple 100 lignes de sqlmap) devant un public mixte ?",
+        "options": [
+          "Cela viole automatiquement la confidentialité du client",
+          "Cela n'apporte rien à la direction et ralentit inutilement la réunion, mieux vaut le réserver à un échange en aparté avec l'équipe technique",
+          "C'est techniquement impossible à projeter",
+          "Cela invalide le score CVSS déjà calculé"
+        ],
+        "correct": 1,
+        "explanation": "Le WarningCallout indique que ces sorties brutes n'apportent rien à la direction et ralentissent la réunion inutilement.",
+        "difficulty": "hard",
+        "tags": [
+          "restitution-orale",
+          "erreurs-frequentes"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Par quoi le chapitre recommande-t-il de terminer une restitution orale ?",
+        "options": [
+          "Une démonstration live de l'exploit",
+          "Une nouvelle synthèse exécutive",
+          "Un plan d'action daté précisant qui corrige quoi et pour quelle date",
+          "Le rappel du périmètre testé"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre recommande de terminer par un plan d'action daté, transformant le rapport en engagement concret plutôt qu'en simple constat.",
+        "difficulty": "medium",
+        "tags": [
+          "restitution-orale",
+          "plan-action"
+        ]
+      }
+    ]
+  }
+}

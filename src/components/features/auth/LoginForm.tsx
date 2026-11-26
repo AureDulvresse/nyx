@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import { ShieldKeyIcon, Mail01Icon, LockPasswordIcon, ViewIcon, ViewOffIcon } from 'hugeicons-react'
+import { NyxMark } from '@/components/common/NyxLogo'
+import { Mail01Icon, LockPasswordIcon, ViewIcon, ViewOffIcon } from 'hugeicons-react'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -31,7 +32,7 @@ export function LoginForm(): React.JSX.Element {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-frame px-4">
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[120px]"
         style={{ background: 'radial-gradient(circle, var(--violet-nyx), transparent 70%)' }}
@@ -45,16 +46,14 @@ export function LoginForm(): React.JSX.Element {
         }}
       />
 
-      <Card className="relative w-full max-w-sm border-border/60 p-8 shadow-2xl shadow-black/40">
+      <Card className="relative w-full max-w-sm rounded-3xl border-transparent p-8 shadow-2xl">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="rounded-xl bg-violet-nyx/15 p-3">
-            <ShieldKeyIcon size={28} className="text-violet-nyx" />
-          </div>
+          <NyxMark size={52} />
           <div>
-            <h1 className="text-lg font-bold text-text-primary">Nyx</h1>
-            <p className="mt-0.5 font-mono text-xs text-teal">
-              <span className="text-text-secondary">$</span> master the night, own the light_
-            </p>
+            <h1 className="font-display text-2xl lowercase">
+              nyx<span className="text-violet-nyx">.</span>
+            </h1>
+            <p className="mt-1 text-sm text-text-secondary">Cybersécurité & IA — master the night, own the light.</p>
           </div>
         </div>
 

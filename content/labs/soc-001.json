@@ -1,0 +1,31 @@
+{
+  "title": "L'Alerte Silencieuse",
+  "category": "soc",
+  "difficulty": "intermediate",
+  "estimatedTime": 40,
+  "totalPoints": 450,
+  "description": "Une pile de logs bruts (pare-feu, authentification, proxy) contient un incident réel noyé parmi de nombreux faux positifs. Corrèle les sources pour confirmer l'incident et identifier l'adresse IP à l'origine de l'attaque.",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "siem",
+      "image": "nyx/lab-soc-siem",
+      "ip": "10.10.0.10",
+      "hostname": "siem.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Une même IP apparaît dans les logs d’authentification échouée puis réussie juste après",
+      "value": "FLAG{ip_malveillante_identifiee}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Corrèle avec les logs proxy pour confirmer l’exfiltration de données",
+      "value": "FLAG{incident_confirme}",
+      "points": 250
+    }
+  ]
+}

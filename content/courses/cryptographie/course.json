@@ -1,0 +1,45 @@
+{
+  "title": "Cryptographie Avancée",
+  "category": "Fondamentaux",
+  "color": "#f0b429",
+  "order": 7,
+  "icon": "LockIcon",
+  "dependsOn": [
+    "maths"
+  ],
+  "description": "Chiffrement symétrique et asymétrique, hachage, PKI et attaques cryptographiques classiques, avec mise en pratique guidée.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction à la cryptographie moderne"
+    },
+    {
+      "number": 2,
+      "title": "Chiffrement symétrique — AES et modes opératoires"
+    },
+    {
+      "number": 3,
+      "title": "Chiffrement asymétrique — RSA et courbes elliptiques"
+    },
+    {
+      "number": 4,
+      "title": "Fonctions de hachage — SHA-256, intégrité et mots de passe"
+    },
+    {
+      "number": 5,
+      "title": "Infrastructure à clés publiques (PKI) et certificats"
+    },
+    {
+      "number": 6,
+      "title": "Attaques cryptographiques classiques"
+    },
+    {
+      "number": 7,
+      "title": "TLS et HTTPS en pratique"
+    },
+    {
+      "number": 8,
+      "title": "Cryptographie post-quantique et perspectives"
+    }
+  ]
+}

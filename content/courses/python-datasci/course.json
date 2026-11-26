@@ -1,0 +1,45 @@
+{
+  "title": "Python pour la Data Science",
+  "category": "Data",
+  "color": "#10b981",
+  "order": 11,
+  "icon": "CodeIcon",
+  "dependsOn": [
+    "data-science"
+  ],
+  "description": "Pandas, NumPy et Matplotlib en pratique pour manipuler, analyser et visualiser des jeux de données de sécurité.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Python pour la data science — l'écosystème"
+    },
+    {
+      "number": 2,
+      "title": "NumPy — tableaux et calcul vectorisé"
+    },
+    {
+      "number": 3,
+      "title": "Pandas — manipuler des DataFrames"
+    },
+    {
+      "number": 4,
+      "title": "Nettoyage de données avec Pandas"
+    },
+    {
+      "number": 5,
+      "title": "Visualisation avec Matplotlib et Seaborn"
+    },
+    {
+      "number": 6,
+      "title": "Analyse exploratoire d'un jeu de données de sécurité"
+    },
+    {
+      "number": 7,
+      "title": "Introduction à scikit-learn — entraîner un premier modèle"
+    },
+    {
+      "number": 8,
+      "title": "Synthèse — construire un pipeline Python complet"
+    }
+  ]
+}

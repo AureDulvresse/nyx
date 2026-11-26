@@ -1,0 +1,31 @@
+{
+  "title": "La Chasse au Malware",
+  "category": "soc",
+  "difficulty": "intermediate",
+  "estimatedTime": 45,
+  "totalPoints": 500,
+  "description": "Confirme une alerte Suricata, identifie le malware associé par son empreinte puis retrouve son infrastructure de commande et contrôle (C2).",
+  "kaliImage": "nyx/kali-tools",
+  "targets": [
+    {
+      "name": "siem",
+      "image": "nyx/lab-soc-siem",
+      "ip": "10.10.0.10",
+      "hostname": "siem2.lab"
+    }
+  ],
+  "flags": [
+    {
+      "flagId": "flag-1",
+      "hint": "Identifie la signature Suricata déclenchée et le fichier suspect associé",
+      "value": "FLAG{signature_ids_identifiee}",
+      "points": 200
+    },
+    {
+      "flagId": "flag-2",
+      "hint": "Le hash du fichier et le beaconing réseau révèlent l’infrastructure C2",
+      "value": "FLAG{c2_identifie}",
+      "points": 300
+    }
+  ]
+}

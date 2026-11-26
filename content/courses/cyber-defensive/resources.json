@@ -1,0 +1,72 @@
+{
+  "1": [
+    {
+      "title": "NIST Cybersecurity Framework",
+      "url": "https://www.nist.gov/cyberframework",
+      "type": "link"
+    }
+  ],
+  "2": [
+    {
+      "title": "CIS Benchmarks",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "NIST SP 800-207 — Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "type": "pdf"
+    }
+  ],
+  "4": [
+    {
+      "title": "Microsoft — Privileged Access Workstations",
+      "url": "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model",
+      "type": "article"
+    }
+  ],
+  "5": [
+    {
+      "title": "MITRE ATT&CK — Detection resources",
+      "url": "https://attack.mitre.org/resources/",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "NIST SP 800-61r3 — Incident Response Recommendations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "type": "pdf"
+    }
+  ],
+  "7": [
+    {
+      "title": "Veeam — La règle 3-2-1 de sauvegarde",
+      "url": "https://www.veeam.com/blog/321-backup-rule.html",
+      "type": "article"
+    }
+  ],
+  "8": [
+    {
+      "title": "MITRE ATT&CK — Framework complet",
+      "url": "https://attack.mitre.org/",
+      "type": "link"
+    }
+  ],
+  "9": [
+    {
+      "title": "MITRE — D3FEND",
+      "url": "https://d3fend.mitre.org/",
+      "type": "link"
+    }
+  ],
+  "10": [
+    {
+      "title": "NIST Cybersecurity Framework — Tiers de maturité",
+      "url": "https://www.nist.gov/cyberframework",
+      "type": "link"
+    }
+  ]
+}

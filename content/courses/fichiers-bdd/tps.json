@@ -1,0 +1,28 @@
+{
+  "3": {
+    "title": "Manipuler une base relationnelle avec psql",
+    "environment": "Kali Linux (terminal Nyx Shell) — PostgreSQL",
+    "objectives": [
+      "Se connecter à une base PostgreSQL en ligne de commande",
+      "Créer une table avec une clé étrangère",
+      "Écrire une jointure entre deux tables liées"
+    ],
+    "steps": [
+      {
+        "title": "Se connecter à la base",
+        "description": "Ouvre une session psql sur la base cible.",
+        "code": "psql -U nyx -d nyx"
+      },
+      {
+        "title": "Créer les tables liées",
+        "description": "Crée une table clients et une table commandes liée par clé étrangère.",
+        "code": "CREATE TABLE clients (id SERIAL PRIMARY KEY, nom TEXT);\nCREATE TABLE commandes (id SERIAL PRIMARY KEY, client_id INT REFERENCES clients(id), montant NUMERIC);"
+      },
+      {
+        "title": "Écrire une jointure",
+        "description": "Affiche chaque commande avec le nom du client associé.",
+        "code": "SELECT commandes.id, clients.nom, commandes.montant FROM commandes JOIN clients ON commandes.client_id = clients.id;"
+      }
+    ]
+  }
+}

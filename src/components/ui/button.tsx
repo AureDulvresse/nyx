@@ -3,22 +3,22 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils/cn'
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-nyx disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
   {
     variants: {
       variant: {
-        default: 'bg-violet-nyx text-white hover:bg-violet-nyx/90',
-        secondary: 'bg-surface text-text-primary border border-border hover:bg-border',
-        outline: 'border border-border bg-transparent hover:bg-surface text-text-primary',
-        ghost: 'hover:bg-surface text-text-primary',
+        default: 'bg-violet-nyx text-white shadow-sm hover:bg-purple',
+        secondary: 'bg-surface text-text-primary border border-border shadow-sm hover:border-border-strong',
+        outline: 'border border-border-strong bg-transparent hover:bg-surface-raised text-text-primary',
+        ghost: 'text-text-secondary hover:bg-surface-raised hover:text-text-primary',
         destructive: 'bg-red text-white hover:bg-red/90',
-        success: 'bg-green text-background hover:bg-green/90',
-        link: 'text-blue underline-offset-4 hover:underline',
+        success: 'bg-green text-white hover:bg-green/90',
+        link: 'text-purple underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-8 rounded-md px-3 text-xs',
-        lg: 'h-11 rounded-md px-8',
+        default: 'h-10 px-5',
+        sm: 'h-8 px-3.5 text-xs',
+        lg: 'h-12 px-7 text-base',
         icon: 'h-10 w-10',
       },
     },

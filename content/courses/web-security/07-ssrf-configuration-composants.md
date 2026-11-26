@@ -10,7 +10,7 @@ objectives:
   - Comprendre le mécanisme d'une attaque SSRF et pourquoi elle est critique en environnement cloud
   - Identifier les erreurs de configuration de sécurité les plus courantes
   - Évaluer et prioriser les vulnérabilités connues (CVE) d'un composant avec CVSS, EPSS et CISA KEV
-  - Appliquer les défenses : validation des destinations, durcissement de configuration, gestion des correctifs
+  - "Appliquer les défenses : validation des destinations, durcissement de configuration, gestion des correctifs"
 ---
 
 ## Introduction
