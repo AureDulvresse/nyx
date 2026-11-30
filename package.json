@@ -18,7 +18,8 @@
     "docker:build-lab-osint": "docker build -t nyx/lab-osint-target:latest infra/labs/osint-target",
     "docker:build-labs": "npm run docker:build-lab-web-api && npm run docker:build-lab-ad && npm run docker:build-lab-dfir && npm run docker:build-lab-soc && npm run docker:build-lab-osint",
     "docker:cleanup-tp": "tsx scripts/cleanup-tp-sessions.ts",
-    "content:check": "tsx prisma/content/validate.mts"
+    "content:check": "tsx prisma/content/validate.mts",
+    "content:notebooklm": "tsx scripts/notebooklm-prompts.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
