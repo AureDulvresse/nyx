@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { HeadphonesIcon, Video01Icon } from 'hugeicons-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils/cn'
-import type { ChapterMedia, MediaKind } from '@/domain'
+import type { Media, MediaKind } from '@/domain'
 
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2] as const
 const positionKey = (id: string): string => `nyx-media-position:${id}`
@@ -26,7 +26,7 @@ function savePosition(id: string, seconds: number): void {
 }
 
 /** One <video>/<audio> element that resumes where the learner stopped and remembers its speed. */
-function Player({ media }: { media: ChapterMedia }): React.JSX.Element {
+function Player({ media }: { media: Media }): React.JSX.Element {
   const ref = useRef<HTMLVideoElement & HTMLAudioElement>(null)
   const [speed, setSpeed] = useState<number>(1)
 
@@ -96,7 +96,7 @@ function Player({ media }: { media: ChapterMedia }): React.JSX.Element {
   )
 }
 
-function TrackList({ items }: { items: ChapterMedia[] }): React.JSX.Element {
+function TrackList({ items }: { items: Media[] }): React.JSX.Element {
   const [current, setCurrent] = useState(items[0].id)
   const selected = items.find((m) => m.id === current) ?? items[0]
   return (
@@ -133,18 +133,21 @@ const TAB: Record<MediaKind, { label: string; icon: typeof Video01Icon }> = {
   audio: { label: 'Audio', icon: HeadphonesIcon },
 }
 
-/** "Ce chapitre en vidéo / audio": an alternative way through the chapter, above the text. */
-export function ChapterMediaPlayer({ media }: { media: ChapterMedia[] }): React.JSX.Element | null {
+/**
+ * Video/audio tracks grouped in tabs. On a chapter: another way through it, above the text. On a
+ * course: its presentation, before starting.
+ */
+export function MediaPlayer({ media, variant = 'chapter' }: { media: Media[]; variant?: 'chapter' | 'course' }): React.JSX.Element | null {
   const kinds = (['video', 'audio'] as const).filter((k) => media.some((m) => m.kind === k))
   if (kinds.length === 0) return null
+  const formats = kinds.map((k) => TAB[k].label.toLowerCase()).join(' et en ')
+  const heading = variant === 'course' ? `Présentation du cours en ${formats}` : `Ce chapitre existe aussi en ${formats}`
 
   return (
-    <section className="rounded-2xl border border-border bg-surface-raised/50 p-4 md:p-5" aria-label="Médias du chapitre">
+    <section className="rounded-2xl border border-border bg-surface-raised/50 p-4 md:p-5" aria-label={heading}>
       <Tabs defaultValue={kinds[0]} className="gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="font-display text-sm">
-            Ce chapitre existe aussi en {kinds.map((k) => TAB[k].label.toLowerCase()).join(' et en ')}
-          </p>
+          <p className="font-display text-sm">{heading}</p>
           {kinds.length > 1 && (
             <TabsList className="rounded-xl bg-surface p-1">
               {kinds.map((k) => {

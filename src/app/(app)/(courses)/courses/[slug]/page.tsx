@@ -2,14 +2,18 @@ import { requireUser } from '@/lib/auth/current-user'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Breadcrumb } from '@/components/common/Breadcrumb'
-import { LockIcon } from 'hugeicons-react'
+import { ArrowDown01Icon, LockIcon } from 'hugeicons-react'
 import { resolveCourseAccess } from '@/lib/auth/course-access'
 import { courseRepo, chapterRepo, examRepo, mediaRepo } from '@/repositories'
 import { CourseIcon } from '@/components/common/CourseIcon'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { ChapterList } from '@/components/features/courses/ChapterList'
+import { MediaPlayer } from '@/components/features/courses/MediaPlayer'
+import { AdminMedia } from '@/components/features/courses/AdminMedia'
 import { ProgressService } from '@/services'
+import { MDXLoader } from '@/infrastructure/content'
+import { MDXRenderer } from '@/components/features/mdx/MDXRenderer'
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }): Promise<React.JSX.Element> {
   const user = await requireUser()
@@ -17,11 +21,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const course = await courseRepo.findWithChapters(slug, user.id)
   if (!course) notFound()
 
-  const [progress, exam, allCourses, mediaKinds] = await Promise.all([
+  const [progress, exam, allCourses, mediaKinds, courseMedia, presentation] = await Promise.all([
     chapterRepo.getProgressByCourse(user.id, course.id),
     examRepo.findByCourse(course.id),
     courseRepo.findAll(),
     mediaRepo.kindsByChapter(course.id),
+    mediaRepo.findByCourse(course.id),
+    MDXLoader.getCoursePresentation(slug),
   ])
   const prerequisites = allCourses.filter((c) => course.dependsOn.includes(c.slug))
   const access = await resolveCourseAccess(user, slug)
@@ -75,6 +81,30 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </p>
         )}
       </header>
+
+      {/* Course presentation: also shown while locked, it helps decide to start the course. */}
+      {(courseMedia.length > 0 || user.role === 'admin') && (
+        <div className="space-y-4">
+          <MediaPlayer media={courseMedia} variant="course" />
+          {user.role === 'admin' && <AdminMedia target={{ courseId: course.id }} media={courseMedia} />}
+        </div>
+      )}
+
+      {/* Open until the learner starts the course; afterwards it folds away above the chapters. */}
+      {presentation && (
+        <details open={!hasStarted} className="group rounded-3xl border border-border bg-surface">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-6 md:px-8 [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="block font-display text-lg">Présentation du cours</span>
+              <span className="mt-0.5 block text-sm text-text-muted">Pour qui, ce que tu sauras faire, le parcours</span>
+            </span>
+            <ArrowDown01Icon size={20} className="shrink-0 text-text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+          </summary>
+          <div className="border-t border-border px-6 pb-6 md:px-8 md:pb-8">
+            <MDXRenderer source={presentation} />
+          </div>
+        </details>
+      )}
 
       {access.locked && (
         <section className="flex flex-wrap items-center gap-4 rounded-3xl bg-sand p-6">

@@ -4,14 +4,15 @@ import { mediaRepo } from '@/repositories'
 import { mediaStorage } from '@/infrastructure/media'
 
 // Streams a chapter video/audio with HTTP Range support, which browsers need to seek without
-// downloading the whole file. Same access rules as the chapter itself.
+// downloading the whole file. A chapter media follows the course lock; a course presentation stays
+// playable while the course is locked: it exists to show what the course is about.
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }): Promise<Response> {
   const user = await getCurrentUser()
   if (!user) return new Response('Non authentifié', { status: 401 })
 
   const media = await mediaRepo.findById((await params).id)
   if (!media) return new Response('Introuvable', { status: 404 })
-  if ((await resolveCourseAccess(user, media.courseSlug)).locked) return new Response('Cours verrouillé', { status: 403 })
+  if (media.chapterId && (await resolveCourseAccess(user, media.courseSlug)).locked) return new Response('Cours verrouillé', { status: 403 })
 
   const size = await mediaStorage.size(media.uploadId)
   if (size === null) return new Response('Fichier manquant', { status: 404 })

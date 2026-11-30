@@ -104,6 +104,7 @@ Les étapes de TP peuvent être validées par vérification serveur du journal d
 | --- | --- |
 | `content/courses/<slug>/course.json` | Titre, description, catégorie, icône, couleur, ordre, prérequis, liste des chapitres |
 | `content/courses/<slug>/NN-titre.md` | Texte du chapitre (Markdown/MDX) |
+| `content/courses/<slug>/presentation.md` | Présentation du cours (facultative) : pour qui, objectifs, prérequis, parcours, méthode de travail |
 | `content/courses/<slug>/quizzes.json` | Quiz par numéro de chapitre |
 | `content/courses/<slug>/exam.json` | Examen final du cours |
 | `content/courses/<slug>/flashcards.json` | Cartes (`id` stable : ne jamais le réutiliser pour une autre carte) |
@@ -189,6 +190,8 @@ La configuration fournie n'est pas un déploiement de production prêt à l'empl
 ## Vidéos et audios des cours
 
 Un administrateur ajoute les médias depuis la page d'un chapitre (encadré « Médias du chapitre (admin) ») : vidéo MP4 (H.264/AAC) ou WebM jusqu'à 4 Go, audio MP3/M4A/OGG/WebM/WAV jusqu'à 500 Mo. L'upload passe par le service `tusd` du Compose (protocole tus, libre et hors ligne) : il est découpé en morceaux et reprend là où il s'est arrêté après une coupure. Les apprenants voient alors, en haut du chapitre, des onglets Vidéo / Audio avec choix de la vitesse et reprise de la lecture. Aucun transcodage n'est fait : exporter les vidéos dans un format lisible par les navigateurs.
+
+Une vidéo de présentation du cours (2 à 3 minutes conseillées) s'ajoute de la même façon depuis la page du cours (encadré « Médias de présentation du cours (admin) »). Elle reste visible quand le cours est verrouillé par ses prérequis, pour donner envie de le suivre ; les médias de chapitre, eux, suivent le verrou du cours.
 
 ## Dépannage
 

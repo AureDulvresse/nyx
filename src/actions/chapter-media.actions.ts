@@ -9,7 +9,7 @@ import { runUserAction } from '@/lib/utils/action.utils'
 import { DeleteMediaSchema } from '@/lib/schemas'
 
 // Uploads go through tusd (/media-upload/ + /api/media/hook); only deletion is a server action.
-export async function deleteChapterMedia(input: z.infer<typeof DeleteMediaSchema>): Promise<ActionResult> {
+export async function deleteMedia(input: z.infer<typeof DeleteMediaSchema>): Promise<ActionResult> {
   const v = DeleteMediaSchema.safeParse(input)
   if (!v.success) return err(v.error.message, 'VALIDATION')
 
