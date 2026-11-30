@@ -1,6 +1,6 @@
 import { requireUser } from '@/lib/auth/current-user'
 import { notFound } from 'next/navigation'
-import { courseRepo, resourceRepo, quizRepo, tpRepo } from '@/repositories'
+import { courseRepo, mediaRepo, resourceRepo, quizRepo, tpRepo } from '@/repositories'
 import { MDXLoader } from '@/infrastructure/content'
 import { resolveCourseAccess } from '@/lib/auth/course-access'
 import { LockedCourse } from '@/components/features/courses/LockedCourse'
@@ -22,12 +22,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
   const access = await resolveCourseAccess(user, slug)
   if (access.locked) return <LockedCourse courseTitle={course.title} access={access} />
 
-  const [content, lexicon, resources, quiz, tp] = await Promise.all([
+  const [content, lexicon, resources, quiz, tp, media] = await Promise.all([
     MDXLoader.getChapter(slug, chapterNumber),
     MDXLoader.getSpeechLexicon(),
     resourceRepo.findByChapter(currentChapter.id, user.id),
     quizRepo.findByChapter(currentChapter.id),
     tpRepo.findByChapter(currentChapter.id, user.id),
+    mediaRepo.findByChapter(currentChapter.id),
   ])
   if (!content) notFound()
 
@@ -42,6 +43,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
       resources={resources}
       quiz={quiz}
       tp={tp}
+      media={media}
+      canManageMedia={user.role === 'admin'}
     />
   )
 }

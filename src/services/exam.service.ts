@@ -12,6 +12,7 @@ import type {
 } from '@/domain'
 import { toPercentage } from '@/lib/utils/math.utils'
 import { QuizService } from './quiz.service'
+import { summarizeCompetencies, taggedQuestionResults } from './competency.service'
 
 // Certification-style pacing (CEH/Security+ ballpark): the final exam simulates real exam conditions.
 const SECONDS_PER_QUESTION = 90
@@ -133,6 +134,11 @@ export const ExamService = {
     const percentage = toPercentage(score, total)
     const passed = percentage >= passingPercentage
     const duration = Math.max(0, Math.round((now.getTime() - new Date(session.startedAt).getTime()) / 1000))
+    const competencyQuestions = session.questionIds.flatMap((id) => {
+      const question = byId.get(id)
+      return question ? [question] : []
+    })
+    const competencies = summarizeCompetencies(taggedQuestionResults(competencyQuestions, graded))
 
     return {
       result: { score, total, percentage, passed, answers: graded, duration },
@@ -145,6 +151,7 @@ export const ExamService = {
         weakTags: [...wrongByTag.entries()]
           .sort((a, b) => b[1] - a[1])
           .map(([tag, count]) => ({ tag, count })),
+        competencies,
         review: passed ? review : null,
       },
     }

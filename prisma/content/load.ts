@@ -31,10 +31,11 @@ function readJson<T extends z.ZodType>(file: string, schema: T, optional = false
   return parsed.data
 }
 
-export function loadCourses() {
+/** All courses (the import needs every one valid), or only `only` when checking a subset. */
+export function loadCourses(only?: string[]) {
   const dir = path.join(ROOT, 'courses')
   return readdirSync(dir, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
+    .filter((d) => d.isDirectory() && (!only || only.includes(d.name)))
     .map(({ name: slug }) => {
       const at = (f: string): string => path.join(dir, slug, f)
       const meta = readJson(at('course.json'), CourseMetaSchema)

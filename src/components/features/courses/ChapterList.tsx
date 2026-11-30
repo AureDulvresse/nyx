@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { CheckmarkCircle02Icon, LockIcon, Award01Icon } from 'hugeicons-react'
+import { HeadphonesIcon, Video01Icon } from 'hugeicons-react'
 import { cn } from '@/lib/utils/cn'
-import type { Chapter } from '@/domain'
+import type { Chapter, MediaKind } from '@/domain'
 
 const STATUS_LABEL: Record<Chapter['status'], string> = {
   completed: 'Validé',
@@ -13,10 +14,13 @@ export function ChapterList({
   courseSlug,
   chapters,
   exam,
+  mediaKinds = {},
 }: {
   courseSlug: string
   chapters: Chapter[]
   exam: { unlocked: boolean; passed: boolean } | null
+  /** Per chapter id: which media (video/audio) it offers besides the text. */
+  mediaKinds?: Record<string, MediaKind[]>
 }): React.JSX.Element {
   return (
     <section>
@@ -31,6 +35,8 @@ export function ChapterList({
                   {done ? <CheckmarkCircle02Icon size={22} aria-label="Validé" /> : chapter.number}
                 </span>
                 <span className="min-w-0 flex-1 text-text-primary transition-colors group-hover:text-purple">{chapter.title}</span>
+                {mediaKinds[chapter.id]?.includes('video') && <Video01Icon size={16} className="shrink-0 text-blue" aria-label="Vidéo disponible" />}
+                {mediaKinds[chapter.id]?.includes('audio') && <HeadphonesIcon size={16} className="shrink-0 text-teal" aria-label="Audio disponible" />}
                 <span className={cn('shrink-0 text-xs', chapter.status === 'in_progress' ? 'text-blue' : 'text-text-muted')}>
                   {STATUS_LABEL[chapter.status]}
                 </span>

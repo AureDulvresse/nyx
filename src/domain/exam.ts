@@ -1,4 +1,5 @@
 import type { QuizQuestion } from './quiz'
+import type { CompetencyScore } from './competency'
 
 export interface CourseExam {
   id: string
@@ -75,6 +76,7 @@ export interface ExamSubmission {
   duration: number
   /** Tags of wrongly answered questions with their count, most frequent first. */
   weakTags: { tag: string; count: number }[]
+  competencies: CompetencyScore[]
   /** Full per-question correction — only for a passed attempt (no free answer key on failure). */
   review: ExamReviewItem[] | null
 }

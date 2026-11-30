@@ -1,11 +1,15 @@
-import { createServer } from 'http'
+import { createServer, request as httpRequest, type ServerResponse } from 'http'
+import { randomUUID } from 'node:crypto'
 import next from 'next'
 import { WebSocketServer, WebSocket } from 'ws'
 import * as pty from 'node-pty'
 import { sessions } from './src/infrastructure/docker/sessions.store'
+import { dockerLabService } from './src/infrastructure/docker/docker.service'
 import { cacheService, CACHE_KEYS, CACHE_TTL } from './src/infrastructure/cache'
 import { labConfig } from './src/config/lab.config'
 import { TERMINAL_WS_PATH } from './src/lib/constants'
+import { mediaConfig } from './src/config/media.config'
+import { MEDIA_UPLOAD_PATH } from './src/lib/media'
 import { getToken } from 'next-auth/jwt'
 import type { IncomingMessage } from 'http'
 // NOT a top-level import: `src/repositories` transitively imports `@/lib/prisma`, which builds its
@@ -37,19 +41,22 @@ async function authenticateUpgrade(req: IncomingMessage): Promise<string | null>
 
 const upgradeUsers = new WeakMap<IncomingMessage, string>()
 
-// Best-effort command journal: buffers raw keystrokes into lines, stripping the common ANSI
-// escape sequences (arrow keys, etc.) so history/tab-completion navigation doesn't pollute the
-// log. It won't perfectly reconstruct what a real terminal emulator would show (e.g. mid-line
-// edits via arrow keys still append rather than splice), but it captures typed commands well
-// enough for a post-session review.
+const MAX_COMMAND_OUTPUT_CHARS = 4_000
+
 interface LineBuffer {
-  feed(chunk: string): void
+  feed(chunk: string): string[]
 }
 
-function createLineBuffer(sessionId: string): LineBuffer {
+interface PendingCommandLog {
+  entryId: Promise<string | null>
+  output: string
+}
+
+function createLineBuffer(): LineBuffer {
   let buffer = ''
   return {
-    feed(chunk: string): void {
+    feed(chunk: string): string[] {
+      const commands: string[] = []
       let i = 0
       while (i < chunk.length) {
         const char = chunk[i]
@@ -66,11 +73,7 @@ function createLineBuffer(sessionId: string): LineBuffer {
         if (char === '\r' || char === '\n') {
           const command = buffer.trim()
           buffer = ''
-          if (command.length > 0) {
-            getCommandLogRepo()
-              .then((repo) => repo.create(sessionId, command))
-              .catch((err) => console.error('[CommandLog] Failed to persist:', err))
-          }
+          if (command.length > 0) commands.push(command)
         } else if (char === '\x7f' || char === '\b') {
           buffer = buffer.slice(0, -1)
         } else if (char === '\x03') {
@@ -80,8 +83,45 @@ function createLineBuffer(sessionId: string): LineBuffer {
         }
         i++
       }
+      return commands
     },
   }
+}
+
+function sanitizeCommandOutput(output: string): string {
+  return output
+    .replace(/\x1B\[[0-?]*[ -/]*[@-~]/g, '')
+    .replace(/\x1B\][^\x07]*(?:\x07|\x1B\\)/g, '')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+    .slice(-MAX_COMMAND_OUTPUT_CHARS)
+}
+
+// Resumable media uploads (tus protocol) go to the tusd container, streamed both ways without
+// buffering (videos can weigh gigabytes). Same origin for the browser, so its session cookie
+// reaches tusd, which forwards it to /api/media/hook for authorization.
+function proxyToTusd(req: IncomingMessage, res: ServerResponse): void {
+  const target = new URL(req.url ?? '/', mediaConfig.tusdUrl)
+  const upstream = httpRequest(
+    target,
+    {
+      method: req.method,
+      headers: {
+        ...req.headers,
+        host: target.host,
+        'x-forwarded-host': req.headers['x-forwarded-host'] ?? req.headers.host ?? '',
+        'x-forwarded-proto': req.headers['x-forwarded-proto'] ?? 'http',
+      },
+    },
+    (upstreamRes) => {
+      res.writeHead(upstreamRes.statusCode ?? 502, upstreamRes.headers)
+      upstreamRes.pipe(res)
+    }
+  )
+  upstream.on('error', () => {
+    if (!res.headersSent) res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' })
+    res.end('Service d’upload (tusd) indisponible')
+  })
+  req.pipe(upstream)
 }
 
 const dev = process.env.NODE_ENV !== 'production'
@@ -91,6 +131,10 @@ const handle = app.getRequestHandler()
 
 app.prepare().then(() => {
   const server = createServer((req, res) => {
+    if (req.url?.startsWith(MEDIA_UPLOAD_PATH)) {
+      proxyToTusd(req, res)
+      return
+    }
     // The third (parsedUrl) argument is optional — Next parses req.url itself when omitted.
     // Passing it via the legacy `url.parse()` triggers Node's DEP0169 warning for no benefit here.
     handle(req, res)
@@ -144,6 +188,10 @@ app.prepare().then(() => {
     // refreshing both is harmless and avoids needing to know which type this session is.
     await cacheService.expire(CACHE_KEYS.labSession(sessionId), CACHE_TTL.labSession)
     await cacheService.expire(CACHE_KEYS.tpSession(sessionId), CACHE_TTL.tpSession)
+    if (session.kind === 'tp' && session.tpId) {
+      await cacheService.expire(CACHE_KEYS.tpUserSession(session.ownerId, session.tpId), CACHE_TTL.tpSession)
+      await cacheService.expire(CACHE_KEYS.tpActiveSessions, CACHE_TTL.tpSession)
+    }
 
     // `docker exec` spawns the LOCAL `docker` CLI on the host running this server, not a shell
     // inside the container — so `cwd` here would set the working directory for that host-side
@@ -153,14 +201,31 @@ app.prepare().then(() => {
     // ever wired up — the socket stayed open (greeting already sent) but the terminal was dead:
     // nothing typed ever reached anything. Dropping `cwd` (docker exec sets its own inside the
     // container) and wrapping the spawn fixes it and surfaces future failures instead of hiding them.
+    const statusMarker = `\x1b]777;nyx-status-${randomUUID()};`
     let term: pty.IPty
     try {
-      term = pty.spawn('docker', ['exec', '-it', session.kaliId, 'bash'], {
-        name: 'xterm-256color',
-        cols: parseInt(url.searchParams.get('cols') ?? '120'),
-        rows: parseInt(url.searchParams.get('rows') ?? '40'),
-        env: { ...process.env, TERM: 'xterm-256color', COLORTERM: 'truecolor' } as { [key: string]: string },
-      })
+      term = pty.spawn(
+        'docker',
+        [
+          'exec',
+          '-it',
+          '-e',
+          `PROMPT_COMMAND=printf "\\033]777;${statusMarker.slice(6)}%s\\007" "$?"`,
+          '-e',
+          'PS1=\\[\\e[1;31m\\]\\u@\\h\\[\\e[0m\\]:\\[\\e[1;34m\\]\\w\\[\\e[0m\\]\\$ ',
+          session.kaliId,
+          'bash',
+          '--noprofile',
+          '--norc',
+          '-i',
+        ],
+        {
+          name: 'xterm-256color',
+          cols: parseInt(url.searchParams.get('cols') ?? '120'),
+          rows: parseInt(url.searchParams.get('rows') ?? '40'),
+          env: { ...process.env, TERM: 'xterm-256color', COLORTERM: 'truecolor' } as { [key: string]: string },
+        }
+      )
     } catch (err) {
       console.error('[Terminal] Failed to spawn docker exec:', err)
       ws.send(`\r\n\x1b[31m[Nyx]\x1b[0m Impossible de démarrer le terminal : ${(err as Error).message}\r\n`)
@@ -168,7 +233,56 @@ app.prepare().then(() => {
       return
     }
 
+    const promptMarker = statusMarker
+    let ptyOutputBuffer = ''
+    let activeCommand: PendingCommandLog | null = null
+    const queuedCommands: PendingCommandLog[] = []
+
+    const appendOutput = (output: string): void => {
+      if (activeCommand) activeCommand.output = `${activeCommand.output}${output}`.slice(-MAX_COMMAND_OUTPUT_CHARS * 2)
+    }
+
+    const finishCommand = (exitCode: number): void => {
+      const finished = activeCommand
+      activeCommand = queuedCommands.shift() ?? null
+      if (!finished) return
+      void finished.entryId
+        .then(async (id) => {
+          if (!id) return
+          const repo = await getCommandLogRepo()
+          await repo.saveResult(id, sanitizeCommandOutput(finished.output), exitCode)
+        })
+        .catch((err) => console.error('[CommandLog] Failed to persist command result:', err))
+    }
+
+    const capturePtyOutput = (data: string): void => {
+      ptyOutputBuffer += data
+      while (ptyOutputBuffer.length > 0) {
+        const markerIndex = ptyOutputBuffer.indexOf(promptMarker)
+        if (markerIndex === -1) {
+          let keepLength = Math.min(ptyOutputBuffer.length, promptMarker.length - 1)
+          while (keepLength > 0 && !promptMarker.startsWith(ptyOutputBuffer.slice(-keepLength))) keepLength--
+          appendOutput(ptyOutputBuffer.slice(0, ptyOutputBuffer.length - keepLength))
+          ptyOutputBuffer = keepLength > 0 ? ptyOutputBuffer.slice(-keepLength) : ''
+          return
+        }
+
+        appendOutput(ptyOutputBuffer.slice(0, markerIndex))
+        const statusStart = markerIndex + promptMarker.length
+        const statusEnd = ptyOutputBuffer.indexOf('\x07', statusStart)
+        if (statusEnd === -1) {
+          ptyOutputBuffer = ptyOutputBuffer.slice(markerIndex)
+          return
+        }
+
+        const status = ptyOutputBuffer.slice(statusStart, statusEnd)
+        ptyOutputBuffer = ptyOutputBuffer.slice(statusEnd + 1)
+        if (/^\d+$/.test(status)) finishCommand(Number(status))
+      }
+    }
+
     term.onData((data) => {
+      capturePtyOutput(data)
       if (ws.readyState === WebSocket.OPEN) ws.send(data)
     })
 
@@ -178,7 +292,7 @@ app.prepare().then(() => {
       }
     })
 
-    const lineBuffer = createLineBuffer(sessionId)
+    const lineBuffer = createLineBuffer()
 
     ws.on('message', (data: Buffer) => {
       try {
@@ -189,7 +303,18 @@ app.prepare().then(() => {
         }
       } catch {}
       const text = data.toString()
-      lineBuffer.feed(text)
+      for (const command of lineBuffer.feed(text)) {
+        const entryId = getCommandLogRepo()
+          .then((repo) => repo.create(sessionId, command))
+          .then((entry) => entry.id)
+          .catch((err) => {
+            console.error('[CommandLog] Failed to persist command:', err)
+            return null
+          })
+        const pending = { entryId, output: '' }
+        if (activeCommand) queuedCommands.push(pending)
+        else activeCommand = pending
+      }
       term.write(text)
     })
 
@@ -200,6 +325,11 @@ app.prepare().then(() => {
       () => {
         ws.close(1001, 'Session timeout')
         term.kill()
+        if (session.kind === 'tp') {
+          void dockerLabService.stopTPEnvironment(sessionId).catch((error) => {
+            console.error('[Terminal] Failed to stop expired TP session:', error)
+          })
+        }
       },
       labConfig.sessionTimeoutHours * 3600 * 1000
     )

@@ -16,7 +16,9 @@
     "docker:build-lab-dfir": "docker build -t nyx/lab-dfir-workstation:latest infra/labs/dfir-workstation",
     "docker:build-lab-soc": "docker build -t nyx/lab-soc-siem:latest infra/labs/soc-siem",
     "docker:build-lab-osint": "docker build -t nyx/lab-osint-target:latest infra/labs/osint-target",
-    "docker:build-labs": "npm run docker:build-lab-web-api && npm run docker:build-lab-ad && npm run docker:build-lab-dfir && npm run docker:build-lab-soc && npm run docker:build-lab-osint"
+    "docker:build-labs": "npm run docker:build-lab-web-api && npm run docker:build-lab-ad && npm run docker:build-lab-dfir && npm run docker:build-lab-soc && npm run docker:build-lab-osint",
+    "docker:cleanup-tp": "tsx scripts/cleanup-tp-sessions.ts",
+    "content:check": "tsx prisma/content/validate.mts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -60,6 +62,7 @@
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.6.0",
     "tsx": "^4.23.15",
+    "tus-js-client": "^4.3.1",
     "ws": "^8.21.1",
     "zod": "^4.4.3"
   },

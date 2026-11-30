@@ -21,7 +21,7 @@ export interface SM2Result {
   reviewCount: number
 }
 
-/** A flashcard generated from a wrongly answered quiz/exam question. */
+/** A flashcard generated from a wrongly answered quiz, exam, or guided TP exercise. */
 export interface MistakeCard {
   contentKey: string
   front: string

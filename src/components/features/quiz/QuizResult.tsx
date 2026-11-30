@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { QUIZ_PASS_RATIO } from '@/lib/constants'
 import { cn } from '@/lib/utils/cn'
 import type { QuizOutcome } from '@/domain'
+import { CompetencyBreakdown } from '@/components/common/CompetencyBreakdown'
 
 export function QuizResult({
   result,
@@ -51,6 +52,10 @@ export function QuizResult({
           </li>
         )}
       </ul>
+
+      <div className="mt-6">
+        <CompetencyBreakdown scores={result.competencies} title="Bilan par notion" />
+      </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
         {result.passed ? (

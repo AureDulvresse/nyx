@@ -12,7 +12,8 @@ export interface EnvironmentHandle {
 export interface IDockerService {
   startLabEnvironment(lab: Lab, sessionId: string, ownerId: string): Promise<EnvironmentHandle>
   stopLabEnvironment(sessionId: string): Promise<void>
-  startTPEnvironment(sessionId: string, kaliImage: string, targets: DockerTarget[], ownerId: string): Promise<EnvironmentHandle>
+  startTPEnvironment(sessionId: string, tpId: string, kaliImage: string, targets: DockerTarget[], ownerId: string): Promise<EnvironmentHandle>
+  findTPSession(ownerId: string, tpId: string): Promise<string | null>
   /** Who started a running lab/TP session (null when unknown or expired). */
   getSessionOwner(sessionId: string): Promise<string | null>
   stopTPEnvironment(sessionId: string): Promise<void>
@@ -24,6 +25,8 @@ type SessionKind = 'lab' | 'tp'
 interface CachedSession extends EnvironmentHandle {
   startedAt: string
   ownerId: string
+  kind: SessionKind
+  tpId?: string
 }
 
 const SESSION_CACHE: Record<SessionKind, { key: (sessionId: string) => string; ttl: number }> = {
@@ -76,6 +79,10 @@ function staticIpFor(prefix: string, declaredIp: string): string {
   return `${prefix}.${declaredIp.split('.').pop()}`
 }
 
+function isDockerNotFound(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'statusCode' in error && error.statusCode === 404
+}
+
 async function createSessionNetwork(docker: Docker, sessionId: string): Promise<{ network: Docker.Network; prefix: string }> {
   let lastErr: unknown
   for (const cidr of SUBNET_POOL) {
@@ -107,8 +114,38 @@ export class DockerLabService implements IDockerService {
     return this.stopEnvironment('lab', sessionId)
   }
 
-  startTPEnvironment(sessionId: string, kaliImage: string, targets: DockerTarget[], ownerId: string): Promise<EnvironmentHandle> {
-    return this.startEnvironment('tp', sessionId, kaliImage, targets, ownerId)
+  startTPEnvironment(sessionId: string, tpId: string, kaliImage: string, targets: DockerTarget[], ownerId: string): Promise<EnvironmentHandle> {
+    return this.startEnvironment('tp', sessionId, kaliImage, targets, ownerId, tpId)
+  }
+
+  async findTPSession(ownerId: string, tpId: string): Promise<string | null> {
+    const userSessionKey = CACHE_KEYS.tpUserSession(ownerId, tpId)
+    const sessionId = await cacheService.get<string>(userSessionKey)
+    if (!sessionId) return null
+
+    const cached = await cacheService.get<CachedSession>(CACHE_KEYS.tpSession(sessionId))
+    if (!cached || cached.ownerId !== ownerId || cached.tpId !== tpId || cached.kind !== 'tp') {
+      await cacheService.del(userSessionKey)
+      return null
+    }
+
+    try {
+      const container = await this.docker.getContainer(cached.kaliId).inspect()
+      if (!container.State.Running) {
+        await this.stopTPEnvironment(sessionId)
+        return null
+      }
+    } catch (error) {
+      if (!isDockerNotFound(error)) throw error
+      await this.stopTPEnvironment(sessionId)
+      return null
+    }
+
+    sessions.set(sessionId, { kaliId: cached.kaliId, ownerId, kind: 'tp', tpId })
+    await cacheService.expire(CACHE_KEYS.tpSession(sessionId), CACHE_TTL.tpSession)
+    await cacheService.expire(userSessionKey, CACHE_TTL.tpSession)
+    await cacheService.expire(CACHE_KEYS.tpActiveSessions, CACHE_TTL.tpSession)
+    return sessionId
   }
 
   stopTPEnvironment(sessionId: string): Promise<void> {
@@ -133,11 +170,17 @@ export class DockerLabService implements IDockerService {
     sessionId: string,
     kaliImage: string,
     targets: DockerTarget[],
-    ownerId: string
+    ownerId: string,
+    tpId?: string
   ): Promise<EnvironmentHandle> {
     const docker = this.docker
     const { network, prefix } = await createSessionNetwork(docker, sessionId)
     const netName = networkName(sessionId)
+    const labels = {
+      'nyx.sessionId': sessionId,
+      'nyx.sessionKind': kind,
+      'nyx.ownerId': ownerId,
+    }
 
     try {
       await ensureImage(docker, kaliImage)
@@ -145,6 +188,7 @@ export class DockerLabService implements IDockerService {
       const kali = await docker.createContainer({
         Image: kaliImage,
         name: `kali-${sessionId}`,
+        Labels: labels,
         Cmd: ['/bin/bash'],
         Tty: true,
         OpenStdin: true,
@@ -163,6 +207,7 @@ export class DockerLabService implements IDockerService {
         const ctn = await docker.createContainer({
           Image: target.image,
           name: `${target.name}-${sessionId}`,
+          Labels: labels,
           Hostname: target.hostname ?? target.name,
           HostConfig: { NetworkMode: netName },
           NetworkingConfig: {
@@ -176,12 +221,13 @@ export class DockerLabService implements IDockerService {
 
       const handle: EnvironmentHandle = { kaliId: kali.id, networkId: network.id }
       const cache = SESSION_CACHE[kind]
-      await cacheService.set<CachedSession>(
-        cache.key(sessionId),
-        { ...handle, startedAt: new Date().toISOString(), ownerId },
-        cache.ttl
-      )
-      sessions.set(sessionId, { kaliId: kali.id, ownerId })
+      const cachedSession: CachedSession = { ...handle, startedAt: new Date().toISOString(), ownerId, kind }
+      if (tpId) cachedSession.tpId = tpId
+      await cacheService.set(cache.key(sessionId), cachedSession, cache.ttl)
+      if (kind === 'tp' && tpId) {
+        await cacheService.set(CACHE_KEYS.tpUserSession(ownerId, tpId), sessionId, cache.ttl)
+      }
+      sessions.set(sessionId, { kaliId: kali.id, ownerId, kind, ...(tpId ? { tpId } : {}) })
 
       if (kind === 'tp') {
         // stopEnvironment only decrements when the matching session key is still around (see its
@@ -219,15 +265,16 @@ export class DockerLabService implements IDockerService {
       })
     )
 
-    if (cached?.networkId) {
-      await docker.getNetwork(cached.networkId).remove().catch(() => {})
-    }
+    await docker.getNetwork(cached?.networkId ?? networkName(sessionId)).remove().catch(() => {})
 
     // Guarded on `cached`: startEnvironment sets the session key before incrementing the counter,
     // so if this is a cleanup call for a session that failed before that increment ever ran (see the
     // catch block above), `cached` is null and there is nothing to give back.
     if (kind === 'tp' && cached) await cacheService.decr(CACHE_KEYS.tpActiveSessions)
 
+    if (kind === 'tp' && cached?.tpId) {
+      await cacheService.del(CACHE_KEYS.tpUserSession(cached.ownerId, cached.tpId))
+    }
     await cacheService.del(cacheKey)
     sessions.delete(sessionId)
   }

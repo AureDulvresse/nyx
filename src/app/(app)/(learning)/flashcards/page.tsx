@@ -40,8 +40,8 @@ export default async function Page(): Promise<React.JSX.Element> {
 
       {mistakes > 0 && (
         <p className="max-w-2xl rounded-2xl bg-coral px-5 py-3 text-sm text-text-secondary">
-          <span className="font-semibold text-red">{plural(mistakes, 'carte')}</span> issue{mistakes > 1 ? 's' : ''} de tes erreurs aux quiz et
-          examens : elles reviennent jusqu’à ce que tu les maîtrises.
+          <span className="font-semibold text-red">{plural(mistakes, 'carte')}</span> issue{mistakes > 1 ? 's' : ''} de tes erreurs aux quiz,
+          examens et TP : elles reviennent jusqu’à ce que tu les maîtrises.
         </p>
       )}
 

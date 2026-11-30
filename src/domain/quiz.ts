@@ -1,3 +1,5 @@
+import type { CompetencyScore } from './competency'
+
 export interface QuizQuestion {
   id: string
   question: string
@@ -66,4 +68,5 @@ export interface QuizOutcome extends QuizAttemptResult {
   mistakesAdded: number
   /** True when this attempt validated the chapter for the first time. */
   chapterCompleted: boolean
+  competencies: CompetencyScore[]
 }

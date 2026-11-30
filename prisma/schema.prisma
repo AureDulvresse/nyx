@@ -19,15 +19,17 @@ model User {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
-  chapterProgress  ChapterProgress[]
-  quizAttempts     QuizAttempt[]
-  examAttempts     ExamAttempt[]
-  flashcardReviews FlashcardReview[]
-  mistakeCards     Flashcard[]
-  tpProgress       TPProgress[]
-  cheatFavorites   CheatFavorite[]
-  labSessions      LabSession[]
-  resources        Resource[]
+  chapterProgress   ChapterProgress[]
+  quizAttempts      QuizAttempt[]
+  examAttempts      ExamAttempt[]
+  flashcardReviews  FlashcardReview[]
+  mistakeCards      Flashcard[]
+  tpProgress        TPProgress[]
+  tpStepAssessments TPStepAssessment[]
+  cheatFavorites    CheatFavorite[]
+  labSessions       LabSession[]
+  resources         Resource[]
+  chapterMedias     ChapterMedia[]
 }
 
 model ChapterProgress {
@@ -69,8 +71,9 @@ model TPProgress {
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   tpId           String
   tp             TP        @relation(fields: [tpId], references: [id], onDelete: Cascade)
-  // Titres des étapes cochées : survit à un réordonnancement des étapes dans content/.
+  // Titres des étapes validées et états des critères de grille, conservés avec le contenu du TP.
   completedSteps Json      @default("[]")
+  reflections    Json      @default("{}")
   notes          String?
   completedAt    DateTime?
   updatedAt      DateTime  @updatedAt
@@ -109,17 +112,18 @@ model Course {
 }
 
 model Chapter {
-  id         String            @id @default(cuid())
-  courseId   String
-  course     Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  number     Int
-  title      String
-  tp         TP?
-  quizzes    Quiz[]
-  flashcards Flashcard[]
-  progress   ChapterProgress[]
-  resources  Resource[]
-  updatedAt  DateTime          @updatedAt
+  id            String            @id @default(cuid())
+  courseId      String
+  course        Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  number        Int
+  title         String
+  tp            TP?
+  quizzes       Quiz[]
+  flashcards    Flashcard[]
+  progress      ChapterProgress[]
+  resources     Resource[]
+  updatedAt     DateTime          @updatedAt
+  chapterMedias ChapterMedia[]
 
   @@unique([courseId, number])
   @@index([courseId])
@@ -197,16 +201,32 @@ model ExamAttempt {
 }
 
 model TP {
-  id          String       @id @default(cuid())
-  chapterId   String       @unique
-  chapter     Chapter      @relation(fields: [chapterId], references: [id], onDelete: Cascade)
-  title       String
-  environment String
-  objectives  Json
-  steps       Json
-  targets     Json         @default("[]")
-  progress    TPProgress[]
-  updatedAt   DateTime     @updatedAt
+  id               String             @id @default(cuid())
+  chapterId        String             @unique
+  chapter          Chapter            @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title            String
+  environment      String
+  requiresTerminal Boolean            @default(true)
+  objectives       Json
+  steps            Json
+  targets          Json               @default("[]")
+  progress         TPProgress[]
+  stepAssessments  TPStepAssessment[]
+  updatedAt        DateTime           @updatedAt
+}
+
+model TPStepAssessment {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tpId      String
+  tp        TP       @relation(fields: [tpId], references: [id], onDelete: Cascade)
+  stepIndex Int
+  results   Json
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([tpId, stepIndex, createdAt])
 }
 
 model CheatEntry {
@@ -333,8 +353,29 @@ model CommandLogEntry {
   id         String   @id @default(cuid())
   sessionId  String
   command    String
+  output     String?
+  exitCode   Int?
   executedAt DateTime @default(now())
 
   @@index([sessionId])
   @@index([executedAt])
+}
+
+// Vidéo ou audio d'un chapitre, uploadé par un admin via tusd (upload reprenable) et stocké sur
+// disque dans MEDIA_DIR sous le nom uploadId. Contenu partagé, hors content/ (fichiers binaires).
+model ChapterMedia {
+  id           String   @id @default(cuid())
+  chapterId    String
+  chapter      Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  kind         String // "video" | "audio"
+  title        String
+  uploadId     String   @unique
+  mimeType     String
+  size         BigInt
+  position     Int      @default(0)
+  uploadedById String?
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([chapterId, kind, position])
 }

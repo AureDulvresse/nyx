@@ -17,12 +17,15 @@ services:
       - DIRECT_URL=postgresql://nyx:${POSTGRES_PASSWORD:-nyx_dev_secret}@postgres:5432/nyx?schema=public
       - REDIS_URL=redis://redis:6379
       - PIPER_URL=http://piper:8000
+      - TUSD_URL=http://tusd:8080
+      - MEDIA_DIR=/media
     env_file: .env.local
     volumes:
       - .:/app
       - /app/node_modules
       - /var/run/docker.sock:/var/run/docker.sock
       - uploads_data:/app/storage
+      - media_data:/media
     depends_on:
       postgres:
         condition: service_healthy
@@ -72,7 +75,29 @@ services:
       - "8082:8000"
     restart: unless-stopped
 
+  # Upload reprenable des vidéos/audios de cours (protocole tus) — libre, hors ligne, sans S3.
+  # Pas de port publié : le navigateur passe par l'app (/media-upload/), qui relaie vers tusd ;
+  # tusd demande l'autorisation à l'app (hooks) en lui transmettant le cookie de session.
+  tusd:
+    image: tusproject/tusd:v2.10.4
+    command:
+      - -upload-dir=/srv/tusd-data
+      - -base-path=/media-upload/
+      - -behind-proxy
+      - -max-size=4294967296
+      - -disable-download
+      - -disable-termination
+      - -hooks-http=http://app:3000/api/media/hook
+      - -hooks-http-forward-headers=Cookie
+      # 60 s : en dev, la première compilation de la route du hook dépasse les 15 s par défaut.
+      - -hooks-http-timeout=60s
+      - -hooks-enabled-events=pre-create,post-finish
+    volumes:
+      - media_data:/srv/tusd-data
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   redis_data:
   uploads_data:
+  media_data:

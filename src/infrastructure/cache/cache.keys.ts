@@ -7,6 +7,7 @@ export const CACHE_KEYS = {
   resumePoint: (userId: string) => `u:${userId}:progress:resume`,
   labSession: (sessionId: string) => `lab:session:${sessionId}`,
   tpSession: (sessionId: string) => `tp:session:${sessionId}`,
+  tpUserSession: (userId: string, tpId: string) => `tp:user:${userId}:session:${tpId}`,
   tpActiveSessions: 'tp:sessions:active:count',
   rateLimit: (key: string) => `ratelimit:${key}`,
   examSession: (token: string) => `exam:session:${token}`,

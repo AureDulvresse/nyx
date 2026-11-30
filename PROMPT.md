@@ -23,17 +23,26 @@ Tout est au service d'une boucle d'apprentissage unique :
 
 Règles de la boucle (ne pas casser) :
 - Un chapitre n'est **validé que par son quiz** (seuil `QUIZ_PASS_RATIO` = 70 %, identique à l'examen et au seuil « chapitre faible ») ; pas de bouton « marquer terminé ».
-- Chaque mauvaise réponse de quiz/examen devient une flashcard (`contentKey` `mistake:…`), réinitialisée si l'erreur se répète.
+- Les étapes d'un TP se révèlent progressivement : l'étape suivante apparaît après validation de la précédente. Chaque étape explique son objectif, l'action à réaliser et le résultat à observer/interpréter. Le journal conserve les commandes, leur sortie et leur code de retour ; les critères déclarés sont vérifiés côté serveur et une étape automatisée ne peut pas être validée manuellement. Le TP se termine automatiquement quand toutes ses étapes sont validées.
+- Un TP sans terminal déclare `requiresTerminal: false` et fournit un exercice interactif vérifiable pour chaque étape : choix unique/multiple, associations (`matching`) ou classement (`ordering`). Les réponses sont corrigées côté serveur ; les corrigés ne sont jamais envoyés au navigateur, les indices se dévoilent progressivement après les erreurs et seule la réussite valide l'étape.
+- Les étapes de rédaction peuvent fournir une `rubric` de critères à vérifier. La grille est enregistrée par apprenant et valide l'étape quand tous ses critères sont cochés ; elle ne se combine ni avec un exercice ni avec une validation automatique.
+- Une étape validée propose un débrief personnel facultatif (« quelle preuve as-tu observée, et que t'apprend-elle ? »), conservé par apprenant sans bloquer la progression.
+- Les `tags` des questions de quiz/examen et des exercices TP, ainsi que ceux des étapes TP vérifiées, servent d'identifiants de notions. Les bilans d'évaluation, les recommandations du jour et les tendances admin s'appuient sur les réponses à ces notions ; réutiliser les mêmes tags dans le contenu lié.
+- Chaque mauvaise réponse de quiz/examen ou d'exercice TP devient une flashcard personnelle (`contentKey` `mistake:…`), réinitialisée si l'erreur se répète et intégrée à la séance SM-2.
+- La séance du jour suit l'ordre révision due → reprise du chapitre → notion faible → consolidation. Les faiblesses sont calculées sur les dernières réponses par question, sur les six derniers mois.
 - Gamification limitée à la **série de jours** et à la **maîtrise** (chapitres validés, examens) : pas de points, crédits ni niveaux.
 - **Prérequis** : un cours s'ouvre quand tous les cours de son `dependsOn` sont terminés (chapitres + examen). Exceptions : un cours déjà entamé reste ouvert, les admins voient tout. Vérifié côté serveur (`resolveCourseAccess`) sur chapitre, examen, quiz et ouverture de chapitre.
+- **Résultat d'examen** : annoncé dans une modale (correction → score qui monte vers le seuil → verdict) qui ne se ferme que sur un geste explicite de l'apprenant ; le détail reste sur la page et l'annonce peut être rejouée. `prefers-reduced-motion` saute le suspense.
+- **Médias de chapitre** : un admin téléverse vidéos et audios depuis la page chapitre (upload reprenable tus → service `tusd`) ; l'apprenant peut lire, regarder ou écouter le chapitre (onglets Vidéo/Audio, vitesse, reprise de la position). Formats lisibles par le navigateur uniquement (MP4/WebM, MP3/M4A/OGG/WAV), sans transcodage.
 - **Lecture audio** : le texte lu est préparé par `stripMarkdownForSpeech` (composants `Steps`/tableaux lus, encadrés annoncés, code remplacé par un repère) ; prononciations corrigées dans `content/speech-lexicon.json` ; lecteur flottant toujours visible (Espace = pause, Échap = arrêt).
 
 ### Comptes
 
 - Pas d'inscription publique : un admin crée les comptes (`/admin/users`), avec mot de passe provisoire généré et affiché une seule fois ; il peut changer le rôle, désactiver, réinitialiser ou supprimer (jamais son propre compte, et il reste toujours un admin actif).
+- La page admin affiche le suivi pédagogique sans classement : chapitres validés, TP terminés, réussites aux examens et activité récente, avec le détail des cours commencés, la prochaine étape des TP en cours et les notions à retravailler collectivement. Les tendances de notions couvrent les 30 derniers jours et nécessitent plusieurs réponses et apprenants.
 - Chaque apprenant a sa propre progression : `ChapterProgress`, `FlashcardReview`, `TPProgress`, `CheatFavorite`, tentatives de quiz/examen, sessions de lab, ressources perso, cartes d'erreur (`Flashcard.ownerId`). Le contenu reste partagé.
 - `getCurrentUser()` relit le compte en base à chaque requête (désactivation/rôle effectifs immédiatement) ; pages : `requireUser()` / `requireAdmin()` (→ 403 via `forbidden()`) ; actions : `runUserAction()` — **toute action touchant des données d'apprenant passe par lui**, et vérifie la propriété (sessions de lab/TP, ressources, examens).
-- Le WebSocket du terminal authentifie le cookie Auth.js et vérifie que la session Docker appartient à l'utilisateur.
+- Le WebSocket du terminal authentifie le cookie Auth.js et vérifie que la session Docker appartient à l'utilisateur. Une session TP est indexée par utilisateur et TP : un rafraîchissement reprend le même conteneur au lieu d'en créer un autre.
 - Caches Redis de progression indexés par utilisateur (`u:<userId>:…`).
 
 **Hors périmètre (supprimé volontairement — ne pas réintroduire sans décision explicite)** :
@@ -57,6 +66,7 @@ Objectif : une application légère — **PostgreSQL + Redis** (+ **Piper** pour
 - **Validation** : zod · **Notifications** : Sonner (`components/ui/sonner.tsx`, hook `useToast`), en haut à droite sous l'en-tête (le bas est occupé par le lecteur audio et la barre mobile)
 - **Synthèse vocale** : Piper (`infra/piper`, FastAPI) appelé par `src/app/api/tts/route.ts` (auth + rate-limit), audio mis en cache sur disque (bucket `tts`), lecture continue côté client via Web Audio API (`useTextToSpeech`)
 - **Fichiers uploadés** : disque local (`STORAGE_DIR`, défaut `./storage`), servis par `src/app/uploads/[...path]/route.ts`
+- **Médias de cours** : service `tusd` (upload reprenable, protocole tus, libre et hors ligne). Le navigateur envoie vers `/media-upload/` (relayé par `server.ts`, même origine) ; tusd demande l'autorisation à `/api/media/hook` en transmettant le cookie (admin requis, type/taille/chapitre vérifiés), puis l'app enregistre `ChapterMedia` après relecture du `.info` sur disque. Lecture par `src/app/media/[id]/route.ts` (HTTP Range, mêmes droits que le chapitre). Fichiers dans `MEDIA_DIR` (volume `media_data` partagé app/tusd).
 
 ---
 
@@ -64,8 +74,8 @@ Objectif : une application légère — **PostgreSQL + Redis** (+ **Piper** pour
 
 | Fichier | Contenu |
 | --- | --- |
-| `docker-compose.yml` | `postgres`, `redis`, `piper`, `app` (stage `dev` du Dockerfile, code monté, hot reload) |
-| `docker-compose.preprod.yml` | `app` (stage `runner`, build de prod) + `nginx` sur `:8080`, réseau `nyx_default` |
+| `docker-compose.yml` | `postgres`, `redis`, `piper`, `tusd` (upload des médias, sans port publié), `app` (stage `dev` du Dockerfile, code monté, hot reload) |
+| `docker-compose.preprod.yml` | `app` (stage `runner`, build de prod) + `tusd` + `nginx` sur `:8080`, réseau `nyx_default` |
 | `Dockerfile` | Stages `base` → `deps` → `dev` / `builder` → `runner` (sans outils de compilation ni devDependencies) |
 | `infra/kali-tools`, `infra/labs/*` | Images des labs (`npm run docker:build-kali`, `npm run docker:build-labs`) |
 
@@ -73,7 +83,7 @@ Règles :
 
 - Images **épinglées sur une version** (`postgres:16-alpine`, `redis:7-alpine`…), jamais d'image non maintenue.
 - Le conteneur `app` réécrit `DATABASE_URL`/`REDIS_URL` vers les noms de service : un seul `.env.local` sert à l'hôte et à Docker.
-- Volumes nommés : `postgres_data`, `redis_data`, `uploads_data`.
+- Volumes nommés : `postgres_data`, `redis_data`, `uploads_data`, `media_data` (médias de cours, partagé app/tusd).
 
 ---
 
@@ -94,6 +104,8 @@ NYX_ADMIN_EMAIL="…"          # compte admin créé par db:seed si aucun utilis
 NYX_ADMIN_PASSWORD="…"
 # NYX_ADMIN_NAME="…"         # optionnel
 # STORAGE_DIR="./storage"   # optionnel
+# MEDIA_DIR="./storage/media"         # médias de cours (dans Docker : /media, volume partagé avec tusd)
+# TUSD_URL="http://localhost:1080"    # service d'upload (dans Docker : http://tusd:8080)
 ```
 
 Toute nouvelle variable : l'ajouter ici **et** dans le README.
@@ -186,7 +198,7 @@ Les schémas zod vivent dans `src/lib/schemas/` et sont partagés entre actions 
 
 - Clés centralisées dans `src/infrastructure/cache/cache.keys.ts`, TTL dans `CACHE_TTL`.
 - **Toujours un TTL** ; invalidation dans les repositories après chaque mutation.
-- Sessions de labs en Redis (TTL 2 h), compteur de sessions actives.
+- Sessions de labs et de TP en Redis (TTL 2 h), compteur de sessions actives ; les sessions TP sont aussi indexées par utilisateur et TP pour permettre leur reprise après rechargement.
 
 ---
 
@@ -218,6 +230,7 @@ contenu sans jamais toucher à l'état de l'apprenant. Ne jamais remettre de con
 
 - Cours : `content/courses/<slug>/` — `course.json` (métadonnées + chapitres), `NN-titre.md`,
   `quizzes.json`, `exam.json`, `flashcards.json` (`id` stables), `resources.json`, `tps.json`.
+- Dans `tps.json`, `requiresTerminal` vaut `true` par défaut. Pour un TP sans shell, mettre `false` et définir `exercise` sur chaque étape : consigne, questions à choix unique/multiple, options, identifiants des réponses correctes, explication et seuil `passingScore` (pourcentage).
 - Labs : `content/labs/<slug>.json` (métadonnées, cibles, flags) + `content/labs/<slug>.md` (énoncé).
 - Mémo des commandes : `content/cheatsheet.json`.
 
@@ -253,6 +266,7 @@ Images statiques : `public/images/courses/<slug>/`.
 ```bash
 docker compose up -d postgres redis piper    # dépendances
 npx prisma generate && npm run db:push       # schéma
+npm run content:check [-- <slug>…]           # vérifie content/ (MDX compilable + schémas), tout ou quelques cours
 npm run db:seed                              # importe content/ (idempotent, progression conservée)
 npm run dev                                  # serveur custom + hot reload (tsx watch)
 npm run lint && npx tsc --noEmit             # qualité
