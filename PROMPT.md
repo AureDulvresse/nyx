@@ -269,6 +269,7 @@ docker compose up -d postgres redis piper    # dépendances
 npx prisma generate && npm run db:push       # schéma
 npm run content:check [-- <slug>…]           # vérifie content/ (MDX compilable + schémas), tout ou quelques cours
 npm run db:seed                              # importe content/ (idempotent, progression conservée)
+npm run content:notebooklm                   # régénère docs/notebooklm/ (consignes vidéo par cours et chapitre)
 npm run dev                                  # serveur custom + hot reload (tsx watch)
 npm run lint && npx tsc --noEmit             # qualité
 docker compose up -d --build                 # tout dans Docker (dev)

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import { z } from 'zod'
-import { chapterRepo, courseRepo, mediaRepo, userRepo } from '@/repositories'
+import { chapterRepo, courseRepo, mediaRepo } from '@/repositories'
+import { findSessionUser } from '@/lib/auth/session-user'
 import { mediaStorage } from '@/infrastructure/media'
 import { MEDIA_RULES } from '@/lib/media'
 import type { MediaKind, MediaTarget } from '@/domain'
@@ -31,9 +32,9 @@ async function adminFromCookie(request: Request): Promise<string | null> {
   const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
   if (!secret) return null
   const token = await getToken({ req: request, secret, secureCookie: process.env.NEXTAUTH_URL?.startsWith('https://') ?? false })
-  if (!token?.sub) return null
-  const user = await userRepo.findById(token.sub)
-  return user && !user.disabledAt && user.role === 'admin' ? user.id : null
+  if (!token) return null
+  const user = await findSessionUser({ id: token.sub, email: token.email })
+  return user?.role === 'admin' ? user.id : null
 }
 
 // A media belongs to one chapter or to the whole course, never both.
