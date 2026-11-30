@@ -1,6 +1,6 @@
 {
   "3": {
-    "title": "Trianger une alerte à partir de logs bruts",
+    "title": "Trier une alerte à partir de logs bruts",
     "environment": "Kali Linux (terminal Nyx Shell) — cible : lab soc-001 (10.10.0.10)",
     "objectives": [
       "Filtrer des logs bruts pour isoler les tentatives d’authentification échouées",
