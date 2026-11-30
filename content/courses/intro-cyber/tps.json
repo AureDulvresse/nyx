@@ -2,6 +2,7 @@
   "3": {
     "title": "Classer une méthodologie d'attaque",
     "environment": "Réflexion guidée (sans terminal)",
+    "requiresTerminal": false,
     "objectives": [
       "Classer des actions par phase CEH",
       "Relier la Cyber Kill Chain à des mesures défensives concrètes"
@@ -9,11 +10,165 @@
     "steps": [
       {
         "title": "Classer des actions",
-        "description": "Range chacune des actions suivantes dans la bonne phase CEH : scan Nmap, recherche LinkedIn, tâche planifiée post-accès, suppression de logs."
+        "description": "Repère la phase CEH à partir du rôle de chaque action. Les situations sont fictives et servent uniquement à apprendre le vocabulaire ; aucune action n’est exécutée sur un système.",
+        "tags": ["phases-ceh", "methodologie-pentest"],
+        "exercise": {
+          "instructions": "Associe chaque situation à la phase CEH principale. On évalue le rôle de l’action, pas son ordre exact. Toutes les situations doivent être correctement classées pour valider l’étape.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "public-information",
+              "prompt": "Un auditeur autorisé collecte les informations publiquement disponibles sur l’organisation et son exposition.",
+              "tags": ["reconnaissance"],
+              "selection": "single",
+              "options": [
+                { "id": "reconnaissance", "label": "Reconnaissance" },
+                { "id": "scanning", "label": "Scanning" },
+                { "id": "gaining-access", "label": "Gaining Access" },
+                { "id": "maintaining-access", "label": "Maintaining Access" },
+                { "id": "covering-tracks", "label": "Covering Tracks" }
+              ],
+              "correctOptionIds": ["reconnaissance"],
+              "hints": ["Pense aux informations recueillies avant toute interaction directe avec la cible."],
+              "explanation": "La reconnaissance consiste à recueillir des informations sur la cible, notamment depuis des sources publiques."
+            },
+            {
+              "id": "service-inventory",
+              "prompt": "Dans le périmètre signé, l’auditeur identifie les ports ouverts et les services exposés d’une machine de test.",
+              "tags": ["scanning"],
+              "selection": "single",
+              "options": [
+                { "id": "reconnaissance", "label": "Reconnaissance" },
+                { "id": "scanning", "label": "Scanning" },
+                { "id": "gaining-access", "label": "Gaining Access" },
+                { "id": "maintaining-access", "label": "Maintaining Access" },
+                { "id": "covering-tracks", "label": "Covering Tracks" }
+              ],
+              "correctOptionIds": ["scanning"],
+              "hints": ["Cette phase inventorie les systèmes, ports et services accessibles dans le périmètre."],
+              "explanation": "Le scanning sert à repérer les systèmes, ports et services présents dans le périmètre autorisé."
+            },
+            {
+              "id": "controlled-validation",
+              "prompt": "L’auditeur confirme de manière contrôlée qu’une vulnérabilité permet un accès initial, sans consulter de données réelles.",
+              "tags": ["gaining-access"],
+              "selection": "single",
+              "options": [
+                { "id": "reconnaissance", "label": "Reconnaissance" },
+                { "id": "scanning", "label": "Scanning" },
+                { "id": "gaining-access", "label": "Gaining Access" },
+                { "id": "maintaining-access", "label": "Maintaining Access" },
+                { "id": "covering-tracks", "label": "Covering Tracks" }
+              ],
+              "correctOptionIds": ["gaining-access"],
+              "hints": ["Il s’agit de la première validation d’accès, pas de la phase de découverte."],
+              "explanation": "Gaining Access correspond à l’obtention d’un accès initial, ici validé de façon contrôlée et limitée."
+            },
+            {
+              "id": "persistence-review",
+              "prompt": "Après une simulation autorisée, l’équipe documente les mécanismes de persistance utilisés puis vérifie leur retrait.",
+              "tags": ["maintaining-access"],
+              "selection": "single",
+              "options": [
+                { "id": "reconnaissance", "label": "Reconnaissance" },
+                { "id": "scanning", "label": "Scanning" },
+                { "id": "gaining-access", "label": "Gaining Access" },
+                { "id": "maintaining-access", "label": "Maintaining Access" },
+                { "id": "covering-tracks", "label": "Covering Tracks" }
+              ],
+              "correctOptionIds": ["maintaining-access"],
+              "hints": ["La notion de persistance est centrale, même si l’équipe documente ensuite son retrait."],
+              "explanation": "Maintaining Access désigne la phase associée au maintien de l’accès et à la persistance ; en audit, ces mécanismes sont documentés et retirés."
+            },
+            {
+              "id": "log-tampering",
+              "prompt": "Un scénario décrit l’altération de journaux afin de dissimuler une activité.",
+              "tags": ["covering-tracks", "journalisation"],
+              "selection": "single",
+              "options": [
+                { "id": "reconnaissance", "label": "Reconnaissance" },
+                { "id": "scanning", "label": "Scanning" },
+                { "id": "gaining-access", "label": "Gaining Access" },
+                { "id": "maintaining-access", "label": "Maintaining Access" },
+                { "id": "covering-tracks", "label": "Covering Tracks" }
+              ],
+              "correctOptionIds": ["covering-tracks"],
+              "hints": ["Le scénario porte sur la dissimulation après une activité, et non sur sa découverte."],
+              "explanation": "Covering Tracks vise à dissimuler l’activité. En pentest professionnel, cette phase est simulée : on n’efface ni n’altère les journaux."
+            },
+            {
+              "id": "phase-order",
+              "prompt": "Classe ces phases dans un ordre pédagogique simplifié, de la découverte à l’accès initial.",
+              "tags": ["phases-ceh", "methodologie-pentest"],
+              "selection": "ordering",
+              "options": [
+                { "id": "gaining-access", "label": "Gaining Access : valider un accès initial de manière contrôlée" },
+                { "id": "reconnaissance", "label": "Reconnaissance : recueillir des informations sur le périmètre" },
+                { "id": "scanning", "label": "Scanning : identifier les systèmes et services exposés" }
+              ],
+              "correctOptionIds": ["reconnaissance", "scanning", "gaining-access"],
+              "hints": ["Commence par la collecte d’informations, puis l’inventaire technique, et termine par la validation d’accès."],
+              "explanation": "La reconnaissance précède l’inventaire des services ; l’accès initial n’est évalué qu’ensuite."
+            }
+          ]
+        }
       },
       {
         "title": "Proposer des défenses",
-        "description": "Pour la phase 'Delivery' de la Kill Chain, propose deux mesures défensives concrètes."
+        "description": "Choisis des contrôles complémentaires contre la livraison d’un courriel malveillant, puis vérifie pourquoi ils agissent à des endroits différents de la chaîne.",
+        "tags": ["defense-in-depth", "securite-email"],
+        "exercise": {
+          "instructions": "Sélectionne les deux contrôles techniques complémentaires, puis identifie pourquoi leur combinaison est utile. Tu peux réessayer après avoir lu les explications.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "delivery-controls",
+              "prompt": "Quels deux contrôles réduisent le mieux le risque de livraison et d’exécution d’une pièce jointe malveillante ?",
+              "tags": ["securite-email", "defense-in-depth"],
+              "selection": "multiple",
+              "options": [
+                { "id": "gateway-filtering", "label": "Analyser les liens et pièces jointes à la passerelle de messagerie (réputation, filtrage, sandbox)." },
+                { "id": "endpoint-edr", "label": "Déployer une protection endpoint qui détecte les comportements suspects sur les postes." },
+                { "id": "awareness-only", "label": "Faire une campagne annuelle de sensibilisation sans contrôle technique." },
+                { "id": "allow-active-content", "label": "Autoriser par défaut les macros et contenus actifs pour éviter les blocages." }
+              ],
+              "correctOptionIds": ["gateway-filtering", "endpoint-edr"],
+              "hints": ["Distingue le contrôle qui agit avant la livraison du message de celui qui surveille le poste."],
+              "explanation": "Le filtrage agit avant la livraison ; la protection endpoint peut détecter ou contenir une exécution qui a franchi la passerelle."
+            },
+            {
+              "id": "defense-in-depth",
+              "prompt": "Pourquoi ces deux contrôles sont-ils complémentaires ?",
+              "tags": ["defense-in-depth"],
+              "selection": "single",
+              "options": [
+                { "id": "different-layers", "label": "Ils agissent à des étapes différentes : la passerelle réduit l’exposition et le poste aide à détecter ou contenir un contournement." },
+                { "id": "perfect-block", "label": "Ensemble, ils garantissent qu’aucun courriel malveillant ne peut atteindre un utilisateur." },
+                { "id": "replace-logs", "label": "La sensibilisation suffit alors ; la journalisation et les alertes deviennent inutiles." }
+              ],
+              "correctOptionIds": ["different-layers"],
+              "hints": ["Les deux contrôles interviennent à des endroits différents de la chaîne de livraison et d’exécution."],
+              "explanation": "La défense en profondeur combine des contrôles à plusieurs endroits. Aucun filtre n’est parfait, donc la détection sur le poste et des journaux exploitables restent nécessaires."
+            },
+            {
+              "id": "control-layers",
+              "prompt": "Relie chaque contrôle à son principal point d’application.",
+              "tags": ["securite-email", "defense-in-depth"],
+              "selection": "matching",
+              "prompts": [
+                { "id": "gateway", "label": "Filtrage de la passerelle de messagerie" },
+                { "id": "endpoint", "label": "Protection EDR du poste" }
+              ],
+              "options": [
+                { "id": "before-delivery", "label": "Avant la livraison du message" },
+                { "id": "on-endpoint", "label": "Sur le poste, pendant ou après l’exécution" }
+              ],
+              "correctOptionIds": ["before-delivery", "on-endpoint"],
+              "hints": ["La passerelle se situe avant la boîte de réception ; l’EDR observe le poste."],
+              "explanation": "La passerelle filtre les messages entrants ; l’EDR détecte ou contient les comportements sur l’équipement."
+            }
+          ]
+        }
       }
     ]
   }

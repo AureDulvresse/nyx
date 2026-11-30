@@ -223,7 +223,7 @@ nmap -sL -n 10.10.0.0/28
 ```
 
 ```text
-Starting Nmap 7.95 ( https://nmap.org )
+Starting Nmap 7.99 ( https://nmap.org )
 Nmap scan report for 192.168.1.1
 Host is up (0.00052s latency).
 MAC Address: 52:54:00:12:35:02 (QEMU virtual NIC)
@@ -231,6 +231,18 @@ Nmap scan report for 192.168.1.23
 Host is up (0.00071s latency).
 MAC Address: 08:00:27:3A:91:0C (Oracle VirtualBox virtual NIC)
 Nmap done: 256 IP addresses (2 hosts up) scanned in 2.14 seconds
+```
+
+### Découvrir des hôtes en IPv6
+
+En IPv6, le balayage exhaustif est impossible : un seul /64 contient 2^64 adresses, soit plus de 18 milliards de milliards, et il faudrait des millénaires pour le parcourir. La découverte change donc de méthode. Sur le lien local, on interroge le groupe multicast de tous les nœuds (`ff02::1`) et on lit la table des voisins NDP ; à distance, on exploite les sources qui révèlent des adresses : enregistrements DNS AAAA, journaux, certificats, ou adresses construites selon des motifs prévisibles (`::1`, `::10`, adresses dérivées d'une IPv4). Nmap gère IPv6 avec l'option `-6`, et son script NSE `targets-ipv6-multicast-echo` automatise la découverte sur le lien local.
+
+```bash
+# Découverte des voisins IPv6 du lien local par multicast (script NSE)
+sudo nmap -6 --script targets-ipv6-multicast-echo --script-args newtargets -sn -e eth0
+
+# Scanner une adresse IPv6 connue
+sudo nmap -6 -sS -p 22,80,443 fe80::a00:27ff:fe3a:910c%eth0
 ```
 
 <LegalCallout>

@@ -24,12 +24,12 @@ Ce chapitre présente les trois grandes familles d'outils, **SAST**, **DAST** et
 Le **SAST** analyse le code source d'une application **sans jamais l'exécuter**. Il recherche des motifs potentiellement vulnérables, par exemple une requête SQL construite par concaténation d'une variable issue de la requête HTTP. Les outils modernes suivent le **flux de données** : ils repèrent une **source** (une entrée non fiable, comme un paramètre de requête), suivent la donnée à travers le code, et signalent quand elle atteint un **puits** dangereux (sink), comme l'exécution d'une requête SQL ou d'une commande, sans passer par une fonction de nettoyage.
 
 ```bash
-# Analyse SAST avec Semgrep et un jeu de regles choisi automatiquement selon le langage
+# Analyse SAST avec Semgrep et un jeu de règles choisi automatiquement selon le langage
 semgrep scan --config auto
 ```
 
 ```text
-# Extrait de resultat SAST
+# Extrait de résultat SAST
 src/routes/produits.py
   python.lang.security.audit.formatted-sql-query
   Detected possible formatted SQL query. Use parameterized queries instead.
@@ -37,6 +37,33 @@ src/routes/produits.py
 ```
 
 Parmi les outils répandus figurent Semgrep, CodeQL (intégré à GitHub) et SonarQube. Le SAST s'utilise aussi directement dans l'éditeur du développeur, ce qui raccourcit au maximum la boucle entre l'erreur et sa correction.
+
+### Écrire ses propres règles
+
+Les règles génériques ignorent les conventions de ton code. Leur vraie force apparaît quand l'équipe écrit des **règles maison** qui encodent ses propres décisions de sécurité. Par exemple, si la modélisation des menaces (chapitre 1) a décidé que toute lecture de commande doit être filtrée par propriétaire, une règle Semgrep peut signaler chaque appel qui ne le fait pas :
+
+```yaml
+# regles/bola-commande.yml : une commande ne se charge jamais par identifiant seul
+rules:
+  - id: commande-sans-proprietaire
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      Commande chargée sans filtre clientId : risque BOLA (API1:2023).
+      Ajoute clientId: req.user.id à la clause where.
+    patterns:
+      - pattern: db.commande.$METHODE({ where: { id: $ID } })
+      - metavariable-regex:
+          metavariable: $METHODE
+          regex: ^(findUnique|findFirst|update|delete)$
+```
+
+```bash
+# Lancer uniquement les règles maison, en échec si une règle ERROR est violée
+semgrep scan --config regles/ --error
+```
+
+Une règle maison transforme une erreur constatée une fois (en revue de code ou en pentest) en contrôle permanent : la même erreur ne pourra plus être réintroduite sans alerte. C'est l'un des meilleurs retours sur investissement de tout le programme.
 
 <CompareTable
   titleA="Avantage du SAST"
@@ -54,9 +81,9 @@ Le **DAST** teste une application **en cours d'exécution, de l'extérieur**, en
 
 ```mermaid
 flowchart LR
-    A["Outil DAST"] -->|"Requêtes de test automatisées"| B["Application en cours d'execution"]
+    A["Outil DAST"] -->|"Requêtes de test automatisées"| B["Application en cours d'exécution"]
     B -->|"Réponses observées"| A
-    A --> C["Rapport des faiblesses detectees a l'execution"]
+    A --> C["Rapport des faiblesses détectées à l'exécution"]
 ```
 
 ```bash
@@ -78,6 +105,14 @@ Un scan **de base** (baseline) se contente d'observer le trafic sans envoyer de 
 Un outil DAST automatise à grande échelle le type de vérifications qu'un pentesteur mènerait manuellement avec Burp Suite. Son avantage est de pouvoir tourner à chaque déploiement, sans intervention humaine. Pour une API, fournis-lui la spécification OpenAPI ou le schéma GraphQL : sans elle, il ne découvre que ce qu'il trouve en explorant.
 </TipCallout>
 
+```bash
+# Scan d'API à partir de sa spécification OpenAPI (environnement de test uniquement)
+docker run --rm -t ghcr.io/zaproxy/zaproxy:stable \
+  zap-api-scan.py -t https://staging.exemple.fr/openapi.json -f openapi
+```
+
+Pour les API, le **fuzzing guidé par la spécification** complète le DAST classique. Des outils comme Schemathesis lisent la spécification OpenAPI et génèrent des milliers de requêtes valides ou à la limite de la validité (types inattendus, chaînes très longues, valeurs négatives) ; toute réponse `500` ou toute réponse non conforme au schéma déclaré révèle une validation d'entrée manquante.
+
 <WarningCallout>
 Le DAST ne peut détecter que ce qui est réellement accessible et exercé pendant le test. Une fonctionnalité rarement utilisée, cachée derrière une authentification que l'outil ne sait pas franchir, ou absente des scénarios de test, peut dissimuler une vulnérabilité que le DAST ne détectera jamais. Configure l'authentification du scanner et fournis-lui la description complète de l'API.
 </WarningCallout>
@@ -87,11 +122,28 @@ Le DAST ne peut détecter que ce qui est réellement accessible et exercé penda
 Le **SCA** analyse les **dépendances tierces** de l'application, et non le code propre de l'équipe. Il compare la liste des dépendances utilisées, avec leurs versions précises, aux bases de données de vulnérabilités publiques (NVD, GitHub Advisory Database, OSV) pour signaler celles qui portent des CVE connues. C'est le prolongement opérationnel du SBOM vu au chapitre 6.
 
 ```bash
-# Analyse des dependances du projet (fichiers de verrouillage) avec Trivy
+# Analyse des dépendances du projet (fichiers de verrouillage) avec Trivy
 trivy fs --scanners vuln .
 ```
 
-Les outils SCA courants incluent Dependabot et Renovate (qui proposent aussi automatiquement des mises à jour), Trivy, OSV-Scanner et OWASP Dependency-Check. Un bon outil SCA indique la version corrigée, distingue dépendances directes et transitives, et signale les licences incompatibles avec la politique de l'organisation.
+Les outils SCA courants incluent Dependabot et Renovate (qui proposent aussi automatiquement des mises à jour), Trivy, OSV-Scanner et OWASP Dependency-Check. Un bon outil SCA indique la version corrigée, distingue dépendances directes et transitives, et signale les licences incompatibles avec la politique de l'organisation. Les plus avancés font une **analyse d'atteignabilité** (reachability) : ils vérifient si la fonction vulnérable de la bibliothèque est réellement appelée par le code de l'application, ce qui réduit fortement le nombre d'alertes à traiter en priorité.
+
+### Prioriser avec CVSS, EPSS et KEV
+
+Trois indicateurs se complètent pour décider quoi corriger d'abord. Le **score CVSS** mesure la gravité intrinsèque d'une vulnérabilité ; sa version actuelle est **CVSS 4.0** (publiée par le FIRST fin 2023), qui distingue notamment le score de base (CVSS-B), le score tenant compte de la menace (CVSS-BT) et celui qui intègre l'environnement (CVSS-BE). L'**EPSS** estime la probabilité qu'une vulnérabilité soit exploitée dans les trente prochains jours. Le catalogue **CISA KEV** liste les vulnérabilités dont l'exploitation active est avérée.
+
+<CompareTable
+  titleA="Indicateur"
+  titleB="Question à laquelle il répond"
+  rows={[
+    { a: "CVSS 4.0", b: "À quel point est-ce grave si c'est exploité ? (de 0 à 10)" },
+    { a: "EPSS", b: "Quelle est la probabilité d'une exploitation prochaine ? (de 0 à 1)" },
+    { a: "CISA KEV", b: "Est-ce déjà exploité dans la nature ? (oui ou non)" },
+    { a: "Contexte (exposition, atteignabilité)", b: "Le composant est-il exposé sur Internet et la fonction vulnérable est-elle appelée ?" },
+  ]}
+/>
+
+Une vulnérabilité CVSS 9,8 dans une bibliothèque jamais appelée, sur un service interne, peut attendre ; une vulnérabilité CVSS 7,5 présente au catalogue KEV sur une API publique se traite immédiatement.
 
 ## Les approches voisines
 
@@ -121,6 +173,12 @@ Un **faux positif** est une alerte qui ne correspond à aucune vulnérabilité r
   { title: "Corriger ou justifier", description: "Corriger la cause, ou documenter pourquoi l'alerte est un faux positif plutôt que de la masquer silencieusement." },
   { title: "Ajuster l'outil", description: "Affiner les règles et les exclusions pour réduire durablement le bruit, sans désactiver des familles entières de contrôles." },
 ]} />
+
+Pour éviter un tableau de bord par outil, la plupart des scanners savent exporter leurs résultats au format standard **SARIF** (Static Analysis Results Interchange Format). Les plateformes Git et les outils de gestion des vulnérabilités (comme OWASP DefectDojo) agrègent ces fichiers, dédoublonnent les alertes et suivent leur cycle de vie.
+
+<WarningCallout>
+Les outils de sécurité sont eux-mêmes des dépendances. En mars 2026, le scanner Trivy et son action GitHub ont été compromis (chapitre 6) : des pipelines qui lançaient un « scan de sécurité » exécutaient en réalité un voleur de secrets. Épingle la version des scanners (image par empreinte, action par SHA de commit) et ne leur donne que les permissions dont ils ont besoin, comme pour n'importe quel autre composant.
+</WarningCallout>
 
 ## Pourquoi ces approches sont complémentaires
 
@@ -164,7 +222,9 @@ Les erreurs courantes sont : activer tous les outils avec leurs réglages par d�
 - Le SAST analyse le code sans l'exécuter : il détecte tôt mais produit des faux positifs et manque les problèmes d'exécution.
 - Le DAST teste l'application en fonctionnement de l'extérieur, comme un pentest automatisé, mais ne voit que ce qui est exercé.
 - Le SCA compare les dépendances et leurs versions aux bases de CVE publiques ; il prolonge le SBOM.
-- L'IAST et la détection de secrets complètent utilement ces trois approches.
+- L'IAST, le fuzzing d'API guidé par la spécification et la détection de secrets complètent utilement ces trois approches.
+- Les règles SAST maison transforment une erreur constatée une fois en contrôle permanent.
+- La priorisation croise CVSS 4.0 (gravité), EPSS (probabilité), KEV (exploitation avérée) et le contexte (exposition, atteignabilité).
 - Le tri des faux positifs et des faux négatifs conditionne l'efficacité réelle des outils.
 - Aucune approche ne suffit isolément ; elles se combinent dans le pipeline CI/CD et ne remplacent pas la revue humaine.
 
@@ -177,3 +237,5 @@ Les erreurs courantes sont : activer tous les outils avec leurs réglages par d�
 5. Pourquoi un secret commité puis supprimé doit-il quand même être révoqué ?
 6. Quelle différence fais-tu entre faux positif et faux négatif, et pourquoi les deux sont-ils coûteux ?
 7. Pourquoi aucune des trois approches, isolément, ne suffit-elle à couvrir l'ensemble des risques ?
+8. Quelle information apportent respectivement CVSS, EPSS et le catalogue KEV ?
+9. Pourquoi écrire des règles SAST spécifiques à son propre code ?

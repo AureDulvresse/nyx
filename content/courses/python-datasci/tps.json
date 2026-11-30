@@ -10,22 +10,22 @@
     "steps": [
       {
         "title": "Charger le jeu de données",
-        "description": "Importe un fichier CSV de logs réseau dans un DataFrame.",
+        "description": "Objectif : charger les logs tabulaires et vérifier leur structure avant toute transformation. À faire : importe le CSV depuis le répertoire de travail puis examine les types, les colonnes et le nombre de valeurs non nulles. À observer : confirme que les colonnes attendues, notamment `ip_source` et `timestamp`, existent ; une erreur de fichier introuvable indique généralement un chemin de travail incorrect.",
         "code": "import pandas as pd\ndf = pd.read_csv('logs_reseau.csv')\ndf.info()"
       },
       {
         "title": "Traiter les valeurs manquantes",
-        "description": "Identifie les colonnes contenant des valeurs manquantes et choisis une stratégie (suppression ou imputation).",
+        "description": "Objectif : quantifier les valeurs manquantes et choisir un traitement adapté à leur rôle. À faire : utilise le premier résultat pour repérer les colonnes concernées ; ici, seules les lignes sans `ip_source` sont retirées parce que cette information est nécessaire à l’analyse. À observer : compare le nombre de lignes avant et après ; supprimer des lignes peut biaiser un jeu de données si les absences ne sont pas aléatoires.",
         "code": "df.isnull().sum()\ndf = df.dropna(subset=['ip_source'])"
       },
       {
         "title": "Supprimer les doublons",
-        "description": "Élimine les lignes strictement dupliquées du jeu de données.",
+        "description": "Objectif : éviter de compter plusieurs fois une ligne identique. À faire : applique la suppression des doublons sur l’ensemble des colonnes, puis compare le nombre de lignes avant et après. À observer : seules les lignes identiques sur toutes les colonnes sont retirées ; des événements semblables mais distincts ne doivent pas être supprimés sans règle métier.",
         "code": "df = df.drop_duplicates()"
       },
       {
         "title": "Corriger les types de colonnes",
-        "description": "Convertit la colonne de date en type datetime exploitable.",
+        "description": "Objectif : convertir les horodatages textuels en valeurs utilisables pour le tri et les calculs temporels. À faire : transforme `timestamp` en type datetime et vérifie le type obtenu ainsi que quelques valeurs. À observer : des formats invalides peuvent provoquer une erreur ; contrôle aussi les valeurs manquantes et le fuseau horaire avant de comparer des événements.",
         "code": "df['timestamp'] = pd.to_datetime(df['timestamp'])"
       }
     ]

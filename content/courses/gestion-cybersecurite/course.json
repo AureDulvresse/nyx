@@ -1,0 +1,41 @@
+{
+  "title": "Gestion de la cybersécurité",
+  "description": "La sécurité comme démarche de management : gouvernance, SMSI ISO/IEC 27001:2022, gestion des risques avec ISO/IEC 27005 et EBIOS Risk Manager, politiques, NIST CSF 2.0, tiers, indicateurs et amélioration continue.",
+  "category": "Transversal",
+  "icon": "SecurityValidationIcon",
+  "color": "#0d9488",
+  "order": 26,
+  "dependsOn": [
+    "intro-cyber"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Gouvernance de la cybersécurité — rôles, responsabilités et NIST CSF 2.0"
+    },
+    {
+      "number": 2,
+      "title": "Le SMSI selon ISO/IEC 27001:2022"
+    },
+    {
+      "number": 3,
+      "title": "Apprécier et traiter les risques avec ISO/IEC 27005"
+    },
+    {
+      "number": 4,
+      "title": "EBIOS Risk Manager — la méthode de l'ANSSI en pratique"
+    },
+    {
+      "number": 5,
+      "title": "Politiques, procédures et sensibilisation"
+    },
+    {
+      "number": 6,
+      "title": "Gérer les tiers et les fournisseurs"
+    },
+    {
+      "number": 7,
+      "title": "Indicateurs, tableaux de bord et amélioration continue"
+    }
+  ]
+}

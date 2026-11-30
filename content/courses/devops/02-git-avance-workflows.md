@@ -367,7 +367,7 @@ git bisect reset              # termine et revient à HEAD
 
 ## Tags et versionnage sémantique (semver)
 
-Un tag Git marque un point précis de l'historique, typiquement une release. Le semantic versioning donne un format standard `MAJEUR.MINEUR.CORRECTIF` (ex: `2.4.1`) dont chaque incrément a une signification précise :
+Un tag Git marque un point précis de l'historique, typiquement une release. Le semantic versioning donne un format standard `MAJEUR.MINEUR.CORRECTIF` (ex. : `2.4.1`) dont chaque incrément a une signification précise :
 
 - **MAJEUR** : changement non rétrocompatible (breaking change) de l'API ou du comportement.
 - **MINEUR** : ajout de fonctionnalité rétrocompatible.
@@ -400,7 +400,7 @@ feat(api)!: supprime l'endpoint /v1/users
 Des outils comme `semantic-release` ou `release-please` lisent ces messages pour calculer automatiquement la prochaine version : un `fix` incrémente le correctif, un `feat` le mineur, une rupture le majeur. Ils génèrent aussi le changelog et le tag. Le lien entre historique Git et numéro de version devient ainsi mécanique et vérifiable, au lieu de dépendre de la mémoire de la personne qui publie.
 
 <AuditCallout>
-Un tag de sécurité (ex: correctif CVE) devrait toujours incrémenter au minimum le CORRECTIF, jamais silencieusement fusionné dans un tag MINEUR — les équipes en aval qui scannent les changelogs pour évaluer leur exposition à une CVE dépendent de cette convention pour prioriser leurs mises à jour.
+Un tag de sécurité (ex. : correctif CVE) devrait toujours incrémenter au minimum le CORRECTIF, jamais silencieusement fusionné dans un tag MINEUR — les équipes en aval qui scannent les changelogs pour évaluer leur exposition à une CVE dépendent de cette convention pour prioriser leurs mises à jour.
 </AuditCallout>
 
 ## Erreurs fréquentes
@@ -409,7 +409,7 @@ Beaucoup d'incidents Git viennent des mêmes réflexes. Le premier est le **forc
 
 On voit aussi souvent des **branches longues qui divergent pendant des semaines**, au point que la fusion devient un projet en soi : intègre `main` régulièrement, ou découpe le travail derrière un feature flag. Autre classique, **committer des marqueurs de conflit** oubliés dans un fichier, ce que le hook `check-merge-conflict` empêche. Enfin, beaucoup d'équipes **se fient aux hooks locaux comme à un contrôle de sécurité**, alors qu'un simple `--no-verify` les désactive.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : terminal Nyx Shell (Git installé), dépôt local d'entraînement
 
@@ -435,7 +435,7 @@ On voit aussi souvent des **branches longues qui divergent pendant des semaines*
 - Un hook local se contourne avec `--no-verify` : les garde-fous qui comptent vivent côté serveur (rulesets, CODEOWNERS, checks obligatoires, push protection).
 - `git push --force-with-lease` remplace `--force` quand une réécriture est vraiment nécessaire.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi ne faut-il jamais rebaser une branche déjà poussée et partagée avec d'autres personnes ?
 2. Quelle est la différence de résultat visuel dans l'historique entre `git merge --no-ff` et un rebase suivi d'un fast-forward ?

@@ -1,0 +1,21 @@
+{
+  "title": "Administration système et serveurs Linux",
+  "category": "Fondamentaux",
+  "color": "#65a30d",
+  "order": 29,
+  "icon": "ServerStack02Icon",
+  "dependsOn": [
+    "linux"
+  ],
+  "description": "Le métier d'administrateur de serveurs Linux sur Debian 13, Ubuntu 24.04 LTS et RHEL 9/10 : installation, paquets, systemd, comptes, stockage, réseau, services web, sauvegardes, supervision, automatisation et durcissement.",
+  "chapters": [
+    { "number": 1, "title": "Le métier d'administrateur : installation, cycle de vie et paquets" },
+    { "number": 2, "title": "systemd en profondeur : unités, timers et journald" },
+    { "number": 3, "title": "Identités sur un parc de serveurs : comptes, sudo et PAM" },
+    { "number": 4, "title": "Stockage : partitions, LVM, systèmes de fichiers et quotas" },
+    { "number": 5, "title": "Réseau serveur, pare-feu et accès SSH d'administration" },
+    { "number": 6, "title": "Services web : nginx, reverse proxy et TLS" },
+    { "number": 7, "title": "Sauvegardes, supervision et journaux" },
+    { "number": 8, "title": "Automatisation et durcissement : Bash, Ansible, CIS, ANSSI et MAC" }
+  ]
+}

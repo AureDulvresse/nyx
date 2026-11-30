@@ -11,12 +11,27 @@
       "title": "OWASP API Security Top 10",
       "url": "https://owasp.org/www-project-api-security/",
       "type": "link"
+    },
+    {
+      "title": "OWASP API Security Top 10 — édition 2023",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+      "type": "article"
     }
   ],
   "3": [
     {
       "title": "OAuth 2.0 — Documentation officielle",
       "url": "https://oauth.net/2/",
+      "type": "link"
+    },
+    {
+      "title": "RFC 9700 — OAuth 2.0 Security Best Current Practice",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+      "type": "article"
+    },
+    {
+      "title": "IETF — The OAuth 2.1 Authorization Framework (projet)",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
       "type": "link"
     }
   ],
@@ -32,6 +47,11 @@
       "title": "NIST SP 800-207 — Zero Trust Architecture",
       "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
       "type": "pdf"
+    },
+    {
+      "title": "OWASP — Microservices Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Microservices_Security_Cheat_Sheet.html",
+      "type": "article"
     }
   ],
   "6": [
@@ -39,6 +59,21 @@
       "title": "CISA — Software Bill of Materials (SBOM)",
       "url": "https://www.cisa.gov/sbom",
       "type": "link"
+    },
+    {
+      "title": "SLSA — Spécification v1.2",
+      "url": "https://slsa.dev/spec/v1.2/",
+      "type": "link"
+    },
+    {
+      "title": "Sigstore — Documentation",
+      "url": "https://docs.sigstore.dev/",
+      "type": "link"
+    },
+    {
+      "title": "OWASP Top 10:2025 — A03 Software Supply Chain Failures",
+      "url": "https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/",
+      "type": "article"
     }
   ],
   "7": [
@@ -46,6 +81,11 @@
       "title": "OWASP — Vulnerable Dependency Management Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
       "type": "article"
+    },
+    {
+      "title": "FIRST — CVSS v4.0",
+      "url": "https://www.first.org/cvss/v4-0/",
+      "type": "link"
     }
   ],
   "8": [
@@ -53,6 +93,11 @@
       "title": "OWASP DevSecOps Guideline",
       "url": "https://owasp.org/www-project-devsecops-guideline/",
       "type": "link"
+    },
+    {
+      "title": "GitHub — Security hardening for GitHub Actions",
+      "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "type": "article"
     }
   ]
 }

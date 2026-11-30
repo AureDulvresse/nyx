@@ -18,17 +18,17 @@
     "steps": [
       {
         "title": "Récupérer sa propre ressource",
-        "description": "Authentifie-toi et récupère l’identifiant de ta propre commande.",
+        "description": "Objectif : établir une réponse de référence pour une ressource qui appartient au compte de test. À faire : utilise uniquement le jeton fictif fourni par le lab et l’identifiant de ta propre commande. À observer : relève le statut HTTP et les champs renvoyés ; ne copie pas le jeton dans un rapport et ne remplace pas ces données par celles d’un compte réel.",
         "code": "curl -H \"Authorization: Bearer <token>\" http://10.10.0.10/api/commandes/42"
       },
       {
         "title": "Modifier l’identifiant",
-        "description": "Remplace l’identifiant par celui d’un autre utilisateur potentiel.",
+        "description": "Objectif : vérifier le contrôle d’accès objet sur un second identifiant de démonstration, sans énumérer d’autres ressources. À faire : rejoue la requête uniquement contre l’API isolée du lab avec le même compte de test. À observer : un refus ou une réponse sans données confirme que l’accès est bloqué ; si des données synthétiques d’un autre compte apparaissent, arrête le test et conserve seulement une preuve minimale et anonymisée.",
         "code": "curl -H \"Authorization: Bearer <token>\" http://10.10.0.10/api/commandes/43"
       },
       {
         "title": "Confirmer la vulnérabilité",
-        "description": "Si la réponse contient des données d’un autre compte, la BOLA est confirmée — documente la preuve."
+        "description": "Objectif : conclure à partir de la comparaison des deux réponses, et non du seul changement d’identifiant. À faire : note le statut, le type de réponse et les champs strictement nécessaires pour démontrer le résultat dans le lab. À observer : documente l’impact avec des valeurs masquées ; n’explore pas d’autres identifiants et ne conserve pas de données appartenant à autrui."
       }
     ]
   },
@@ -43,17 +43,17 @@
     "steps": [
       {
         "title": "Décoder l’en-tête",
-        "description": "Décode la première partie du JWT (avant le premier point).",
+        "description": "Objectif : lire les métadonnées annoncées par l’en-tête du jeton fourni pour l’exercice. À faire : décode uniquement le premier segment du JWT fictif ; le format utilise Base64url et peut nécessiter une adaptation si le décodage échoue. À observer : relève l’algorithme et le type annoncés. Ce décodage ne vérifie ni la signature ni l’authenticité ; ne colle jamais un jeton réel dans un outil public.",
         "code": "echo '<en_tete_base64>' | base64 -d"
       },
       {
         "title": "Décoder la charge utile",
-        "description": "Décode la deuxième partie pour lire les informations exposées.",
+        "description": "Objectif : repérer quelles déclarations sont visibles dans la charge utile du jeton. À faire : décode le deuxième segment du JWT de démonstration et lis les champs utiles, par exemple le sujet ou l’expiration. À observer : ces valeurs sont lisibles mais ne sont pas fiables sans vérification cryptographique de la signature ; protège les données personnelles et ne réutilise pas le jeton.",
         "code": "echo '<charge_utile_base64>' | base64 -d"
       },
       {
         "title": "Identifier une faiblesse",
-        "description": "Vérifie si l’en-tête décodé indique \"alg\": \"none\", ce qui permettrait de forger un jeton sans signature valide."
+        "description": "Objectif : repérer une configuration d’algorithme qui mérite une vérification défensive. À faire : examine l’en-tête décodé et compare l’algorithme annoncé avec les règles attendues du service du lab. À observer : la valeur `none` est un signal de risque, pas la preuve qu’un jeton est accepté ; un serveur correctement configuré doit exiger et vérifier une signature. Ne tente pas de forger ou d’utiliser un jeton contre un service réel."
       }
     ]
   }

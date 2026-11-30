@@ -1,0 +1,33 @@
+{
+  "1": [
+    { "title": "Debian 13 « Trixie » — Notes de publication", "url": "https://www.debian.org/releases/trixie/release-notes/", "type": "article" },
+    { "title": "Ubuntu — Cycle de publication et durée de support", "url": "https://ubuntu.com/about/release-cycle", "type": "link" }
+  ],
+  "2": [
+    { "title": "systemd.service — manuel officiel", "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html", "type": "article" },
+    { "title": "journald.conf — manuel officiel", "url": "https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html", "type": "article" }
+  ],
+  "3": [
+    { "title": "Manuel de sudoers (projet sudo)", "url": "https://www.sudo.ws/docs/man/sudoers.man/", "type": "article" },
+    { "title": "SSSD — documentation officielle", "url": "https://sssd.io/", "type": "link" }
+  ],
+  "4": [
+    { "title": "ArchWiki — LVM (référence détaillée, valable pour toutes les distributions)", "url": "https://wiki.archlinux.org/title/LVM", "type": "article" }
+  ],
+  "5": [
+    { "title": "Wiki nftables", "url": "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page", "type": "link" },
+    { "title": "sshd_config — manuel OpenSSH", "url": "https://man.openbsd.org/sshd_config", "type": "article" }
+  ],
+  "6": [
+    { "title": "Mozilla SSL Configuration Generator", "url": "https://ssl-config.mozilla.org/", "type": "tool" },
+    { "title": "Let's Encrypt — Durée de vie des certificats et calendrier", "url": "https://letsencrypt.org/docs/cert-lifetimes/", "type": "article" }
+  ],
+  "7": [
+    { "title": "Documentation restic", "url": "https://restic.readthedocs.io/en/stable/", "type": "link" },
+    { "title": "Prometheus — Superviser Linux avec node_exporter", "url": "https://prometheus.io/docs/guides/node-exporter/", "type": "article" }
+  ],
+  "8": [
+    { "title": "ANSSI — Recommandations de configuration d'un système GNU/Linux (ANSSI-BP-028 v2.0)", "url": "https://cyber.gouv.fr/sites/default/files/document/fr_np_linux_configuration-v2.0.pdf", "type": "pdf" },
+    { "title": "CIS Benchmarks", "url": "https://www.cisecurity.org/cis-benchmarks", "type": "link" }
+  ]
+}

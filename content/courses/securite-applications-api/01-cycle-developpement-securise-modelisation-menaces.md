@@ -35,7 +35,7 @@ flowchart LR
     D --> E["Déploiement"]
     E --> F["Maintenance"]
     A -.-> A1["Exigences de sécurité"]
-    B -.-> B1["Modelisation des menaces"]
+    B -.-> B1["Modélisation des menaces"]
     C -.-> C1["Revue de code, SAST, SCA"]
     D -.-> D1["DAST, tests de sécurité"]
     E -.-> E1["Configuration durcie"]
@@ -52,16 +52,32 @@ Plusieurs référentiels publics structurent le SSDLC. Il n'est pas nécessaire 
   titleA="Référentiel"
   titleB="Usage"
   rows={[
-    { a: "NIST SP 800-218 (SSDF)", b: "Secure Software Development Framework : pratiques de développement sécurisé regroupées en quatre familles (préparer l'organisation, protéger le logiciel, produire un logiciel bien sécurisé, répondre aux vulnérabilités)" },
-    { a: "OWASP SAMM", b: "Modèle de maturité permettant d'évaluer et d'améliorer progressivement le programme de sécurité logicielle d'une organisation" },
-    { a: "OWASP ASVS", b: "Liste d'exigences de vérification de sécurité applicative, utilisable comme cahier des charges et comme grille de test" },
+    { a: "NIST SP 800-218 (SSDF)", b: "Secure Software Development Framework : pratiques de développement sécurisé regroupées en quatre familles (PO préparer l'organisation, PS protéger le logiciel, PW produire un logiciel bien sécurisé, RV répondre aux vulnérabilités). Version finale en vigueur : 1.1 (2022) ; la version 1.2 (SP 800-218 Rev. 1) est en projet depuis décembre 2025" },
+    { a: "OWASP SAMM", b: "Modèle de maturité permettant d'évaluer et d'améliorer progressivement le programme de sécurité logicielle d'une organisation (gouvernance, conception, implémentation, vérification, opérations)" },
+    { a: "OWASP ASVS", b: "Liste d'exigences de vérification de sécurité applicative (version 5.0 publiée en 2025), organisée en trois niveaux, utilisable comme cahier des charges et comme grille de test" },
     { a: "ISO/IEC 27001:2022", b: "L'annexe A contient un contrôle dédié au cycle de développement sécurisé et des contrôles sur le codage sécurisé et les tests de sécurité (thème technologique A.8)" },
   ]}
 />
 
 <AuditCallout>
-L'ISO/IEC 27001:2022 a regroupé ses contrôles en quatre thèmes (A.5 organisationnels, A.6 liés aux personnes, A.7 physiques, A.8 technologiques). Le développement sécurisé relève du thème A.8, qui inclut le cycle de développement sécurisé, les principes d'ingénierie et d'architecture sécurisées, le codage sécurisé et les tests de sécurité. N'utilise plus l'ancienne numérotation de 2013 dans un rapport d'audit. Du côté réglementaire, le Cyber Resilience Act européen impose progressivement aux fabricants de produits comportant des éléments numériques une conception sécurisée et une gestion des vulnérabilités tout au long du cycle de vie.
+L'ISO/IEC 27001:2022 a regroupé ses contrôles en quatre thèmes (A.5 organisationnels, A.6 liés aux personnes, A.7 physiques, A.8 technologiques). Le développement sécurisé relève du thème A.8, qui inclut le cycle de développement sécurisé, les principes d'ingénierie et d'architecture sécurisées, le codage sécurisé et les tests de sécurité. N'utilise plus l'ancienne numérotation de 2013 dans un rapport d'audit. Du côté réglementaire, le Cyber Resilience Act européen (règlement UE 2024/2847) impose aux fabricants de produits comportant des éléments numériques une conception sécurisée et une gestion des vulnérabilités tout au long du cycle de vie : l'obligation de signaler les vulnérabilités activement exploitées et les incidents graves s'applique depuis le 11 septembre 2026, via la plateforme unique de signalement de l'ENISA, et l'ensemble des exigences essentielles s'appliquera à partir du 11 décembre 2027.
 </AuditCallout>
+
+### Des exigences de sécurité vérifiables
+
+Une exigence de sécurité utile est **vérifiable** : on doit pouvoir écrire le test qui prouve qu'elle est respectée. « L'application doit être sécurisée » n'est pas une exigence. « Toute requête vers `/api/commandes/{id}` dont l'appelant n'est pas propriétaire de la commande renvoie 404 » en est une : elle se transforme directement en test automatisé. L'OWASP ASVS sert de catalogue pour formuler ces exigences sans repartir de zéro : on choisit un niveau (1 pour une application peu exposée, 2 pour la plupart des applications métier, 3 pour les applications les plus critiques) et on en extrait les exigences pertinentes.
+
+Les **cas d'abus** (abuse cases) complètent les récits utilisateurs classiques. À côté de « En tant que client, je consulte mes commandes », on écrit « En tant qu'attaquant authentifié, je tente de consulter les commandes d'un autre client en changeant l'identifiant ». Chaque cas d'abus devient un critère d'acceptation négatif et un test de non-régression : la fonctionnalité n'est terminée que lorsque l'abus est refusé.
+
+```text
+Récit utilisateur : en tant que client, je modifie mon adresse de livraison.
+
+Critères d'acceptation de sécurité (issus de cas d'abus) :
+- Un client ne peut modifier que ses propres adresses (sinon 404).
+- Les champs « role », « solde » ou « clientId » envoyés dans le corps sont ignorés.
+- Une adresse de plus de 500 caractères est refusée (400).
+- La modification est journalisée avec l'identité, l'horodatage et l'adresse IP.
+```
 
 ## La modélisation des menaces
 
@@ -127,19 +143,44 @@ Le threat modeling d'une API doit porter une attention particulière à trois th
 ```text
 Exemple d'analyse STRIDE pour l'endpoint GET /api/commandes/{id}
 
-S - Spoofing     : un jeton vole ou forge permet d'agir au nom d'un autre client
-                   -> jetons a courte duree de vie, verification stricte de la signature
-T - Tampering    : le client modifie l'identifiant ou le corps de la requete
-                   -> validation de schema cote serveur
-R - Repudiation  : un client nie avoir consulte ou modifie une commande
-                   -> journalisation horodatee de l'identite et de l'action
-I - Disclosure   : la reponse renvoie des champs internes inutiles
-                   -> filtrage explicite des champs renvoyes
+S - Spoofing     : un jeton volé ou forgé permet d'agir au nom d'un autre client
+                   -> jetons à courte durée de vie, vérification stricte de la signature
+T - Tampering    : le client modifie l'identifiant ou le corps de la requête
+                   -> validation de schéma côté serveur
+R - Repudiation  : un client nie avoir consulté ou modifié une commande
+                   -> journalisation horodatée de l'identité et de l'action
+I - Disclosure   : la réponse renvoie des champs internes inutiles
+                   -> filtrage explicite des champs renvoyés
 D - DoS          : appels massifs sur l'endpoint
-                   -> limitation de debit par client
-E - Elevation    : acces a la commande d'un autre client (BOLA)
-                   -> verification de propriete de l'objet a chaque requete
+                   -> limitation de débit par client
+E - Elevation    : accès à la commande d'un autre client (BOLA)
+                   -> vérification de propriété de l'objet à chaque requête
 ```
+
+## Prioriser les menaces et décider du traitement
+
+Une séance de modélisation produit facilement plusieurs dizaines de menaces. Toutes ne méritent pas le même effort. La méthode la plus répandue consiste à estimer, pour chacune, une **probabilité** (l'attaque est-elle facile, l'élément est-il exposé sur Internet, existe-t-il des outils publics ?) et un **impact** (données personnelles exposées, perte financière, indisponibilité), puis à les croiser dans une matrice simple à trois niveaux. L'ancienne méthode de notation DREAD, longtemps associée à STRIDE, a été abandonnée par Microsoft lui-même car ses scores étaient trop subjectifs ; une matrice probabilité-impact discutée en équipe suffit dans la plupart des cas.
+
+<CompareTable
+  titleA="Décision"
+  titleB="Quand l'utiliser"
+  rows={[
+    { a: "Atténuer", b: "Cas le plus fréquent : ajouter un contrôle qui réduit la probabilité ou l'impact (vérification de propriété, limitation de débit, chiffrement)" },
+    { a: "Éliminer", b: "Supprimer la fonctionnalité ou le flux à l'origine de la menace, par exemple ne plus stocker une donnée inutile" },
+    { a: "Transférer", b: "Confier le risque à un tiers mieux placé : prestataire de paiement certifié PCI DSS plutôt que stockage local des cartes" },
+    { a: "Accepter", b: "Risque faible ou mesure disproportionnée : décision explicite, documentée, signée par un responsable et réexaminée à date fixe" },
+  ]}
+/>
+
+Le résultat se consigne dans un registre simple, versionné avec le code : identifiant de la menace, élément du DFD concerné, catégorie STRIDE, niveau de risque, décision, exigence ou ticket associé, statut de vérification. Ce registre relie directement la conception au backlog et aux tests.
+
+### Modéliser en continu plutôt qu'une fois
+
+Dans une équipe qui livre chaque semaine, un atelier de modélisation de deux jours par an ne suit pas le rythme. La pratique recommandée est une **modélisation incrémentale** : un atelier initial sur l'architecture, puis une courte revue (quinze à trente minutes) dès qu'une modification touche une frontière de confiance — nouvel endpoint public, nouveau fournisseur tiers, nouveau type de donnée sensible, changement du mécanisme d'authentification. Une question ajoutée au modèle de pull request (« cette modification crée-t-elle ou déplace-t-elle une frontière de confiance ? ») suffit souvent à déclencher la revue au bon moment.
+
+<TipCallout>
+Le DFD gagne à être écrit « en code » (par exemple un diagramme Mermaid ou un fichier Threat Dragon dans le dépôt) : il est alors relu en pull request comme le reste du code, et son historique montre l'évolution de l'architecture. Un modèle rangé dans un document à part est presque toujours périmé six mois plus tard.
+</TipCallout>
 
 ## Angle offensif et défensif
 
@@ -169,7 +210,9 @@ La première erreur est de considérer la modélisation des menaces comme un doc
 ## À retenir
 
 - Le SSDLC intègre la sécurité à chaque étape du développement, car une faille détectée tard coûte bien plus cher à corriger.
-- Le NIST SSDF, l'OWASP SAMM et ASVS, et l'ISO/IEC 27001:2022 (thème A.8) structurent le développement sécurisé.
+- Le NIST SSDF, l'OWASP SAMM et ASVS, et l'ISO/IEC 27001:2022 (thème A.8) structurent le développement sécurisé ; le Cyber Resilience Act impose déjà le signalement des vulnérabilités exploitées.
+- Une exigence de sécurité doit être vérifiable ; les cas d'abus la transforment en critère d'acceptation et en test.
+- Chaque menace reçoit une décision explicite : atténuer, éliminer, transférer ou accepter (de façon documentée).
 - La modélisation des menaces est proactive et menée dès la conception, à l'opposé du pentest réactif.
 - Sa démarche : modéliser l'architecture en DFD, identifier les frontières de confiance, énumérer les menaces, prioriser et traiter, valider.
 - STRIDE couvre six catégories : usurpation, altération, répudiation, divulgation, déni de service, élévation de privilège.
@@ -184,3 +227,5 @@ La première erreur est de considérer la modélisation des menaces comme un doc
 5. Pourquoi la répudiation est-elle liée à la journalisation ?
 6. Quels thèmes faut-il examiner en priorité lors de la modélisation des menaces d'une API, et pourquoi ?
 7. Pourquoi un modèle de menaces doit-il être mis à jour au fil de l'évolution de l'architecture ?
+8. Qu'est-ce qu'un cas d'abus, et comment le transformer en critère d'acceptation testable ?
+9. Dans quelles conditions est-il légitime d'« accepter » un risque, et que faut-il documenter ?

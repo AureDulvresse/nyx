@@ -64,7 +64,7 @@ La force de BloodHound tient précisément à l'automatisation de ce calcul de c
 Un compte avec un degré de connexions anormalement élevé dans le graphe AD (membre de nombreux groupes, ou disposant de droits sur de nombreux autres objets) constitue souvent un point de compromission à fort effet de levier — c'est exactement ce type de nœud "central" que le modèle de tiering (cours Administration Systèmes et Réseaux, chapitre 2) cherche à isoler et à protéger en priorité.
 </WarningCallout>
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée (sans terminal)
 
@@ -79,7 +79,7 @@ Un compte avec un degré de connexions anormalement élevé dans le graphe AD (m
 - BloodHound modélise un domaine Active Directory comme un graphe orienté et calcule automatiquement les chemins d'attaque possibles.
 - Un nœud au degré de connexions élevé dans un graphe de privilèges représente souvent un point de compromission à fort effet de levier.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi un graphe orienté est-il nécessaire pour modéliser fidèlement les relations de privilège dans Active Directory ?
 2. Quelle est la différence entre un parcours en largeur (BFS) et un parcours en profondeur (DFS) ?

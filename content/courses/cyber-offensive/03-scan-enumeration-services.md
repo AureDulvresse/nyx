@@ -63,7 +63,7 @@ Face à de nombreux hôtes et services découverts, tenter d'exploiter chaque pi
 searchsploit apache 2.4.49
 ```
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell)
 
@@ -78,7 +78,7 @@ searchsploit apache 2.4.49
 - Chaque service identifié appelle une énumération spécifique (cartographie web, énumération SMB, accès anonyme FTP...).
 - Prioriser les cibles selon leur surface d'attaque réelle (vulnérabilités connues, configurations par défaut) optimise le temps d'une mission de pentest.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi une stratégie de scan en plusieurs passes est-elle plus efficace qu'un unique scan exhaustif dès le départ ?
 2. Que révèle une énumération SMB anonyme réussie, et pourquoi est-ce précieux pour la suite du pentest ?

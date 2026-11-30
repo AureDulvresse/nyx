@@ -8,7 +8,7 @@
     "linux",
     "reseaux"
   ],
-  "description": "Identifie et exploite les vulnérabilités web les plus critiques du Top 10 OWASP : injection SQL, XSS, contrôle d'accès et plus.",
+  "description": "Identifie, exploite en lab et corrige les vulnérabilités web de l'OWASP Top 10 2025 (avec ses correspondances 2021) : injections, XSS, authentification, contrôle d'accès, SSRF, CSRF, API, puis méthodologie et rapport.",
   "chapters": [
     {
       "number": 1,
@@ -36,11 +36,19 @@
     },
     {
       "number": 7,
-      "title": "SSRF, mauvaises configurations et composants vulnérables"
+      "title": "SSRF, mauvaises configurations et chaîne d'approvisionnement"
     },
     {
       "number": 8,
       "title": "Méthodologie de test web et rédaction de rapport"
+    },
+    {
+      "number": 9,
+      "title": "Injections côté serveur : commandes, SSTI, traversée de chemin, upload et XXE"
+    },
+    {
+      "number": 10,
+      "title": "CSRF, CORS, clickjacking et sécurité des API"
     }
   ]
 }

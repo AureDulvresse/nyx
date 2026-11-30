@@ -4,6 +4,11 @@
       "title": "Documentation officielle Kali Linux",
       "url": "https://www.kali.org/docs/",
       "type": "article"
+    },
+    {
+      "title": "Kali — nouvelle clé de signature des dépôts (2025)",
+      "url": "https://www.kali.org/blog/new-kali-archive-signing-key/",
+      "type": "article"
     }
   ],
   "2": [
@@ -11,12 +16,17 @@
       "title": "Linux Journey — Permissions",
       "url": "https://linuxjourney.com/lesson/file-permissions",
       "type": "article"
+    },
+    {
+      "title": "GTFOBins",
+      "url": "https://gtfobins.org/",
+      "type": "tool"
     }
   ],
   "3": [
     {
       "title": "systemd — documentation officielle",
-      "url": "https://www.freedesktop.org/software/systemd/man/systemd.html",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.html",
       "type": "article"
     }
   ],
@@ -25,6 +35,11 @@
       "title": "GNU Bash Reference Manual",
       "url": "https://www.gnu.org/software/bash/manual/bash.html",
       "type": "article"
+    },
+    {
+      "title": "ShellCheck — analyse statique de scripts shell",
+      "url": "https://www.shellcheck.net/",
+      "type": "tool"
     }
   ],
   "5": [
@@ -32,6 +47,35 @@
       "title": "CIS Benchmarks (durcissement système)",
       "url": "https://www.cisecurity.org/cis-benchmarks",
       "type": "link"
+    },
+    {
+      "title": "Debian 13 — notes de publication (sysctl.conf, /tmp en tmpfs, OpenSSH)",
+      "url": "https://www.debian.org/releases/trixie/release-notes/issues.en.html",
+      "type": "article"
+    }
+  ],
+  "6": [
+    {
+      "title": "Manuel sudoers (sudo.ws)",
+      "url": "https://www.sudo.ws/docs/man/sudoers.man/",
+      "type": "article"
+    },
+    {
+      "title": "PAM — page de manuel pam(8)",
+      "url": "https://man7.org/linux/man-pages/man8/pam.8.html",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "journalctl — page de manuel officielle",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html",
+      "type": "article"
+    },
+    {
+      "title": "auditctl(8) — règles du sous-système d'audit",
+      "url": "https://man7.org/linux/man-pages/man8/auditctl.8.html",
+      "type": "article"
     }
   ]
 }

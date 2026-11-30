@@ -1,0 +1,828 @@
+{
+  "title": "Examen final — Sécurité des bases de données",
+  "passingPercentage": 70,
+  "questions": [
+    {
+      "id": "e1",
+      "question": "Quelles sont les trois couches de restriction réseau d'une base décrites au chapitre 1 ?",
+      "options": [
+        "SCRAM, TLS, RLS",
+        "Écoute du service, filtrage réseau, contrôle d'accès du moteur",
+        "DNS, NTP, SMTP",
+        "Chiffrement, audit, sauvegarde"
+      ],
+      "correct": 1,
+      "explanation": "Écoute (listen_addresses, bind-address, bindIp), filtrage (pare-feu, groupes de sécurité) et contrôle d'accès du moteur (pg_hba.conf, comptes utilisateur@hôte).",
+      "difficulty": "easy",
+      "tags": [
+        "exposition-reseau"
+      ]
+    },
+    {
+      "id": "e2",
+      "question": "Quelle méthode pg_hba.conf autorise une connexion sans aucune authentification ?",
+      "options": [
+        "peer",
+        "reject",
+        "scram-sha-256",
+        "trust"
+      ],
+      "correct": 3,
+      "explanation": "trust n'exige aucune authentification : à bannir d'un serveur (chapitre 1).",
+      "difficulty": "easy",
+      "tags": [
+        "pg-hba"
+      ]
+    },
+    {
+      "id": "e3",
+      "question": "Que fait la méthode peer dans pg_hba.conf ?",
+      "options": [
+        "Elle vérifie que l'utilisateur système local porte le même nom que le rôle",
+        "Elle autorise toutes les connexions TCP",
+        "Elle délègue à LDAP",
+        "Elle exige un certificat client"
+      ],
+      "correct": 0,
+      "explanation": "peer ne s'applique qu'aux connexions locales par socket Unix et compare le nom de l'utilisateur système au rôle (chapitre 1).",
+      "difficulty": "medium",
+      "tags": [
+        "pg-hba"
+      ]
+    },
+    {
+      "id": "e4",
+      "question": "Sous MySQL, pourquoi le compte 'app_web'@'%' est-il à proscrire ?",
+      "options": [
+        "Il est superutilisateur",
+        "Il accepte des connexions depuis n'importe quelle origine",
+        "Il n'a pas de mot de passe",
+        "Il désactive TLS"
+      ],
+      "correct": 1,
+      "explanation": "Sous MySQL, l'hôte fait partie de l'identité du compte : % accepte toute origine (chapitre 1).",
+      "difficulty": "medium",
+      "tags": [
+        "exposition-reseau",
+        "mysql"
+      ]
+    },
+    {
+      "id": "e5",
+      "question": "Quelles options SQL Server doivent rester désactivées dans un durcissement de base (deux réponses) ?",
+      "options": [
+        "Force Encryption",
+        "xp_cmdshell",
+        "CHECK_POLICY",
+        "Ole Automation Procedures"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "xp_cmdshell et Ole Automation Procedures permettent d'agir sur le système depuis SQL ; Force Encryption et CHECK_POLICY sont au contraire des mesures de sécurité (chapitre 1).",
+      "difficulty": "hard",
+      "tags": [
+        "fonctionnalites-dangereuses",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "e6",
+      "question": "Fin 2026, quelle branche MySQL est en fin de vie et doit être migrée ?",
+      "options": [
+        "8.0",
+        "Aucune",
+        "9.7 LTS",
+        "8.4 LTS"
+      ],
+      "correct": 0,
+      "explanation": "MySQL 8.0 est en fin de vie depuis avril 2026 ; 8.4 et 9.7 sont les LTS (chapitre 1).",
+      "difficulty": "medium",
+      "tags": [
+        "versions"
+      ]
+    },
+    {
+      "id": "e7",
+      "question": "Pourquoi PostgreSQL refuse-t-il de démarrer si PGDATA est trop ouvert ou si on le lance en root ?",
+      "options": [
+        "Parce que TLS l'impose",
+        "Parce que pgAudit l'exige",
+        "Parce que le moteur exige un compte de service dédié et des droits 0700 sur ses données",
+        "Pour des raisons de performance"
+      ],
+      "correct": 2,
+      "explanation": "Ces vérifications font partie du durcissement de l'hôte décrit au chapitre 1.",
+      "difficulty": "medium",
+      "tags": [
+        "durcissement-hote"
+      ]
+    },
+    {
+      "id": "e8",
+      "question": "Quelles propriétés rendent SCRAM-SHA-256 supérieur à md5 (deux réponses) ?",
+      "options": [
+        "La valeur stockée ne permet pas de s'authentifier directement",
+        "L'authentification est mutuelle",
+        "Le mot de passe est envoyé en clair",
+        "Il ne nécessite aucun sel"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "SCRAM stocke StoredKey et ServerKey dérivés par PBKDF2 et le serveur prouve lui aussi qu'il connaît le secret (chapitre 2).",
+      "difficulty": "hard",
+      "tags": [
+        "scram-sha-256"
+      ]
+    },
+    {
+      "id": "e9",
+      "question": "Qu'apporte SCRAM-SHA-256-PLUS (channel binding) ?",
+      "options": [
+        "La liaison de l'authentification au canal TLS, contre le relais par un intermédiaire",
+        "Le support de md5",
+        "L'authentification sans mot de passe",
+        "Une compression du trafic"
+      ],
+      "correct": 0,
+      "explanation": "Le channel binding empêche un intermédiaire de relayer l'authentification, même avec son propre certificat (chapitre 2).",
+      "difficulty": "hard",
+      "tags": [
+        "scram-sha-256",
+        "tls"
+      ]
+    },
+    {
+      "id": "e10",
+      "question": "Avec la méthode cert de PostgreSQL, comment le rôle est-il déterminé ?",
+      "options": [
+        "Par l'adresse IP",
+        "Par le nom de la base",
+        "Par le CN du certificat client, directement ou via pg_ident.conf",
+        "Par le mot de passe"
+      ],
+      "correct": 2,
+      "explanation": "Le CN doit correspondre au rôle ou à une correspondance définie dans pg_ident.conf (chapitre 2).",
+      "difficulty": "medium",
+      "tags": [
+        "mtls"
+      ]
+    },
+    {
+      "id": "e11",
+      "question": "Quelle méthode d'authentification PostgreSQL 19 a-t-il supprimée ?",
+      "options": [
+        "scram-sha-256",
+        "cert",
+        "gss",
+        "RADIUS"
+      ],
+      "correct": 3,
+      "explanation": "PostgreSQL 19 a retiré RADIUS ; les serveurs qui l'utilisent doivent changer de méthode avant la montée de version (chapitre 2).",
+      "difficulty": "medium",
+      "tags": [
+        "versions"
+      ]
+    },
+    {
+      "id": "e12",
+      "question": "Avec une authentification déléguée à un annuaire LDAP, où sont gérés les droits (GRANT) ?",
+      "options": [
+        "Dans le KMS",
+        "Dans l'annuaire",
+        "Dans la base : le rôle doit y exister avec ses privilèges",
+        "Dans pg_hba.conf"
+      ],
+      "correct": 2,
+      "explanation": "L'annuaire authentifie ; l'autorisation reste dans la base (chapitre 2).",
+      "difficulty": "medium",
+      "tags": [
+        "annuaire"
+      ]
+    },
+    {
+      "id": "e13",
+      "question": "Parmi ces emplacements d'un mot de passe applicatif, lequel est le plus sûr ?",
+      "options": [
+        "Identifiants dynamiques émis par un gestionnaire de secrets",
+        "Variable d'environnement",
+        "Code source",
+        "Fichier de configuration"
+      ],
+      "correct": 0,
+      "explanation": "Les identifiants dynamiques suppriment le mot de passe permanent (chapitre 2).",
+      "difficulty": "easy",
+      "tags": [
+        "secrets"
+      ]
+    },
+    {
+      "id": "e14",
+      "question": "Quel est le plugin d'authentification par défaut de MySQL 8.4 ?",
+      "options": [
+        "caching_sha2_password",
+        "mysql_native_password",
+        "auth_socket",
+        "sha256_password"
+      ],
+      "correct": 0,
+      "explanation": "mysql_native_password (SHA-1) est désactivé par défaut depuis 8.4 et retiré de la branche 9 (chapitre 2).",
+      "difficulty": "easy",
+      "tags": [
+        "mysql",
+        "authentification"
+      ]
+    },
+    {
+      "id": "e15",
+      "question": "Depuis PostgreSQL 15, que ne peut plus faire PUBLIC par défaut ?",
+      "options": [
+        "Utiliser les langages",
+        "Se connecter aux bases",
+        "Exécuter des fonctions",
+        "Créer des objets dans le schéma public"
+      ],
+      "correct": 3,
+      "explanation": "Le droit CREATE de PUBLIC sur le schéma public a été retiré par défaut en PostgreSQL 15 ; une base mise à niveau peut toutefois conserver l'ancien comportement (chapitre 3).",
+      "difficulty": "medium",
+      "tags": [
+        "grant",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "e16",
+      "question": "Quel rôle prédéfini, introduit en PostgreSQL 17, permet VACUUM, ANALYZE et REINDEX sans accès aux données ?",
+      "options": [
+        "pg_monitor",
+        "pg_read_all_data",
+        "pg_maintain",
+        "pg_checkpoint"
+      ],
+      "correct": 2,
+      "explanation": "pg_maintain est idéal pour un compte de maintenance (chapitre 3).",
+      "difficulty": "medium",
+      "tags": [
+        "roles-predefinis"
+      ]
+    },
+    {
+      "id": "e17",
+      "question": "Que change l'option security_invoker = true sur une vue PostgreSQL 15+ ?",
+      "options": [
+        "La vue devient matérialisée",
+        "La vue est invisible",
+        "Les droits et la RLS de l'utilisateur qui interroge s'appliquent, et non ceux du propriétaire",
+        "La vue est chiffrée"
+      ],
+      "correct": 2,
+      "explanation": "Par défaut, une vue accède aux tables avec les droits de son propriétaire (chapitre 3).",
+      "difficulty": "hard",
+      "tags": [
+        "vues",
+        "row-level-security"
+      ]
+    },
+    {
+      "id": "e18",
+      "question": "Pourquoi utiliser current_setting('app.tenant_id', true) dans une politique RLS ?",
+      "options": [
+        "Pour obtenir NULL si la variable n'est pas définie, et donc aucune ligne visible",
+        "Pour chiffrer l'identifiant",
+        "Pour lever une erreur si la variable manque",
+        "Pour désactiver la RLS"
+      ],
+      "correct": 0,
+      "explanation": "Le comportement sûr par défaut est de ne rien montrer (chapitre 3).",
+      "difficulty": "hard",
+      "tags": [
+        "row-level-security"
+      ]
+    },
+    {
+      "id": "e19",
+      "question": "Quelle est la limite d'une RLS fondée sur une variable de session positionnée par l'application ?",
+      "options": [
+        "Elle ne fonctionne pas avec INSERT",
+        "Une injection capable d'exécuter SET peut changer de locataire",
+        "Elle exige un superutilisateur",
+        "Elle désactive les index"
+      ],
+      "correct": 1,
+      "explanation": "La valeur doit être positionnée par une couche de confiance, et la RLS complétée par d'autres mesures (chapitre 3).",
+      "difficulty": "hard",
+      "tags": [
+        "row-level-security",
+        "injection-sql"
+      ]
+    },
+    {
+      "id": "e20",
+      "question": "Sous MySQL, pourquoi un rôle accordé à un compte peut-il sembler sans effet ?",
+      "options": [
+        "Les rôles n'existent pas dans MySQL",
+        "Il faut redémarrer le serveur",
+        "Un rôle n'est pas actif par défaut à la connexion sans SET DEFAULT ROLE ou activate_all_roles_on_login",
+        "Les rôles ne portent que sur les vues"
+      ],
+      "correct": 2,
+      "explanation": "C'est un piège classique de MySQL (chapitre 3).",
+      "difficulty": "medium",
+      "tags": [
+        "mysql",
+        "grant"
+      ]
+    },
+    {
+      "id": "e21",
+      "question": "Quelles mesures côté base limitent l'impact d'une injection SQL réussie (deux réponses) ?",
+      "options": [
+        "statement_timeout par rôle",
+        "Rôle applicatif non propriétaire, sans DELETE inutile",
+        "log_statement = 'none'",
+        "Donner pg_read_all_data à l'application"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Les droits minimaux et les garde-fous de durée bornent ce que l'attaquant peut faire ; la cause reste corrigée par les requêtes paramétrées (chapitre 3).",
+      "difficulty": "medium",
+      "tags": [
+        "injection-sql",
+        "moindre-privilege"
+      ]
+    },
+    {
+      "id": "e22",
+      "question": "Qu'apporte la négociation TLS directe (sslnegotiation=direct) de PostgreSQL 17 ?",
+      "options": [
+        "TLS démarre dès le premier octet, sans l'échange SSLRequest en clair",
+        "Elle supprime TLS",
+        "Elle remplace pg_hba.conf",
+        "Elle impose md5"
+      ],
+      "correct": 0,
+      "explanation": "Comme HTTPS, la connexion démarre directement en TLS, avec ALPN (chapitre 4).",
+      "difficulty": "hard",
+      "tags": [
+        "tls",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "e23",
+      "question": "Quel paramètre MySQL refuse toute connexion non chiffrée ?",
+      "options": [
+        "require_secure_transport",
+        "default_table_encryption",
+        "secure_file_priv",
+        "local_infile"
+      ],
+      "correct": 0,
+      "explanation": "require_secure_transport = ON refuse le clair (chapitre 4).",
+      "difficulty": "easy",
+      "tags": [
+        "tls",
+        "mysql"
+      ]
+    },
+    {
+      "id": "e24",
+      "question": "Contre quelle menace le chiffrement de volume (LUKS, BitLocker) protège-t-il ?",
+      "options": [
+        "Une injection SQL",
+        "Un compte applicatif volé",
+        "Un DBA malveillant",
+        "Le vol du disque ou du support éteint"
+      ],
+      "correct": 3,
+      "explanation": "Sur un système en marche, le volume est déchiffré pour tous les processus (chapitre 4).",
+      "difficulty": "easy",
+      "tags": [
+        "chiffrement-repos"
+      ]
+    },
+    {
+      "id": "e25",
+      "question": "Quels mécanismes chiffrent les données côté client, hors de portée du moteur (deux réponses) ?",
+      "options": [
+        "LUKS",
+        "TDE (SQL Server)",
+        "Queryable Encryption (MongoDB)",
+        "Always Encrypted (SQL Server)"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Avec Always Encrypted et Queryable Encryption, le serveur ne voit jamais le clair ni la clé (chapitre 4).",
+      "difficulty": "medium",
+      "tags": [
+        "chiffrement-colonne"
+      ]
+    },
+    {
+      "id": "e26",
+      "question": "Pourquoi utiliser des données associées (AAD) avec AES-GCM pour chiffrer un champ ?",
+      "options": [
+        "Pour compresser la donnée",
+        "Pour accélérer le chiffrement",
+        "Pour lier le chiffré à son contexte et empêcher qu'on le substitue dans une autre ligne",
+        "Pour éviter le nonce"
+      ],
+      "correct": 2,
+      "explanation": "Copier le chiffré d'un client dans la ligne d'un autre fait échouer le déchiffrement (chapitre 4).",
+      "difficulty": "hard",
+      "tags": [
+        "chiffrement-applicatif"
+      ]
+    },
+    {
+      "id": "e27",
+      "question": "Qu'est-ce que l'effacement cryptographique ?",
+      "options": [
+        "Supprimer les journaux",
+        "Remplacer AES par ChaCha20",
+        "Chiffrer deux fois",
+        "Détruire volontairement une clé pour rendre illisibles toutes les données qu'elle protège"
+      ],
+      "correct": 3,
+      "explanation": "Utile pour effacer les données d'une personne jusque dans les sauvegardes (chapitres 4 et 6).",
+      "difficulty": "medium",
+      "tags": [
+        "gestion-des-cles"
+      ]
+    },
+    {
+      "id": "e28",
+      "question": "Le keyring component_keyring_file de MySQL Community stocke la clé sur le serveur. Quelle est la limite ?",
+      "options": [
+        "Il désactive les binlogs",
+        "Il ne protège pas contre la copie du serveur entier ou un attaquant root",
+        "Il est interdit en production",
+        "Il ne chiffre pas InnoDB"
+      ],
+      "correct": 1,
+      "explanation": "Pour un vrai cloisonnement, la clé maître doit vivre dans un KMS ou un HSM (chapitre 4).",
+      "difficulty": "medium",
+      "tags": [
+        "tde",
+        "mysql"
+      ]
+    },
+    {
+      "id": "e29",
+      "question": "Quelles catégories d'événements faut-il auditer en priorité (deux réponses) ?",
+      "options": [
+        "Changements de privilèges (GRANT, CREATE ROLE)",
+        "Accès aux tables classées sensibles",
+        "Les plans d'exécution",
+        "Toutes les requêtes SELECT de toutes les tables"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "On part du modèle de menaces et de la classification ; tout auditer sature disques et analystes (chapitre 5).",
+      "difficulty": "medium",
+      "tags": [
+        "audit"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Quel est l'intérêt du format jsonlog de PostgreSQL 15+ ?",
+      "options": [
+        "Il chiffre les journaux",
+        "Il réduit la taille des WAL",
+        "Il produit des lignes JSON exploitables par un SIEM sans expressions régulières fragiles",
+        "Il remplace pgAudit"
+      ],
+      "correct": 2,
+      "explanation": "Le format structuré facilite l'ingestion (chapitre 5).",
+      "difficulty": "easy",
+      "tags": [
+        "journalisation",
+        "siem"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Dans pgAudit, quelle classe couvre GRANT, REVOKE et CREATE ROLE ?",
+      "options": [
+        "MISC",
+        "WRITE",
+        "READ",
+        "ROLE"
+      ],
+      "correct": 3,
+      "explanation": "La classe ROLE regroupe les commandes de rôles et de privilèges (chapitre 5).",
+      "difficulty": "easy",
+      "tags": [
+        "pgaudit"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "À quoi sert le groupe AUDIT_CHANGE_GROUP dans SQL Server Audit ?",
+      "options": [
+        "À sauvegarder les journaux",
+        "À tracer les échecs de connexion",
+        "À chiffrer les fichiers d'audit",
+        "À tracer toute modification de l'audit lui-même"
+      ],
+      "correct": 3,
+      "explanation": "Il protège contre la désactivation silencieuse de l'audit (chapitre 5).",
+      "difficulty": "medium",
+      "tags": [
+        "sql-server-audit"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Pourquoi synchroniser les horloges (NTP) des serveurs de base ?",
+      "options": [
+        "Pour corréler les journaux de l'application, de la base et du réseau",
+        "Pour la RLS",
+        "Pour accélérer les requêtes",
+        "Pour TLS 1.3 uniquement"
+      ],
+      "correct": 0,
+      "explanation": "Sans horodatage fiable, la corrélation devient impossible (ISO/IEC 27001 A.8.17, chapitre 5).",
+      "difficulty": "easy",
+      "tags": [
+        "journalisation"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "PCI DSS 4.0.1 exige de conserver les journaux d'audit au moins…",
+      "options": [
+        "30 jours",
+        "12 mois, dont 3 immédiatement disponibles",
+        "3 mois",
+        "10 ans"
+      ],
+      "correct": 1,
+      "explanation": "Exigence 10 de PCI DSS (chapitre 5).",
+      "difficulty": "medium",
+      "tags": [
+        "pci-dss",
+        "journalisation"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Quelle technique ATT&CK correspond à la désactivation de l'audit par un attaquant ?",
+      "options": [
+        "T1486",
+        "T1190",
+        "T1110",
+        "T1562 (Impair Defenses)"
+      ],
+      "correct": 3,
+      "explanation": "L'alerte sur ALTER SYSTEM et sur le silence d'une source répond à T1562 (chapitre 5).",
+      "difficulty": "hard",
+      "tags": [
+        "detection"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Lequel de ces outils est une référence de sauvegarde physique et d'archivage WAL pour PostgreSQL ?",
+      "options": [
+        "mysqlpump",
+        "pgBackRest",
+        "mysqlbinlog",
+        "mongodump"
+      ],
+      "correct": 1,
+      "explanation": "pgBackRest (comme Barman et WAL-G) ; mysqlpump (MySQL) a d'ailleurs été supprimé en 8.4 (chapitre 6).",
+      "difficulty": "medium",
+      "tags": [
+        "sauvegarde",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quel utilitaire MySQL a été supprimé dans MySQL 8.4 ?",
+      "options": [
+        "mysqldump",
+        "mysqlbinlog",
+        "mysqlpump",
+        "mysqlsh"
+      ],
+      "correct": 2,
+      "explanation": "On utilise mysqldump, les utilitaires de dump de MySQL Shell ou Percona XtraBackup (chapitre 6).",
+      "difficulty": "medium",
+      "tags": [
+        "sauvegarde",
+        "mysql"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Que nécessite une sauvegarde incrémentale pg_basebackup sous PostgreSQL 17+ ?",
+      "options": [
+        "Un superutilisateur MySQL",
+        "summarize_wal activé et le manifeste de la sauvegarde précédente",
+        "pgAudit",
+        "La réplication logique"
+      ],
+      "correct": 1,
+      "explanation": "--incremental pointe vers le backup_manifest précédent ; pg_combinebackup reconstitue une sauvegarde complète (chapitre 6).",
+      "difficulty": "hard",
+      "tags": [
+        "sauvegarde",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Pourquoi le chiffrement côté serveur d'un bucket (SSE-KMS) ne suffit-il pas pour des sauvegardes ?",
+      "options": [
+        "Le service déchiffre pour quiconque a les droits de lecture sur le bucket",
+        "Il est trop lent",
+        "Il n'utilise pas AES",
+        "Il empêche la restauration"
+      ],
+      "correct": 0,
+      "explanation": "Il complète le chiffrement côté client sans le remplacer (chapitre 6).",
+      "difficulty": "medium",
+      "tags": [
+        "chiffrement-sauvegarde"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Quelle mesure empêche la suppression d'une sauvegarde avant l'expiration de sa rétention, même par le compte racine ?",
+      "options": [
+        "Le chiffrement AES-256",
+        "Le verrouillage d'objet en mode compliance (Object Lock)",
+        "La compression",
+        "Le hachage SHA-256"
+      ],
+      "correct": 1,
+      "explanation": "L'immutabilité protège la disponibilité, que le chiffrement ne couvre pas (chapitre 6).",
+      "difficulty": "medium",
+      "tags": [
+        "immutabilite"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Une baisse brutale de la taille des sauvegardes quotidiennes doit alerter car elle peut indiquer…",
+      "options": [
+        "Que la base a été vidée ou chiffrée avant d'être sauvegardée",
+        "Un passage à TLS 1.3",
+        "Une rotation de clés",
+        "Une meilleure compression"
+      ],
+      "correct": 0,
+      "explanation": "C'est un signal de surveillance des sauvegardes (chapitre 6).",
+      "difficulty": "medium",
+      "tags": [
+        "sauvegarde",
+        "detection"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Où restaurer après une attaque par rançongiciel ?",
+      "options": [
+        "Sur la réplique",
+        "Sur le poste de l'administrateur",
+        "Sur une infrastructure propre et isolée",
+        "Sur le serveur compromis, après redémarrage"
+      ],
+      "correct": 2,
+      "explanation": "Le serveur d'origine peut être compromis ou détruit (chapitre 6).",
+      "difficulty": "easy",
+      "tags": [
+        "restauration",
+        "reponse-incident"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Qu'est-ce que l'exception localhost de MongoDB ?",
+      "options": [
+        "Une liste d'accès Atlas",
+        "La possibilité de créer le premier administrateur depuis la machine locale quand aucun utilisateur n'existe",
+        "Une faille",
+        "Un mode sans TLS"
+      ],
+      "correct": 1,
+      "explanation": "Elle se ferme dès qu'un utilisateur existe (chapitre 7).",
+      "difficulty": "medium",
+      "tags": [
+        "mongodb"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Comment restreindre un compte applicatif Redis 6+ ?",
+      "options": [
+        "Avec bind 0.0.0.0",
+        "Avec protected-mode no",
+        "Avec rename-command uniquement",
+        "Avec une ACL limitant commandes et préfixes de clés"
+      ],
+      "correct": 3,
+      "explanation": "Les ACL permettent un utilisateur par application, sans commandes dangereuses (chapitre 7).",
+      "difficulty": "easy",
+      "tags": [
+        "redis"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Quelle est la durée de validité d'un jeton d'authentification IAM pour RDS ?",
+      "options": [
+        "15 minutes",
+        "Illimitée",
+        "24 heures",
+        "7 jours"
+      ],
+      "correct": 0,
+      "explanation": "Le jeton IAM remplace un mot de passe statique (chapitre 7).",
+      "difficulty": "medium",
+      "tags": [
+        "cloud",
+        "authentification"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Quels articles du RGPD se traduisent directement en mesures techniques sur une base (deux réponses) ?",
+      "options": [
+        "Article 1 (objet)",
+        "Article 99 (entrée en vigueur)",
+        "Article 32 (sécurité du traitement)",
+        "Article 25 (protection dès la conception et par défaut)"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Avec l'article 5 et les articles 33-34 sur les violations (chapitre 7).",
+      "difficulty": "medium",
+      "tags": [
+        "rgpd"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Quelle convention africaine sur la cybersécurité et la protection des données est entrée en vigueur le 8 juin 2023 ?",
+      "options": [
+        "Convention de Malabo",
+        "Convention de Budapest",
+        "Accord de Cotonou",
+        "Convention 108+"
+      ],
+      "correct": 0,
+      "explanation": "La Convention de l'Union africaine de 2014 dite de Malabo (chapitre 7).",
+      "difficulty": "easy",
+      "tags": [
+        "conformite-afrique"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Quelle est souvent la meilleure stratégie PCI DSS pour une base applicative ?",
+      "options": [
+        "Stocker le cryptogramme visuel chiffré",
+        "Masquer le PAN dynamiquement",
+        "Ne pas stocker de PAN, en confiant la tokenisation au prestataire de paiement",
+        "Stocker le PAN en clair avec un audit renforcé"
+      ],
+      "correct": 2,
+      "explanation": "Cela sort la base du périmètre PCI DSS ; le stockage du cryptogramme après autorisation est interdit (chapitre 7).",
+      "difficulty": "medium",
+      "tags": [
+        "pci-dss"
+      ]
+    },
+    {
+      "id": "e49",
+      "question": "Quel outil libre PostgreSQL implémente masquage statique et dynamique déclarés par règles sur les colonnes ?",
+      "options": [
+        "pgBackRest",
+        "pg_tde",
+        "PostgreSQL Anonymizer",
+        "pgAudit"
+      ],
+      "correct": 2,
+      "explanation": "Maintenu par Dalibo (chapitre 7).",
+      "difficulty": "easy",
+      "tags": [
+        "masquage"
+      ]
+    }
+  ]
+}

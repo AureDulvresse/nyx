@@ -1,0 +1,18 @@
+{
+  "title": "Audit interne et conformité",
+  "description": "Conduire un audit de sécurité de bout en bout selon les normes IIA et ISO 19011, auditer un SMSI ISO/IEC 27001 et piloter la conformité NIS2, DORA, RGPD et PCI DSS avec des contrôles, des indicateurs et un outillage GRC.",
+  "category": "Transversal",
+  "icon": "CheckListIcon",
+  "color": "#a16207",
+  "order": 27,
+  "dependsOn": ["gestion-cybersecurite", "droit-cybersecurite"],
+  "chapters": [
+    { "number": 1, "title": "La fonction d'audit interne — normes IIA et modèle des trois lignes" },
+    { "number": 2, "title": "Programme et préparation d'un audit selon ISO 19011" },
+    { "number": 3, "title": "Sur le terrain — entretiens, échantillonnage, preuves, constats et suivi" },
+    { "number": 4, "title": "Auditer un SMSI ISO/IEC 27001 et préparer la certification" },
+    { "number": 5, "title": "Audit technique et audit organisationnel — le cadre PASSI" },
+    { "number": 6, "title": "Piloter la conformité multi-référentiels — NIS2, DORA, RGPD, PCI DSS" },
+    { "number": 7, "title": "Contrôle interne, indicateurs, outillage GRC et éthique de l'auditeur" }
+  ]
+}

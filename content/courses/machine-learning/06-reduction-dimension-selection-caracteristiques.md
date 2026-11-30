@@ -159,7 +159,7 @@ Il ne faut pas confondre réduction de dimension et sélection de caractéristiq
   rows={[
     { a: "Crée de nouvelles variables combinées", b: "Conserve un sous-ensemble des variables originales" },
     { a: "Variables résultantes difficiles à interpréter", b: "Variables conservées restent directement interprétables" },
-    { a: "Maximise la variance expliquée globale", b: "Peut cibler les variables les plus pertinentes pour une tâche spécifique (ex : importance des variables d'un Random Forest, chapitre 3)" },
+    { a: "Maximise la variance expliquée globale", b: "Peut cibler les variables les plus pertinentes pour une tâche spécifique (ex. : importance des variables d'un Random Forest, chapitre 3)" },
 ]}
 />
 

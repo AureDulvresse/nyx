@@ -1,0 +1,956 @@
+{
+  "1": {
+    "title": "Quiz — Modèle de menaces et durcissement de l'installation",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi les sauvegardes, répliques et copies de recette font-elles partie du modèle de menaces d'une base ?",
+        "options": [
+          "Parce qu'elles ralentissent la production",
+          "Parce que le RGPD interdit les copies",
+          "Parce qu'elles sont toujours chiffrées par défaut",
+          "Parce qu'elles contiennent les mêmes données que la production, souvent avec moins de protections"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 1 montre que ces copies portent les mêmes données que la production mais rarement les mêmes protections : de nombreuses fuites viennent d'un instantané ou d'une sauvegarde exposés.",
+        "difficulty": "easy",
+        "tags": [
+          "modele-de-menaces"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Dans pg_hba.conf, quelle règle s'applique à une connexion entrante ?",
+        "options": [
+          "La plus restrictive",
+          "La première ligne qui correspond",
+          "Toutes les lignes qui correspondent, combinées",
+          "La dernière ligne du fichier"
+        ],
+        "correct": 1,
+        "explanation": "PostgreSQL lit pg_hba.conf de haut en bas et applique la première ligne correspondante ; sans correspondance, la connexion est refusée (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "pg-hba"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel type de ligne pg_hba.conf garantit qu'une connexion TCP est chiffrée ?",
+        "options": [
+          "hostssl",
+          "host",
+          "hostnossl",
+          "local"
+        ],
+        "correct": 0,
+        "explanation": "hostssl n'accepte que les connexions TCP chiffrées par TLS ; host accepte aussi le clair si le client ne demande pas TLS (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "pg-hba",
+          "tls"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Tu lances `docker run -p 5432:5432 postgres:18` sur un serveur protégé par ufw. Quel est le risque ?",
+        "options": [
+          "Le conteneur refuse de démarrer",
+          "Le port est publié sur toutes les interfaces et Docker peut contourner les règles ufw",
+          "Aucun, ufw filtre le port",
+          "PostgreSQL n'écoute que sur localhost"
+        ],
+        "correct": 1,
+        "explanation": "Docker insère ses propres règles de pare-feu : un port publié sans adresse est joignable sur toutes les interfaces malgré ufw. Il faut publier sur 127.0.0.1 ou ne pas publier (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "exposition-reseau",
+          "docker"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Où trouver la valeur effective et l'origine d'un paramètre PostgreSQL ?",
+        "options": [
+          "Dans pg_hba.conf",
+          "Dans la vue pg_settings (colonnes setting, source, sourcefile)",
+          "Dans les journaux de démarrage seulement",
+          "Uniquement dans postgresql.conf"
+        ],
+        "correct": 1,
+        "explanation": "Un paramètre peut être surchargé par postgresql.auto.conf, la ligne de commande ou ALTER ROLE ... SET : pg_settings donne la valeur réelle et sa source (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "audit-configuration"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quels rôles prédéfinis PostgreSQL faut-il considérer comme équivalents à un accès au système hôte ?",
+        "options": [
+          "pg_execute_server_program, pg_read_server_files et pg_write_server_files",
+          "pg_maintain et pg_checkpoint",
+          "pg_monitor et pg_read_all_stats",
+          "pg_signal_backend uniquement"
+        ],
+        "correct": 0,
+        "explanation": "Ces rôles permettent de lire ou écrire des fichiers sur l'hôte et d'exécuter des programmes (COPY ... PROGRAM) : à ne jamais accorder sans raison (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "fonctionnalites-dangereuses"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel référentiel publie des guides de durcissement contrôle par contrôle pour PostgreSQL, MySQL, SQL Server et MongoDB ?",
+        "options": [
+          "OWASP Top 10",
+          "ISO/IEC 27005",
+          "CIS Benchmarks",
+          "MITRE ATT&CK"
+        ],
+        "correct": 2,
+        "explanation": "Les CIS Benchmarks fournissent, pour chaque moteur, des contrôles avec procédures d'audit et de remédiation, classés en niveaux 1 et 2 (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "cis-benchmarks"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi appliquer rapidement les versions mineures de PostgreSQL (par exemple 18.6 vers 18.7) ?",
+        "options": [
+          "Elles sont obligatoires uniquement en cloud",
+          "Elles changent le format des données et imposent pg_upgrade",
+          "Elles corrigent des vulnérabilités sans changer le format des données",
+          "Elles ajoutent de nouvelles fonctionnalités SQL majeures"
+        ],
+        "correct": 2,
+        "explanation": "Les versions mineures corrigent bogues et failles (52 vulnérabilités corrigées le 12 novembre 2026) et se déploient en redémarrant sur les nouveaux binaires (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "correctifs",
+          "versions"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Authentification et gestion des secrets",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi un hachage md5 de mot de passe PostgreSQL volé est-il si dangereux ?",
+        "options": [
+          "Il est équivalent au mot de passe pour le protocole d'authentification md5",
+          "Il révèle directement le mot de passe en clair",
+          "Il désactive TLS",
+          "Il permet de devenir superutilisateur automatiquement"
+        ],
+        "correct": 0,
+        "explanation": "La valeur md5 stockée suffit à s'authentifier avec le protocole md5, sans connaître le mot de passe ; SCRAM n'a pas ce défaut (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "scram-sha-256"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la bonne séquence de migration de md5 vers SCRAM-SHA-256 ?",
+        "options": [
+          "password_encryption, redéfinition des mots de passe, puis pg_hba.conf",
+          "Redémarrer le serveur suffit",
+          "Supprimer tous les rôles et les recréer",
+          "Modifier pg_hba.conf, puis password_encryption, puis les mots de passe"
+        ],
+        "correct": 0,
+        "explanation": "Changer pg_hba.conf en premier bloquerait les comptes encore en md5 : on change d'abord le format de stockage, on redéfinit les mots de passe, puis on durcit pg_hba.conf (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "scram-sha-256",
+          "migration"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel statut a l'authentification md5 dans PostgreSQL 18 ?",
+        "options": [
+          "Supprimée depuis PostgreSQL 14",
+          "Réservée aux connexions locales",
+          "Dépréciée, avec avertissement lors de la définition d'un mot de passe md5",
+          "Méthode recommandée par défaut"
+        ],
+        "correct": 2,
+        "explanation": "PostgreSQL 18 déprécie les mots de passe MD5 et émet un avertissement (désactivable par md5_password_warnings) ; leur suppression est annoncée pour une version future (chapitre 2).",
+        "difficulty": "easy",
+        "tags": [
+          "scram-sha-256",
+          "versions"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que garantit l'option `clientcert=verify-full` ajoutée à une ligne scram-sha-256 ?",
+        "options": [
+          "Que le client doit fournir un certificat valide dont le CN correspond au rôle ET le mot de passe",
+          "Que la connexion est en clair",
+          "Que le serveur présente un certificat valide",
+          "Que le mot de passe n'est plus demandé"
+        ],
+        "correct": 0,
+        "explanation": "C'est une authentification à deux facteurs : certificat client vérifié (CN = rôle) et mot de passe SCRAM (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "mtls"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi la méthode ldap de PostgreSQL impose-t-elle TLS côté client et côté annuaire ?",
+        "options": [
+          "Parce que le serveur reçoit le mot de passe en clair et le transmet à l'annuaire",
+          "Parce que LDAP ne fonctionne qu'en IPv6",
+          "Parce que l'annuaire chiffre les données de la base",
+          "Parce que Kerberos l'exige"
+        ],
+        "correct": 0,
+        "explanation": "Avec ldap, le mot de passe transite en clair du client au serveur puis du serveur à l'annuaire : hostssl et ldaps/StartTLS sont indispensables (chapitre 2).",
+        "difficulty": "hard",
+        "tags": [
+          "ldap",
+          "annuaire"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel avantage d'investigation apportent les identifiants dynamiques (Vault, OpenBao) ?",
+        "options": [
+          "Ils suppriment le besoin de TLS",
+          "Chaque instance d'application a son propre rôle temporaire, attribuable dans les journaux",
+          "Ils rendent la base plus rapide",
+          "Ils remplacent les GRANT"
+        ],
+        "correct": 1,
+        "explanation": "Un rôle temporaire par instance permet de savoir quelle instance a émis une requête suspecte, et il n'existe plus de mot de passe permanent à voler (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "secrets",
+          "identifiants-dynamiques"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi le verrouillage de compte après échecs est-il risqué pour un compte applicatif ?",
+        "options": [
+          "Il est impossible à configurer",
+          "Un attaquant peut verrouiller volontairement le compte et provoquer un déni de service",
+          "Il désactive l'audit",
+          "Il est interdit par PCI DSS"
+        ],
+        "correct": 1,
+        "explanation": "Le verrouillage protège les comptes humains mais peut être retourné en déni de service contre un compte de service ; on privilégie restriction réseau et alerte SIEM (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "force-brute"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Comment MySQL permet-il une rotation de mot de passe sans interruption ?",
+        "options": [
+          "En redémarrant le serveur",
+          "ALTER USER ... IDENTIFIED BY '...' RETAIN CURRENT PASSWORD, puis DISCARD OLD PASSWORD",
+          "SET GLOBAL validate_password.length = 0",
+          "FLUSH PRIVILEGES"
+        ],
+        "correct": 1,
+        "explanation": "Le double mot de passe accepte l'ancien et le nouveau pendant la transition, puis on retire l'ancien (chapitre 2).",
+        "difficulty": "hard",
+        "tags": [
+          "rotation",
+          "mysql"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Autorisations, moindre privilège et injection côté base",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi l'application ne doit-elle pas être propriétaire de ses tables ?",
+        "options": [
+          "Cela empêche les sauvegardes",
+          "PostgreSQL l'interdit",
+          "Le propriétaire a implicitement tous les droits, dont DROP, et échappe à la RLS non forcée",
+          "Le propriétaire ne peut pas lire ses tables"
+        ],
+        "correct": 2,
+        "explanation": "Le propriétaire peut modifier ou supprimer ses objets sans GRANT visible et n'est soumis à la RLS qu'avec FORCE ROW LEVEL SECURITY (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "moindre-privilege",
+          "row-level-security"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "À quoi sert ALTER DEFAULT PRIVILEGES ?",
+        "options": [
+          "À changer le propriétaire d'une table",
+          "À activer la RLS",
+          "À révoquer tous les droits existants",
+          "À définir les droits accordés automatiquement aux objets créés à l'avenir"
+        ],
+        "correct": 3,
+        "explanation": "GRANT ... ON ALL TABLES ne concerne que les tables existantes ; les privilèges par défaut couvrent les futures tables créées par un rôle donné (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "grant"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel rôle prédéfini donner à un agent de supervision qui ne doit pas lire les données ?",
+        "options": [
+          "pg_read_all_data",
+          "pg_write_all_data",
+          "pg_monitor",
+          "pg_execute_server_program"
+        ],
+        "correct": 2,
+        "explanation": "pg_monitor donne accès aux statistiques et à la configuration sans accès aux données métier (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "roles-predefinis"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans une politique RLS, quel est le rôle de la clause WITH CHECK ?",
+        "options": [
+          "Journaliser les accès",
+          "Accélérer les requêtes",
+          "Filtrer les lignes lues",
+          "Valider les lignes écrites (INSERT, UPDATE) pour empêcher d'écrire chez un autre locataire"
+        ],
+        "correct": 3,
+        "explanation": "USING filtre les lignes existantes ; WITH CHECK valide les lignes insérées ou modifiées (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "row-level-security"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quels rôles ignorent les politiques de Row-Level Security ?",
+        "options": [
+          "Aucun",
+          "Les superutilisateurs, les rôles BYPASSRLS et le propriétaire si la RLS n'est pas forcée",
+          "Les rôles membres de PUBLIC",
+          "Tous les rôles LOGIN"
+        ],
+        "correct": 1,
+        "explanation": "Ce sont les trois exceptions qui causent la plupart des fuites avec la RLS (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "row-level-security"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle protection apporte l'option security_barrier sur une vue ?",
+        "options": [
+          "Elle empêche l'optimiseur d'évaluer une fonction de l'utilisateur avant le filtre de la vue",
+          "Elle active pgAudit",
+          "Elle chiffre la vue",
+          "Elle rend la vue modifiable"
+        ],
+        "correct": 0,
+        "explanation": "Sans security_barrier, une fonction fournie par l'utilisateur peut voir des lignes censées être filtrées et les faire fuiter (chapitre 3).",
+        "difficulty": "hard",
+        "tags": [
+          "vues"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Comment sécuriser une fonction SECURITY DEFINER ?",
+        "options": [
+          "La rendre exécutable par PUBLIC",
+          "La faire appartenir à un superutilisateur",
+          "Utiliser log_statement = 'all'",
+          "Fixer son search_path (pg_temp en dernier), qualifier les noms et révoquer EXECUTE de PUBLIC"
+        ],
+        "correct": 3,
+        "explanation": "Comme un binaire SUID, elle doit figer son chemin de recherche et n'être exécutable que par le rôle prévu (chapitre 3).",
+        "difficulty": "hard",
+        "tags": [
+          "security-definer"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "En PL/pgSQL, comment construire une requête dynamique dont la colonne de tri est choisie par l'utilisateur ?",
+        "options": [
+          "Liste blanche des colonnes, format() avec %I pour l'identifiant et EXECUTE ... USING pour les valeurs",
+          "Concaténer la saisie avec ||",
+          "Utiliser quote_literal sur le nom de colonne",
+          "Échapper les apostrophes à la main"
+        ],
+        "correct": 0,
+        "explanation": "Les identifiants ne se paramètrent pas : liste blanche et %I ; les valeurs passent par USING (chapitre 3).",
+        "difficulty": "hard",
+        "tags": [
+          "sql-dynamique",
+          "injection-sql"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Chiffrement en transit, au repos et gestion des clés",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi sslmode=require ne protège-t-il pas contre l'homme du milieu ?",
+        "options": [
+          "Il n'est pas supporté par libpq",
+          "Il impose TLS 1.0",
+          "Il chiffre mais ne vérifie pas le certificat du serveur",
+          "Il ne chiffre pas"
+        ],
+        "correct": 2,
+        "explanation": "require chiffre sans authentifier le serveur ; seule verify-full vérifie l'autorité et le nom d'hôte (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "tls",
+          "sslmode"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que vérifie verify-full de plus que verify-ca ?",
+        "options": [
+          "Que le nom d'hôte correspond au certificat du serveur",
+          "Le mot de passe du client",
+          "La version de TLS",
+          "La révocation de l'autorité racine"
+        ],
+        "correct": 0,
+        "explanation": "verify-ca vérifie la signature par une autorité de confiance ; verify-full vérifie aussi le nom, empêchant un autre serveur de la même autorité de se faire passer pour la base (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "tls",
+          "sslmode"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Contre quelle menace TDE ne protège-t-il PAS ?",
+        "options": [
+          "Vol d'une sauvegarde physique hors du serveur",
+          "Copie des fichiers de données",
+          "Vol du disque",
+          "Injection SQL qui lit une table via le moteur"
+        ],
+        "correct": 3,
+        "explanation": "Le moteur déchiffre pour quiconque a les droits : une injection, un compte volé ou un DBA malveillant lisent les données en clair (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "tde"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle affirmation sur PostgreSQL communautaire est exacte en 2026 ?",
+        "options": [
+          "Il chiffre automatiquement toutes les tables",
+          "Il impose Always Encrypted",
+          "Il propose un TDE natif depuis la version 16",
+          "Il n'a pas de TDE natif ; on utilise le chiffrement de volume, une distribution tierce (pg_tde de Percona) ou le chiffrement de colonnes"
+        ],
+        "correct": 3,
+        "explanation": "Le TDE n'existe pas dans PostgreSQL communautaire ; des distributions comme Percona l'ajoutent (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "tde",
+          "postgresql"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel est le principal avantage du chiffrement d'enveloppe ?",
+        "options": [
+          "Il évite d'utiliser AES",
+          "Il supprime le besoin de sauvegarder les clés",
+          "Il rend les données recherchables",
+          "La clé maître ne quitte jamais le KMS et la rotation ne rechiffre que les clés de données"
+        ],
+        "correct": 3,
+        "explanation": "Les données sont chiffrées avec une DEK, elle-même chiffrée par la KEK du KMS : la KEK reste protégée, chaque usage est journalisé, la rotation est légère (chapitre 4).",
+        "difficulty": "hard",
+        "tags": [
+          "gestion-des-cles"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que se passe-t-il si le certificat TDE de SQL Server est perdu ?",
+        "options": [
+          "Seules les performances baissent",
+          "Rien, la DEK suffit",
+          "Les sauvegardes de la base chiffrée deviennent irrécupérables",
+          "SQL Server en régénère un automatiquement"
+        ],
+        "correct": 2,
+        "explanation": "Sans le certificat qui protège la DEK, aucune restauration n'est possible : il faut le sauvegarder dès l'activation, séparément (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "tde",
+          "sql-server"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi écrire la clé dans `pgp_sym_encrypt(donnee, 'ma_cle')` est-il dangereux ?",
+        "options": [
+          "La clé peut apparaître dans les journaux, pg_stat_statements et pg_stat_activity",
+          "pgcrypto ne supporte pas AES",
+          "La clé est envoyée au client",
+          "La fonction est obsolète"
+        ],
+        "correct": 0,
+        "explanation": "Le texte de la requête est journalisé et visible ; la clé doit être passée en paramètre ou le chiffrement fait côté application (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "pgcrypto"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel mécanisme MongoDB permet de requêter des champs chiffrés côté client sans que le serveur voie le clair ?",
+        "options": [
+          "WiredTiger chiffré",
+          "keyFile",
+          "Queryable Encryption",
+          "bindIp"
+        ],
+        "correct": 2,
+        "explanation": "Queryable Encryption chiffre côté client et autorise égalité, intervalles et, depuis 9.0, préfixe/suffixe/sous-chaîne (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "queryable-encryption",
+          "mongodb"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Journalisation, audit et détection",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi log_statement = 'all' n'est-il pas un véritable audit ?",
+        "options": [
+          "Il chiffre les journaux",
+          "Il est désactivé dans PostgreSQL 18",
+          "Il ne fonctionne qu'en local",
+          "Il journalise le texte reçu, pas les objets réellement accédés, et ne cible pas de table"
+        ],
+        "correct": 3,
+        "explanation": "Une requête passant par une vue ou du SQL dynamique ne révèle pas les tables lues ; c'est tout ou rien (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "journalisation"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Comment fonctionne l'audit objet de pgAudit ?",
+        "options": [
+          "On accorde à un rôle d'audit (pgaudit.role) les privilèges à tracer sur des objets précis",
+          "Il remplace les GRANT de l'application",
+          "Il journalise toutes les requêtes de tous les rôles",
+          "Il nécessite MySQL Enterprise"
+        ],
+        "correct": 0,
+        "explanation": "GRANT SELECT ON clients TO auditeur signifie : journaliser toute lecture de clients, par qui que ce soit (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "pgaudit"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi laisser pgaudit.log_parameter désactivé en général ?",
+        "options": [
+          "Il empêche l'audit objet",
+          "Les paramètres peuvent contenir des données personnelles ou des secrets",
+          "Il est incompatible avec jsonlog",
+          "Il ralentit TLS"
+        ],
+        "correct": 1,
+        "explanation": "Le journal d'audit deviendrait une copie non protégée de données sensibles (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "pgaudit",
+          "rgpd"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle mesure empêche un DBA malveillant d'effacer ses traces ?",
+        "options": [
+          "Utiliser un compte partagé",
+          "Stocker les journaux dans le répertoire PGDATA",
+          "Externaliser immédiatement les journaux vers un stockage qu'il n'administre pas, idéalement immuable",
+          "Désactiver log_connections"
+        ],
+        "correct": 2,
+        "explanation": "La séparation des tâches impose que les journaux quittent le serveur en temps réel vers une infrastructure hors de son contrôle (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "protection-des-journaux"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle option d'audit existe nativement dans MariaDB ?",
+        "options": [
+          "pgAudit",
+          "MySQL Enterprise Audit",
+          "SQL Server Audit",
+          "Le plugin server_audit (MariaDB Audit Plugin)"
+        ],
+        "correct": 3,
+        "explanation": "MariaDB fournit server_audit en standard ; MySQL Enterprise Audit est réservé à l'édition commerciale de MySQL (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "audit-mysql"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Une rafale d'erreurs SQLSTATE 42601 provenant du compte applicatif suggère surtout…",
+        "options": [
+          "Une sauvegarde en cours",
+          "Une rotation de mot de passe",
+          "Un redémarrage du serveur",
+          "Une tentative d'injection SQL"
+        ],
+        "correct": 3,
+        "explanation": "Les erreurs de syntaxe en série sont typiques d'un attaquant qui sonde une injection (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "detection",
+          "injection-sql"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle est la limite d'un outil DAM par capture réseau ?",
+        "options": [
+          "Il impose un agent sur chaque client",
+          "Il modifie les données",
+          "Il ne fonctionne qu'avec MongoDB",
+          "Il ne voit pas les connexions locales ni le trafic TLS non déchiffré"
+        ],
+        "correct": 3,
+        "explanation": "La sonde réseau est sans impact sur le serveur mais aveugle aux connexions locales et au trafic chiffré (chapitre 5).",
+        "difficulty": "hard",
+        "tags": [
+          "dam"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi un honeytoken produit-il peu de faux positifs ?",
+        "options": [
+          "Il est chiffré",
+          "Il bloque l'attaquant automatiquement",
+          "Aucune application légitime n'y accède jamais : tout accès est suspect par construction",
+          "Il est invisible pour les administrateurs"
+        ],
+        "correct": 2,
+        "explanation": "Une table ou une ligne leurre n'a aucun usage légitime ; son audit objet donne une alerte de haute fiabilité (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "honeytoken",
+          "detection"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Sauvegardes chiffrées, restauration testée et résilience",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi la réplication ne remplace-t-elle pas la sauvegarde ?",
+        "options": [
+          "Elle est trop lente",
+          "Elle n'existe pas sous PostgreSQL",
+          "Elle n'est pas chiffrée",
+          "Un DROP TABLE ou une altération logique se réplique immédiatement sur le secondaire"
+        ],
+        "correct": 3,
+        "explanation": "La réplication protège contre la panne matérielle, pas contre l'erreur ou l'action malveillante (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "sauvegarde"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que désigne le RPO ?",
+        "options": [
+          "Le nombre de copies de sauvegarde",
+          "La quantité maximale de données que l'on accepte de perdre, exprimée en temps",
+          "La durée maximale d'interruption",
+          "La taille d'une sauvegarde"
+        ],
+        "correct": 1,
+        "explanation": "Le RPO mesure la perte de données acceptable ; le RTO la durée d'interruption acceptable (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "rpo-rto"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel mécanisme permet de revenir à 14 h 31 après un DROP malveillant à 14 h 32 ?",
+        "options": [
+          "La sauvegarde physique avec archivage continu des journaux (PITR)",
+          "La réplication synchrone",
+          "Le masquage dynamique",
+          "Un pg_dump quotidien"
+        ],
+        "correct": 0,
+        "explanation": "On restaure la sauvegarde physique puis on rejoue les WAL jusqu'à recovery_target_time (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "pitr"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel avantage apporte le chiffrement asymétrique des sauvegardes ?",
+        "options": [
+          "Il supprime le besoin de hachage",
+          "Il rend la sauvegarde immuable",
+          "Le serveur n'a que la clé publique ; un attaquant qui le compromet ne peut pas lire les sauvegardes passées",
+          "Il est plus rapide"
+        ],
+        "correct": 2,
+        "explanation": "La clé privée de déchiffrement reste hors ligne ou dans un coffre (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "chiffrement-sauvegarde"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que signifie le « 0 » de la règle 3-2-1-1-0 ?",
+        "options": [
+          "Zéro jour de rétention",
+          "Zéro erreur lors des tests de restauration",
+          "Zéro copie dans le cloud",
+          "Zéro chiffrement"
+        ],
+        "correct": 1,
+        "explanation": "Trois copies, deux supports, une hors site, une hors ligne ou immuable, zéro erreur de restauration (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "immutabilite"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi le compte qui écrit les sauvegardes depuis la production ne doit-il avoir que PutObject ?",
+        "options": [
+          "Pour qu'un attaquant qui le vole ne puisse ni lire ni supprimer les sauvegardes",
+          "Pour accélérer l'envoi",
+          "Parce que S3 l'impose",
+          "Pour réduire les coûts"
+        ],
+        "correct": 0,
+        "explanation": "La séparation des identités met les sauvegardes hors de portée d'un attaquant administrateur de la production (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "immutabilite"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel outil PostgreSQL vérifie une sauvegarde pg_basebackup grâce à son manifeste ?",
+        "options": [
+          "pg_combinebackup",
+          "pg_restore",
+          "pg_amcheck",
+          "pg_verifybackup"
+        ],
+        "correct": 3,
+        "explanation": "pg_verifybackup contrôle les fichiers par rapport au manifeste ; pg_amcheck contrôle la cohérence des tables et index restaurés (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "restauration"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi dater la compromission avant de restaurer ?",
+        "options": [
+          "Une sauvegarde postérieure à l'intrusion peut réintroduire une porte dérobée",
+          "Parce que les sauvegardes expirent",
+          "Pour calculer la rançon",
+          "Pour choisir l'algorithme de chiffrement"
+        ],
+        "correct": 0,
+        "explanation": "Un rôle caché ou une fonction piégée présents dans la sauvegarde reviendraient avec elle (chapitre 6).",
+        "difficulty": "hard",
+        "tags": [
+          "restauration",
+          "reponse-incident"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — NoSQL, cloud managé et conformité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel réglage reste désactivé par défaut dans MongoDB Community et doit être activé ?",
+        "options": [
+          "security.authorization",
+          "Le moteur WiredTiger",
+          "L'écoute sur localhost",
+          "SCRAM-SHA-256"
+        ],
+        "correct": 0,
+        "explanation": "Depuis la 3.6, bindIp est localhost par défaut, mais l'autorisation reste désactivée : l'ouvrir au réseau sans l'activer expose la base (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "mongodb"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle est la défense principale contre l'injection d'opérateurs comme {\"$ne\": null} ?",
+        "options": [
+          "Augmenter le nombre de répliques",
+          "Chiffrer la collection",
+          "Valider le type des entrées côté application et rejeter les clés commençant par $",
+          "Activer l'audit"
+        ],
+        "correct": 2,
+        "explanation": "La cause est applicative : une chaîne attendue doit être une chaîne ; la base limite l'impact par rôles et validation de schéma (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "injection-nosql"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel rôle MongoDB ne faut-il jamais donner à une application ?",
+        "options": [
+          "Un rôle personnalisé limité à deux collections",
+          "read sur sa base",
+          "readWrite sur sa base",
+          "userAdminAnyDatabase"
+        ],
+        "correct": 3,
+        "explanation": "userAdminAnyDatabase permet de s'attribuer n'importe quel droit, équivalent pratique de root (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "mongodb",
+          "moindre-privilege"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le modèle de responsabilité partagée d'une base RDS, qu'est-ce qui reste à la charge du client ?",
+        "options": [
+          "L'exposition réseau, les comptes, l'activation du chiffrement et l'audit",
+          "Le matériel et l'hyperviseur",
+          "Les binaires du moteur",
+          "La sécurité physique du centre de données"
+        ],
+        "correct": 0,
+        "explanation": "Le fournisseur gère l'infrastructure ; la configuration de sécurité reste au client (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "cloud",
+          "responsabilite-partagee"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Comment chiffrer une instance RDS créée sans chiffrement ?",
+        "options": [
+          "Activer TDE dans PostgreSQL",
+          "Impossible",
+          "Copier un instantané en le chiffrant puis restaurer une nouvelle instance",
+          "Cocher l'option dans la console à chaud"
+        ],
+        "correct": 2,
+        "explanation": "Le chiffrement du stockage RDS se choisit à la création ; sinon on passe par une copie chiffrée d'instantané (chapitre 7).",
+        "difficulty": "hard",
+        "tags": [
+          "cloud",
+          "chiffrement"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Au sens du RGPD, les données pseudonymisées…",
+        "options": [
+          "restent des données personnelles, avec un risque réduit",
+          "ne sont plus des données personnelles",
+          "sont des données anonymes",
+          "ne peuvent plus être traitées"
+        ],
+        "correct": 0,
+        "explanation": "L'article 4(5) définit la pseudonymisation ; seules les données réellement anonymes sortent du champ du RGPD (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "pseudonymisation",
+          "rgpd"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un HMAC avec clé secrète est-il préférable à un SHA-256 simple pour pseudonymiser un e-mail ?",
+        "options": [
+          "Il est réversible",
+          "Sans la clé, on ne peut pas recalculer le pseudonyme en hachant des adresses connues",
+          "Il est imposé par MongoDB",
+          "Il est plus court"
+        ],
+        "correct": 1,
+        "explanation": "Un SHA-256 simple s'inverse par dictionnaire d'adresses ; la clé du HMAC est l'information supplémentaire conservée séparément (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "pseudonymisation"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi le masquage dynamique n'est-il pas une frontière de sécurité ?",
+        "options": [
+          "Il désactive les GRANT",
+          "Il modifie les données stockées",
+          "Un utilisateur qui écrit des requêtes peut inférer les valeurs par des filtres WHERE successifs",
+          "Il n'existe que dans MongoDB"
+        ],
+        "correct": 2,
+        "explanation": "Les filtres portent sur les vraies valeurs : une recherche par dichotomie reconstitue la donnée (chapitre 7).",
+        "difficulty": "hard",
+        "tags": [
+          "masquage"
+        ]
+      }
+    ]
+  }
+}

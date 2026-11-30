@@ -69,20 +69,20 @@
       "explanation": "BOLA (API1:2023) est reconnue comme la vulnérabilité API la plus critique et la plus répandue."
     },
     {
-      "id": "e5",
+      "id": "e56",
       "tags": [
         "owasp-api"
       ],
-      "correct": 0,
+      "correct": 1,
       "options": [
-        "Parce que chaque endpoint correspond souvent à une action précise sur une ressource précise",
-        "Parce que les API n'utilisent jamais d'authentification",
-        "Parce que les API sont toujours plus lentes que les applications web",
-        "Parce que les API ne peuvent pas être testées automatiquement"
+        "API1:2023 et A01:2025 désignent exactement la même catégorie",
+        "L'OWASP API Security Top 10 en est à l'édition 2023, distincte de l'OWASP Top 10 généraliste révisé en 2025",
+        "L'OWASP API Security Top 10 a été remplacé par l'OWASP Top 10 2025",
+        "L'OWASP Top 10 2025 ne traite plus du contrôle d'accès"
       ],
-      "question": "Pourquoi les API déplacent-elles le centre de gravité des vulnérabilités vers le contrôle d'accès au niveau de chaque objet ?",
-      "difficulty": "medium",
-      "explanation": "La structure orientée ressources des API expose plus directement et plus granulairement le contrôle d'accès à chaque objet."
+      "question": "Quelle affirmation est correcte au sujet des référentiels OWASP ?",
+      "difficulty": "easy",
+      "explanation": "Chapitre 2 : les deux listes coexistent ; on cite toujours l'identifiant complet avec l'année."
     },
     {
       "id": "e6",
@@ -185,20 +185,21 @@
       "explanation": "Une clé API est souvent statique et ne dispose pas nativement d'une portée limitée ou d'une expiration automatique, contrairement à OAuth 2.0/JWT."
     },
     {
-      "id": "e12",
+      "id": "e55",
       "tags": [
-        "graphql"
+        "graphql",
+        "persisted-queries"
       ],
-      "correct": 0,
+      "correct": 2,
       "options": [
-        "Un unique point d'entrée où le client précise les données qu'il souhaite récupérer",
-        "L'obligation d'utiliser exclusivement des clés API",
-        "L'absence totale de mutations possibles",
-        "Un nombre d'endpoints toujours supérieur à REST"
+        "Activer l'introspection uniquement en production",
+        "Accepter les mutations en GET pour la mise en cache",
+        "N'accepter que des requêtes persistées, identifiées par leur empreinte",
+        "Désactiver la pagination"
       ],
-      "question": "Qu'est-ce qui caractérise principalement une API GraphQL par rapport à une API REST ?",
-      "difficulty": "easy",
-      "explanation": "GraphQL expose généralement un seul point d'entrée, le client composant lui-même la structure exacte de sa requête."
+      "question": "Pour une API GraphQL consommée uniquement par ses propres applications, quelle mesure empêche l'attaquant de composer ses propres requêtes ?",
+      "difficulty": "medium",
+      "explanation": "Chapitre 4 : les requêtes persistées neutralisent imbrication malveillante, alias abusifs et reconnaissance."
     },
     {
       "id": "e13",
@@ -267,21 +268,21 @@
       "explanation": "Le mTLS exige une authentification mutuelle : les deux parties présentent un certificat, contrairement au TLS classique où seul le serveur s'authentifie."
     },
     {
-      "id": "e17",
+      "id": "e54",
       "tags": [
         "microservices",
-        "zero-trust"
+        "identite"
       ],
-      "correct": 0,
+      "correct": 3,
       "options": [
-        "Parce qu'un service compromis peut alors pivoter librement vers des services plus sensibles sans authentification rigoureuse",
-        "Parce qu'elle empêche systématiquement toute communication entre services",
-        "Parce qu'elle ralentit uniquement les performances réseau",
-        "Parce qu'elle ne concerne que les services exposés publiquement"
+        "Transmettre l'identifiant de l'utilisateur dans un en-tête X-User-Id",
+        "Réutiliser le même jeton d'origine dans tous les services",
+        "Ne transmettre aucune identité : le mTLS suffit",
+        "Échanger le jeton (RFC 8693) contre un jeton signé dont l'audience est restreinte au service aval"
       ],
-      "question": "Pourquoi la confiance réseau interne implicite est-elle dangereuse dans une architecture microservices ?",
+      "question": "Comment le service Commandes doit-il transmettre l'identité de l'utilisateur au service Paiement ?",
       "difficulty": "hard",
-      "explanation": "Sans vérification systématique, un service périphérique compromis peut servir de pivot vers des services critiques, comme un mouvement latéral en environnement Active Directory."
+      "explanation": "Chapitre 5 : le mTLS prouve l'identité du service, pas celle de l'utilisateur ; un jeton signé à audience restreinte, validé par chaque service, propage cette dernière."
     },
     {
       "id": "e18",
@@ -316,21 +317,21 @@
       "explanation": "Une dépendance malveillante ou compromise peut être intégrée par des milliers d'applications qui l'utilisent, sans que leur propre code source ne soit modifié."
     },
     {
-      "id": "e20",
+      "id": "e52",
       "tags": [
-        "typosquatting",
-        "supply-chain"
+        "slsa",
+        "sigstore"
       ],
       "correct": 0,
       "options": [
-        "Le typosquatting",
-        "Le batching",
-        "L'algorithme 'none'",
-        "Le BOLA"
+        "Une provenance signée décrivant comment, où et à partir de quel code source l'artefact a été construit",
+        "Un chiffrement obligatoire de toutes les dépendances",
+        "Un score de vulnérabilité des bibliothèques",
+        "Une liste des licences open source"
       ],
-      "question": "Quel type d'attaque consiste à publier un paquet malveillant sous un nom très proche d'un paquet légitime ?",
+      "question": "Quel élément est au cœur du cadre SLSA (version 1.2, pistes Build et Source) ?",
       "difficulty": "medium",
-      "explanation": "Le typosquatting espère qu'une erreur de frappe lors de l'installation profite au paquet malveillant plutôt qu'au paquet légitime."
+      "explanation": "Chapitre 6 : la provenance, signée par la plateforme de build à partir du niveau Build L2, relie l'artefact à son dépôt, son commit et son workflow."
     },
     {
       "id": "e21",
@@ -383,21 +384,23 @@
       "explanation": "Le DAST envoie des requêtes malveillantes à une application en cours d'exécution et observe ses réponses, sans jamais accéder au code source, comme un pentest."
     },
     {
-      "id": "e24",
+      "id": "e51",
       "tags": [
-        "sast",
-        "limite"
+        "priorisation",
+        "cvss",
+        "epss",
+        "kev"
       ],
-      "correct": 0,
+      "correct": 1,
       "options": [
-        "Il génère souvent de nombreux faux positifs",
-        "Il ne peut jamais analyser de code en JavaScript",
-        "Il bloque systématiquement tous les déploiements",
-        "Il ne fonctionne que sur des applications GraphQL"
+        "CVSS indique si la vulnérabilité est déjà exploitée",
+        "CVSS mesure la gravité, EPSS la probabilité d'exploitation prochaine, KEV l'exploitation avérée",
+        "EPSS remplace CVSS depuis la version 4.0",
+        "KEV attribue une note de 0 à 10"
       ],
-      "question": "Quelle limite du SAST nécessite un tri manuel des résultats ?",
+      "question": "Quelle affirmation décrit correctement CVSS 4.0, EPSS et le catalogue CISA KEV ?",
       "difficulty": "medium",
-      "explanation": "Le SAST génère souvent de nombreux faux positifs, ce qui impose un tri manuel des résultats détectés."
+      "explanation": "Chapitre 7 : ces trois indicateurs se complètent, avec le contexte d'exposition et d'atteignabilité."
     },
     {
       "id": "e25",
@@ -591,20 +594,20 @@
       ]
     },
     {
-      "id": "e36",
-      "question": "Que contient précisément l'en-tête (header) d'un JWT, selon la structure décrite dans ce cours ?",
-      "options": [
-        "L'algorithme de signature utilisé",
-        "L'identité de l'utilisateur et son rôle",
-        "La date d'expiration du jeton",
-        "Le secret de signature en clair"
-      ],
-      "correct": 0,
-      "explanation": "L'en-tête d'un JWT précise l'algorithme de signature utilisé. L'identité, le rôle et la date d'expiration figurent dans la charge utile (payload), tandis que le secret de signature n'est jamais inclus dans le jeton lui-même.",
-      "difficulty": "easy",
+      "id": "e53",
       "tags": [
         "jwt"
-      ]
+      ],
+      "correct": 0,
+      "options": [
+        "Elle utilise une clé ou une URL de clé fournie par l'en-tête du jeton (jwk, jku, x5u) au lieu des seules clés de l'émetteur configuré",
+        "Elle vérifie systématiquement l'audience",
+        "Elle impose l'algorithme RS256",
+        "Elle refuse les jetons expirés"
+      ],
+      "question": "Quelle erreur de validation permet à un attaquant de signer lui-même un JWT accepté par l'API ?",
+      "difficulty": "hard",
+      "explanation": "Chapitre 3 : laisser le jeton dicter la clé de vérification est la racine commune des failles JWT ; on n'utilise que le JWKS de l'émetteur attendu."
     },
     {
       "id": "e37",
@@ -778,39 +781,41 @@
       ]
     },
     {
-      "id": "e47",
-      "question": "Selon la synthèse de ce cours, le DevSecOps prolonge directement quel principe vu au chapitre 1 ?",
-      "options": [
-        "Le SSDLC",
-        "Le protocole OAuth 2.0",
-        "Le modèle STRIDE seul",
-        "Le mTLS"
-      ],
-      "correct": 0,
-      "explanation": "Le DevSecOps est présenté comme un prolongement direct du principe SSDLC (chapitre 1) : automatiser la sécurité à chaque étape du pipeline plutôt que de la confier à un contrôle final tardif et bloquant.",
-      "difficulty": "easy",
+      "id": "e49",
       "tags": [
-        "devsecops",
-        "ssdlc",
-        "synthese"
-      ]
+        "oauth2",
+        "rfc9700"
+      ],
+      "correct": 2,
+      "options": [
+        "Le code d'autorisation avec PKCE pour les applications mobiles",
+        "Le flux client credentials entre services",
+        "Le flux implicite, qui renvoie le jeton dans l'URL",
+        "L'échange de jetons (Token Exchange)"
+      ],
+      "question": "Selon la RFC 9700 et le projet OAuth 2.1, quel flux doit être abandonné ?",
+      "difficulty": "medium",
+      "explanation": "Chapitre 3 : le flux implicite (jeton dans l'URL) et le flux par mot de passe sont proscrits ; le code d'autorisation avec PKCE est la norme pour tous les clients."
     },
     {
-      "id": "e48",
-      "question": "Dans la synthèse finale du cours, quel chapitre traite spécifiquement des risques liés aux dépendances tierces via un SBOM ?",
-      "options": [
-        "Chapitre 5 — Microservices",
-        "Chapitre 6 — Chaîne d'approvisionnement logicielle",
-        "Chapitre 3 — OAuth 2.0 et JWT",
-        "Chapitre 4 — GraphQL"
-      ],
-      "correct": 1,
-      "explanation": "Le tableau de synthèse du chapitre 8 associe le chapitre 6 (Chaîne d'approvisionnement logicielle) à la maîtrise des risques des dépendances tierces avec un SBOM.",
-      "difficulty": "easy",
+      "id": "e50",
       "tags": [
-        "synthese",
-        "sbom"
-      ]
+        "ci-cd",
+        "supply-chain"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "options": [
+        "Épingler chaque action tierce par SHA de commit",
+        "Donner au GITHUB_TOKEN les droits d'écriture par défaut pour simplifier",
+        "Utiliser pull_request_target pour exécuter le code des forks avec les secrets",
+        "Restreindre le jeton de CI en lecture seule avec un bloc permissions"
+      ],
+      "question": "Quelles mesures protègent un pipeline GitHub Actions contre la compromission d'une action tierce ou de son jeton ? (2 réponses)",
+      "difficulty": "medium",
+      "explanation": "Chapitre 8 : SHA épinglés et permissions minimales ; pull_request_target avec du code externe et des droits étendus sont des erreurs classiques."
     }
   ],
   "passingPercentage": 70

@@ -183,7 +183,7 @@ Le RGPD, à son article 33, impose de notifier une violation de données personn
 | --- | --- | --- | --- |
 | RGPD, articles 33 et 34 | Tout responsable de traitement de données personnelles | 72 heures pour l'autorité ; personnes concernées dans les meilleurs délais si risque élevé | CNIL en France ; personnes concernées |
 | NIS2, article 23 | Entités essentielles et importantes | Alerte précoce sous 24 heures ; notification sous 72 heures ; rapport final sous un mois | CSIRT national ou autorité compétente |
-| DORA | Entités financières de l'Union européenne | Notification initiale, rapport intermédiaire et rapport final pour les incidents TIC majeurs, selon des délais fixés par les normes techniques associées | Autorité de supervision financière |
+| DORA, article 19, et règlement délégué (UE) 2025/301 | Entités financières de l'Union européenne | Incident TIC majeur : notification initiale sous 4 heures après sa classification comme majeur et au plus tard 24 heures après en avoir eu connaissance ; rapport intermédiaire sous 72 heures après la notification initiale ; rapport final au plus tard un mois après le dernier rapport intermédiaire | Autorité de supervision financière |
 
 Ces délais ont une conséquence directe sur la rédaction : on n'attend pas d'avoir tout compris pour notifier. Une notification initiale peut être incomplète, à condition de le dire et de la compléter ensuite. C'est pourquoi beaucoup d'organisations préparent des **modèles de notification** pré-remplis, intégrés à leurs runbooks, avec les champs attendus par l'autorité : nature de l'incident, catégories et nombre approximatif de personnes et de données concernées, conséquences probables, mesures prises.
 

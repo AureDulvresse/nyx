@@ -71,7 +71,7 @@ roleRef:
 ```
 
 <WarningCallout>
-L'erreur la plus fréquente est d'utiliser un `ClusterRoleBinding` « parce que ça marche partout » — c'est exactement ce qu'il faut éviter. Un `ClusterRoleBinding` donne les permissions **dans tous les namespaces**, y compris ceux qui contiennent des secrets sensibles (`kube-system`, `billing`, etc.). Toujours préférer un `Role` + `RoleBinding` scopé, et ne réserver les `ClusterRole` qu'aux besoins réellement transverses (ex: un opérateur de monitoring).
+L'erreur la plus fréquente est d'utiliser un `ClusterRoleBinding` « parce que ça marche partout » — c'est exactement ce qu'il faut éviter. Un `ClusterRoleBinding` donne les permissions **dans tous les namespaces**, y compris ceux qui contiennent des secrets sensibles (`kube-system`, `billing`, etc.). Toujours préférer un `Role` + `RoleBinding` scopé, et ne réserver les `ClusterRole` qu'aux besoins réellement transverses (ex. : un opérateur de monitoring).
 </WarningCallout>
 
 ```bash
@@ -368,7 +368,7 @@ La première erreur est de **donner `cluster-admin` à la CI** ou à un opérate
 
 On voit aussi des **politiques d'admission en `failurePolicy: Ignore`** : si le webhook tombe, tout passe sans contrôle. Autre classique, **croire que le namespace est une frontière de sécurité** : sans NetworkPolicy, sans RBAC et sans Pod Security, deux namespaces partagent le même réseau et les mêmes nœuds. Enfin, beaucoup d'équipes **activent le chiffrement au repos sans réécrire les secrets existants**, qui restent alors en clair dans etcd.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) — lab devops-001, « Le Pipeline Compromis »
 
@@ -393,7 +393,7 @@ On voit aussi des **politiques d'admission en `failurePolicy: Ignore`** : si le 
 - ValidatingAdmissionPolicy (CEL, stable en 1.30), Gatekeeper (Rego) et Kyverno (YAML) permettent des règles d'admission personnalisées.
 - Un deny-all egress doit toujours autoriser le DNS ; `automountServiceAccountToken: false` supprime le jeton inutile ; kube-bench, Kubescape et trivy k8s automatisent l'audit.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi un `ClusterRoleBinding` est-il souvent une erreur quand un simple `Role` + `RoleBinding` namespacé suffirait ?
 2. Que se passe-t-il par défaut sur le trafic pod-à-pod tant qu'aucune NetworkPolicy n'a été appliquée à un namespace ?

@@ -1,77 +1,212 @@
 [
   {
     "id": "intro-cyber-001",
+    "chapter": 1,
     "front": "Quelles sont les trois propriétés de la triade CIA ?",
     "back": "Confidentialité, Intégrité et Disponibilité — les trois piliers de toute analyse de sécurité."
   },
   {
     "id": "intro-cyber-002",
+    "chapter": 1,
     "front": "APT (Advanced Persistent Threat)",
     "back": "Groupe d'attaquants sophistiqués, souvent étatiques, menant des campagnes d'intrusion longues et discrètes."
   },
   {
     "id": "intro-cyber-003",
+    "chapter": 1,
     "front": "Une attaque DDoS de plusieurs heures sans vol de données touche quelle propriété de la CIA ?",
     "back": "La disponibilité — le service devient inaccessible, sans atteinte à la confidentialité ni à l'intégrité."
   },
   {
     "id": "intro-cyber-004",
+    "chapter": 2,
     "front": "Quelle est la seule différence entre un hacker éthique et un cybercriminel ?",
     "back": "L'autorisation écrite préalable du propriétaire du système, définissant le périmètre et les règles du test."
   },
   {
     "id": "intro-cyber-005",
+    "chapter": 2,
     "front": "Loi Godfrain",
     "back": "Loi française (art. 323-1 du Code pénal) réprimant l'accès ou le maintien frauduleux dans un système informatique."
   },
   {
     "id": "intro-cyber-006",
+    "chapter": 2,
     "front": "Quel délai est généralement considéré comme standard avant une divulgation publique responsable ?",
     "back": "90 jours, le temps laissé à l'organisation pour corriger la vulnérabilité découverte."
   },
   {
     "id": "intro-cyber-007",
+    "chapter": 3,
     "front": "Quelles sont les 5 phases d'un pentest selon le référentiel CEH ?",
     "back": "Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks."
   },
   {
     "id": "intro-cyber-008",
+    "chapter": 3,
     "front": "Reconnaissance passive",
     "back": "Collecte d'informations sans interaction directe avec la cible (OSINT, whois, réseaux sociaux) — indétectable par elle."
   },
   {
     "id": "intro-cyber-009",
+    "chapter": 3,
     "front": "Cyber Kill Chain",
     "back": "Modèle défensif de Lockheed Martin en 7 étapes, de la reconnaissance jusqu'aux « actions sur objectifs » (exfiltration, chiffrement, sabotage…), utilisé par les SOC."
   },
   {
     "id": "intro-cyber-010",
+    "chapter": 4,
     "front": "Quelle est la différence entre une vulnérabilité et un risque ?",
     "back": "La vulnérabilité est une faiblesse du système ; le risque est la probabilité qu'une menace l'exploite, pondérée par l'impact."
   },
   {
     "id": "intro-cyber-011",
+    "chapter": 4,
     "front": "Risque résiduel",
     "back": "Risque qui subsiste après application des mesures de sécurité ; jamais nul, il doit être accepté formellement par la direction."
   },
   {
     "id": "intro-cyber-012",
+    "chapter": 4,
     "front": "Quelles sont les quatre stratégies de traitement d'un risque ?",
     "back": "Éviter, réduire (mitiger), transférer et accepter."
   },
   {
     "id": "intro-cyber-013",
+    "chapter": 5,
     "front": "GRC (Gouvernance, Risque, Conformité)",
-    "back": "Famille de métiers cybersécurité incluant RSSI, auditeur ISO 27001 et DPO, centrée sur la gouvernance de la sécurité."
+    "back": "Famille de métiers centrée sur la gouvernance de la sécurité : RSSI, consultant ou auditeur ISO 27001, risk manager, DPO."
   },
   {
     "id": "intro-cyber-014",
+    "chapter": 5,
     "front": "Pourquoi est-il déconseillé de viser l'OSCP sans bases solides en Linux et réseaux ?",
     "back": "La difficulté ressentie vient alors des fondamentaux manquants, pas du pentest lui-même, ce qui démotive inutilement."
   },
   {
     "id": "intro-cyber-015",
+    "chapter": 5,
     "front": "Quel est l'ordre logique du parcours de certifications proposé par Nyx ?",
-    "back": "Security+ ou CEH en base, puis eJPT, PNPT, et enfin OSCP, avec des branches spécialisées GCFE ou CISSP."
+    "back": "Security+ ou CEH en socle (pas forcément les deux), puis eJPT, PNPT et enfin OSCP+, avec des branches spécialisées : GCFE pour la forensique, CISSP pour le management après plusieurs années d'expérience."
+  },
+  {
+    "id": "intro-cyber-016",
+    "chapter": 1,
+    "front": "Actif, menace, vulnérabilité, impact : définis chacun en une ligne.",
+    "back": "Actif : ce qui a de la valeur. Menace : cause potentielle d'un incident. Vulnérabilité : faiblesse exploitable. Impact : conséquence d'un incident."
+  },
+  {
+    "id": "intro-cyber-017",
+    "chapter": 1,
+    "front": "Selon le Verizon DBIR 2026, quel est le premier vecteur d'accès initial des violations ?",
+    "back": "L'exploitation de vulnérabilités (environ 31 %), surtout des failles connues non corrigées, devant l'abus d'identifiants (environ 13 %)."
+  },
+  {
+    "id": "intro-cyber-018",
+    "chapter": 1,
+    "front": "Défense en profondeur",
+    "back": "Empiler plusieurs couches de protection indépendantes (filtrage, durcissement, MFA, détection, sauvegardes) pour que la défaillance de l'une ne suffise pas à tout compromettre."
+  },
+  {
+    "id": "intro-cyber-019",
+    "chapter": 1,
+    "front": "Moindre privilège",
+    "back": "Ne donner à chaque utilisateur, programme ou service que les droits strictement nécessaires à sa tâche, et seulement pour la durée nécessaire."
+  },
+  {
+    "id": "intro-cyber-020",
+    "chapter": 2,
+    "front": "Maintien frauduleux (art. 323-1 du Code pénal)",
+    "back": "Rester volontairement dans un système auquel on n'aurait pas dû accéder : puni même si l'accès initial était fortuit et sans intention de nuire."
+  },
+  {
+    "id": "intro-cyber-021",
+    "chapter": 2,
+    "front": "Que dit l'article 323-3-1 du Code pénal sur les outils offensifs ?",
+    "back": "Détenir ou diffuser un outil conçu pour commettre des atteintes aux STAD est puni, sauf motif légitime, notamment de recherche ou de sécurité informatique."
+  },
+  {
+    "id": "intro-cyber-022",
+    "chapter": 2,
+    "front": "security.txt (RFC 9116)",
+    "back": "Fichier publié à /.well-known/security.txt qui indique comment signaler une vulnérabilité : champs Contact, Expires, Policy, Preferred-Languages."
+  },
+  {
+    "id": "intro-cyber-023",
+    "chapter": 2,
+    "front": "Cyber Resilience Act : quelle obligation s'applique depuis le 11 septembre 2026 ?",
+    "back": "Les fabricants doivent signaler les vulnérabilités activement exploitées et les incidents graves via la plateforme unique de l'ENISA ; le reste du règlement s'applique le 11 décembre 2027."
+  },
+  {
+    "id": "intro-cyber-024",
+    "chapter": 3,
+    "front": "Boîte noire, grise, blanche",
+    "back": "Noire : presque aucune information (attaquant externe). Grise : un compte standard et quelques informations (la plus courante). Blanche : accès complet à l'architecture et au code."
+  },
+  {
+    "id": "intro-cyber-025",
+    "chapter": 3,
+    "front": "Les quatre phases de la NIST SP 800-115",
+    "back": "Planning, Discovery, Attack, Reporting ; on peut revenir d'Attack à Discovery quand un nouvel accès révèle de nouvelles cibles."
+  },
+  {
+    "id": "intro-cyber-026",
+    "chapter": 3,
+    "front": "MITRE ATT&CK v19 (avril 2026) : qu'est devenue la tactique Defense Evasion ?",
+    "back": "Elle a été scindée en Stealth (se fondre dans l'activité légitime) et Defense Impairment (affaiblir les défenses) : la matrice Enterprise compte désormais 15 tactiques."
+  },
+  {
+    "id": "intro-cyber-027",
+    "chapter": 3,
+    "front": "Pourquoi la phase Covering Tracks est-elle seulement simulée lors d'un pentest ?",
+    "back": "Effacer des journaux chez le client détruirait des preuves et nuirait à sa détection : on documente ce qu'un attaquant pourrait effacer et on vérifie la protection des journaux."
+  },
+  {
+    "id": "intro-cyber-028",
+    "chapter": 4,
+    "front": "SLE, ARO et ALE",
+    "back": "SLE = valeur de l'actif × facteur d'exposition (perte par incident) ; ARO = incidents attendus par an ; ALE = SLE × ARO (perte attendue par an)."
+  },
+  {
+    "id": "intro-cyber-029",
+    "chapter": 4,
+    "front": "CVSS, EPSS et KEV : que mesure chacun ?",
+    "back": "CVSS 4.0 : sévérité technique (0 à 10). EPSS : probabilité d'exploitation dans les 30 jours. KEV (CISA) : liste des vulnérabilités dont l'exploitation est avérée."
+  },
+  {
+    "id": "intro-cyber-030",
+    "chapter": 4,
+    "front": "Les six fonctions du NIST CSF 2.0",
+    "back": "Govern (ajoutée en 2.0), Identify, Protect, Detect, Respond, Recover."
+  },
+  {
+    "id": "intro-cyber-031",
+    "chapter": 4,
+    "front": "ISO/IEC 27001:2022 : combien de contrôles dans l'Annexe A, et en quels thèmes ?",
+    "back": "93 contrôles en quatre thèmes : organisationnels (A.5, 37), liés aux personnes (A.6, 8), physiques (A.7, 14), technologiques (A.8, 34)."
+  },
+  {
+    "id": "intro-cyber-032",
+    "chapter": 5,
+    "front": "Security+ : quelle version d'examen en novembre 2026 ?",
+    "back": "La SY0-801, lancée le 17 novembre 2026 ; la SY0-701 reste disponible en anglais jusqu'au 11 juin 2027. Même format : 90 questions maximum en 90 minutes."
+  },
+  {
+    "id": "intro-cyber-033",
+    "chapter": 5,
+    "front": "OSCP+",
+    "back": "Titre délivré depuis novembre 2024 aux lauréats de l'examen PEN-200 (23 h 45 d'examen, ensemble Active Directory, 24 h de rapport), valable trois ans, en plus de l'OSCP sans expiration."
+  },
+  {
+    "id": "intro-cyber-034",
+    "chapter": 5,
+    "front": "Conditions d'expérience du CISSP",
+    "back": "Cinq ans d'expérience rémunérée dans au moins deux des huit domaines (une année compensable par un diplôme ou une certification reconnue) ; sinon, on devient Associate of ISC2."
+  },
+  {
+    "id": "intro-cyber-035",
+    "chapter": 5,
+    "front": "Certification théorique ou pratique : quelle différence ?",
+    "back": "Théorique (QCM : Security+, CEH, CISSP) : étendue des connaissances, souvent exigée par les RH. Pratique (eJPT, PNPT, OSCP+) : test réel en lab, prouve un savoir-faire."
   }
 ]

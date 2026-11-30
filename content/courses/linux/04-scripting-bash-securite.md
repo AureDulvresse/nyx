@@ -72,6 +72,55 @@ done < targets.txt
 
 La construction `while IFS= read -r ip; do ... done < targets.txt` est un idiome à connaître par cœur : elle lit un fichier ligne par ligne, une ligne à la fois, en préservant l'intégralité du contenu. Le `IFS=` neutralise le découpage sur les espaces, et l'option `-r` empêche `read` d'interpréter les antislashs — sans elle, un chemin Windows ou une valeur contenant un `\` serait corrompu.
 
+## Codes de retour, guillemets et expansions
+
+### Le code de retour, langage commun des commandes
+
+Chaque commande renvoie en se terminant un **code de retour** (exit status) : `0` signifie le succès, toute autre valeur un échec. La variable spéciale `$?` contient le code de la dernière commande. Les opérateurs `&&` (« puis, si succès ») et `||` (« sinon ») s'appuient sur ce code pour enchaîner des actions conditionnelles en une ligne.
+
+```bash
+# grep -q ne renvoie rien à l'écran, seulement un code de retour
+grep -q "PermitRootLogin yes" /etc/ssh/sshd_config && echo "[!] Login root autorisé"
+
+# Créer le dossier de travail, ou abandonner proprement
+mkdir -p "$OUTDIR" || { echo "Impossible de créer $OUTDIR" >&2; exit 1; }
+
+# Afficher le code de retour de la dernière commande
+ls /inexistant; echo "code : $?"
+```
+
+Un script bien élevé respecte lui aussi cette convention : il se termine par `exit 0` en cas de succès et par un code non nul en cas d'erreur, ce qui permet de l'enchaîner à son tour dans un pipeline ou une tâche planifiée.
+
+### Les guillemets, première source de bugs
+
+Bash distingue trois formes de citation. Les **guillemets simples** `'...'` protègent tout : rien n'est interprété. Les **guillemets doubles** `"..."` laissent passer l'expansion des variables (`$VAR`) et des substitutions de commande (`$(...)`), mais empêchent le découpage en mots et l'expansion des jokers. Sans guillemets, la valeur est découpée sur les espaces puis soumise aux jokers (`*`, `?`) — c'est la cause de la majorité des bugs et de plusieurs failles.
+
+```bash
+FICHIER="rapport final.txt"
+touch "$FICHIER"
+ls -l $FICHIER     # échoue : ls reçoit deux arguments, "rapport" et "final.txt"
+ls -l "$FICHIER"   # correct : un seul argument
+
+echo '$HOME'       # affiche littéralement $HOME
+echo "$HOME"       # affiche /home/kali
+```
+
+### Expansions de paramètres utiles
+
+Bash sait transformer une variable sans appeler de programme externe. Quelques formes reviennent sans cesse dans les scripts de sécurité :
+
+| Syntaxe | Effet | Exemple avec `F=scan_10.10.0.10.xml` |
+| --- | --- | --- |
+| `${VAR:-defaut}` | Valeur par défaut si vide ou non définie | `${PORT:-80}` donne `80` |
+| `${VAR%.*}` | Retire la plus courte fin correspondant au motif | `${F%.*}` donne `scan_10.10.0.10` |
+| `${VAR#*_}` | Retire le plus court début correspondant au motif | `${F#*_}` donne `10.10.0.10.xml` |
+| `${#VAR}` | Longueur de la chaîne | `${#F}` donne `19` |
+| `${VAR//a/b}` | Remplace toutes les occurrences | `${F//./_}` remplace les points |
+
+<TipCallout>
+Installe **ShellCheck** (`sudo apt install shellcheck`) et passe-lui chacun de tes scripts : `shellcheck recon.sh`. Il détecte les variables non protégées par des guillemets, les `read` sans `-r`, les comparaisons mal écrites et des dizaines d'autres pièges, avec un lien vers l'explication de chaque avertissement.
+</TipCallout>
+
 ## Cas pratique : reconnaissance automatisée
 
 Assembler ces briques donne un script de reconnaissance réutilisable, qui organise ses résultats dans un répertoire dédié par cible.
@@ -130,6 +179,40 @@ done
 
 Une fonction comme `log()` centralise le format des messages : horodatage, niveau, texte. En l'appelant partout, tu obtiens une sortie homogène et facile à filtrer, ce qui simplifie grandement la rédaction du rapport final. Le mot-clé `local` confine une variable à la fonction, évitant qu'elle n'écrase une variable du script principal.
 
+## Cas pratique défensif : analyser les échecs de connexion SSH
+
+Bash sert autant à défendre qu'à attaquer. Ce script compte les échecs d'authentification SSH par adresse IP, à partir du journal systemd (ou d'un fichier `auth.log` sur un système qui en dispose), et signale les adresses qui dépassent un seuil — exactement ce que fait fail2ban, en version pédagogique.
+
+```bash
+#!/bin/bash
+set -euo pipefail
+
+SEUIL="${1:-10}"
+
+# Lire les journaux d'authentification : journald si disponible, sinon auth.log
+lire_journaux() {
+  if command -v journalctl >/dev/null 2>&1; then
+    journalctl -u ssh --since "24 hours ago" --no-pager
+  else
+    cat /var/log/auth.log
+  fi
+}
+
+# Extraire l'IP qui suit "from" dans les lignes d'échec, puis compter par IP
+lire_journaux \
+  | grep -E "Failed password|Invalid user" \
+  | grep -oE "from [0-9.]+" \
+  | awk '{print $2}' \
+  | sort | uniq -c | sort -rn \
+  | while read -r nombre ip; do
+      if (( nombre >= SEUIL )); then
+        echo "[ALERTE] $ip : $nombre échecs"
+      fi
+    done
+```
+
+La chaîne `sort | uniq -c | sort -rn` est un idiome à connaître : `uniq -c` compte les lignes identiques consécutives (d'où le premier `sort`), puis `sort -rn` classe les résultats par nombre décroissant. On l'utilise pour faire ressortir l'IP la plus bruyante d'un journal, l'URL la plus demandée d'un log web ou le port le plus fréquent d'un scan. La construction `(( ... ))` évalue une expression arithmétique entière, plus lisible que les anciens `[ "$a" -ge "$b" ]`.
+
 ## Traitement de texte : grep, sed et awk
 
 Automatiser la reconnaissance implique presque toujours de parser la sortie d'autres outils. Trois utilitaires couvrent l'essentiel des besoins, et savoir les enchaîner est une compétence de base attendue en pentest.
@@ -167,7 +250,7 @@ Un script mal écrit, surtout s'il tourne avec des privilèges élevés, devient
 <AttackDefenseTable rows={[
   { phase: "Injection de commande", attack: "Un script exécute eval sur une entrée utilisateur non filtrée", defense: "Ne jamais utiliser eval sur une entrée externe ; valider avec une regex stricte" },
   { phase: "Détournement de PATH", attack: "Un script privilégié appelle une commande sans chemin absolu", defense: "Toujours utiliser des chemins absolus (/usr/bin/id) dans les scripts à privilèges" },
-  { phase: "Fuite de secret", attack: "Un mot de passe passé en argument devient visible dans ps aux", defense: "Passer les secrets par variable d'environnement ou fichier à permissions restreintes" }
+  { phase: "Fuite de secret", attack: "Un mot de passe passé en argument devient visible dans ps aux", defense: "Lire le secret depuis un fichier en 600 ou le saisir avec read -s ; éviter la ligne de commande" }
 ]} />
 
 Le danger d'**eval** mérite une explication : cette commande exécute la chaîne qu'on lui donne comme du code Bash. Si cette chaîne provient d'une entrée utilisateur, un attaquant peut y glisser ses propres commandes — c'est une injection de commande directe. On évite `eval` sur toute entrée externe.
@@ -185,6 +268,8 @@ echo "Travail en cours avec $TMPFILE..."
 # ... traitement ...
 ```
 
+Pour les secrets, la ligne de commande est le pire endroit : tout utilisateur local peut lire les arguments d'un processus avec `ps`. Une variable d'environnement est moins exposée (seuls le propriétaire du processus et root lisent `/proc/PID/environ`), mais elle est héritée par tous les processus enfants. Le plus sûr reste de lire le secret dans un fichier en `600`, ou de le demander interactivement avec `read -rs MOT_DE_PASSE`, qui n'affiche pas la saisie et ne laisse aucune trace dans l'historique.
+
 La commande **trap** associe du code à un événement. Avec `trap '...' EXIT`, le code de nettoyage s'exécute quoi qu'il arrive — fin normale, erreur, ou interruption par Ctrl-C. C'est la garantie de ne jamais laisser traîner de fichier temporaire ni de processus orphelin, ce qui compte autant pour la propreté que pour la discrétion lors d'un test.
 
 <WarningCallout>
@@ -199,6 +284,8 @@ Un script qui s'exécute avec des privilèges élevés (bit SUID, tâche cron ro
 - **Employer `eval` sur une entrée externe**, ouvrant une injection de commande.
 - **Appeler des commandes sans chemin absolu dans un script privilégié**, exposant au détournement de PATH.
 - **Passer un mot de passe en argument**, où il reste visible par tous via `ps aux`.
+- **Compter avec `uniq -c` sans `sort` préalable** : `uniq` ne fusionne que les lignes identiques consécutives, le décompte est alors faux.
+- **Écrire `cd "$DIR"; rm -rf *` sans vérifier le `cd`** : si le répertoire n'existe pas, la suppression s'exécute dans le répertoire courant. `set -e` ou `cd "$DIR" || exit 1` évite la catastrophe.
 
 ## Angle offensif et défensif
 
@@ -217,6 +304,8 @@ Côté défensif, l'analyse des scripts présents sur un système fait partie de
   { title: "Lire un fichier de cibles ligne par ligne", description: "Crée un fichier de cibles puis parcours-le avec l'idiome while read -r.", code: "printf '10.10.0.10\\n10.10.0.11\\n' > targets.txt\nwhile IFS= read -r ip; do echo \"Traitement de $ip\"; done < targets.txt" },
   { title: "Parser une sortie avec awk", description: "Simule une sortie structurée et extrais-en une colonne précise.", code: "printf 'web,10.10.0.10\\ndb,10.10.0.11\\n' | awk -F',' '{print $2}'" },
   { title: "Nettoyer un fichier avec sed", description: "Remplace un motif dans un fichier en place et vérifie le résultat.", code: "echo 'ancien_domaine.lab' > note.txt\nsed -i 's/ancien_domaine/nouveau_domaine/g' note.txt\ncat note.txt" },
+  { title: "Classer par fréquence", description: "Simule un journal d'échecs de connexion et fais ressortir l'adresse la plus bruyante avec l'idiome sort, uniq -c, sort -rn.", code: "printf 'from 10.10.0.20\\nfrom 10.10.0.21\\nfrom 10.10.0.20\\nfrom 10.10.0.20\\n' > echecs.log\nawk '{print $2}' echecs.log | sort | uniq -c | sort -rn" },
+  { title: "Vérifier un script avec ShellCheck", description: "Installe ShellCheck et analyse ton script recon.sh. Corrige chaque avertissement signalé.", code: "sudo apt update && sudo apt install -y shellcheck\nshellcheck recon.sh" },
   { title: "Garantir le nettoyage avec trap", description: "Crée un fichier temporaire protégé par un trap EXIT et observe sa suppression automatique.", code: "bash -c 'set -e; TMP=$(mktemp); trap \"rm -f $TMP; echo nettoye\" EXIT; echo \"fichier: $TMP\"; ls -l $TMP'" }
 ]} />
 
@@ -229,6 +318,9 @@ Côté défensif, l'analyse des scripts présents sur un système fait partie de
 - grep filtre des lignes, sed transforme du texte en flux, awk extrait des colonnes.
 - Ne jamais utiliser `eval` sur une entrée externe ; toujours des chemins absolus dans un script privilégié ; jamais de secret en argument de commande.
 - `trap '...' EXIT` garantit le nettoyage même en cas d'interruption du script.
+- Le code de retour (`$?`, `0` = succès) pilote `&&`, `||` et `if` ; un script doit lui-même renvoyer un code significatif.
+- Les guillemets doubles empêchent le découpage en mots ; ShellCheck repère automatiquement ces erreurs.
+- `sort | uniq -c | sort -rn` classe les occurrences par fréquence, idiome de base de l'analyse de journaux.
 
 ## Questions de révision
 
@@ -240,3 +332,6 @@ Côté défensif, l'analyse des scripts présents sur un système fait partie de
 6. Que garantit un `trap '...' EXIT` dans un script qui manipule un fichier temporaire ?
 7. Pourquoi un script privilégié doit-il appeler ses commandes par un chemin absolu ?
 8. À quoi sert une fonction comme `log()` dans un script modulaire ?
+9. Que vaut `$?` après une commande réussie, et que fait l'opérateur `||` ?
+10. Pourquoi faut-il trier les lignes avant d'utiliser `uniq -c` ?
+11. Quelle est la différence entre `'$HOME'` et `"$HOME"` ?

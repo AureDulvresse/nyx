@@ -63,6 +63,46 @@ Gérer manuellement des certificats pour des dizaines de services, avec leur ém
 Le service mesh garantit une application cohérente du chiffrement mutuel sans dépendre de la rigueur de chaque équipe de développement. Il centralise aussi les politiques d'autorisation entre services (« Commandes peut appeler Paiement, Notification ne le peut pas ») et fournit une observabilité précieuse pour détecter des flux anormaux. Le standard **SPIFFE** (et son implémentation SPIRE) définit un format d'identité de service portable, utilisé par plusieurs de ces solutions.
 </TipCallout>
 
+Une identité SPIFFE prend la forme d'une URI, par exemple `spiffe://exemple.fr/ns/boutique/sa/commandes`, inscrite dans le certificat X.509 du service (on parle de SVID). L'autorisation ne repose donc plus sur une adresse IP, qui change à chaque redémarrage de conteneur, mais sur une identité cryptographique stable.
+
+Le modèle historique du service mesh place un proxy **sidecar** dans chaque pod. Istio propose aussi, depuis sa version 1.24 (fin 2024), un **mode ambient** sans sidecar, où un proxy par nœud assure le mTLS et un proxy optionnel par espace de noms traite les règles de niveau HTTP. Le principe de sécurité reste le même : chiffrement et identité gérés par l'infrastructure.
+
+### Exemple : mTLS strict et autorisation par service avec Istio
+
+```yaml
+# 1) Refuser tout trafic non mTLS dans l'espace de noms « boutique »
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: defaut
+  namespace: boutique
+spec:
+  mtls:
+    mode: STRICT          # PERMISSIVE accepte encore le clair : à n'utiliser qu'en migration
+---
+# 2) Seul le service Commandes peut appeler POST /paiements sur le service Paiement
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: paiement-autorise
+  namespace: boutique
+spec:
+  selector:
+    matchLabels:
+      app: paiement
+  action: ALLOW           # dès qu'une politique ALLOW existe, tout le reste est refusé
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/boutique/sa/commandes"]
+      to:
+        - operation:
+            methods: ["POST"]
+            paths: ["/paiements"]
+```
+
+Ces deux objets traduisent directement la matrice d'appels issue de la modélisation des menaces : le mode `STRICT` impose l'identité, la politique `ALLOW` applique le refus par défaut.
+
 ## Le service compromis comme pivot
 
 Dans une architecture sans authentification inter-services rigoureuse, un attaquant qui compromet un seul service périphérique, par exemple un service de notification peu critique et peu surveillé, peut ensuite l'utiliser comme pivot pour interroger librement des services bien plus sensibles comme le paiement ou les données personnelles. C'est exactement l'équivalent d'un mouvement latéral dans un environnement Active Directory (rappel du cours Cybersécurité Offensive).
@@ -79,11 +119,53 @@ Un service périphérique compromis peut servir de pivot vers des services plus 
   { title: "Observer et alerter", description: "Journaliser les appels inter-services et alerter sur un flux inhabituel, comme le service Notification qui appelle le service Paiement." },
 ]} />
 
+La segmentation réseau est la couche complémentaire, indépendante du service mesh : même si un proxy est mal configuré, le réseau lui-même refuse les flux non prévus. Dans Kubernetes, une `NetworkPolicy` exprime cette règle (elle n'est appliquée que si le plugin réseau du cluster la prend en charge, comme Calico ou Cilium).
+
+```yaml
+# Le pod Paiement n'accepte du trafic entrant que depuis les pods Commandes, sur le port 8443
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: paiement-entrant
+  namespace: boutique
+spec:
+  podSelector:
+    matchLabels:
+      app: paiement
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: commandes
+      ports:
+        - protocol: TCP
+          port: 8443
+```
+
 ## Propager l'identité de l'utilisateur
 
 Un appel inter-services porte deux identités : celle du **service** appelant (prouvée par le mTLS) et celle de l'**utilisateur** au nom de qui l'action est faite. Si le service Commandes appelle le service Paiement pour l'utilisateur 42, le service Paiement doit pouvoir vérifier que l'opération concerne bien l'utilisateur 42 et qu'il en a le droit. Transmettre simplement un identifiant d'utilisateur dans un en-tête que n'importe quel service pourrait forger est une erreur.
 
 Les pratiques recommandées consistent à propager un **jeton signé** (par exemple un JWT émis ou échangé par le serveur d'autorisation, chapitre 3), dont l'audience est restreinte au service destinataire, et que chaque service valide. Le mécanisme d'échange de jetons d'OAuth 2.0 (Token Exchange, RFC 8693) permet d'obtenir un jeton dédié à un service aval plutôt que de réutiliser partout le jeton d'origine.
+
+```text
+Échange de jeton (RFC 8693) : Commandes obtient un jeton réservé au service Paiement
+
+POST /token  (authentifié en mTLS par le service Commandes)
+  grant_type=urn:ietf:params:oauth:grant-type:token-exchange
+  subject_token=<jeton de l'utilisateur 42, audience api-commandes>
+  subject_token_type=urn:ietf:params:oauth:token-type:access_token
+  audience=api-paiement
+  scope=paiement:creer
+
+Réponse : un nouveau jeton, sub=user-4821, aud=api-paiement, durée de vie de quelques minutes,
+          portée réduite à paiement:creer -> inutilisable contre un autre service.
+```
+
+<WarningCallout>
+Un schéma très répandu et dangereux : l'API Gateway valide le jeton puis transmet aux services internes un en-tête du type `X-User-Id: 42`, que ces services croient sur parole. Si un service est joignable sans passer par la passerelle, ou si la passerelle ne supprime pas cet en-tête lorsqu'il arrive de l'extérieur, n'importe qui peut se faire passer pour n'importe quel utilisateur. Au minimum, la passerelle doit écraser ces en-têtes et les services ne doivent être joignables que par elle ; idéalement, on propage un jeton signé que chaque service vérifie.
+</WarningCallout>
 
 ## Gérer les secrets
 
@@ -124,9 +206,10 @@ L'erreur fondatrice est de croire le réseau interne sûr. Viennent ensuite : s�
 - Une architecture microservices multiplie les communications inter-services, chacune étant une frontière de confiance à sécuriser.
 - L'API Gateway protège la frontière externe, mais pas les échanges internes.
 - Le mTLS exige une authentification mutuelle : chaque service prouve son identité à l'autre.
-- Un service mesh applique le mTLS et les politiques d'autorisation de façon cohérente, sans dépendre de chaque équipe.
+- Un service mesh applique le mTLS et les politiques d'autorisation de façon cohérente, sans dépendre de chaque équipe ; avec Istio, mode STRICT et AuthorizationPolicy ALLOW traduisent la matrice d'appels.
+- Les identités de service (SPIFFE) remplacent les adresses IP comme base de l'autorisation ; les NetworkPolicy ajoutent une segmentation indépendante du mesh.
 - Un service périphérique compromis peut servir de pivot ; moindre privilège, autorisation par service et segmentation l'en empêchent.
-- L'identité utilisateur se propage par jeton signé à audience restreinte, et les secrets proviennent d'un gestionnaire dédié.
+- L'identité utilisateur se propage par jeton signé à audience restreinte (Token Exchange, RFC 8693), jamais par un en-tête X-User-Id cru sur parole ; les secrets proviennent d'un gestionnaire dédié.
 
 ## Questions de révision
 
@@ -137,3 +220,5 @@ L'erreur fondatrice est de croire le réseau interne sûr. Viennent ensuite : s�
 5. Pourquoi un service peu critique peut-il représenter un risque majeur s'il est compromis ?
 6. Pourquoi ne faut-il pas transmettre l'identité de l'utilisateur dans un simple en-tête non signé entre services ?
 7. Quelles mesures, en complément de l'authentification, limitent les communications entre microservices ?
+8. Pourquoi le mode PERMISSIVE du mTLS ne doit-il être qu'une étape de migration ?
+9. Qu'apporte l'échange de jetons (RFC 8693) par rapport à la réutilisation du jeton d'origine dans tous les services ?

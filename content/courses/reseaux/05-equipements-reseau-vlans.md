@@ -82,7 +82,7 @@ docker0          UP             02:42:5c:1e:8a:10 <BROADCAST,MULTICAST,UP,LOWER_
 
 ### Le point d'accès Wi-Fi
 
-Un **point d'accès** relie des clients sans fil au réseau filaire. Il peut diffuser plusieurs **SSID** (noms de réseau) et associer chacun à un VLAN différent : un SSID pour les salariés, un pour les invités, un pour les objets connectés. Le Wi-Fi étant un média partagé que l'on ne peut pas confiner aux murs du bâtiment, l'authentification et le chiffrement y sont essentiels. La norme actuelle est **WPA3**, avec SAE en mode personnel et 802.1X en mode entreprise ; WPA2 reste très répandu, tandis que WEP et WPA (TKIP) sont cassés et ne doivent plus être utilisés.
+Un **point d'accès** relie des clients sans fil au réseau filaire. Il peut diffuser plusieurs **SSID** (noms de réseau) et associer chacun à un VLAN différent : un SSID pour les salariés, un pour les invités, un pour les objets connectés. Le Wi-Fi étant un média partagé que l'on ne peut pas confiner aux murs du bâtiment, l'authentification et le chiffrement y sont essentiels. La norme actuelle est **WPA3**, avec SAE en mode personnel et 802.1X en mode entreprise ; WPA3 est d'ailleurs obligatoire sur la bande des 6 GHz (Wi-Fi 6E) et pour la certification Wi-Fi 7. WPA2 reste très répandu, tandis que WEP et WPA (TKIP) sont cassés et ne doivent plus être utilisés.
 
 ## Les VLANs : plusieurs réseaux logiques sur un seul réseau physique
 

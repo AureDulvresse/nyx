@@ -1,0 +1,29 @@
+{
+  "1": [
+    { "title": "IIA — Global Internal Audit Standards", "url": "https://www.theiia.org/en/standards/2024-standards/global-internal-audit-standards/", "type": "link" },
+    { "title": "IIA — Three Lines Model: Assurance and Advice in Support of Effective Governance (2026)", "url": "https://www.theiia.org/globalassets/site/resources/statements-of-position/tlm_assurance_advice_support_effective_gov_en.pdf", "type": "pdf" }
+  ],
+  "2": [
+    { "title": "ISO 19011:2026 — Lignes directrices pour l'audit des systèmes de management", "url": "https://www.iso.org/standard/88984.html", "type": "link" }
+  ],
+  "3": [
+    { "title": "IIA — Documents de l'IPPF et des Global Internal Audit Standards", "url": "https://www.theiia.org/en/standards/documents/", "type": "link" },
+    { "title": "ISACA — Frameworks, standards and models (ITAF, COBIT)", "url": "https://www.isaca.org/resources/frameworks-standards-and-models", "type": "link" }
+  ],
+  "4": [
+    { "title": "ISO/IEC 27007:2020 — Lignes directrices pour l'audit des SMSI", "url": "https://www.iso.org/standard/77802.html", "type": "link" },
+    { "title": "ISO/IEC 27001 — Présentation officielle", "url": "https://www.iso.org/standard/27001", "type": "link" }
+  ],
+  "5": [
+    { "title": "ANSSI — Référentiels d'exigences pour la qualification (PASSI)", "url": "https://cyber.gouv.fr/referentiels-dexigences-pour-la-qualification", "type": "link" },
+    { "title": "NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment", "url": "https://csrc.nist.gov/pubs/sp/800/115/final", "type": "article" }
+  ],
+  "6": [
+    { "title": "ANSSI — La directive NIS 2", "url": "https://cyber.gouv.fr/la-directive-nis-2", "type": "link" },
+    { "title": "PCI Security Standards Council — Document Library", "url": "https://www.pcisecuritystandards.org/document_library/", "type": "link" }
+  ],
+  "7": [
+    { "title": "COSO — Internal Control", "url": "https://www.coso.org/internal-control", "type": "link" },
+    { "title": "NIST — OSCAL (Open Security Controls Assessment Language)", "url": "https://pages.nist.gov/OSCAL/", "type": "tool" }
+  ]
+}

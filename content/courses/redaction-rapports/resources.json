@@ -1,12 +1,17 @@
 {
   "1": [
     {
-      "title": "OWASP Web Security Testing Guide — Reporting",
+      "title": "OWASP Web Security Testing Guide",
       "url": "https://owasp.org/www-project-web-security-testing-guide/",
       "type": "article"
     }
   ],
   "2": [
+    {
+      "title": "OWASP WSTG — Reporting (structure d'un rapport de test)",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/stable/5-Reporting/README",
+      "type": "article"
+    },
     {
       "title": "PTES — Reporting standard",
       "url": "http://www.pentest-standard.org/index.php/Reporting",
@@ -18,6 +23,36 @@
       "title": "FIRST — Calculateur CVSS 4.0",
       "url": "https://www.first.org/cvss/calculator/4.0",
       "type": "tool"
+    },
+    {
+      "title": "FIRST — Spécification CVSS 4.0",
+      "url": "https://www.first.org/cvss/v4.0/specification-document",
+      "type": "article"
+    },
+    {
+      "title": "FIRST — Exemples officiels CVSS 4.0 (comparaison avec 3.1)",
+      "url": "https://www.first.org/cvss/v4.0/examples",
+      "type": "article"
+    },
+    {
+      "title": "FIRST — Calculateur CVSS 3.1",
+      "url": "https://www.first.org/cvss/calculator/3.1",
+      "type": "tool"
+    },
+    {
+      "title": "OWASP Cheat Sheet — SQL Injection Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "type": "article"
+    },
+    {
+      "title": "CISA — Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "type": "link"
+    },
+    {
+      "title": "FIRST — EPSS (Exploit Prediction Scoring System)",
+      "url": "https://www.first.org/epss/",
+      "type": "link"
     }
   ],
   "4": [
@@ -25,6 +60,11 @@
       "title": "NIST SP 800-61r3 — Incident Response Recommendations",
       "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
       "type": "pdf"
+    },
+    {
+      "title": "Règlement délégué (UE) 2025/301 — délais de notification DORA",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj",
+      "type": "link"
     }
   ],
   "5": [

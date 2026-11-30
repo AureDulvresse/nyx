@@ -125,7 +125,7 @@ Quand une équipe réalise des dizaines de missions par an, les plateformes spé
 | Ghostwriter | Open source, développé par SpecterOps | Gestion des clients, des projets, de l'infrastructure de red team et d'une bibliothèque de findings | Gabarits Word et PowerPoint basés sur Jinja2 |
 
 <CehCallout>
-Les plateformes professionnelles comme PlexTrac ou Dradis existent précisément pour industrialiser cette logique de gabarit : une bibliothèque de findings réutilisables (ex: "Injection SQL générique") que le pentester adapte au cas rencontré plutôt que de rédiger à chaque fois depuis zéro.
+Les plateformes professionnelles comme PlexTrac ou Dradis existent précisément pour industrialiser cette logique de gabarit : une bibliothèque de findings réutilisables (ex. : "Injection SQL générique") que le pentester adapte au cas rencontré plutôt que de rédiger à chaque fois depuis zéro.
 </CehCallout>
 
 ### Les outils obsolètes à éviter
@@ -155,7 +155,7 @@ Voici un exemple de gabarit de fiche de vulnérabilité en Markdown. Les champs 
 | Champ            | Valeur                                              |
 |------------------|-----------------------------------------------------|
 | Sévérité         | [Critique / Élevée / Moyenne / Faible / Info]       |
-| Score CVSS 4.0   | [score] — [vecteur complet CVSS:4.0/AV:.../...]     |
+| Score CVSS 4.0   | [CVSS-B ou CVSS-BE] [score] — [vecteur CVSS:4.0/…]  |
 | Composant        | [URL, hôte, fonction]                               |
 | Statut           | [Nouveau / Déjà connu / Corrigé lors du contre-test] |
 | Références       | [CWE-xxx, catégorie OWASP avec année, ATT&CK Txxxx] |

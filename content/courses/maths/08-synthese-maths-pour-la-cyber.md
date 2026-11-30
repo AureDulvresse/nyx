@@ -55,7 +55,7 @@ Il n'est pas nécessaire de maîtriser parfaitement chaque notion de ce cours av
 Comprendre le PRINCIPE d'une notion mathématique (pourquoi le PGCD révèle une clé RSA compromise, pourquoi l'entropie mesure la robustesse d'un mot de passe) est largement suffisant en pratique professionnelle — il n'est pas nécessaire de savoir démontrer rigoureusement chaque théorème sous-jacent pour utiliser efficacement ces notions en pentest, en SOC ou en recherche.
 </WarningCallout>
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée (sans terminal)
 
@@ -70,7 +70,7 @@ Comprendre le PRINCIPE d'une notion mathématique (pourquoi le PGCD révèle une
 - La maîtrise du principe d'une notion suffit en pratique professionnelle — l'exhaustivité théorique n'est pas un prérequis.
 - Le choix du cours suivant (Algèbre Linéaire, Data Science, Analyse SOC) dépend de l'objectif personnel de chacun.
 
-## Questions de Révision
+## Questions de révision
 
 1. Quelle notion mathématique de ce cours explique pourquoi BloodHound peut calculer automatiquement un chemin d'attaque ?
 2. Pourquoi n'est-il pas nécessaire de démontrer rigoureusement chaque théorème mathématique pour utiliser efficacement ces notions en cybersécurité ?

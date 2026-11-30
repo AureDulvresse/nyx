@@ -2,76 +2,349 @@
   {
     "id": "securite-applications-api-001",
     "front": "Qu'est-ce que le SSDLC ?",
-    "back": "Le Secure Software Development Life Cycle intègre la sécurité à chaque étape du développement, plutôt qu'en test final, car une faille détectée tard coûte bien plus cher à corriger."
+    "back": "Le Secure Software Development Life Cycle intègre la sécurité à chaque étape du développement, plutôt qu'en test final, car une faille détectée tard coûte bien plus cher à corriger.",
+    "chapter": 1
   },
   {
     "id": "securite-applications-api-002",
     "front": "Que signifient les six lettres de STRIDE ?",
-    "back": "Spoofing, Tampering, Repudiation, Information disclosure, Denial of Service, Elevation of privilege — les six catégories de menaces du modèle de threat modeling."
+    "back": "Spoofing, Tampering, Repudiation, Information disclosure, Denial of Service, Elevation of privilege — les six catégories de menaces du modèle de threat modeling.",
+    "chapter": 1
   },
   {
     "id": "securite-applications-api-003",
     "front": "Qu'est-ce que BOLA (API1:2023) ?",
-    "back": "Broken Object Level Authorization : l'API vérifie l'authentification mais pas le droit d'accès à l'objet précis demandé, permettant d'accéder aux données d'un autre utilisateur en changeant un identifiant."
+    "back": "Broken Object Level Authorization : l'API vérifie l'authentification mais pas le droit d'accès à l'objet précis demandé, permettant d'accéder aux données d'un autre utilisateur en changeant un identifiant.",
+    "chapter": 2
   },
   {
     "id": "securite-applications-api-004",
     "front": "Différence entre BOLA et Excessive Data Exposure ?",
-    "back": "BOLA porte sur l'accès non autorisé à un objet entier ; l'Excessive Data Exposure survient quand l'API renvoie des champs sensibles en comptant, à tort, sur le client pour les filtrer."
+    "back": "BOLA porte sur l'accès non autorisé à un objet entier ; l'Excessive Data Exposure survient quand l'API renvoie des champs sensibles en comptant, à tort, sur le client pour les filtrer.",
+    "chapter": 2
   },
   {
     "id": "securite-applications-api-005",
     "front": "Rôle d'OAuth 2.0 ?",
-    "back": "Permettre à une application tierce d'accéder à des ressources pour le compte d'un utilisateur sans partager de mot de passe, via un token limité en portée (scope) et en durée."
+    "back": "Permettre à une application tierce d'accéder à des ressources pour le compte d'un utilisateur sans partager de mot de passe, via un token limité en portée (scope) et en durée.",
+    "chapter": 3
   },
   {
     "id": "securite-applications-api-006",
     "front": "Pourquoi ne jamais mettre de données sensibles en clair dans un JWT ?",
-    "back": "La charge utile d'un JWT est seulement encodée en base64, pas chiffrée : elle est lisible par quiconque intercepte le jeton, seule la signature garantit l'intégrité."
+    "back": "La charge utile d'un JWT est seulement encodée en Base64URL, pas chiffrée : elle est lisible par quiconque intercepte le jeton ; seule la signature garantit l'intégrité. Pour la confidentialité, il faut un JWE ou ne pas y mettre la donnée.",
+    "chapter": 3
   },
   {
     "id": "securite-applications-api-007",
     "front": "Pourquoi l'introspection GraphQL est-elle risquée en production ?",
-    "back": "Elle révèle instantanément le schéma complet de l'API (types, champs, opérations), équivalant à offrir gratuitement toute une phase de reconnaissance à un attaquant."
+    "back": "Elle révèle instantanément le schéma complet de l'API (types, champs, opérations), équivalant à offrir gratuitement toute une phase de reconnaissance à un attaquant.",
+    "chapter": 4
   },
   {
     "id": "securite-applications-api-008",
     "front": "Comment limiter le déni de service via des requêtes GraphQL imbriquées ?",
-    "back": "Limiter la profondeur d'imbrication, attribuer un coût de complexité par champ avec un seuil maximal, et appliquer un rate limiting sur le point d'entrée."
+    "back": "Limiter la profondeur d'imbrication, attribuer un coût de complexité par champ avec un seuil maximal, plafonner alias et batching, et appliquer un rate limiting pondéré ; pour ses propres clients, n'accepter que des requêtes persistées.",
+    "chapter": 4
   },
   {
     "id": "securite-applications-api-009",
     "front": "Qu'est-ce que le mTLS ?",
-    "back": "Le mutual TLS où client ET serveur (chaque microservice) présentent un certificat, garantissant une authentification mutuelle plutôt qu'à sens unique."
+    "back": "Le mutual TLS où client ET serveur (chaque microservice) présentent un certificat, garantissant une authentification mutuelle plutôt qu'à sens unique.",
+    "chapter": 5
   },
   {
     "id": "securite-applications-api-010",
     "front": "Pourquoi la confiance réseau interne implicite est-elle dangereuse en microservices ?",
-    "back": "Un service périphérique compromis (ex. notification) peut servir de pivot vers des services sensibles (paiement) si les appels internes ne sont pas authentifiés, comme un mouvement latéral en AD."
+    "back": "Un service périphérique compromis (ex. notification) peut servir de pivot vers des services sensibles (paiement) si les appels internes ne sont pas authentifiés, comme un mouvement latéral en AD.",
+    "chapter": 5
   },
   {
     "id": "securite-applications-api-011",
     "front": "Qu'est-ce qu'un SBOM ?",
-    "back": "Un Software Bill of Materials : inventaire exhaustif des composants logiciels et de leurs versions dans une application, permettant d'identifier immédiatement l'exposition à une nouvelle CVE."
+    "back": "Un Software Bill of Materials : inventaire exhaustif des composants logiciels et de leurs versions dans une application, permettant d'identifier immédiatement l'exposition à une nouvelle CVE.",
+    "chapter": 6
   },
   {
     "id": "securite-applications-api-012",
     "front": "Qu'est-ce que le typosquatting de paquet ?",
-    "back": "Un attaquant publie un paquet malveillant au nom très proche d'un paquet légitime, espérant qu'une faute de frappe à l'installation le fasse utiliser à sa place."
+    "back": "Un attaquant publie un paquet malveillant au nom très proche d'un paquet légitime, espérant qu'une faute de frappe à l'installation le fasse utiliser à sa place.",
+    "chapter": 6
   },
   {
     "id": "securite-applications-api-013",
     "front": "Différence entre DAST et SAST ?",
-    "back": "Le DAST teste l'application en cours d'exécution de l'extérieur, comme un pentest automatisé, sans accès au code source, contrairement au SAST qui analyse le code statique."
+    "back": "Le DAST teste l'application en cours d'exécution de l'extérieur, comme un pentest automatisé, sans accès au code source, contrairement au SAST qui analyse le code statique.",
+    "chapter": 7
   },
   {
     "id": "securite-applications-api-014",
     "front": "Que recherche un outil SCA ?",
-    "back": "Le Software Composition Analysis identifie les dépendances tierces contenant des vulnérabilités connues (CVE), par opposition au code propre analysé par le SAST."
+    "back": "Le Software Composition Analysis identifie les dépendances tierces contenant des vulnérabilités connues (CVE), par opposition au code propre analysé par le SAST.",
+    "chapter": 7
   },
   {
     "id": "securite-applications-api-015",
     "front": "Pourquoi une politique de blocage systématique en DevSecOps est-elle contre-productive ?",
-    "back": "Un pipeline qui bloque au moindre avertissement mineur finit par être contourné par les équipes sous pression de livraison ; seule une criticité graduée reste durablement respectée."
+    "back": "Un pipeline qui bloque au moindre avertissement mineur finit par être contourné par les équipes sous pression de livraison ; seule une criticité graduée reste durablement respectée.",
+    "chapter": 8
+  },
+  {
+    "id": "securite-applications-api-016",
+    "chapter": 1,
+    "front": "Quelles sont les quatre questions du Threat Modeling Manifesto ?",
+    "back": "Sur quoi travaillons-nous ? Qu'est-ce qui peut mal tourner ? Que faisons-nous pour y remédier ? Avons-nous fait du bon travail ?"
+  },
+  {
+    "id": "securite-applications-api-017",
+    "chapter": 1,
+    "front": "Qu'est-ce qu'une frontière de confiance dans un DFD ?",
+    "back": "Un point où les données passent d'une zone de confiance à une autre (ex. d'Internet vers le serveur) : on doit y authentifier, valider et autoriser."
+  },
+  {
+    "id": "securite-applications-api-018",
+    "chapter": 1,
+    "front": "Quelles sont les quatre décisions possibles face à une menace ?",
+    "back": "Atténuer, éliminer, transférer ou accepter — l'acceptation étant explicite, documentée, signée et réexaminée à date fixe."
+  },
+  {
+    "id": "securite-applications-api-019",
+    "chapter": 1,
+    "front": "Qu'est-ce qu'un cas d'abus (abuse case) ?",
+    "back": "Un scénario décrivant ce qu'un attaquant tenterait (« je change l'identifiant pour lire la commande d'un autre ») ; il devient un critère d'acceptation négatif et un test."
+  },
+  {
+    "id": "securite-applications-api-020",
+    "chapter": 1,
+    "front": "Quelles sont les quatre familles de pratiques du NIST SSDF ?",
+    "back": "PO préparer l'organisation, PS protéger le logiciel, PW produire un logiciel bien sécurisé, RV répondre aux vulnérabilités (SP 800-218 ; v1.1 en vigueur, v1.2 en projet)."
+  },
+  {
+    "id": "securite-applications-api-021",
+    "chapter": 2,
+    "front": "Qu'est-ce que BOPLA (API3:2023) ?",
+    "back": "Broken Object Property Level Authorization : fusion de l'exposition excessive de données et de l'assignation de masse ; on la corrige par des listes explicites de champs renvoyés et modifiables."
+  },
+  {
+    "id": "securite-applications-api-022",
+    "chapter": 2,
+    "front": "Qu'est-ce que BFLA (API5:2023) ?",
+    "back": "Broken Function Level Authorization : un utilisateur standard atteint une fonction réservée à un rôle supérieur ; défense : contrôle de rôle centralisé, refus par défaut, sur le couple méthode + route."
+  },
+  {
+    "id": "securite-applications-api-023",
+    "chapter": 2,
+    "front": "Que recouvre API4:2023 (Unrestricted Resource Consumption) ?",
+    "back": "L'absence de limites sur le débit, la taille des corps, la pagination, la durée et le coût des services tiers (SMS, IA) ; limites par identité, réponse 429 avec Retry-After."
+  },
+  {
+    "id": "securite-applications-api-024",
+    "chapter": 2,
+    "front": "Qu'est-ce que API6:2023 (Unrestricted Access to Sensitive Business Flows) ?",
+    "back": "L'automatisation abusive d'un flux métier légitime (achat en masse, réservation de créneaux) ; défense : limites métier, détection d'automatisation, friction ciblée."
+  },
+  {
+    "id": "securite-applications-api-025",
+    "chapter": 2,
+    "front": "Édition de l'OWASP API Security Top 10 en vigueur ?",
+    "back": "2023 — distincte de l'OWASP Top 10 généraliste révisé en 2025. On cite API1:2023, pas A01:2025."
+  },
+  {
+    "id": "securite-applications-api-026",
+    "chapter": 2,
+    "front": "Comment tester l'absence de BOLA sur sa propre API ?",
+    "back": "Avec deux comptes de même rôle et un compte de rôle inférieur : rejouer chaque requête de A avec le jeton de B et du rôle inférieur, puis en faire des tests d'intégration."
+  },
+  {
+    "id": "securite-applications-api-027",
+    "chapter": 3,
+    "front": "Que fait PKCE (RFC 7636) ?",
+    "back": "Le client envoie l'empreinte S256 d'un secret aléatoire (code_challenge) puis présente le secret (code_verifier) à l'échange : un code d'autorisation intercepté devient inutilisable."
+  },
+  {
+    "id": "securite-applications-api-028",
+    "chapter": 3,
+    "front": "Que proscrivent la RFC 9700 et OAuth 2.1 ?",
+    "back": "Le flux implicite et le flux par mot de passe (ROPC), les URI de redirection non exactes, les jetons dans l'URL ; PKCE devient obligatoire pour tout client utilisant le code d'autorisation."
+  },
+  {
+    "id": "securite-applications-api-029",
+    "chapter": 3,
+    "front": "Différence entre OAuth 2.0 et OpenID Connect ?",
+    "back": "OAuth 2.0 délègue une autorisation (que peut faire ce client ?) ; OpenID Connect ajoute l'authentification via un ID token JWT (qui est l'utilisateur ?)."
+  },
+  {
+    "id": "securite-applications-api-030",
+    "chapter": 3,
+    "front": "Qu'est-ce qu'un jeton lié à l'émetteur (sender-constrained) ?",
+    "back": "Un jeton utilisable seulement avec une clé privée du client légitime : DPoP (RFC 9449) ou mTLS (RFC 8705). Un jeton volé seul ne suffit pas, contrairement à un bearer token."
+  },
+  {
+    "id": "securite-applications-api-031",
+    "chapter": 3,
+    "front": "Qu'est-ce que le modèle BFF pour une application navigateur ?",
+    "back": "Backend For Frontend : un serveur mène le flux OAuth et garde les jetons ; le navigateur n'a qu'un cookie HttpOnly, Secure, SameSite, donc rien à voler par XSS."
+  },
+  {
+    "id": "securite-applications-api-032",
+    "chapter": 3,
+    "front": "Quelles vérifications imposer lors de la validation d'un JWT ?",
+    "back": "Algorithme fixé côté serveur (jamais lu dans l'en-tête), clés du seul JWKS de l'émetteur (ignorer jwk/jku/x5u), iss, aud, exp, nbf et type de jeton."
+  },
+  {
+    "id": "securite-applications-api-033",
+    "chapter": 4,
+    "front": "Pourquoi le batching GraphQL contourne-t-il une limitation de débit naïve ?",
+    "back": "Il regroupe de nombreuses opérations dans un seul envoi HTTP : une limite qui compte les requêtes HTTP ne voit qu'une requête. Il faut compter chaque opération."
+  },
+  {
+    "id": "securite-applications-api-034",
+    "chapter": 4,
+    "front": "Où placer l'autorisation dans une API GraphQL ?",
+    "back": "Dans la couche métier appelée par chaque resolver, pour que la même règle s'applique quel que soit le chemin du graphe utilisé pour atteindre la donnée."
+  },
+  {
+    "id": "securite-applications-api-035",
+    "chapter": 4,
+    "front": "Que sont les requêtes persistées GraphQL ?",
+    "back": "Des opérations enregistrées au build sous leur empreinte SHA-256 ; en production le serveur refuse toute requête inconnue. Idéal pour une API consommée par ses seuls clients."
+  },
+  {
+    "id": "securite-applications-api-036",
+    "chapter": 4,
+    "front": "Pourquoi désactiver les suggestions de champs GraphQL en production ?",
+    "back": "Les messages « Did you mean… ? » permettent de reconstituer le schéma même sans introspection (outils comme Clairvoyance)."
+  },
+  {
+    "id": "securite-applications-api-037",
+    "chapter": 4,
+    "front": "Quel risque CSRF propre à GraphQL ?",
+    "back": "Un serveur qui accepte des mutations en GET ou en formulaire avec une authentification par cookie ; parade : POST JSON uniquement, en-tête personnalisé, cookies SameSite."
+  },
+  {
+    "id": "securite-applications-api-038",
+    "chapter": 5,
+    "front": "Rôle d'un service mesh (Istio, Linkerd) ?",
+    "back": "Appliquer automatiquement le mTLS (certificats courts renouvelés), les politiques d'autorisation entre services et l'observabilité, sans dépendre de chaque équipe."
+  },
+  {
+    "id": "securite-applications-api-039",
+    "chapter": 5,
+    "front": "Qu'est-ce que SPIFFE ?",
+    "back": "Un standard d'identité de service portable : une URI (spiffe://domaine/…) inscrite dans un certificat (SVID), qui remplace l'adresse IP comme base de l'autorisation."
+  },
+  {
+    "id": "securite-applications-api-040",
+    "chapter": 5,
+    "front": "Mode STRICT vs PERMISSIVE du mTLS Istio ?",
+    "back": "STRICT refuse tout trafic non mTLS ; PERMISSIVE accepte encore le clair et ne doit servir qu'en migration."
+  },
+  {
+    "id": "securite-applications-api-041",
+    "chapter": 5,
+    "front": "À quoi sert l'échange de jetons (RFC 8693) entre microservices ?",
+    "back": "Obtenir un jeton dédié au service aval (audience et portée réduites, courte durée) plutôt que de réutiliser partout le jeton d'origine."
+  },
+  {
+    "id": "securite-applications-api-042",
+    "chapter": 5,
+    "front": "Pourquoi un en-tête X-User-Id transmis entre services est-il dangereux ?",
+    "back": "Si un service est joignable sans la passerelle ou si celle-ci ne l'écrase pas, n'importe qui peut usurper n'importe quel utilisateur ; préférer un jeton signé."
+  },
+  {
+    "id": "securite-applications-api-043",
+    "chapter": 6,
+    "front": "Qu'est-ce que la confusion de dépendances ?",
+    "back": "Un paquet public porte le nom d'un paquet interne et est installé à sa place ; parade : résoudre les noms internes uniquement depuis le registre interne et réserver ses scopes."
+  },
+  {
+    "id": "securite-applications-api-044",
+    "chapter": 6,
+    "front": "Quels sont les niveaux de la piste Build de SLSA 1.2 ?",
+    "back": "L0 aucune garantie ; L1 provenance existante ; L2 build hébergé avec provenance signée ; L3 plateforme durcie, builds isolés, provenance infalsifiable. SLSA 1.2 ajoute une piste Source."
+  },
+  {
+    "id": "securite-applications-api-045",
+    "chapter": 6,
+    "front": "Qu'est-ce que la signature sans clé de Sigstore ?",
+    "back": "Le signataire s'authentifie par OIDC, Fulcio délivre un certificat de quelques minutes, la signature est inscrite dans Rekor ; on vérifie ensuite l'identité et l'émetteur attendus."
+  },
+  {
+    "id": "securite-applications-api-046",
+    "chapter": 6,
+    "front": "Qu'est-ce que VEX ?",
+    "back": "Vulnerability Exploitability eXchange : une déclaration publiée avec le SBOM indiquant si une CVE est exploitable dans le produit (ex. « non affecté »), pour filtrer le bruit."
+  },
+  {
+    "id": "securite-applications-api-047",
+    "chapter": 6,
+    "front": "Qu'ont en commun tj-actions (2025), Shai-Hulud (2025) et Trivy (2026) ?",
+    "back": "Des attaques contre la CI et les registres qui volent des secrets pour se propager ; parades : SHA épinglés, jetons éphémères OIDC, publication de confiance, permissions minimales."
+  },
+  {
+    "id": "securite-applications-api-048",
+    "chapter": 7,
+    "front": "Que signifient source et puits (sink) en SAST ?",
+    "back": "La source est une entrée non fiable (paramètre de requête) ; le puits une opération dangereuse (requête SQL, commande). L'outil suit la donnée de l'une à l'autre."
+  },
+  {
+    "id": "securite-applications-api-049",
+    "chapter": 7,
+    "front": "Pourquoi un secret commité puis supprimé doit-il être révoqué ?",
+    "back": "Il reste dans l'historique Git (et peut avoir été cloné) : il faut le considérer comme compromis et le révoquer."
+  },
+  {
+    "id": "securite-applications-api-050",
+    "chapter": 7,
+    "front": "CVSS 4.0, EPSS, KEV : quelle question pour chacun ?",
+    "back": "CVSS : à quel point est-ce grave ? EPSS : quelle probabilité d'exploitation dans les 30 jours ? KEV : est-ce déjà exploité ? À croiser avec le contexte."
+  },
+  {
+    "id": "securite-applications-api-051",
+    "chapter": 7,
+    "front": "Qu'est-ce que l'IAST ?",
+    "back": "Un agent placé dans l'application pendant qu'elle est exercée par des tests : vue interne du SAST et réalité d'exécution du DAST, avec moins de faux positifs."
+  },
+  {
+    "id": "securite-applications-api-052",
+    "chapter": 7,
+    "front": "Intérêt d'une règle SAST maison ?",
+    "back": "Encoder une décision de sécurité propre au projet (ex. toute lecture de commande filtrée par clientId) pour qu'une erreur ne puisse plus être réintroduite sans alerte."
+  },
+  {
+    "id": "securite-applications-api-053",
+    "chapter": 8,
+    "front": "Où placer SAST, SCA et DAST dans un pipeline ?",
+    "back": "SAST et détection de secrets au commit ou à la pull request, SCA dès la résolution des dépendances, DAST après déploiement en environnement de test."
+  },
+  {
+    "id": "securite-applications-api-054",
+    "chapter": 8,
+    "front": "Pourquoi épingler les actions GitHub par SHA de commit ?",
+    "back": "Une étiquette (v6) peut être réécrite vers du code malveillant, comme pour tj-actions ou trivy-action ; un SHA est immuable. Dependabot ou Renovate le maintiennent à jour."
+  },
+  {
+    "id": "securite-applications-api-055",
+    "chapter": 8,
+    "front": "Pourquoi éviter pull_request_target avec du code de fork ?",
+    "back": "Ce déclencheur s'exécute avec les secrets et un jeton en écriture du dépôt : exécuter le code d'une contribution externe dans ce contexte permet de les voler."
+  },
+  {
+    "id": "securite-applications-api-056",
+    "chapter": 8,
+    "front": "À quoi sert id-token: write dans un workflow ?",
+    "back": "Obtenir un jeton OIDC éphémère prouvant l'identité du workflow, par exemple pour signer avec Sigstore ou publier sur npm/PyPI sans secret stocké."
+  },
+  {
+    "id": "securite-applications-api-057",
+    "chapter": 8,
+    "front": "Quelles conditions pour une exception de sécurité acceptable ?",
+    "back": "Justification, approbateur responsable, mesure compensatoire et date d'expiration ; sans expiration, l'exception devient une dette permanente."
+  },
+  {
+    "id": "securite-applications-api-058",
+    "chapter": 8,
+    "front": "Quels indicateurs pour piloter un programme DevSecOps ?",
+    "back": "Délai moyen de correction par criticité, vulnérabilités critiques ouvertes en production, taux de faux positifs, part des dépôts couverts, exceptions en cours."
   }
 ]

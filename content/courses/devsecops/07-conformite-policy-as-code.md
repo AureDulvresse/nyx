@@ -281,7 +281,7 @@ La première erreur est d'**activer une politique directement en mode `deny` en 
 
 On voit aussi des **règles jamais testées**, qui ne détectent rien parce qu'elles ciblent un champ qui n'existe plus (comme l'ancien bloc de chiffrement S3), et des **règles sans traçabilité** vers l'exigence qu'elles implémentent, inutilisables en audit. Autre confusion fréquente, **écrire une même règle pour conftest et pour Gatekeeper** sans tenir compte de la forme différente de l'entrée. Enfin, beaucoup d'organisations **confondent conformité et sécurité** : être conforme à un référentiel est un plancher, pas une garantie que le système résiste à un attaquant déterminé.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) — cluster Kubernetes de démonstration avec OPA Gatekeeper installé
 
@@ -318,7 +318,7 @@ Ce chapitre referme la boucle sur les sept chapitres du cours DevSecOps Avancé 
 
 Ce cours est le second volet d'un diptyque : *DevOps Fondamentaux* a construit l'infrastructure automatisée — pipelines, conteneurs, orchestration, infrastructure as code. *DevSecOps Avancé* a repris chacune de ces briques, une par une, pour y injecter un contrôle de sécurité vérifiable à chaque étape, jusqu'à la conformité elle-même. Le résultat n'est pas une liste d'outils supplémentaires empilés sur l'existant, mais une transformation du sens même de « livrer en production » : un déploiement qui passe tous les gates de ce cours n'est pas seulement fonctionnel, il est prouvé conforme, tracé et signé, au moment même où il se produit — pas six mois plus tard lors d'un audit.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi une règle Rego en mode `deny` sur un admission controller Kubernetes offre-t-elle une garantie que la même règle exécutée uniquement en pipeline CI/CD (`conftest`) n'offre pas ?
 2. Donne un exemple de traduction d'une exigence PCI-DSS ou ISO 27001 en règle automatisée, et explique pourquoi cette traduction est plus fiable qu'un audit annuel.

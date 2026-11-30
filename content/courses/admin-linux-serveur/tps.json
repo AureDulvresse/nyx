@@ -1,0 +1,418 @@
+{
+  "4": {
+    "title": "Agrandir le stockage d'un serveur de production sans interruption",
+    "environment": "Exercice guidé sans terminal (scénario : serveur RHEL 10, base PostgreSQL sur LVM)",
+    "requiresTerminal": false,
+    "objectives": [
+      "Diagnostiquer correctement un volume qui se remplit",
+      "Ordonner les étapes d'un agrandissement LVM à chaud",
+      "Associer chaque commande de stockage à son rôle",
+      "Choisir une entrée fstab sûre et la tester avant redémarrage"
+    ],
+    "steps": [
+      {
+        "title": "Diagnostiquer l'alerte",
+        "description": "Scénario : l'alerte DisqueBientotPlein se déclenche sur db-prd-01 pour /var/lib/pgsql. Avant d'agir, il faut comprendre ce qui consomme l'espace et vérifier qu'il ne s'agit pas d'une cause cachée.",
+        "tags": [
+          "diagnostic-disque"
+        ],
+        "exercise": {
+          "instructions": "Réponds aux deux questions de diagnostic. Les deux réponses doivent être justes pour valider l'étape.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "causes",
+              "prompt": "df -h indique 97 % d'occupation, mais du -xh ne retrouve que 60 % de données dans l'arborescence. Quelle est la cause la plus probable ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "inodes",
+                  "label": "L'épuisement des inodes"
+                },
+                {
+                  "id": "supprimes",
+                  "label": "Des fichiers supprimés mais encore ouverts par un processus (à vérifier avec lsof +L1)"
+                },
+                {
+                  "id": "gpt",
+                  "label": "Une table de partitions MBR au lieu de GPT"
+                },
+                {
+                  "id": "selinux",
+                  "label": "Un contexte SELinux incorrect"
+                }
+              ],
+              "correctOptionIds": [
+                "supprimes"
+              ],
+              "hints": [
+                "Compare ce que mesurent df (blocs occupés) et du (fichiers visibles)."
+              ],
+              "tags": [
+                "diagnostic-disque"
+              ],
+              "explanation": "df compte les blocs réellement occupés, du ne voit que les fichiers encore présents : l'écart vient typiquement de fichiers supprimés encore ouverts. L'épuisement des inodes se voit avec df -i. Chapitre 4."
+            },
+            {
+              "id": "vg",
+              "prompt": "Quelle commande indique s'il reste de l'espace libre dans le groupe de volumes ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "vgs",
+                  "label": "sudo vgs (colonne VFree)"
+                },
+                {
+                  "id": "lsblk",
+                  "label": "lsblk -f"
+                },
+                {
+                  "id": "df",
+                  "label": "df -i"
+                },
+                {
+                  "id": "fdisk",
+                  "label": "fdisk -l"
+                }
+              ],
+              "correctOptionIds": [
+                "vgs"
+              ],
+              "hints": [],
+              "tags": [
+                "lvm"
+              ],
+              "explanation": "vgs affiche la taille et l'espace libre (VFree) de chaque groupe de volumes. Chapitre 4."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Ordonner l'agrandissement",
+        "description": "Le groupe de volumes vg_data n'a plus d'espace libre. L'hyperviseur permet d'ajouter un disque virtuel /dev/vdc. Remets les étapes dans l'ordre pour agrandir /var/lib/pgsql (XFS) sans arrêter PostgreSQL.",
+        "tags": [
+          "lvm"
+        ],
+        "exercise": {
+          "instructions": "Classe les étapes de la première à la dernière.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "ordre",
+              "prompt": "Classe les étapes de l'agrandissement à chaud.",
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "controle",
+                  "label": "Contrôler le résultat avec df -h et mettre à jour l'inventaire"
+                },
+                {
+                  "id": "disque",
+                  "label": "Ajouter le disque virtuel et vérifier sa présence avec lsblk"
+                },
+                {
+                  "id": "lvextend",
+                  "label": "lvextend -r -L +50G /dev/vg_data/lv_pgsql"
+                },
+                {
+                  "id": "pv",
+                  "label": "pvcreate /dev/vdc"
+                },
+                {
+                  "id": "vg",
+                  "label": "vgextend vg_data /dev/vdc"
+                }
+              ],
+              "correctOptionIds": [
+                "disque",
+                "pv",
+                "vg",
+                "lvextend",
+                "controle"
+              ],
+              "hints": [
+                "On ne peut ajouter au groupe qu'un disque préparé comme volume physique."
+              ],
+              "tags": [
+                "lvm"
+              ],
+              "explanation": "Disque, volume physique, extension du groupe, puis lvextend -r qui agrandit le LV et appelle xfs_growfs ; on termine par le contrôle et la documentation. Chapitre 4."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Associer commandes et rôles",
+        "description": "Un administrateur doit connaître l'outil adapté à chaque couche du stockage.",
+        "tags": [
+          "lvm",
+          "quotas",
+          "fstab"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque commande à son rôle.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "roles",
+              "prompt": "Quel est le rôle de chaque commande ?",
+              "selection": "matching",
+              "options": [
+                {
+                  "id": "snapshot",
+                  "label": "Créer un instantané avant une opération risquée"
+                },
+                {
+                  "id": "quota",
+                  "label": "Limiter l'espace d'un utilisateur sur XFS"
+                },
+                {
+                  "id": "verify",
+                  "label": "Vérifier la syntaxe et les sources de /etc/fstab"
+                },
+                {
+                  "id": "ouverts",
+                  "label": "Trouver les fichiers supprimés encore ouverts"
+                }
+              ],
+              "correctOptionIds": [
+                "snapshot",
+                "quota",
+                "verify",
+                "ouverts"
+              ],
+              "hints": [],
+              "tags": [
+                "lvm",
+                "quotas",
+                "fstab"
+              ],
+              "explanation": "lvcreate -s crée un instantané, xfs_quota gère les quotas XFS, findmnt --verify contrôle fstab, lsof +L1 liste les fichiers supprimés encore ouverts. Chapitre 4.",
+              "prompts": [
+                {
+                  "id": "c1",
+                  "label": "lvcreate -s -n avant_maj -L 5G /dev/vg_data/lv_pgsql"
+                },
+                {
+                  "id": "c2",
+                  "label": "xfs_quota -x -c 'limit bsoft=5g bhard=6g andiaye' /home"
+                },
+                {
+                  "id": "c3",
+                  "label": "findmnt --verify"
+                },
+                {
+                  "id": "c4",
+                  "label": "lsof +L1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Monter un volume de sauvegarde en toute sécurité",
+        "description": "Tu ajoutes un volume /srv/backup (ext4) qui ne sert qu'aux sauvegardes. Le serveur doit pouvoir démarrer même si ce volume est absent, et aucun binaire ne doit pouvoir y être exécuté.",
+        "tags": [
+          "fstab"
+        ],
+        "exercise": {
+          "instructions": "Choisis la bonne entrée fstab, puis la bonne procédure de test.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "ligne",
+              "prompt": "Quelle ligne fstab convient ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "bonne",
+                  "label": "UUID=8a1d…  /srv/backup  ext4  defaults,nodev,nosuid,noexec,nofail  0  2"
+                },
+                {
+                  "id": "dev",
+                  "label": "/dev/vdc1  /srv/backup  ext4  defaults  0  0"
+                },
+                {
+                  "id": "pass1",
+                  "label": "UUID=8a1d…  /srv/backup  ext4  defaults,exec  0  1"
+                },
+                {
+                  "id": "xfs",
+                  "label": "UUID=8a1d…  /srv/backup  xfs  defaults,nofail  0  2"
+                }
+              ],
+              "correctOptionIds": [
+                "bonne"
+              ],
+              "hints": [
+                "Les noms /dev/vdX peuvent changer d'un démarrage à l'autre."
+              ],
+              "tags": [
+                "fstab"
+              ],
+              "explanation": "Source par UUID, bon type, options nodev,nosuid,noexec et nofail pour un volume non critique, pass 2 pour un ext4 hors racine. Chapitre 4."
+            },
+            {
+              "id": "test",
+              "prompt": "Que fais-tu avant de redémarrer le serveur ? (plusieurs réponses)",
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "verify",
+                  "label": "findmnt --verify"
+                },
+                {
+                  "id": "reload",
+                  "label": "systemctl daemon-reload puis mount -a"
+                },
+                {
+                  "id": "reboot",
+                  "label": "Redémarrer immédiatement pour tester"
+                },
+                {
+                  "id": "fsck",
+                  "label": "Lancer e2fsck sur le volume monté"
+                }
+              ],
+              "correctOptionIds": [
+                "verify",
+                "reload"
+              ],
+              "hints": [],
+              "tags": [
+                "fstab"
+              ],
+              "explanation": "On vérifie fstab, on recharge les générateurs systemd et on monte tout avec mount -a ; jamais d'e2fsck sur un volume monté. Chapitre 4."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "7": {
+    "title": "Sauvegarde vérifiée, restauration testée et rétention",
+    "environment": "Terminal Nyx (conteneur Linux, sans systemd) — aucune cible réseau",
+    "requiresTerminal": true,
+    "objectives": [
+      "Écrire un script de sauvegarde sûr (set -euo pipefail), horodaté et accompagné d'une empreinte SHA-256",
+      "Vérifier l'intégrité d'une archive avant de lui faire confiance",
+      "Restaurer dans un répertoire séparé et comparer avec l'original",
+      "Appliquer une politique de rétention qui ne conserve que les dernières archives"
+    ],
+    "steps": [
+      {
+        "title": "Préparer des données à protéger",
+        "description": "Objectif : disposer d'un petit jeu de données fictives, comme le répertoire /srv d'un serveur. À faire : crée cinq fichiers de factures, puis lance la commande de vérification (dernière ligne). À observer : la vérification affiche DONNEES_OK quand les cinq fichiers sont présents.",
+        "code": "mkdir -p ~/tp-sauvegarde/donnees\nfor i in 1 2 3 4 5; do echo \"facture $i - montant $((i*1000)) FCFA\" > ~/tp-sauvegarde/donnees/facture-$i.txt; done\ntest $(ls ~/tp-sauvegarde/donnees | wc -l) -eq 5 && echo DONNEES_OK",
+        "tags": [
+          "sauvegarde"
+        ],
+        "validation": {
+          "command": "test $(ls ~/tp-sauvegarde/donnees | wc -l) -eq 5 && echo DONNEES_OK",
+          "exitCode": 0,
+          "outputIncludes": [
+            "DONNEES_OK"
+          ]
+        }
+      },
+      {
+        "title": "Écrire le script de sauvegarde",
+        "description": "Objectif : appliquer les règles d'un script sûr (chapitre 8) à la sauvegarde (chapitre 7). À faire : crée le script, rends-le exécutable, lance-le une fois, puis exécute la vérification (dernière ligne). À observer : une archive .tar.gz horodatée et son fichier .sha256 apparaissent dans ~/tp-sauvegarde/archives ; `bash -n` confirme que la syntaxe du script est correcte.",
+        "code": "cat > ~/tp-sauvegarde/sauvegarde.sh <<'SCRIPT'\n#!/usr/bin/env bash\n# Sauvegarde horodatée de ~/tp-sauvegarde/donnees, avec empreinte et rétention des 3 dernières archives\nset -euo pipefail\nbase=\"$HOME/tp-sauvegarde\"\ndest=\"$base/archives\"\nmkdir -p \"$dest\"\nnom=\"donnees-$(date +%Y%m%d-%H%M%S).tar.gz\"\ntar -C \"$base\" -czf \"$dest/$nom\" donnees\n(cd \"$dest\" && sha256sum \"$nom\" > \"$nom.sha256\")\necho \"archive creee : $nom\"\ncd \"$dest\"\nls -1t donnees-*.tar.gz | tail -n +4 | while read -r ancien; do rm -f \"$ancien\" \"$ancien.sha256\"; echo \"supprimee : $ancien\"; done\nSCRIPT\nchmod +x ~/tp-sauvegarde/sauvegarde.sh\n~/tp-sauvegarde/sauvegarde.sh\nbash -n ~/tp-sauvegarde/sauvegarde.sh && ls ~/tp-sauvegarde/archives/*.tar.gz && echo ARCHIVE_OK",
+        "tags": [
+          "sauvegarde",
+          "idempotence"
+        ],
+        "validation": {
+          "command": "bash -n ~/tp-sauvegarde/sauvegarde.sh && ls ~/tp-sauvegarde/archives/*.tar.gz && echo ARCHIVE_OK",
+          "exitCode": 0,
+          "outputIncludes": [
+            "ARCHIVE_OK"
+          ]
+        }
+      },
+      {
+        "title": "Vérifier l'intégrité de l'archive",
+        "description": "Objectif : ne jamais restaurer une archive dont l'empreinte n'a pas été contrôlée. À faire : affiche l'empreinte enregistrée, puis vérifie-la. À observer : INTEGRITE_OK signifie que l'archive n'a pas été altérée depuis sa création ; une archive modifiée ferait échouer la vérification.",
+        "code": "cat ~/tp-sauvegarde/archives/*.sha256\ncd ~/tp-sauvegarde/archives && sha256sum -c --status *.sha256 && echo INTEGRITE_OK",
+        "tags": [
+          "test-restauration"
+        ],
+        "validation": {
+          "command": "cd ~/tp-sauvegarde/archives && sha256sum -c --status *.sha256 && echo INTEGRITE_OK",
+          "exitCode": 0,
+          "outputIncludes": [
+            "INTEGRITE_OK"
+          ]
+        }
+      },
+      {
+        "title": "Simuler une perte et restaurer",
+        "description": "Objectif : tester réellement la restauration, pas seulement l'existence de l'archive. À faire : supprime une facture, restaure la dernière archive dans un répertoire séparé (jamais directement par-dessus les données), recopie le fichier perdu, puis compare les deux arborescences. À observer : RESTAURATION_OK indique que les données restaurées sont identiques aux données d'origine.",
+        "code": "rm ~/tp-sauvegarde/donnees/facture-3.txt\nmkdir -p ~/tp-sauvegarde/restauration\nderniere=$(ls -1t ~/tp-sauvegarde/archives/*.tar.gz | head -1)\ntar -C ~/tp-sauvegarde/restauration -xzf \"$derniere\"\ncp ~/tp-sauvegarde/restauration/donnees/facture-3.txt ~/tp-sauvegarde/donnees/\ndiff -r ~/tp-sauvegarde/donnees ~/tp-sauvegarde/restauration/donnees && echo RESTAURATION_OK",
+        "tags": [
+          "test-restauration"
+        ],
+        "validation": {
+          "command": "diff -r ~/tp-sauvegarde/donnees ~/tp-sauvegarde/restauration/donnees && echo RESTAURATION_OK",
+          "exitCode": 0,
+          "outputIncludes": [
+            "RESTAURATION_OK"
+          ]
+        }
+      },
+      {
+        "title": "Appliquer la rétention",
+        "description": "Objectif : vérifier que le script ne garde que les trois archives les plus récentes. À faire : relance le script quatre fois (une seconde d'écart pour obtenir des noms distincts), liste les archives, puis vérifie. À observer : les messages « supprimee » montrent la rotation ; RETENTION_OK confirme qu'il reste exactement trois archives, chacune avec son empreinte.",
+        "code": "for i in 1 2 3 4; do ~/tp-sauvegarde/sauvegarde.sh; sleep 1; done\nls -l ~/tp-sauvegarde/archives/\ntest $(ls ~/tp-sauvegarde/archives/*.tar.gz | wc -l) -eq 3 && echo RETENTION_OK",
+        "tags": [
+          "sauvegarde",
+          "restic"
+        ],
+        "validation": {
+          "command": "test $(ls ~/tp-sauvegarde/archives/*.tar.gz | wc -l) -eq 3 && echo RETENTION_OK",
+          "exitCode": 0,
+          "outputIncludes": [
+            "RETENTION_OK"
+          ]
+        }
+      },
+      {
+        "title": "Rédiger la fiche de test de restauration",
+        "description": "Objectif : transformer ce test en preuve exploitable lors d'un audit (chapitre 7). À faire : rédige une fiche de test de restauration pour un vrai serveur, dans un fichier du terminal ou sur papier. Coche chaque critère quand ta fiche le couvre.",
+        "code": "nano ~/tp-sauvegarde/fiche-test-restauration.txt",
+        "tags": [
+          "test-restauration",
+          "rpo-rto"
+        ],
+        "rubric": [
+          {
+            "id": "perimetre",
+            "label": "La fiche précise le périmètre restauré (fichiers, base de données, serveur complet) et la sauvegarde utilisée (date, emplacement)."
+          },
+          {
+            "id": "integrite",
+            "label": "Elle prévoit la vérification de l'intégrité de la sauvegarde avant restauration."
+          },
+          {
+            "id": "isolement",
+            "label": "La restauration se fait dans un emplacement séparé, sans écraser la production."
+          },
+          {
+            "id": "controle",
+            "label": "Elle décrit le contrôle du résultat (comparaison, comptages, démarrage de l'application)."
+          },
+          {
+            "id": "mesure",
+            "label": "Elle mesure la durée réelle et la compare au RTO, et la perte de données au RPO."
+          },
+          {
+            "id": "trace",
+            "label": "Elle indique la date, l'auteur, les écarts constatés et les actions correctives."
+          }
+        ]
+      }
+    ]
+  }
+}

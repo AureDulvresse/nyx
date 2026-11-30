@@ -1,0 +1,960 @@
+{
+  "1": {
+    "title": "Quiz — Gouvernance, rôles et NIST CSF 2.0",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle question caractérise la gouvernance de la sécurité, par opposition au management ?",
+        "options": [
+          "Est-ce qu'on fait bien les choses ?",
+          "Qui doit appliquer les correctifs ?",
+          "Est-ce qu'on fait les bonnes choses ?",
+          "Quel outil technique faut-il acheter ?"
+        ],
+        "correct": 2,
+        "explanation": "La gouvernance (organe de direction) vérifie qu'on fait les bonnes choses : direction, priorités, appétence au risque. Le management s'assure qu'on les fait bien (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "gouvernance"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quels sont les processus de gouvernance décrits par ISO/IEC 27014:2020 ?",
+        "options": [
+          "Prévenir, détecter, corriger, dissuader",
+          "Planifier, faire, vérifier, agir",
+          "Évaluer, orienter, surveiller, communiquer",
+          "Identifier, protéger, détecter, répondre"
+        ],
+        "correct": 2,
+        "explanation": "ISO/IEC 27014:2020 confie à l'organe de direction quatre processus : évaluer, orienter, surveiller et communiquer (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "gouvernance",
+          "iso27014"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans l'exemple d'un risque de fuite du fichier clients, qui est en général le propriétaire du risque ?",
+        "options": [
+          "Le RSSI",
+          "L'administrateur de la base de données",
+          "L'auditeur interne",
+          "Le directeur commercial, responsable de l'activité concernée"
+        ],
+        "correct": 3,
+        "explanation": "Le propriétaire de risque a la responsabilité et l'autorité pour le gérer : c'est le responsable métier. Le RSSI conseille et alerte (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "proprietaire-risque",
+          "roles"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Dans le modèle des trois lignes de l'IIA (2020), quel est le rôle de la troisième ligne ?",
+        "options": [
+          "Appliquer les mesures de sécurité au quotidien",
+          "Vendre des prestations d'audit externes",
+          "Définir le cadre et challenger la première ligne",
+          "Fournir une assurance indépendante à l'organe de direction"
+        ],
+        "correct": 3,
+        "explanation": "La troisième ligne, l'audit interne, donne une assurance indépendante et objective sur la gouvernance, les risques et les contrôles (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "trois-lignes",
+          "roles"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle règle fondamentale s'applique à une matrice RACI ?",
+        "options": [
+          "Chaque activité a un seul approbateur (A)",
+          "La direction est toujours consultée (C)",
+          "Chaque activité a au moins deux approbateurs",
+          "Le RSSI est toujours le R"
+        ],
+        "correct": 0,
+        "explanation": "Deux approbateurs, c'est aucun approbateur : il faut exactement un A par activité, et au moins un R pour qu'elle soit réalisée (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "raci",
+          "roles"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle déclaration d'appétence au risque est la plus utilisable ?",
+        "options": [
+          "Une indisponibilité de la plateforme de paiement au-delà de 4 heures est inacceptable.",
+          "Nous avons une tolérance zéro pour les risques cyber.",
+          "Nous appliquons les meilleures pratiques du marché.",
+          "La sécurité est notre priorité absolue."
+        ],
+        "correct": 0,
+        "explanation": "Une appétence utile est concrète et vérifiable, avec des seuils mesurables ; le « risque zéro » est inapplicable (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "appetence-risque"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle catégorie de la fonction Govern du NIST CSF 2.0 traite des risques liés aux fournisseurs ?",
+        "options": [
+          "GV.SC",
+          "GV.PO",
+          "GV.OC",
+          "GV.OV"
+        ],
+        "correct": 0,
+        "explanation": "GV.SC (Cybersecurity Supply Chain Risk Management) couvre les risques de la chaîne d'approvisionnement ; GV.OC le contexte, GV.OV la supervision, GV.PO la politique (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "nist-csf-govern"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans le NIST CSF 2.0, à quoi sert l'écart entre profil actuel et profil cible ?",
+        "options": [
+          "À construire un plan d'action priorisé",
+          "À obtenir une certification NIST",
+          "À calculer l'ALE de chaque risque",
+          "À classer les fournisseurs"
+        ],
+        "correct": 0,
+        "explanation": "Le profil actuel décrit la situation, le profil cible les résultats visés ; l'écart donne un plan d'action. Le CSF n'est pas certifiable (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "nist-csf-govern",
+          "profils-csf"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Le SMSI selon ISO/IEC 27001:2022",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu'a ajouté l'amendement ISO/IEC 27001:2022/Amd 1:2024 ?",
+        "options": [
+          "Dix nouvelles mesures dans l'Annexe A",
+          "La prise en compte du changement climatique dans le contexte et les parties intéressées",
+          "L'obligation de suivre EBIOS RM",
+          "La suppression de la déclaration d'applicabilité"
+        ],
+        "correct": 1,
+        "explanation": "L'amendement de 2024 demande de déterminer si le changement climatique est un enjeu pertinent (4.1) et précise les exigences climatiques des parties intéressées (4.2) (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "iso27001",
+          "contexte"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle clause d'ISO/IEC 27001:2022 porte sur le périmètre du SMSI ?",
+        "options": [
+          "6.2",
+          "5.2",
+          "4.3",
+          "9.3"
+        ],
+        "correct": 2,
+        "explanation": "La clause 4.3 exige de déterminer et documenter le périmètre du SMSI ; 5.2 est la politique, 6.2 les objectifs, 9.3 la revue de direction (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "perimetre",
+          "iso27001"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "À quelle phase du cycle PDCA correspond la clause 9, évaluation des performances ?",
+        "options": [
+          "Act",
+          "Do",
+          "Plan",
+          "Check"
+        ],
+        "correct": 3,
+        "explanation": "La clause 9 (surveillance, audit interne, revue de direction) correspond à Check ; la clause 10 à Act (chapitre 2).",
+        "difficulty": "easy",
+        "tags": [
+          "pdca",
+          "smsi"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Selon la clause 6.1.3, quel est l'ordre logique de sélection des mesures ?",
+        "options": [
+          "Partir des risques, déterminer les mesures nécessaires, puis les comparer à l'Annexe A",
+          "Appliquer les 93 mesures de l'Annexe A, puis apprécier les risques",
+          "Copier la déclaration d'applicabilité d'une autre organisation",
+          "Choisir les mesures les moins chères, puis justifier les risques"
+        ],
+        "correct": 0,
+        "explanation": "On part des risques, on détermine les mesures nécessaires d'où qu'elles viennent, puis on compare à l'Annexe A pour vérifier qu'aucune n'a été oubliée (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "declaration-applicabilite",
+          "annexe-a"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que doit indiquer la déclaration d'applicabilité pour chaque mesure de l'Annexe A ?",
+        "options": [
+          "Si elle est retenue ou exclue, la justification, et si elle est mise en œuvre",
+          "Uniquement son coût",
+          "La note CVSS associée",
+          "Le nom du fournisseur de l'outil"
+        ],
+        "correct": 0,
+        "explanation": "La déclaration d'applicabilité justifie l'inclusion ou l'exclusion de chaque mesure et indique son état de mise en œuvre (chapitre 2).",
+        "difficulty": "easy",
+        "tags": [
+          "declaration-applicabilite"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle sous-clause a été ajoutée en 2022 dans la clause de planification ?",
+        "options": [
+          "6.4 Plan de continuité",
+          "6.1.2 Appréciation des risques",
+          "6.3 Planification des modifications",
+          "6.2 Objectifs de sécurité"
+        ],
+        "correct": 2,
+        "explanation": "La clause 6.3, planification des modifications, est apparue en 2022 : les changements du SMSI se font de façon planifiée (chapitre 2).",
+        "difficulty": "hard",
+        "tags": [
+          "iso27001",
+          "smsi"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi un périmètre de SMSI taillé pour exclure tout ce qui est difficile pose-t-il problème ?",
+        "options": [
+          "Il augmente le nombre de mesures de l'Annexe A",
+          "Il empêche l'audit interne",
+          "Il est interdit par la loi",
+          "Il produit un certificat qui ne protège pas ce que les clients achètent réellement"
+        ],
+        "correct": 3,
+        "explanation": "Un périmètre trompeur donne un certificat sans valeur pour les clients avertis ; les interfaces avec l'extérieur du périmètre doivent aussi être maîtrisées (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "perimetre"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Lequel de ces éléments est un élément d'entrée imposé de la revue de direction (9.3) ?",
+        "options": [
+          "La liste des logiciels installés sur chaque poste",
+          "Le planning des congés de l'équipe sécurité",
+          "Le cours de bourse de l'entreprise",
+          "Les résultats de l'appréciation des risques et l'état du plan de traitement"
+        ],
+        "correct": 3,
+        "explanation": "La revue de direction examine notamment les résultats de l'appréciation des risques, l'état du plan de traitement, les non-conformités, les audits et les retours des parties intéressées (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "revue-de-direction",
+          "smsi"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Apprécier et traiter les risques avec ISO/IEC 27005",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la nature d'ISO/IEC 27005:2022 ?",
+        "options": [
+          "Une norme certifiable comme ISO/IEC 27001",
+          "Une loi européenne",
+          "Des lignes directrices pour gérer les risques de sécurité de l'information",
+          "Une méthode publiée par l'ANSSI"
+        ],
+        "correct": 2,
+        "explanation": "ISO/IEC 27005:2022 donne des lignes directrices, alignées sur ISO 31000, pour satisfaire les exigences de risque d'ISO/IEC 27001 ; elle n'est pas certifiable (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "iso27005"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi faut-il valider les critères de risque avant l'appréciation ?",
+        "options": [
+          "Pour que la discussion porte sur les risques et non sur les échelles, et que les résultats soient comparables",
+          "Parce que l'auditeur les fixe lui-même",
+          "Parce que la norme interdit de les modifier ensuite",
+          "Pour réduire le nombre de risques identifiés"
+        ],
+        "correct": 0,
+        "explanation": "Des critères validés en amont et stables rendent les appréciations cohérentes et comparables, et évitent de débattre des échelles au moment des résultats (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "criteres-risque"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle approche d'identification part des sources de risque et des événements redoutés ?",
+        "options": [
+          "L'approche par les actifs",
+          "L'approche par les vulnérabilités",
+          "L'approche par les coûts",
+          "L'approche par les événements"
+        ],
+        "correct": 3,
+        "explanation": "L'approche par les événements part des événements redoutés et des sources de risque ; elle est stratégique. L'approche par les actifs part de l'inventaire (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "iso27005",
+          "identification-risques"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel est un actif support ?",
+        "options": [
+          "La réputation de l'entreprise",
+          "Le fichier clients",
+          "Le serveur qui héberge l'application de paie",
+          "Le processus de paie"
+        ],
+        "correct": 2,
+        "explanation": "Les actifs primaires sont les informations et processus de valeur ; les actifs supports sont ce sur quoi ils reposent : serveurs, logiciels, réseaux, personnes, locaux (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "identification-risques"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Laquelle de ces formulations est un risque complet et exploitable ?",
+        "options": [
+          "Le VPN est vieux.",
+          "Risque de rançongiciel.",
+          "Un groupe cybercriminel exploite le VPN non corrigé pour chiffrer les serveurs de fichiers, arrêtant la facturation plusieurs jours.",
+          "Les pirates sont de plus en plus nombreux."
+        ],
+        "correct": 2,
+        "explanation": "Un risque bien formulé contient une source, un événement, un chemin et une conséquence ; cela permet d'identifier le propriétaire et les mesures (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "identification-risques",
+          "registre-risques"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Souscrire une cyber-assurance correspond à quelle option de traitement ?",
+        "options": [
+          "Modifier",
+          "Conserver",
+          "Partager",
+          "Éviter"
+        ],
+        "correct": 2,
+        "explanation": "L'assurance partage (transfère) une partie des conséquences financières ; la responsabilité vis-à-vis des clients et régulateurs reste à l'organisation (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "traitement-risques"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Qui doit accepter formellement les risques résiduels selon ISO/IEC 27001 ?",
+        "options": [
+          "Les propriétaires de risques",
+          "N'importe quel membre de l'équipe informatique",
+          "Le fournisseur de l'outil de sécurité",
+          "L'auditeur de certification"
+        ],
+        "correct": 0,
+        "explanation": "La clause 6.1.3 exige l'approbation du plan de traitement et l'acceptation des risques résiduels par les propriétaires de risques, de façon formelle (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "risque-residuel",
+          "proprietaire-risque"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Lequel de ces événements doit déclencher une revue du registre des risques sans attendre l'échéance ?",
+        "options": [
+          "La publication du rapport annuel",
+          "L'arrivée d'un stagiaire au service communication",
+          "Une vulnérabilité critique exploitée sur un produit utilisé par l'organisation",
+          "Le changement de fond d'écran des postes"
+        ],
+        "correct": 2,
+        "explanation": "Un incident significatif, une vulnérabilité exploitée, un nouveau fournisseur critique ou un changement réglementaire doivent déclencher une revue (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "registre-risques"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — EBIOS Risk Manager",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle organisation publie la méthode EBIOS Risk Manager ?",
+        "options": [
+          "L'ISO",
+          "L'ANSSI",
+          "L'ENISA",
+          "Le NIST"
+        ],
+        "correct": 1,
+        "explanation": "EBIOS RM est publiée par l'ANSSI avec le soutien du Club EBIOS ; la version 1.5 du guide (2024) l'aligne sur ISO/IEC 27005:2022 (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "ebios-rm"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est l'objet de l'atelier 1 d'EBIOS RM ?",
+        "options": [
+          "Construire les scénarios opérationnels",
+          "Le calcul de l'ALE",
+          "Le cadrage de l'étude et le socle de sécurité",
+          "L'évaluation des fournisseurs"
+        ],
+        "correct": 2,
+        "explanation": "L'atelier 1 fixe le cadre : objectifs, périmètre métier et technique, événements redoutés et leur gravité, socle de sécurité (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "ebios-rm",
+          "socle-securite"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi le socle de sécurité allège-t-il l'analyse de risque ?",
+        "options": [
+          "Parce qu'il est rédigé par l'ANSSI pour chaque organisation",
+          "Parce qu'il remplace l'appréciation des risques",
+          "Parce que les mesures d'hygiène de base exigées par les référentiels n'ont pas à être justifiées par des scénarios",
+          "Parce qu'il supprime l'atelier 5"
+        ],
+        "correct": 2,
+        "explanation": "Le socle couvre l'hygiène de base exigée par les référentiels applicables ; l'analyse se concentre sur les attaques ciblées que le socle ne couvre pas (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "socle-securite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Qu'est-ce qu'un couple SR/OV ?",
+        "options": [
+          "Une source de risque associée à l'objectif qu'elle vise",
+          "Un serveur et sa version",
+          "Un scénario et sa vraisemblance",
+          "Un risque et son propriétaire"
+        ],
+        "correct": 0,
+        "explanation": "L'atelier 2 identifie des couples source de risque / objectif visé, par exemple groupe cybercriminel / extorsion (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "sources-de-risque"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Lequel de ces critères diminue le niveau de menace d'une partie prenante dans l'atelier 3 ?",
+        "options": [
+          "La dépendance",
+          "La pénétration",
+          "Le nombre d'accès privilégiés",
+          "La maturité cyber"
+        ],
+        "correct": 3,
+        "explanation": "Dépendance et pénétration augmentent l'exposition ; maturité cyber et confiance la réduisent (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "ecosysteme",
+          "ebios-rm"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Que décrit un scénario opérationnel ?",
+        "options": [
+          "La liste des fournisseurs critiques",
+          "Le budget du plan d'action",
+          "La suite technique des actions de l'attaquant sur les biens supports",
+          "Les missions de l'organisation"
+        ],
+        "correct": 2,
+        "explanation": "Chaque chemin d'attaque d'un scénario stratégique est décliné en scénario opérationnel, souvent structuré en connaître, rentrer, trouver, exploiter (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "scenarios-operationnels"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "D'où vient la gravité d'un scénario de risque dans EBIOS RM ?",
+        "options": [
+          "Du nombre d'étapes du mode opératoire",
+          "De l'événement redouté le plus grave atteint par le scénario stratégique",
+          "De la vraisemblance du scénario opérationnel",
+          "Du score CVSS de la vulnérabilité exploitée"
+        ],
+        "correct": 1,
+        "explanation": "La gravité vient des événements redoutés (scénario stratégique) ; la vraisemblance vient du scénario opérationnel (chapitre 4).",
+        "difficulty": "hard",
+        "tags": [
+          "scenarios-strategiques",
+          "scenarios-operationnels"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que désigne le PACS en EBIOS RM ?",
+        "options": [
+          "Le périmètre audité par certification",
+          "Le plan d'amélioration continue de la sécurité",
+          "Le protocole d'authentification centralisée",
+          "La politique d'accès aux comptes sensibles"
+        ],
+        "correct": 1,
+        "explanation": "L'atelier 5 produit le plan d'amélioration continue de la sécurité : mesures, responsables, échéances et coûts (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "pacs",
+          "traitement-risques"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Politiques, procédures et sensibilisation",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qui approuve en général la politique générale de sécurité de l'information ?",
+        "options": [
+          "La direction générale",
+          "L'administrateur système",
+          "Chaque salarié individuellement",
+          "Le fournisseur de l'antivirus"
+        ],
+        "correct": 0,
+        "explanation": "La politique générale est approuvée par la direction (clause 5.2 d'ISO/IEC 27001) ; les procédures le sont par les responsables de processus (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "politiques"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle mesure de l'Annexe A demande des politiques spécifiques à une thématique ?",
+        "options": [
+          "A.7.4",
+          "A.8.8",
+          "A.5.1",
+          "A.6.3"
+        ],
+        "correct": 2,
+        "explanation": "A.5.1 demande une politique de sécurité et des politiques thématiques approuvées, publiées, communiquées et revues ; A.6.3 porte sur la sensibilisation (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "politiques",
+          "annexe-a"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Laquelle de ces règles est vérifiable ?",
+        "options": [
+          "Les comptes d'administration doivent utiliser une authentification multifacteur.",
+          "Les mots de passe doivent être robustes.",
+          "Il convient de veiller à la sécurité des données.",
+          "Les systèmes doivent être mis à jour régulièrement."
+        ],
+        "correct": 0,
+        "explanation": "Une règle utile est vérifiable : on peut contrôler si chaque compte d'administration a la MFA (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "redaction-regles"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel élément est indispensable dans une dérogation ?",
+        "options": [
+          "L'accord de l'éditeur du logiciel",
+          "La signature de tous les salariés",
+          "Une durée limitée et une date de revue",
+          "Un score CVSS supérieur à 7"
+        ],
+        "correct": 2,
+        "explanation": "Une dérogation est justifiée, compensée, limitée dans le temps, acceptée au bon niveau et suivie dans un registre ; sans date de fin, elle devient une règle parallèle (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "derogations"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon NIST SP 800-50 Rev. 1, quelle activité vise à donner des compétences propres à un poste ?",
+        "options": [
+          "L'audit interne",
+          "La sensibilisation",
+          "La formation selon le rôle",
+          "La communication de crise"
+        ],
+        "correct": 2,
+        "explanation": "La sensibilisation attire l'attention de tous ; la formation donne des compétences pour un rôle ; l'éducation construit une expertise durable (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "sensibilisation"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle clause d'ISO/IEC 27001:2022 exige que tout le personnel soit sensibilisé à la politique et à sa contribution ?",
+        "options": [
+          "10.2",
+          "7.3",
+          "8.3",
+          "4.2"
+        ],
+        "correct": 1,
+        "explanation": "La clause 7.3 porte sur la sensibilisation ; 7.2 sur les compétences (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "sensibilisation",
+          "iso27001"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi ne faut-il pas sanctionner un salarié qui a cliqué sur un lien puis l'a signalé de bonne foi ?",
+        "options": [
+          "Parce que le clic n'a jamais de conséquence",
+          "Parce que cela fait disparaître les signalements, qui sont une source d'alerte précieuse",
+          "Parce que le droit l'interdit toujours",
+          "Parce que seule la direction peut sanctionner"
+        ],
+        "correct": 1,
+        "explanation": "Une culture de sécurité valorise le signalement ; la sanction est réservée aux violations délibérées (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "culture-securite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel indicateur mesure le mieux l'efficacité d'un programme de sensibilisation ?",
+        "options": [
+          "Le budget consommé",
+          "L'évolution du taux de signalement lors des simulations et des vrais incidents",
+          "Le nombre de diapositives présentées",
+          "Le taux de participation à la session annuelle"
+        ],
+        "correct": 1,
+        "explanation": "La participation mesure une activité ; l'objectif est un changement de comportement, mesuré par exemple par le taux de signalement (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "sensibilisation",
+          "indicateurs"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Gérer les tiers et les fournisseurs",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel principe résume la gestion des risques liés aux tiers ?",
+        "options": [
+          "Le cloud transfère toute la sécurité au fournisseur",
+          "On externalise une activité, jamais la responsabilité de sa sécurité",
+          "Un fournisseur certifié n'a pas besoin d'être suivi",
+          "On externalise la responsabilité avec l'activité"
+        ],
+        "correct": 1,
+        "explanation": "La responsabilité vis-à-vis des clients et des régulateurs reste à l'organisation, même quand l'activité est sous-traitée (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "tiers"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle mesure de l'Annexe A d'ISO/IEC 27001:2022 porte sur l'utilisation des services cloud ?",
+        "options": [
+          "A.6.3",
+          "A.5.23",
+          "A.5.19",
+          "A.8.15"
+        ],
+        "correct": 1,
+        "explanation": "A.5.23 traite de la sécurité de l'utilisation des services cloud ; A.5.19 à A.5.22 des relations fournisseurs en général (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "tiers",
+          "cloud",
+          "annexe-a"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la première étape du cycle de vie de la relation fournisseur ?",
+        "options": [
+          "La réversibilité",
+          "La signature du contrat",
+          "L'inventaire et le classement des tiers",
+          "L'audit sur place"
+        ],
+        "correct": 2,
+        "explanation": "On ne peut pas gérer ce qu'on ne connaît pas : inventaire et classement par criticité précèdent l'évaluation (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "inventaire-tiers"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi faut-il lire le périmètre du certificat ISO/IEC 27001 d'un fournisseur ?",
+        "options": [
+          "Parce que le périmètre remplace le contrat",
+          "Parce que le périmètre indique le prix de la prestation",
+          "Parce que le certificat peut ne pas couvrir le service ou les équipes concernés par la prestation",
+          "Parce qu'un certificat sans périmètre est plus fiable"
+        ],
+        "correct": 2,
+        "explanation": "Un éditeur peut être certifié pour son centre de données mais pas pour l'équipe de support qui se connecte chez toi (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "evaluation-fournisseurs"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Qu'est-ce qu'un plan d'assurance sécurité (PAS) ?",
+        "options": [
+          "Un rapport SOC 2",
+          "Un document annexé au contrat dans lequel le prestataire décrit comment il répond aux exigences de sécurité",
+          "Une liste des incidents du prestataire",
+          "Un contrat d'assurance cyber"
+        ],
+        "correct": 1,
+        "explanation": "Le PAS transforme des exigences générales en engagements vérifiables propres à la prestation (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "clauses-securite"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi la clause de notification des incidents est-elle indispensable ?",
+        "options": [
+          "Parce qu'elle remplace le plan de continuité",
+          "Pour que l'organisation puisse tenir ses propres délais légaux et réagir à temps",
+          "Pour facturer le fournisseur",
+          "Pour éviter tout audit"
+        ],
+        "correct": 1,
+        "explanation": "Sans notification rapide par le fournisseur, l'organisation ne peut ni réagir ni respecter ses obligations de notification (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "clauses-securite"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans un service SaaS, qu'est-ce qui reste sous la responsabilité du client ?",
+        "options": [
+          "Le matériel du centre de données",
+          "Le système d'exploitation des serveurs",
+          "Le réseau physique du fournisseur",
+          "Les identités, la configuration du service et les données"
+        ],
+        "correct": 3,
+        "explanation": "Quel que soit le modèle, identités, configurations et données restent sous la responsabilité du client (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "cloud"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Lors de la fin d'un contrat d'infogérance, quelle action est prioritaire ?",
+        "options": [
+          "Révoquer tous les accès et obtenir la restitution et la suppression des données",
+          "Supprimer l'inventaire des fournisseurs",
+          "Garder les accès actifs au cas où",
+          "Envoyer un nouveau questionnaire"
+        ],
+        "correct": 0,
+        "explanation": "Comptes, certificats, clés d'API et règles de pare-feu oubliés après un contrat sont des portes d'entrée classiques (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "fin-de-contrat"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Indicateurs, tableaux de bord et amélioration continue",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "« 98 % des postes ont un antivirus » est un indicateur de quelle famille ?",
+        "options": [
+          "Efficacité",
+          "Efficience",
+          "Mise en œuvre",
+          "Impact"
+        ],
+        "correct": 2,
+        "explanation": "Il mesure si la mesure est en place, pas si elle produit l'effet attendu ; il faut l'associer à un indicateur d'efficacité (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "indicateurs"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Qu'est-ce qu'un KRI ?",
+        "options": [
+          "Un indicateur qui signale l'évolution d'une exposition et déclenche une alerte au-delà d'un seuil",
+          "Un niveau du NIST CSF",
+          "Une mesure de l'Annexe A",
+          "Un indicateur de satisfaction des clients"
+        ],
+        "correct": 0,
+        "explanation": "Les indicateurs clés de risque suivent l'exposition ; les KPI mesurent l'atteinte d'un objectif (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "indicateurs",
+          "kri"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle publication du NIST, révisée en décembre 2024 en deux volumes, guide la mesure de la sécurité ?",
+        "options": [
+          "SP 800-61",
+          "SP 800-30",
+          "SP 800-55",
+          "SP 800-53"
+        ],
+        "correct": 2,
+        "explanation": "NIST SP 800-55 volume 1 (identifier et sélectionner les mesures) et volume 2 (programme de mesure) ont été publiés en décembre 2024 (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "indicateurs",
+          "nist-sp-800-55"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Lequel de ces éléments ne fait pas partie d'une fiche indicateur ?",
+        "options": [
+          "Les seuils et la cible",
+          "Le mot de passe de l'outil de reporting",
+          "La formule de calcul",
+          "La source des données"
+        ],
+        "correct": 1,
+        "explanation": "Une fiche indicateur comprend définition, formule, source, fréquence, cible, seuils, responsables et limites (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "fiche-indicateur"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle règle s'applique au tableau de bord destiné à la direction ?",
+        "options": [
+          "Ne montrer que des valeurs brutes sans comparaison",
+          "Être mis à jour quotidiennement",
+          "Tenir sur une page, montrer des tendances, se rattacher à l'appétence au risque et demander des décisions",
+          "Présenter tous les indicateurs techniques disponibles"
+        ],
+        "correct": 2,
+        "explanation": "La direction a besoin d'un outil de décision lisible en quelques minutes, en langage métier (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "tableau-de-bord"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Qu'est-ce qui révèle une revue de direction de façade ?",
+        "options": [
+          "La présence du directeur général",
+          "L'examen des résultats d'audit",
+          "Un dossier envoyé à l'avance",
+          "Un compte rendu identique d'une année sur l'autre, sans décision"
+        ],
+        "correct": 3,
+        "explanation": "Une revue utile produit des décisions tracées dont on retrouve les suites ; une revue sans décision ne démontre aucun leadership (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "revue-de-direction"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Un compte d'ancien salarié est encore actif. Quelle est l'action corrective ?",
+        "options": [
+          "Connecter le processus de départ RH à la désactivation automatique des comptes",
+          "Rappeler l'ancien salarié",
+          "Désactiver ce compte",
+          "Supprimer le rapport d'audit"
+        ],
+        "correct": 0,
+        "explanation": "Désactiver le compte est une correction (symptôme) ; l'action corrective traite la cause pour éviter la récurrence (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "actions-correctives",
+          "non-conformite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Que faut-il faire avant de clôturer une action corrective ?",
+        "options": [
+          "Obtenir un nouveau certificat",
+          "Changer d'indicateur",
+          "Rien, la mise en œuvre suffit",
+          "Vérifier son efficacité"
+        ],
+        "correct": 3,
+        "explanation": "La clause 10.2 exige de vérifier l'efficacité des actions entreprises ; sinon, la même non-conformité reviendra (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "actions-correctives",
+          "amelioration-continue"
+        ]
+      }
+    ]
+  }
+}

@@ -59,8 +59,41 @@ Dans l'option `ps aux`, chaque lettre a un sens : `a` affiche les processus de t
 />
 
 <TipCallout>
-Un PPID égal à 1 pour un processus suspect signifie qu'il a été « orphelinisé » : son parent d'origine a disparu et le processus a été rattaché à `systemd` (PID 1). C'est souvent le signe d'un processus volontairement détaché de son terminal, une technique classique pour faire survivre un reverse shell à la fermeture de la session.
+Un PPID égal à 1 pour un processus suspect signifie qu'il a été « orphelinisé » : son parent d'origine a disparu et le processus a été rattaché à `systemd` (PID 1). C'est souvent le signe d'un processus volontairement détaché de son terminal, une technique classique pour faire survivre un reverse shell à la fermeture de la session. Nuance : sur un poste de bureau, un orphelin peut aussi être recueilli par un « subreaper » comme l'instance utilisateur `systemd --user`, et de nombreux démons légitimes ont un PPID de 1. Le PPID est donc un indice à croiser avec le nom, le chemin du binaire et les connexions réseau, jamais une preuve isolée.
 </TipCallout>
+
+### /proc : l'identité réelle d'un processus
+
+Le nom affiché par `ps` se falsifie facilement : un programme peut se renommer `[kworker/0:1]` pour se fondre parmi les threads du noyau. Le répertoire virtuel `/proc/PID/` donne en revanche des informations difficiles à maquiller, directement issues du noyau.
+
+| Entrée | Contenu |
+| --- | --- |
+| `/proc/PID/exe` | Lien vers le binaire réellement exécuté (suffixé `(deleted)` s'il a été effacé) |
+| `/proc/PID/cmdline` | Ligne de commande complète (arguments séparés par des octets nuls) |
+| `/proc/PID/cwd` | Répertoire de travail courant du processus |
+| `/proc/PID/environ` | Variables d'environnement au lancement (lisible par le propriétaire ou root) |
+| `/proc/PID/fd/` | Descripteurs ouverts : fichiers, sockets, pipes |
+| `/proc/PID/status` | État, UID réel et effectif, capabilities |
+
+```bash
+# Examiner un processus suspect (remplacer 2051 par le PID réel)
+ls -l /proc/2051/exe /proc/2051/cwd
+tr '\0' ' ' < /proc/2051/cmdline; echo
+ls -l /proc/2051/fd
+
+# Lister les fichiers et sockets ouverts par un processus
+lsof -p 2051
+```
+
+Un processus dont le `exe` pointe vers `/dev/shm/.x` ou `/tmp/.cache/sshd`, ou dont le répertoire de travail est un dossier caché, n'a rien d'un service système, quel que soit le nom qu'il affiche.
+
+### États, priorités et tâches de fond
+
+La colonne `STAT` de `ps` indique l'état du processus : `R` en exécution, `S` en attente (endormi), `D` en attente non interruptible (souvent des entrées-sorties disque), `T` arrêté, `Z` **zombie** (terminé, mais son parent n'a pas encore récupéré son code de retour). Quelques zombies sont normaux ; des centaines signalent un programme parent défaillant.
+
+La **priorité** d'ordonnancement se règle avec la valeur de *nice*, de -20 (le plus prioritaire) à 19 (le moins prioritaire). `nice -n 19 commande` lance une tâche lourde (un cassage de mots de passe, une compression) sans pénaliser le reste du système ; seul root peut abaisser la valeur sous 0.
+
+Le shell sait aussi gérer plusieurs tâches : `commande &` la lance en arrière-plan, `jobs` liste les tâches de la session, `fg` et `bg` les ramènent au premier plan ou les relancent en arrière-plan, et Ctrl-Z suspend la tâche courante. Pour qu'une commande survive à la fermeture du terminal, on utilise `nohup`, ou mieux un multiplexeur comme `tmux`, indispensable pour ne pas perdre un long scan quand la connexion SSH tombe.
 
 ## Les signaux Unix
 
@@ -124,9 +157,44 @@ flowchart TD
     D --> G["Requêtes web"]
 ```
 
+### Anatomie d'une unité de service
+
+Une unité est un simple fichier texte. Les unités fournies par les paquets vivent dans `/usr/lib/systemd/system/` ; celles créées ou surchargées par l'administrateur dans `/etc/systemd/system/`, qui est prioritaire. Savoir lire ce format est indispensable pour juger si un service est légitime.
+
+```ini
+# /etc/systemd/system/sauvegarde.service
+[Unit]
+Description=Sauvegarde nocturne des rapports
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=backup
+ExecStart=/usr/local/bin/sauvegarde.sh
+# Options de confinement : le service ne voit pas /home et ne peut pas devenir root
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+La ligne `ExecStart` dit ce qui s'exécute, `User` sous quelle identité (root si elle est absente), et la section `[Install]` ce qui déclenche le démarrage automatique. Après toute modification, `systemctl daemon-reload` fait relire les fichiers à systemd. La commande `systemctl cat nom.service` affiche l'unité effective, surcharges comprises : c'est la façon fiable de savoir ce qu'un service exécute vraiment.
+
+systemd propose de nombreuses options de confinement (`ProtectSystem`, `PrivateTmp`, `NoNewPrivileges`, `CapabilityBoundingSet`…). La commande `systemd-analyze security` attribue à chaque service une note d'exposition, de 0 (bien confiné) à 10 (aucune restriction) : un excellent point de départ pour durcir un serveur.
+
+### Les timers, successeurs de cron
+
+Un **timer** systemd (`.timer`) déclenche une unité `.service` du même nom à une date ou à intervalle régulier, par exemple `OnCalendar=daily`. Plus verbeux que cron, il apporte la journalisation de chaque exécution dans journalctl et le rattrapage des exécutions manquées (`Persistent=true`). Les distributions modernes utilisent de plus en plus les timers pour leurs tâches de maintenance, ce qui en fait un emplacement de persistance à inspecter au même titre que cron.
+
+```bash
+# Lister les timers, leur prochaine et leur dernière exécution
+systemctl list-timers --all
+```
+
 ### journalctl, la mémoire de systemd
 
-systemd centralise les journaux de tous les services dans un format binaire interrogeable via **journalctl**, bien plus riche et filtrable que les anciens fichiers texte épars de `/var/log`.
+systemd centralise les journaux de tous les services dans un format binaire interrogeable via **journalctl**, bien plus riche et filtrable que les anciens fichiers texte épars de `/var/log`. Depuis Debian 12, rsyslog n'est plus installé par défaut : sur une installation récente, des fichiers classiques comme `/var/log/syslog` ou `/var/log/auth.log` peuvent tout simplement ne pas exister, et le journal (stocké dans `/var/log/journal/`) devient la source principale. Le chapitre 7 approfondit l'exploitation des journaux.
 
 ```bash
 # Journaux d'un service précis, par exemple le serveur SSH
@@ -201,6 +269,8 @@ La technique `ls -la /proc/*/exe | grep deleted` est une méthode légitime d'in
 - **Confondre `systemctl stop` et `systemctl disable`** : `stop` arrête le service maintenant, `disable` l'empêche de redémarrer au prochain démarrage. Les deux sont souvent nécessaires.
 - **Ne regarder que les services systemd** et oublier cron : les deux doivent être inspectés en réponse à incident.
 - **Se fier au seul nom d'un processus** : un malware se renomme facilement en `sshd` ou `kworker`. Vérifie le chemin du binaire (`/proc/PID/exe`) et son intégrité.
+- **Oublier `systemctl daemon-reload`** après avoir modifié une unité, et tester l'ancienne version sans le savoir.
+- **Oublier les timers systemd** dans la chasse à la persistance : `systemctl list-timers --all` complète l'inspection de cron.
 - **Oublier `-n` avec `ss`** : sans cette option, la résolution DNS et de services peut ralentir la sortie et masquer les numéros de port réels.
 
 ## Angle offensif et défensif
@@ -211,16 +281,18 @@ Côté défenseur, la détection repose sur une **baseline** : une photographie 
 
 ## Lab — Mise en pratique
 
-**Environnement** : Kali Linux (terminal Nyx Shell)
+**Environnement** : Kali Linux (terminal Nyx Shell). Le terminal des labs est un conteneur : son PID 1 n'est pas systemd, et `systemctl` ou `journalctl` n'y fonctionnent pas. Les étapes marquées « VM » se font sur une Kali installée en machine virtuelle.
 
 <Steps steps={[
   { title: "Explorer l'arborescence des processus", description: "Affiche tous les processus avec leur hiérarchie. Remonte jusqu'au PID 1 pour comprendre qui a lancé quoi.", code: "ps -ef --forest | head -40" },
-  { title: "Identifier le PID 1", description: "Confirme que le processus racine est bien systemd sur cette machine.", code: "ps -p 1 -o pid,ppid,comm" },
-  { title: "Lister les services actifs", description: "Recense les services systemd actuellement démarrés. Repère ceux que tu ne reconnais pas.", code: "systemctl list-units --type=service --state=running" },
-  { title: "Croiser processus et ports réseau", description: "Identifie quels processus écoutent sur quels ports. Un port inhabituel associé à nc ou bash est suspect.", code: "ss -tulpn" },
-  { title: "Consulter les journaux d'un service", description: "Lis les dernières lignes du journal du service SSH pour observer les connexions et les erreurs.", code: "journalctl -u ssh --no-pager | tail -20" },
-  { title: "Inspecter les tâches planifiées", description: "Recense toutes les tâches cron du système. Une tâche pointant vers un script dans /tmp est un drapeau rouge.", code: "cat /etc/crontab\nls -la /etc/cron.d/ /etc/cron.daily/" },
-  { title: "Expérimenter les signaux", description: "Lance un processus de longue durée en arrière-plan, puis arrête-le proprement avec SIGTERM avant de recourir à SIGKILL.", code: "sleep 600 &\nPID=$!\nkill $PID\nkill -9 $PID 2>/dev/null" }
+  { title: "Identifier le PID 1", description: "Regarde quel programme occupe le PID 1. Dans le conteneur du lab, ce n'est pas systemd : compare avec une VM Kali, où c'est systemd.", code: "ps -p 1 -o pid,ppid,comm,args" },
+  { title: "Examiner un processus par /proc", description: "Lance un processus de test puis lis son binaire réel, sa ligne de commande et son répertoire de travail depuis /proc.", code: "sleep 900 &\nPID=$!\nls -l /proc/$PID/exe /proc/$PID/cwd\ntr '\\0' ' ' < /proc/$PID/cmdline; echo\ngrep -E 'State|Uid' /proc/$PID/status" },
+  { title: "Gérer les tâches de fond", description: "Liste les tâches de la session, puis observe l'état S (endormi) du processus de test dans ps.", code: "jobs -l\nps -o pid,stat,ni,comm -p $PID" },
+  { title: "Expérimenter les signaux", description: "Arrête le processus de test proprement avec SIGTERM, puis vérifie qu'il a bien disparu.", code: "kill $PID\nsleep 1\nps -p $PID || echo 'processus termine'" },
+  { title: "Croiser processus et ports réseau", description: "Ouvre un port d'écoute de test avec netcat, puis repère-le dans ss comme le ferait un analyste. Un port inhabituel associé à nc ou bash est suspect.", code: "nc -lvnp 4444 &\nNC=$!\nsleep 1\nss -tulpn\nkill $NC" },
+  { title: "Inspecter les tâches planifiées", description: "Recense les tâches cron du système. Une tâche pointant vers un script dans /tmp est un drapeau rouge.", code: "cat /etc/crontab 2>/dev/null\nls -la /etc/cron.d/ /etc/cron.daily/ 2>/dev/null" },
+  { title: "Services, timers et journaux (VM)", description: "Sur une VM Kali : liste les services démarrés et les timers, affiche une unité complète, puis lis le journal de SSH.", code: "systemctl list-units --type=service --state=running\nsystemctl list-timers --all\nsystemctl cat ssh.service\njournalctl -u ssh --no-pager -n 20" },
+  { title: "Noter le confinement des services (VM)", description: "Toujours sur la VM, affiche la note d'exposition de chaque service. Les services notés UNSAFE sont les premiers à durcir.", code: "systemd-analyze security" }
 ]} />
 
 ## À retenir
@@ -231,6 +303,10 @@ Côté défenseur, la détection repose sur une **baseline** : une photographie 
 - systemd gère les services via des unités `.service`, `.timer`, `.socket` ; journalctl centralise leurs journaux.
 - La persistance se cache dans `/etc/systemd/system`, les services activés, ou les tâches cron.
 - Croiser processus, ports (`ss -tulpn`) et intégrité des binaires permet de détecter une anomalie.
+- `/proc/PID/` (exe, cmdline, cwd, fd) révèle l'identité réelle d'un processus, quel que soit le nom qu'il affiche.
+- Une unité systemd se lit avec `systemctl cat` : `ExecStart` (ce qui s'exécute), `User` (sous quelle identité), `[Install]` (le déclenchement).
+- Les timers systemd (`systemctl list-timers --all`) sont, comme cron, un emplacement de persistance à inspecter.
+- Depuis Debian 12, rsyslog n'est plus installé par défaut : le journal de systemd devient la source principale.
 - Une baseline de l'état normal du système est la clé pour repérer rapidement une déviation.
 
 ## Questions de révision
@@ -243,3 +319,6 @@ Côté défenseur, la détection repose sur une **baseline** : une photographie 
 6. Comment croiser les processus en cours et les ports réseau en écoute, et que révèle un port inattendu ?
 7. Quelle commande consulte les journaux d'un service systemd précis comme SSH ?
 8. Quelle technique permet de repérer un processus dont le binaire a été supprimé du disque après son lancement ?
+9. Quelles entrées de `/proc/PID/` consulter pour connaître le binaire réel et la ligne de commande d'un processus ?
+10. Dans une unité systemd, que se passe-t-il si la directive `User=` est absente ?
+11. Quelle commande liste les timers systemd, et pourquoi faut-il les inspecter en réponse à incident ?

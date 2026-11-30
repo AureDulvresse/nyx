@@ -10,35 +10,40 @@
       }
     ],
     "objectives": [
-      "Distinguer les principaux types de scan Nmap (SYN, Connect, UDP)",
+      "Distinguer les principaux types de scan Nmap (SYN, Connect, UDP) et lire la raison de chaque verdict",
       "Utiliser les scripts NSE pour la détection de vulnérabilités",
-      "Ajuster le timing et la fragmentation pour un scan plus discret"
+      "Mesurer l'effet du timing et de la fragmentation sur la durée et la discrétion d'un scan"
     ],
     "steps": [
       {
         "title": "Scan de découverte",
-        "description": "Identifie les hôtes actifs sur le sous-réseau du lab.",
-        "code": "nmap -sn 10.10.0.0/24"
+        "description": "Objectif : repérer les hôtes qui répondent sur le sous-réseau privé du lab. À faire : limite ce test à `10.10.0.0/24`, le réseau isolé prévu par l’exercice. À observer : `-sn` effectue une découverte d’hôtes sans scanner leurs ports ; une absence de réponse ne prouve pas toujours qu’une machine est éteinte, car un filtrage peut bloquer la découverte.",
+        "code": "sudo nmap -sn 10.10.0.0/24"
       },
       {
         "title": "Scan SYN complet",
-        "description": "Scanne tous les ports TCP avec détection de version et OS.",
-        "code": "nmap -sS -p- -T4 -A 10.10.0.10"
+        "description": "Objectif : comparer l’état des ports TCP de la cible de démonstration et les informations que Nmap peut déduire sur ses services. À faire : reste strictement sur l’adresse du lab ; `-p-` couvre les ports TCP et `-A` active plusieurs détections, ce qui rend le scan plus long et plus visible. À observer : distingue les ports ouverts, fermés ou filtrés et traite les versions/OS détectés comme des estimations. Les privilèges élevés sont nécessaires au SYN scan.",
+        "code": "sudo nmap -sS -p- -T4 -A 10.10.0.10"
+      },
+      {
+        "title": "Lire les raisons des verdicts",
+        "description": "Objectif : comprendre pourquoi Nmap attribue un état à un port, plutôt que de retenir seulement le libellé. À faire : examine le champ `reason` pour chaque port de la liste limitée du lab. À observer : une réponse SYN/ACK est compatible avec un port ouvert, un reset avec un port fermé ; l’absence ou le filtrage de réponse peut laisser l’état indéterminé.",
+        "code": "sudo nmap -sS --reason -p 21,22,23,80,445,3389 10.10.0.10"
       },
       {
         "title": "Scan UDP ciblé",
-        "description": "Scanne les ports UDP les plus courants (plus lent que TCP).",
-        "code": "nmap -sU --top-ports 20 10.10.0.10"
+        "description": "Objectif : observer les limites de la détection UDP et la différence avec TCP. À faire : reste sur la cible privée du lab et les ports sélectionnés par l’exercice. À observer : UDP n’établit pas de connexion ; l’absence de réponse peut être notée `open|filtered` et ne permet pas de confirmer qu’un service est ouvert. Ce test prend souvent plus de temps que le scan TCP.",
+        "code": "sudo nmap -sU -sV --top-ports 20 10.10.0.10"
       },
       {
         "title": "Scripts NSE de détection de vulnérabilités",
-        "description": "Lance les scripts de vulnérabilité intégrés à Nmap.",
-        "code": "nmap --script vuln 10.10.0.10"
+        "description": "Objectif : obtenir des indices automatisés sur des configurations potentiellement vulnérables dans le lab. À faire : exécute ces vérifications uniquement sur la cible explicitement autorisée ; certains scripts envoient des requêtes intrusives. À observer : relève le nom du script, le service concerné et la preuve affichée ; un résultat est un signal à vérifier, pas une confirmation suffisante ni une autorisation d’exploiter.",
+        "code": "sudo nmap -sV --script vuln 10.10.0.10"
       },
       {
         "title": "Scan discret (timing + fragmentation)",
-        "description": "Compare un scan agressif à un scan discret et note la différence de durée.",
-        "code": "nmap -T1 -f -p- 10.10.0.10"
+        "description": "Objectif : mesurer l’effet du rythme et de la fragmentation sur la durée et les réponses d’un scan limité. À faire : utilise uniquement les quelques ports de la cible de lab indiqués dans la commande, puis compare le temps obtenu à celui du scan rapide précédent. À observer : un scan lent peut prendre davantage de temps et la fragmentation ne garantit ni l’évasion à la détection ni un résultat complet ; ne l’applique pas à un réseau tiers.",
+        "code": "time sudo nmap -sS -T2 -f -p 21,22,23,80,445 10.10.0.10"
       }
     ]
   }

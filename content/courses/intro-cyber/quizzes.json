@@ -87,19 +87,20 @@
       },
       {
         "id": "q6",
-        "question": "D'après les rapports cités dans le chapitre (IBM Cost of a Data Breach, Verizon DBIR), quel est le vecteur d'accès initial le plus fréquent, avant même l'exploitation de failles zero-day ?",
+        "question": "D'après l'édition 2026 du Verizon DBIR citée dans le chapitre, quel est devenu le premier vecteur d'accès initial des violations ?",
         "options": [
-          "Le phishing et le vol d'identifiants",
-          "L'exploitation de vulnérabilités zero-day",
-          "Les attaques par déni de service",
-          "L'ingénierie sociale physique (tailgating)"
+          "L'exploitation de vulnérabilités, surtout des failles connues non corrigées",
+          "L'exploitation de failles zero-day inconnues des éditeurs",
+          "Les attaques par déni de service distribué",
+          "Le vol physique de matériel"
         ],
         "correct": 0,
-        "explanation": "Le chapitre indique que le phishing et le vol d'identifiants restent, année après année, le vecteur d'accès initial le plus fréquent, bien avant les zero-day.",
+        "explanation": "Le chapitre 1 (« Ce que disent les rapports du secteur ») indique qu'en 2026 l'exploitation de vulnérabilités, surtout connues et non corrigées, passe pour la première fois devant l'abus d'identifiants ; les zero-day restent minoritaires.",
         "difficulty": "medium",
         "tags": [
           "statistiques",
-          "phishing"
+          "dbir",
+          "vulnérabilités"
         ]
       },
       {
@@ -175,20 +176,21 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Quelle est la seule différence, selon le chapitre, entre les techniques utilisées par un pentester éthique et un cybercriminel ?",
+        "id": "q9",
+        "question": "Depuis le 11 septembre 2026, quelle obligation le Cyber Resilience Act impose-t-il aux fabricants de produits comportant des éléments numériques ?",
         "options": [
-          "L'autorisation",
-          "Le niveau de compétence technique",
-          "Le type d'outils utilisés",
-          "La nationalité de l'attaquant"
+          "Signaler les vulnérabilités activement exploitées et les incidents graves via la plateforme unique de l'ENISA",
+          "Faire réaliser un test d'intrusion TLPT tous les trois ans",
+          "Obtenir une qualification PASSI auprès de l'ANSSI",
+          "Publier le code source de leurs produits"
         ],
         "correct": 0,
-        "explanation": "Le chapitre insiste : les techniques sont strictement identiques, la seule différence est l'autorisation.",
-        "difficulty": "easy",
+        "explanation": "Le tableau des textes européens du chapitre 2 précise que les obligations de signalement du CRA s'appliquent depuis le 11 septembre 2026, le reste du règlement le 11 décembre 2027 ; les TLPT relèvent de DORA.",
+        "difficulty": "medium",
         "tags": [
-          "ethique",
-          "autorisation"
+          "cra",
+          "réglementation",
+          "europe"
         ]
       },
       {
@@ -243,20 +245,20 @@
       },
       {
         "id": "q7",
-        "question": "Depuis la Loi de Programmation Militaire (LPM) de 2018, quel organisme peut effectuer des scans de vulnérabilités sur des systèmes d'importance vitale (OIV) sans consentement préalable individuel systématique ?",
+        "question": "Un prestataire d'audit qualifié PASSI peut-il se prévaloir des prérogatives de cyberdéfense que les lois de programmation militaire accordent à l'ANSSI ?",
         "options": [
-          "L'ANSSI et certains organismes de test agréés",
-          "N'importe quel pentester certifié CEH",
-          "Uniquement les forces de police judiciaire",
-          "Les hébergeurs cloud sans restriction"
+          "Non : ces prérogatives sont réservées à l'État, le prestataire reste soumis à l'autorisation de son client",
+          "Oui, la qualification PASSI lui donne les mêmes droits que l'ANSSI",
+          "Oui, mais seulement pour les opérateurs d'importance vitale",
+          "Oui, s'il prévient le CERT-FR avant le test"
         ],
         "correct": 0,
-        "explanation": "Le chapitre précise que la LPM de 2018 permet à l'ANSSI et à certains organismes de test agréés d'effectuer ces scans dans un cadre encadré de cyberdéfense nationale.",
+        "explanation": "Le chapitre 2 (« Les prérogatives de l'État ») précise que ces mesures dérogatoires sont réservées à la cyberdéfense nationale : même qualifié PASSI, un auditeur reste soumis à l'autorisation de son client.",
         "difficulty": "hard",
         "tags": [
           "lpm",
-          "oiv",
-          "anssi"
+          "anssi",
+          "passi"
         ]
       },
       {
@@ -556,18 +558,19 @@
     "title": "Quiz — Construire son parcours et choisir ses certifications",
     "questions": [
       {
-        "id": "q1",
-        "question": "Quelle certification est généralement visée en premier dans le parcours Nyx ?",
+        "id": "q9",
+        "question": "Qu'est-ce qui a changé pour l'OSCP en novembre 2024, selon le chapitre ?",
         "options": [
-          "OSCP",
-          "CISSP",
-          "Security+ ou CEH",
-          "GCFE"
+          "Réussir l'examen donne l'OSCP+, valable trois ans, en plus de l'OSCP sans expiration",
+          "L'examen est devenu un QCM de 125 questions",
+          "L'OSCP a été remplacé par l'eJPT",
+          "L'examen ne comporte plus de partie Active Directory"
         ],
-        "correct": 2,
-        "explanation": "Security+ ou CEH servent de socle théorique avant de basculer vers des certifications pratiques.",
-        "difficulty": "easy",
+        "correct": 0,
+        "explanation": "Le tableau des certifications du chapitre 5 indique que, depuis novembre 2024, la réussite de l'examen PEN-200 donne l'OSCP+ (trois ans) en plus de l'OSCP, avec un ensemble Active Directory toujours présent.",
+        "difficulty": "medium",
         "tags": [
+          "oscp",
           "certifications"
         ]
       },
@@ -606,7 +609,7 @@
       },
       {
         "id": "q4",
-        "question": "Quelle certification est décrite comme 'la première certification 100% pratique, accessible en sortie de CEH' ?",
+        "question": "Quelle certification le chapitre présente-t-il comme la première certification 100 % pratique du parcours, avec un examen de 48 heures en lab ?",
         "options": [
           "eJPT",
           "PNPT",
@@ -614,27 +617,27 @@
           "CISSP"
         ],
         "correct": 0,
-        "explanation": "Le tableau du chapitre décrit l'eJPT comme la première certification 100% pratique, accessible en sortie de CEH.",
+        "explanation": "Le tableau du chapitre 5 décrit l'eJPT (INE Security) comme la première certification 100 % pratique : 48 heures en lab, 45 questions depuis la mise à jour de mars 2026.",
         "difficulty": "medium",
         "tags": [
           "ejpt"
         ]
       },
       {
-        "id": "q5",
-        "question": "Quelle est l'erreur de progression la plus fréquente mise en garde dans ce chapitre ?",
+        "id": "q10",
+        "question": "Tu commences aujourd'hui (fin novembre 2026) à préparer Security+. Quelle version d'examen le chapitre recommande-t-il de viser ?",
         "options": [
-          "Viser l'OSCP trop tôt, sans bases réseau ni Linux solides",
-          "Passer trop de certifications généralistes avant de se spécialiser",
-          "Négliger le CISSP au profit du Security+",
-          "Se concentrer uniquement sur le forensique avant le pentest"
+          "La SY0-801, lancée le 17 novembre 2026, puisque la SY0-701 sera retirée en juin 2027",
+          "La SY0-601, plus facile",
+          "La SY0-701, qui reste disponible sans date de fin",
+          "Peu importe : un bon d'examen vaut pour toutes les versions"
         ],
         "correct": 0,
-        "explanation": "Le chapitre avertit qu'une erreur fréquente est de viser l'OSCP trop tôt, sans bases réseau ni Linux solides, ce qui démotive inutilement.",
+        "explanation": "L'encadré du chapitre 5 sur la transition Security+ conseille de préparer directement la SY0-801 si l'on commence maintenant ; la SY0-701 reste disponible jusqu'au 11 juin 2027 et un bon d'examen est lié à une version.",
         "difficulty": "medium",
         "tags": [
-          "progression",
-          "oscp"
+          "security-plus",
+          "versions"
         ]
       },
       {
@@ -657,10 +660,10 @@
         "id": "q7",
         "question": "Que signifient les crédits CPE/ECE mentionnés à propos du maintien de certifications comme le CISSP ou le CEH ?",
         "options": [
-          "Des crédits de formation continue exigés contractuellement pour renouveler la certification",
+          "Des crédits de formation continue exigés pour renouveler la certification",
           "Un score obtenu à l'examen initial de certification",
           "Un type de certification cloud spécifique",
-          "Un indicateur de progression affiché sur la page Certifications de Nyx"
+          "Des points bonus ajoutés à la note de l'examen pratique"
         ],
         "correct": 0,
         "explanation": "Le chapitre précise que le maintien de certifications comme CISSP ou CEH exige explicitement des crédits de formation continue (CPE/ECE), condition contractuelle de renouvellement.",

@@ -10,17 +10,32 @@
     "steps": [
       {
         "title": "Explorer le système",
-        "description": "Liste les répertoires principaux et identifie leur rôle.",
-        "code": "ls -la / && tree -L 2 /usr/share"
+        "description": "Objectif : comprendre l’organisation de base d’un système Linux. À faire : parcours la racine, puis le premier niveau de `/usr/share` (avec `find -maxdepth 1`, `tree` n’étant pas installé dans le conteneur) ; repère les permissions, les propriétaires et les types d’entrées. À observer : `/etc` contient la configuration, `/home` les espaces utilisateurs et `/usr/share` des ressources partagées. Une liste de fichiers ne signifie pas qu’ils sont tous exécutables.",
+        "code": "ls -la / && find /usr/share -maxdepth 1 -type d",
+        "validation": {
+          "command": "ls -la / && find /usr/share -maxdepth 1 -type d",
+          "exitCode": 0,
+          "outputIncludes": [
+            "drwx"
+          ]
+        }
       },
       {
         "title": "Vérifier la configuration réseau",
-        "description": "Affiche ton adresse IP et la table de routage.",
-        "code": "ip a && ip route"
+        "description": "Objectif : distinguer l’adresse configurée sur une interface de la route utilisée pour joindre d’autres réseaux. À faire : repère l’interface active, son adresse et le préfixe, puis lis la table de routage. À observer : une route `default` indique la passerelle par défaut ; elle ne prouve pas à elle seule que l’accès Internet fonctionne.",
+        "code": "ip a && ip route",
+        "validation": {
+          "command": "ip a && ip route",
+          "exitCode": 0,
+          "outputIncludes": [
+            "inet ",
+            "default via"
+          ]
+        }
       },
       {
         "title": "Lister les outils de pentest",
-        "description": "Explore les catégories d’outils fournies par Kali.",
+        "description": "Objectif : repérer comment les ressources de démonstration sont organisées dans Kali. À faire : examine les entrées présentes dans le dossier des wordlists et distingue les listes installées des outils eux-mêmes. À observer : une wordlist est un jeu de données utilisé par certains exercices ; sa présence ne donne aucune autorisation de l’utiliser contre un service réel.",
         "code": "ls /usr/share/wordlists"
       }
     ]
@@ -44,26 +59,26 @@
     "steps": [
       {
         "title": "Lister les binaires SUID",
-        "description": "Recherche tous les binaires disposant du bit SUID sur la cible.",
+        "description": "Objectif : repérer les exécutables SUID dans le système inspecté et comprendre qu’ils s’exécutent avec les privilèges de leur propriétaire. À faire : lance la recherche uniquement dans l’environnement de la cible autorisée du TP, puis note le chemin et le propriétaire des résultats. À vérifier : cette commande examine le système où tourne le terminal ; si le terminal est Kali et Metasploitable2 est une machine séparée, les résultats décrivent Kali, pas la cible.",
         "code": "find / -perm -4000 -type f 2>/dev/null"
       },
       {
         "title": "Vérifier les droits sudo",
-        "description": "Regarde si l’utilisateur courant peut exécuter des commandes en root sans mot de passe.",
+        "description": "Objectif : examiner les autorisations sudo du compte actuellement connecté. À faire : lis chaque règle retournée, en particulier les commandes, utilisateurs et options autorisés. À vérifier : `sudo -l` ne consulte que le système et le compte de la session courante ; exécuté dans le conteneur Kali, il ne révèle pas les droits du compte sur Metasploitable2.",
         "code": "sudo -l"
       },
       {
         "title": "Croiser avec GTFOBins",
-        "description": "Pour chaque binaire SUID trouvé, vérifie sur GTFOBins s’il permet une évasion vers un shell root (ex. find, vim, less)."
+        "description": "Objectif : évaluer si un résultat SUID mérite une investigation, plutôt que de considérer chaque entrée comme une faille. À faire : compare uniquement les chemins relevés dans le lab aux informations de référence de GTFOBins et vérifie que la version et les permissions correspondent. À retenir : une possibilité documentée n’est pas une preuve d’exploitabilité ; n’exécute pas de technique d’élévation hors de la cible expressément fournie."
       },
       {
         "title": "Automatiser avec LinPEAS",
-        "description": "Télécharge et exécute LinPEAS pour une énumération exhaustive (SUID, cron, capabilities, kernel).",
+        "description": "Objectif : comparer l’énumération manuelle avec un rapport automatisé de configuration. À faire : utilise cet outil uniquement dans le lab isolé prévu et examine les résultats par catégorie, sans appliquer automatiquement les suggestions. À observer : les lignes signalées sont des pistes à confirmer manuellement ; l’outil peut produire des faux positifs. Ne le lance pas sur une machine personnelle, de production ou qui n’appartient pas au lab.",
         "code": "curl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh -o linpeas.sh && bash linpeas.sh"
       },
       {
         "title": "Exploiter le vecteur retenu",
-        "description": "Utilise le binaire SUID ou l’entrée sudo identifiée pour obtenir un shell root, puis confirme avec `id`.",
+        "description": "Objectif : vérifier les privilèges de la session et distinguer une hypothèse d’un résultat démontré. À faire : n’effectue cette validation que sur la machine explicitement incluse dans le lab et consigne le vecteur autorisé sans conserver de données étrangères. À observer : `id` et `whoami` affichent l’identité du shell courant ; si ce shell tourne dans Kali, ils ne prouvent pas une élévation sur Metasploitable2. Le code fourni ne réalise pas lui-même l’exploitation du vecteur.",
         "code": "id && whoami"
       }
     ]
@@ -79,18 +94,32 @@
     "steps": [
       {
         "title": "Arborescence des processus",
-        "description": "Affiche tous les processus avec leur hiérarchie.",
-        "code": "ps -ef --forest"
+        "description": "Objectif : comprendre quels processus tournent dans l’environnement courant et quelles relations parent-enfant les relient. À faire : parcours l’arbre et repère les exécutables, comptes et parents inattendus. À observer : note les PID à vérifier ensuite ; un nom inhabituel est un indice à corroborer, pas une preuve de compromission.",
+        "code": "ps -ef --forest",
+        "validation": {
+          "command": "ps -ef --forest",
+          "exitCode": 0,
+          "outputIncludes": [
+            "UID"
+          ]
+        }
       },
       {
         "title": "Services actifs",
-        "description": "Liste les services systemd démarrés.",
+        "description": "Objectif : inventorier les unités systemd actuellement actives sur cette machine. À faire : lis les noms, descriptions et états retournés, puis repère les services liés aux processus observés. À noter : un conteneur Kali peut ne pas exécuter systemd ; dans ce cas, l’erreur décrit l’environnement du terminal et ne permet pas de conclure sur les services de la cible distante.",
         "code": "systemctl list-units --type=service --state=running"
       },
       {
         "title": "Ports en écoute",
-        "description": "Identifie les processus qui écoutent sur le réseau.",
-        "code": "ss -tulpn"
+        "description": "Objectif : repérer les sockets en écoute sur la machine où la commande s’exécute. À faire : distingue TCP et UDP, l’adresse locale et le port, puis relève le PID/programme lorsqu’il est affiché. À noter : cette commande décrit le terminal courant, pas les ports d’une cible distante ; une écoute sur `127.0.0.1` n’est pas exposée de la même façon qu’une écoute sur toutes les interfaces.",
+        "code": "ss -tulpn",
+        "validation": {
+          "command": "ss -tulpn",
+          "exitCode": 0,
+          "outputIncludes": [
+            "Netid"
+          ]
+        }
       }
     ]
   }

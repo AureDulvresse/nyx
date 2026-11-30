@@ -18,12 +18,17 @@
       "title": "Cloudflare — TCP/IP expliqué",
       "url": "https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/",
       "type": "article"
+    },
+    {
+      "title": "Nmap — Techniques de scan de ports (documentation officielle)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "type": "article"
     }
   ],
   "4": [
     {
       "title": "MDN — Vue d’ensemble de HTTP",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
       "type": "article"
     }
   ],
@@ -46,13 +51,23 @@
       "title": "Wireshark — Documentation officielle",
       "url": "https://www.wireshark.org/docs/",
       "type": "article"
+    },
+    {
+      "title": "Wireshark — Guide de l’utilisateur",
+      "url": "https://www.wireshark.org/docs/wsug_html_chunked/",
+      "type": "article"
     }
   ],
   "8": [
     {
-      "title": "OWASP — Catalogue des attaques",
-      "url": "https://owasp.org/www-community/attacks/",
+      "title": "MITRE ATT&CK — LLMNR/NBT-NS Poisoning and SMB Relay (T1557.001)",
+      "url": "https://attack.mitre.org/techniques/T1557/001/",
       "type": "link"
+    },
+    {
+      "title": "CISA — UDP-Based Amplification Attacks (TA14-017A)",
+      "url": "https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks",
+      "type": "article"
     }
   ]
 }

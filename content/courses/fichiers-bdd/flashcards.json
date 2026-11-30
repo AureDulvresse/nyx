@@ -1,77 +1,284 @@
 [
   {
     "id": "fichiers-bdd-001",
+    "chapter": 1,
     "front": "Qu'est-ce que la MFT sur un système NTFS ?",
-    "back": "La Master File Table : un index central recensant chaque fichier du volume et ses métadonnées."
+    "back": "La Master File Table : un index central recensant chaque fichier du volume et ses métadonnées. Chaque fichier y a au moins un enregistrement d'environ 1024 octets."
   },
   {
     "id": "fichiers-bdd-002",
+    "chapter": 1,
     "front": "Inode (systèmes Unix/Linux)",
-    "back": "Structure stockant les métadonnées d'un fichier séparément de son nom, permettant plusieurs liens (hard links) vers un même contenu."
+    "back": "Structure stockant les métadonnées d'un fichier (type, permissions, UID/GID, taille, dates, extents) séparément de son nom. Le nom vit dans le répertoire, ce qui permet plusieurs liens physiques vers un même contenu."
   },
   {
     "id": "fichiers-bdd-003",
+    "chapter": 2,
     "front": "Magic bytes",
-    "back": "Séquence d'octets caractéristique en début de fichier identifiant son vrai type, indépendamment de son extension."
+    "back": "Séquence d'octets caractéristique en début de fichier identifiant son vrai type, indépendamment de son extension : PNG 89 50 4E 47, PDF %PDF-, ZIP PK, exécutable Windows MZ, ELF 7F 45 4C 46."
   },
   {
     "id": "fichiers-bdd-004",
+    "chapter": 2,
     "front": "Pourquoi renommer un exécutable malveillant en .jpg ne le rend-il pas inoffensif ?",
-    "back": "Sa signature binaire (magic bytes) et son comportement à l'exécution restent inchangés ; seule l'extension affichée change."
+    "back": "Sa signature binaire (magic bytes) et son comportement à l'exécution restent inchangés ; seule l'extension affichée change. La commande file lit le contenu, pas le nom."
   },
   {
     "id": "fichiers-bdd-005",
+    "chapter": 3,
     "front": "Clé étrangère (SQL)",
-    "back": "Référence, dans une table, vers la clé primaire d'une autre table, créant une relation entre les deux."
+    "back": "Colonne d'une table qui référence la clé primaire d'une autre table, créant la relation entre les deux. Le SGBDR fait respecter l'intégrité référentielle : pas de référence vers une ligne inexistante."
   },
   {
     "id": "fichiers-bdd-006",
-    "front": "Quelles sont les quatre opérations SQL de base ?",
-    "back": "SELECT (lire), INSERT (ajouter), UPDATE (modifier), DELETE (supprimer)."
+    "chapter": 3,
+    "front": "Quelles sont les quatre opérations SQL de base (DML) ?",
+    "back": "SELECT (lire), INSERT (ajouter), UPDATE (modifier), DELETE (supprimer). Un UPDATE ou un DELETE sans clause WHERE s'applique à toutes les lignes."
   },
   {
     "id": "fichiers-bdd-007",
+    "chapter": 4,
     "front": "Citer les quatre grandes familles de bases NoSQL.",
-    "back": "Document (ex : MongoDB), clé-valeur (ex : Redis), colonne large (ex : Cassandra), graphe (ex : Neo4j)."
+    "back": "Document (ex : MongoDB), clé-valeur (ex : Redis), colonne large (ex : Cassandra), graphe (ex : Neo4j, principe de BloodHound)."
   },
   {
     "id": "fichiers-bdd-008",
+    "chapter": 4,
     "front": "Comment fonctionne une injection NoSQL sur MongoDB ?",
-    "back": "Un opérateur comme { \"$ne\": null } injecté dans un champ mal validé rend une condition presque toujours vraie, contournant l'authentification."
+    "back": "Un opérateur comme { \"$ne\": null } injecté dans un champ mal validé rend une condition presque toujours vraie, contournant l'authentification. La défense : valider strictement le type de l'entrée."
   },
   {
     "id": "fichiers-bdd-009",
+    "chapter": 5,
     "front": "Principe du moindre privilège appliqué à un compte de base de données",
-    "back": "Le compte applicatif ne doit disposer que des permissions strictement nécessaires, limitant l'impact d'une injection SQL réussie."
+    "back": "Le compte applicatif ne doit disposer que des permissions strictement nécessaires, limitant l'impact d'une injection SQL réussie : l'attaquant n'hérite que de ces droits restreints."
   },
   {
     "id": "fichiers-bdd-010",
+    "chapter": 5,
     "front": "Différence entre chiffrement au repos et chiffrement en transit ?",
-    "back": "Au repos : protège les données stockées sur disque. En transit : protège les données pendant leur transmission réseau."
+    "back": "Au repos : protège les données stockées sur disque (vol du support ou d'une sauvegarde). En transit : protège les données pendant leur transmission réseau (interception). Les deux se complètent."
   },
   {
     "id": "fichiers-bdd-011",
+    "chapter": 6,
     "front": "Injection SQL en aveugle (blind)",
-    "back": "Technique déduisant une information caractère par caractère via un signal indirect (comportement vrai/faux ou délai), sans message d'erreur exploitable."
+    "back": "Technique déduisant une information bit par bit via un signal indirect (comportement vrai/faux pour le boolean-blind, délai de réponse pour le time-blind), sans message d'erreur ni donnée affichée."
   },
   {
     "id": "fichiers-bdd-012",
+    "chapter": 6,
     "front": "Quelle est la seule défense réellement fiable contre l'injection SQL ?",
-    "back": "Les requêtes préparées (prepared statements), qui séparent structurellement le code SQL des données saisies."
+    "back": "Les requêtes préparées (prepared statements), qui séparent structurellement le code SQL des données saisies : la saisie n'est jamais interprétée comme du SQL."
   },
   {
     "id": "fichiers-bdd-013",
+    "chapter": 6,
     "front": "Citer une technique d'évasion de filtre blocklist en injection SQL.",
-    "back": "Variation de casse, insertion de commentaires SQL, ou encodage alternatif (hexadécimal, URL) des caractères filtrés."
+    "back": "Variation de casse (UniOn), commentaires insérés dans un mot-clé (UN/**/ION), encodage alternatif (hexadécimal, URL), ou substitution de l'espace. Elles trompent le filtre, pas le moteur SQL."
   },
   {
     "id": "fichiers-bdd-014",
+    "chapter": 7,
     "front": "Différence entre sauvegarde à froid et sauvegarde à chaud",
-    "back": "À froid : base arrêtée, cohérence totale garantie. À chaud : base disponible, mais nécessite un mécanisme pour rester cohérente."
+    "back": "À froid : base arrêtée, cohérence totale garantie, mais interruption de service. À chaud : base disponible, mais nécessite un instantané transactionnel ou le journal de transactions pour rester cohérente."
   },
   {
     "id": "fichiers-bdd-015",
+    "chapter": 7,
     "front": "Que garantit l'atomicité (ACID) d'une transaction ?",
-    "back": "Une transaction s'exécute entièrement ou pas du tout, jamais partiellement en cas d'échec en cours de route."
+    "back": "Une transaction s'exécute entièrement ou pas du tout, jamais partiellement en cas d'échec en cours de route. Le débit d'un virement sans son crédit est ainsi impossible."
+  },
+  {
+    "id": "fichiers-bdd-016",
+    "chapter": 1,
+    "front": "Sur ext4, que signifie ctime, et pourquoi le confond-on souvent avec la création ?",
+    "back": "ctime est la date du dernier changement de métadonnées (permissions, propriétaire, renommage), pas la création. La création est btime (crtime). mtime est la date de modification du contenu."
+  },
+  {
+    "id": "fichiers-bdd-017",
+    "chapter": 1,
+    "front": "Timestomping (MITRE ATT&CK T1070.006)",
+    "back": "Falsification des horodatages d'un fichier pour tromper un enquêteur. Sur Linux, touch -d modifie mtime et atime, mais ctime révèle l'heure réelle : une ctime récente sur un fichier prétendument ancien est l'indice."
+  },
+  {
+    "id": "fichiers-bdd-018",
+    "chapter": 1,
+    "front": "Lien physique (hard link) contre lien symbolique (symlink)",
+    "back": "Le lien physique est un second nom pour le même inode (données conservées tant qu'un nom existe, impossible entre systèmes de fichiers). Le symlink est un fichier distinct contenant un chemin, qui casse si la cible disparaît."
+  },
+  {
+    "id": "fichiers-bdd-019",
+    "chapter": 1,
+    "front": "Flux de données alternatif NTFS (ADS) et Zone.Identifier",
+    "back": "NTFS autorise plusieurs attributs $DATA nommés sur un fichier. Zone.Identifier (la « marque du Web ») indique une provenance Internet ; les attaquants cachent des données dans un ADS (T1564.004)."
+  },
+  {
+    "id": "fichiers-bdd-020",
+    "chapter": 2,
+    "front": "Pourquoi un fichier .docx peut-il s'ouvrir avec unzip ?",
+    "back": "Les formats Office modernes (DOCX, XLSX, PPTX), les archives Java (JAR) et les applications Android (APK) sont des archives ZIP (signature PK) contenant des fichiers XML. Un analyste peut en extraire métadonnées et macros."
+  },
+  {
+    "id": "fichiers-bdd-021",
+    "chapter": 2,
+    "front": "Qu'est-ce qu'un fichier polyglotte ?",
+    "back": "Un fichier valide dans deux formats à la fois, par exemple une image PNG suivie d'une archive ZIP : le PNG ignore ce qui suit IEND, le ZIP se lit par la fin. Un filtre qui ne vérifie que l'en-tête est trompé."
+  },
+  {
+    "id": "fichiers-bdd-022",
+    "chapter": 2,
+    "front": "Que révèle une entropie proche de 8 bits par octet ?",
+    "back": "Un contenu compressé ou chiffré, où tous les octets sont quasi équiprobables. Utile pour repérer une section de malware packée ou un chiffrement en cours lors d'un rançongiciel (binwalk -E)."
+  },
+  {
+    "id": "fichiers-bdd-023",
+    "chapter": 2,
+    "front": "Pourquoi ne jamais désérialiser une donnée non fiable ?",
+    "back": "Certains formats (pickle Python, sérialisation Java/PHP, YAML non sécurisé) reconstruisent des objets et peuvent exécuter du code à la lecture. Préférer des formats de données purs validés par schéma (JSON, yaml.safe_load)."
+  },
+  {
+    "id": "fichiers-bdd-024",
+    "chapter": 2,
+    "front": "Comment valider correctement un fichier téléversé ?",
+    "back": "Liste blanche d'extensions, vérification du contenu réel côté serveur (libmagic, jamais le Content-Type du client), réencodage des images, stockage hors racine web avec nom aléatoire et sans droit d'exécution."
+  },
+  {
+    "id": "fichiers-bdd-025",
+    "chapter": 3,
+    "front": "Qu'est-ce qu'une clé primaire ?",
+    "back": "Une colonne (ou un ensemble) dont la valeur identifie de façon unique chaque ligne, jamais NULL et jamais dupliquée. On préfère une clé technique stable (id, UUID) plutôt qu'une donnée métier comme l'email."
+  },
+  {
+    "id": "fichiers-bdd-026",
+    "chapter": 3,
+    "front": "À quoi sert la normalisation jusqu'à la 3NF ?",
+    "back": "Organiser les données pour éviter la duplication et les anomalies de mise à jour. 1NF : valeurs atomiques ; 2NF : dépendance de toute la clé composée ; 3NF : aucune colonne non clé ne dépend d'une autre colonne non clé."
+  },
+  {
+    "id": "fichiers-bdd-027",
+    "chapter": 3,
+    "front": "Quelle règle du UNION est centrale pour l'injection union-based ?",
+    "back": "UNION combine deux SELECT qui doivent renvoyer le même nombre de colonnes, de types compatibles. C'est exactement cette contrainte que l'attaquant doit satisfaire dans une injection union-based (chapitre 6)."
+  },
+  {
+    "id": "fichiers-bdd-028",
+    "chapter": 3,
+    "front": "Qu'est-ce que le catalogue système (information_schema) ?",
+    "back": "Un ensemble de vues décrivant la base : tables, colonnes, utilisateurs, droits. Outil d'audit pour le défenseur, carte au trésor pour un attaquant qui a trouvé une injection. SQLite utilise sqlite_master."
+  },
+  {
+    "id": "fichiers-bdd-029",
+    "chapter": 3,
+    "front": "Pourquoi SQLite est-il fréquent en forensique ?",
+    "back": "Une base SQLite entière tient dans un seul fichier (signature SQLite format 3). Navigateurs, messageries mobiles et applications l'utilisent, et des enregistrements supprimés subsistent souvent dans les pages libres ou le fichier -wal."
+  },
+  {
+    "id": "fichiers-bdd-030",
+    "chapter": 4,
+    "front": "Énonce le théorème CAP.",
+    "back": "En cas de partition réseau, un système distribué doit choisir entre Cohérence (toute lecture renvoie la donnée la plus récente) et Disponibilité (toute requête reçoit une réponse). Les pannes réseau (P) étant inévitables, le choix est CP ou AP."
+  },
+  {
+    "id": "fichiers-bdd-031",
+    "chapter": 4,
+    "front": "ACID contre BASE",
+    "back": "ACID (relationnel) : atomicité, cohérence, isolation, durabilité, cohérence forte. BASE (NoSQL distribué) : basically available, soft state, eventually consistent — cohérence à terme, les nœuds convergent sans être instantanément synchronisés."
+  },
+  {
+    "id": "fichiers-bdd-032",
+    "chapter": 4,
+    "front": "Pourquoi Redis convient-il au cache et aux sessions ?",
+    "back": "C'est une base clé-valeur en mémoire, extrêmement rapide, où chaque clé peut recevoir une durée de vie (TTL) après laquelle elle disparaît. C'est exactement le motif des sessions de labs de Nyx (clé préfixée, valeur, TTL 2 h)."
+  },
+  {
+    "id": "fichiers-bdd-033",
+    "chapter": 4,
+    "front": "Trois mesures contre l'injection NoSQL dans une application Node.js",
+    "back": "Validation stricte du type de chaque entrée (ex : zod), neutralisation des clés commençant par $ (sanitizeFilter de Mongoose), désactivation du JavaScript serveur ($where). Ne jamais comparer le mot de passe dans la requête."
+  },
+  {
+    "id": "fichiers-bdd-034",
+    "chapter": 5,
+    "front": "Quelle méthode d'authentification moderne utiliser sous PostgreSQL ?",
+    "back": "SCRAM-SHA-256, méthode par défaut depuis PostgreSQL 14. L'ancienne méthode md5 repose sur un algorithme cassé et est dépréciée depuis PostgreSQL 18. Sous MySQL 8.4, c'est caching_sha2_password."
+  },
+  {
+    "id": "fichiers-bdd-035",
+    "chapter": 5,
+    "front": "Rôles respectifs de listen_addresses et pg_hba.conf",
+    "back": "listen_addresses (postgresql.conf) définit les interfaces réseau sur lesquelles le serveur écoute. pg_hba.conf définit qui peut se connecter, depuis quelle adresse, à quelle base et avec quelle méthode ; les règles sont lues de haut en bas."
+  },
+  {
+    "id": "fichiers-bdd-036",
+    "chapter": 5,
+    "front": "Pourquoi désactiver xp_cmdshell ou restreindre COPY ... PROGRAM ?",
+    "back": "Ces fonctionnalités permettent d'exécuter des commandes système depuis une requête SQL, transformant une injection en compromission complète du serveur. xp_cmdshell (SQL Server) et COPY PROGRAM (PostgreSQL, réservé aux superutilisateurs) doivent rester désactivés."
+  },
+  {
+    "id": "fichiers-bdd-037",
+    "chapter": 5,
+    "front": "Pourquoi sslmode=require est-il insuffisant côté client ?",
+    "back": "require chiffre mais ne vérifie pas l'identité du serveur, laissant possible une attaque de l'homme du milieu. Il faut verify-full, qui chiffre et vérifie que le certificat est signé par une autorité de confiance et correspond au nom du serveur."
+  },
+  {
+    "id": "fichiers-bdd-038",
+    "chapter": 5,
+    "front": "Quels événements de base de données devraient alerter un SOC ?",
+    "back": "Rafale d'erreurs SQL du compte applicatif (tentative d'injection), requête sur information_schema par un compte qui n'en a jamais besoin, volume de lignes anormal, connexion admin hors horaires, GRANT ou nouveau rôle sans demande de changement."
+  },
+  {
+    "id": "fichiers-bdd-039",
+    "chapter": 6,
+    "front": "Quelles sont les quatre étapes d'une injection union-based ?",
+    "back": "1) Détecter (une apostrophe casse-t-elle la requête ?). 2) Compter les colonnes (ORDER BY ou UNION SELECT NULL). 3) Repérer une colonne affichée. 4) Exfiltrer via information_schema puis les tables."
+  },
+  {
+    "id": "fichiers-bdd-040",
+    "chapter": 6,
+    "front": "Qu'est-ce qu'une injection second-order (différée) ?",
+    "back": "Une entrée malveillante est d'abord stockée sans effet, puis réutilisée telle quelle (par concaténation) dans une autre requête plus tard. La faille se déclenche loin du point de saisie : il faut paramétrer aussi les requêtes qui relisent des valeurs stockées."
+  },
+  {
+    "id": "fichiers-bdd-041",
+    "chapter": 6,
+    "front": "Dans quel cas recourir à une injection out-of-band (OOB) ?",
+    "back": "Quand la page ne change pas et que le temps de réponse n'est pas exploitable. La base émet un signal réseau (requête DNS ou HTTP) vers un serveur contrôlé par l'attaquant. Un pare-feu de sortie bien réglé l'empêche."
+  },
+  {
+    "id": "fichiers-bdd-042",
+    "chapter": 6,
+    "front": "Points d'injection SQL non évidents",
+    "back": "Pas seulement les champs de formulaire : un en-tête HTTP (User-Agent, Referer, X-Forwarded-For), un cookie, un nom de fichier téléversé, ou une valeur relue depuis la base. Tout ce qui finit concaténé dans une requête est un point d'injection."
+  },
+  {
+    "id": "fichiers-bdd-043",
+    "chapter": 7,
+    "front": "La règle 3-2-1 et les objectifs RPO / RTO",
+    "back": "3-2-1 : trois copies, sur deux supports, dont une hors site (3-2-1-1-0 contre les rançongiciels). RPO : perte de données maximale acceptable (en temps). RTO : durée maximale d'indisponibilité acceptable avant rétablissement."
+  },
+  {
+    "id": "fichiers-bdd-044",
+    "chapter": 7,
+    "front": "Comment le journal de transactions (WAL) permet-il la restauration à un instant précis (PITR) ?",
+    "back": "Le WAL (Write-Ahead Log) enregistre chaque modification avant de l'appliquer. En rejouant ce journal à partir d'une sauvegarde de base jusqu'à la seconde voulue, on restaure la base juste avant un incident (ex : un DELETE accidentel)."
+  },
+  {
+    "id": "fichiers-bdd-045",
+    "chapter": 7,
+    "front": "Pourquoi un réplica ne remplace-t-il pas une sauvegarde ?",
+    "back": "Un réplica recopie fidèlement et en quelques millisecondes toute opération, y compris un DROP TABLE ou un DELETE accidentel ou malveillant. Il protège de la panne matérielle, pas de l'erreur humaine ni de l'attaque."
+  },
+  {
+    "id": "fichiers-bdd-046",
+    "chapter": 7,
+    "front": "Pourquoi l'empreinte SHA-256 d'une sauvegarde ne doit-elle pas être stockée à côté d'elle ?",
+    "back": "Si un attaquant peut modifier à la fois la sauvegarde et son empreinte, le hachage ne prouve plus rien. L'empreinte doit être conservée ailleurs, avec d'autres droits, ou signée (GPG) pour garantir intégrité et authenticité. MD5 et SHA-1 sont cassés."
+  },
+  {
+    "id": "fichiers-bdd-047",
+    "chapter": 7,
+    "front": "Comment protéger les sauvegardes contre un rançongiciel ?",
+    "back": "Copies immuables (verrouillage d'objet WORM) et copie hors ligne, comptes de sauvegarde distincts hors annuaire principal avec MFA, réseau de sauvegarde isolé, et tests de restauration réguliers (T1490, T1485, T1486)."
   }
 ]

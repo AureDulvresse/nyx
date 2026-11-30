@@ -10,17 +10,17 @@
     "steps": [
       {
         "title": "Identifier le profil du système",
-        "description": "Détermine automatiquement le système d’exploitation source du dump.",
+        "description": "Objectif : établir le contexte nécessaire à l’interprétation du dump mémoire. À faire : analyse le fichier fourni par le lab avec le plugin d’information système. À observer : relève la famille, la version et l’architecture détectées ; si elles semblent incohérentes, vérifie que tu utilises le bon dump et ne tire pas encore de conclusion sur une activité suspecte.",
         "code": "vol.py -f memoire.dmp windows.info"
       },
       {
         "title": "Lister les processus",
-        "description": "Affiche l’arborescence des processus actifs au moment du dump.",
+        "description": "Objectif : reconstruire quels processus étaient présents au moment de l’acquisition. À faire : examine l’arborescence et repère les relations parent-enfant, les noms inhabituels et les processus lancés par un parent inattendu. À observer : note les PID à corréler ensuite ; une anomalie est une piste à vérifier, pas une preuve isolée.",
         "code": "vol.py -f memoire.dmp windows.pstree"
       },
       {
         "title": "Examiner les connexions réseau",
-        "description": "Croise les processus suspects avec les connexions réseau actives.",
+        "description": "Objectif : relier les connexions visibles dans le dump aux processus qui les détenaient. À faire : examine les adresses locales/distantes et les PID retournés, puis compare ces PID à l’arborescence précédente. À observer : documente toute association inhabituelle avec son contexte ; l’absence de connexion dans un instantané mémoire ne prouve pas qu’aucune communication n’a eu lieu auparavant.",
         "code": "vol.py -f memoire.dmp windows.netscan"
       }
     ]

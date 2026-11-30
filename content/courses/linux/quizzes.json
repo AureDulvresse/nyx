@@ -37,33 +37,33 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Quelle commande affiche les permissions d’un fichier ?",
+        "id": "q9",
+        "question": "Pourquoi met-on à jour une Kali Linux avec `apt full-upgrade` plutôt qu'avec `apt upgrade` ?",
         "options": [
-          "chmod",
-          "ls -l",
-          "chown",
-          "stat -c"
+          "Parce que Kali est une distribution rolling et que full-upgrade accepte d'installer ou de retirer des dépendances",
+          "Parce que apt upgrade ne fonctionne que sur Ubuntu",
+          "Parce que full-upgrade réinstalle complètement le système",
+          "Parce que full-upgrade désactive la vérification des signatures"
         ],
-        "correct": 1,
-        "explanation": "ls -l affiche notamment les permissions rwx du propriétaire, du groupe et des autres.",
+        "correct": 0,
+        "explanation": "Le chapitre 1 explique que Kali suit un modèle rolling release : `apt full-upgrade` peut ajouter ou retirer des paquets pour résoudre les dépendances, là où `apt upgrade` peut laisser des paquets bloqués.",
         "difficulty": "medium",
         "tags": [
-          "linux",
-          "permissions"
+          "kali",
+          "apt"
         ]
       },
       {
         "id": "q4",
         "question": "Qui maintient la distribution Kali Linux ?",
         "options": [
-          "Offensive Security",
+          "OffSec (anciennement Offensive Security)",
           "Canonical",
           "Red Hat",
           "The Linux Foundation"
         ],
         "correct": 0,
-        "explanation": "Kali Linux est une distribution basée sur Debian, maintenue par Offensive Security, l'organisation également derrière la certification OSCP.",
+        "explanation": "Kali Linux est une distribution basée sur Debian, maintenue par OffSec (anciennement Offensive Security), l'organisation également derrière la certification OSCP (chapitre 1).",
         "difficulty": "easy",
         "tags": [
           "kali",
@@ -161,20 +161,20 @@
         ]
       },
       {
-        "id": "q2",
-        "question": "Quelle commande trouve tous les binaires SUID du système ?",
+        "id": "q9",
+        "question": "Root obtient « Operation not permitted » en tentant de supprimer un fichier. Quelle est l'explication la plus probable, et quelle commande la vérifie ?",
         "options": [
-          "find / -perm -4000 -type f",
-          "ls -la /",
-          "chmod -R 4000 /",
-          "grep -r suid /"
+          "Le fichier porte l'attribut immuable ; on le vérifie avec lsattr",
+          "Le fichier a le bit SUID ; on le vérifie avec find -perm -4000",
+          "Le fichier est en 600 ; on le vérifie avec ls -l",
+          "Le fichier a une ACL ; on le vérifie avec getcap"
         ],
         "correct": 0,
-        "explanation": "find / -perm -4000 -type f recherche tous les fichiers avec le bit SUID activé.",
+        "explanation": "Le chapitre 2 présente l'attribut immuable (`chattr +i`) : il bloque modification et suppression, même pour root, tant qu'il n'est pas retiré. `lsattr` affiche ces attributs.",
         "difficulty": "medium",
         "tags": [
-          "linux",
-          "suid"
+          "permissions",
+          "chattr"
         ]
       },
       {
@@ -333,19 +333,20 @@
         ]
       },
       {
-        "id": "q4",
-        "question": "Quelle commande affiche la hiérarchie parent/enfant des processus en cours ?",
+        "id": "q9",
+        "question": "Un processus s'affiche sous le nom `[kworker/0:1]`. Quelle entrée de /proc révèle le binaire réellement exécuté ?",
         "options": [
-          "ps -ef --forest",
-          "top",
-          "kill -9",
-          "systemctl status"
+          "/proc/PID/exe",
+          "/proc/PID/status uniquement",
+          "/proc/cpuinfo",
+          "/proc/PID/limits"
         ],
         "correct": 0,
-        "explanation": "`ps -ef --forest` affiche l'arborescence complète des processus avec leurs relations parent/enfant.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre 3 explique que le nom affiché se falsifie facilement, alors que le lien `/proc/PID/exe` pointe vers le binaire réellement exécuté (suffixé `(deleted)` s'il a été effacé).",
+        "difficulty": "medium",
         "tags": [
-          "ps"
+          "processus",
+          "forensics"
         ]
       },
       {
@@ -539,20 +540,20 @@
         ]
       },
       {
-        "id": "q8",
-        "question": "Dans l'exemple de script modulaire du chapitre, à quoi sert la fonction log() ?",
+        "id": "q9",
+        "question": "Pourquoi faut-il trier les lignes avec `sort` avant d'utiliser `uniq -c` ?",
         "options": [
-          "À harmoniser le format des messages affichés par le script, avec horodatage et niveau",
-          "À envoyer les journaux vers un serveur distant",
-          "À chiffrer les sorties du script",
-          "À arrêter le script en cas d'erreur"
+          "Parce que uniq ne fusionne que les lignes identiques consécutives",
+          "Parce que uniq ne lit que des fichiers triés par date",
+          "Parce que sort supprime les doublons à la place de uniq",
+          "Parce que uniq -c échoue sur une entrée non triée avec un code d'erreur"
         ],
         "correct": 0,
-        "explanation": "La fonction log() centralise le format des messages (horodatage + niveau), ce qui harmonise la sortie de tous les scripts pour le rapport final.",
+        "explanation": "Le chapitre 4 présente l'idiome `sort | uniq -c | sort -rn` : sans tri préalable, uniq ne regroupe que les lignes identiques adjacentes et le décompte est faux.",
         "difficulty": "medium",
         "tags": [
-          "fonctions",
-          "bash"
+          "bash",
+          "scripting"
         ]
       }
     ]
@@ -595,19 +596,20 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Quelle commande moderne remplace `netstat -tulpn` ?",
+        "id": "q9",
+        "question": "Sur une Debian 13 ou une Kali récente, où placer un réglage sysctl pour qu'il soit appliqué à chaque démarrage ?",
         "options": [
-          "ss -tulpn",
-          "ip -tulpn",
-          "nft -tulpn",
-          "dig -tulpn"
+          "Dans un fichier de /etc/sysctl.d/, rechargé avec sysctl --system",
+          "À la fin de /etc/sysctl.conf, qui reste la seule méthode lue",
+          "Dans ~/.bashrc de root",
+          "Dans /proc/sys directement, les valeurs y sont permanentes"
         ],
         "correct": 0,
-        "explanation": "`ss -tulpn`, issu d'iproute2, remplace `netstat -tulpn` sur les distributions modernes.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre 5 rappelle que depuis Debian 13, `/etc/sysctl.conf` n'est plus lu au démarrage : les fragments de `/etc/sysctl.d/*.conf` sont la méthode fiable.",
+        "difficulty": "medium",
         "tags": [
-          "iproute2"
+          "hardening",
+          "sysctl"
         ]
       },
       {
@@ -693,6 +695,283 @@
         "tags": [
           "lynis",
           "audit"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Comptes, sudo, PAM et élévation de privilèges",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Dans /etc/passwd, quel élément fait réellement d'un compte un administrateur root ?",
+        "options": [
+          "Un UID égal à 0",
+          "Le nom « root »",
+          "Un shell /bin/bash",
+          "Un répertoire personnel /root"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 insiste : c'est l'UID 0 qui fait root, pas le nom. Un second compte UID 0 est un administrateur complet, et une technique de persistance classique.",
+        "difficulty": "easy",
+        "tags": [
+          "comptes",
+          "privesc"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que signifie le préfixe `$y$` au début d'une empreinte dans /etc/shadow ?",
+        "options": [
+          "L'algorithme yescrypt, défaut moderne sur Debian et Kali",
+          "Un compte verrouillé",
+          "Un hash MD5 obsolète",
+          "Un mot de passe vide"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 détaille les préfixes : `$y$` yescrypt (défaut moderne), `$6$` SHA-512, `$1$` MD5 obsolète, `!` ou `*` compte verrouillé.",
+        "difficulty": "medium",
+        "tags": [
+          "comptes",
+          "shadow"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi l'appartenance au groupe docker est-elle considérée comme équivalente à un accès root ?",
+        "options": [
+          "Elle permet de lancer un conteneur qui monte la racine de l'hôte",
+          "Elle donne le mot de passe de root",
+          "Elle ajoute automatiquement l'utilisateur au groupe sudo",
+          "Elle désactive AppArmor"
+        ],
+        "correct": 0,
+        "explanation": "Comme l'explique le chapitre 6, piloter le démon Docker permet de démarrer un conteneur montant le système de fichiers de l'hôte : c'est un équivalent root, sans journalisation sudo.",
+        "difficulty": "medium",
+        "tags": [
+          "groupes",
+          "privesc"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle différence fondamentale sépare su de sudo ?",
+        "options": [
+          "su demande le mot de passe du compte cible, sudo celui de l'utilisateur et journalise chaque commande",
+          "su est réservé à root, sudo aux utilisateurs standards",
+          "sudo ne fonctionne qu'en SSH",
+          "su chiffre la session, sudo non"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 explique que sudo délègue des droits précis sans partager le mot de passe root, avec traçabilité de l'auteur réel de chaque commande.",
+        "difficulty": "easy",
+        "tags": [
+          "sudo"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi une règle sudo autorisant `/usr/bin/less` en root est-elle dangereuse ?",
+        "options": [
+          "Parce que less peut lancer une commande, ce qui revient à un shell root",
+          "Parce que less modifie les fichiers qu'il affiche",
+          "Parce que less désactive les journaux sudo",
+          "Elle n'est pas dangereuse, less ne fait que lire"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 liste les éditeurs, paginateurs et interpréteurs parmi les erreurs de configuration : ils savent exécuter des commandes, ce que GTFOBins documente dans sa section Sudo.",
+        "difficulty": "medium",
+        "tags": [
+          "sudo",
+          "privesc"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Avec quel outil doit-on modifier les règles sudo ?",
+        "options": [
+          "visudo",
+          "nano directement sur /etc/sudoers",
+          "chmod",
+          "usermod"
+        ],
+        "correct": 0,
+        "explanation": "`visudo` vérifie la syntaxe avant d'enregistrer ; une erreur dans /etc/sudoers peut rendre sudo inutilisable pour tout le monde (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "sudo"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel module PAM verrouille temporairement un compte après plusieurs échecs d'authentification ?",
+        "options": [
+          "pam_faillock",
+          "pam_pwquality",
+          "pam_env",
+          "pam_motd"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 présente pam_faillock (verrouillage après échecs, réglé dans /etc/security/faillock.conf) et pam_pwquality (complexité des mots de passe).",
+        "difficulty": "medium",
+        "tags": [
+          "pam",
+          "hardening"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelles versions de sudo étaient touchées par CVE-2025-32463 (option --chroot) ?",
+        "options": [
+          "1.9.14 à 1.9.17, corrigées en 1.9.17p1",
+          "Toutes les versions 1.8.x",
+          "Uniquement sudo-rs",
+          "1.9.0 à 1.9.5, corrigées en 1.9.5p2"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 indique que CVE-2025-32463 touchait sudo 1.9.14 à 1.9.17 et a été corrigée en 1.9.17p1 (juin 2025), version qui déclare l'option chroot obsolète.",
+        "difficulty": "hard",
+        "tags": [
+          "sudo",
+          "vulnerabilites"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Journaux, audit et détection",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi /var/log/auth.log peut-il être absent sur une Debian ou une Kali récente ?",
+        "options": [
+          "Parce que rsyslog n'est plus installé par défaut depuis Debian 12 : les messages sont dans le journal systemd",
+          "Parce que les journaux d'authentification sont désactivés par défaut",
+          "Parce que le fichier est chiffré et caché",
+          "Parce que Kali n'enregistre jamais les connexions"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 explique que depuis Debian 12, journald (/var/log/journal/) est la source principale ; les fichiers texte n'existent que si rsyslog est installé.",
+        "difficulty": "easy",
+        "tags": [
+          "journaux",
+          "journald"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle commande affiche les messages de priorité « err » et plus graves du démarrage courant ?",
+        "options": [
+          "journalctl -p err -b",
+          "journalctl -u err",
+          "journalctl --list-boots err",
+          "dmesg --err-only"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 présente le filtre `-p` (priorité) combiné à `-b` (démarrage courant).",
+        "difficulty": "medium",
+        "tags": [
+          "journalctl"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Comment lister les commandes passées via sudo à partir du journal systemd ?",
+        "options": [
+          "journalctl _COMM=sudo | grep COMMAND",
+          "journalctl -u sudoers",
+          "cat /etc/sudoers | grep COMMAND",
+          "last sudo"
+        ],
+        "correct": 0,
+        "explanation": "Le filtre structuré `_COMM=sudo` isole les messages émis par sudo ; les lignes COMMAND indiquent l'auteur réel et la commande (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "journalctl",
+          "sudo"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Qu'apporte auditd par rapport aux journaux produits par les services ?",
+        "options": [
+          "Il consigne au niveau du noyau les événements choisis par règles, quel que soit le programme",
+          "Il remplace complètement journald",
+          "Il chiffre les journaux existants",
+          "Il bloque les accès aux fichiers sensibles"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 explique que les services n'écrivent que ce qu'ils veulent : auditd trace par exemple une lecture de /etc/shadow avec cat, que rien d'autre ne signalerait.",
+        "difficulty": "medium",
+        "tags": [
+          "auditd"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que fait la règle auditd `-w /etc/shadow -p rwa -k comptes` ?",
+        "options": [
+          "Elle trace lectures, écritures et changements d'attributs de /etc/shadow sous la clé « comptes »",
+          "Elle interdit toute lecture de /etc/shadow",
+          "Elle sauvegarde /etc/shadow dans le répertoire comptes",
+          "Elle supprime les comptes inactifs"
+        ],
+        "correct": 0,
+        "explanation": "Dans le chapitre 7, `-w` surveille un chemin, `-p` fixe les accès tracés (r, w, x, a) et `-k` attache une clé retrouvée ensuite avec `ausearch -k`.",
+        "difficulty": "medium",
+        "tags": [
+          "auditd"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Qu'est-ce que l'auid dans un événement d'audit ?",
+        "options": [
+          "L'identifiant de l'utilisateur à l'origine de la session, conservé même après sudo ou su",
+          "L'identifiant du processus auditd",
+          "Un numéro de démarrage",
+          "L'UID effectif du programme au moment de l'événement"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 souligne que l'auid permet de retrouver l'humain derrière une action, même effectuée en root après une élévation.",
+        "difficulty": "hard",
+        "tags": [
+          "auditd",
+          "forensics"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Un fichier a une date de modification (mtime) ancienne mais une ctime toute récente. Que peut-on suspecter ?",
+        "options": [
+          "Une falsification de date avec touch : la ctime est mise à jour par le noyau et ne se falsifie pas ainsi",
+          "Une corruption du disque",
+          "Un fichier compressé",
+          "Rien, c'est le comportement normal de tout fichier"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 explique que `touch` modifie mtime et atime, mais pas la ctime : l'écart trahit une retouche.",
+        "difficulty": "hard",
+        "tags": [
+          "forensics",
+          "anti-forensics"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle est la parade la plus efficace contre l'effacement des journaux par un attaquant devenu root ?",
+        "options": [
+          "Envoyer les journaux en temps réel vers un serveur central ou un SIEM",
+          "Rendre /var/log inscriptible par tous",
+          "Désactiver la rotation des journaux",
+          "Désactiver l'historique du shell"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 conclut que les événements déjà centralisés échappent à l'attaquant, qui ne peut effacer que les copies locales.",
+        "difficulty": "easy",
+        "tags": [
+          "journaux",
+          "detection"
         ]
       }
     ]

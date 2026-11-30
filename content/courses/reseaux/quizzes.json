@@ -175,20 +175,21 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Quel masque décimal correspond à la notation CIDR /24 ?",
+        "id": "q9",
+        "question": "Pourquoi ne peut-on pas balayer un sous-réseau IPv6 en /64 comme on balaie un /24 en IPv4 ?",
         "options": [
-          "255.255.255.0",
-          "255.255.255.128",
-          "255.255.255.192",
-          "255.255.255.252"
+          "Parce qu'un /64 contient 2^64 adresses, beaucoup trop pour être parcourues une à une",
+          "Parce que Nmap ne prend pas en charge IPv6",
+          "Parce que les adresses IPv6 ne répondent jamais au ping",
+          "Parce qu'un /64 ne contient que des adresses link-local"
         ],
         "correct": 0,
-        "explanation": "Le tableau du chapitre indique que /24 correspond au masque 255.255.255.0, avec 254 hôtes utilisables.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre explique qu'un /64 compte plus de 18 milliards de milliards d'adresses : la découverte IPv6 passe par le multicast ff02::1, la table des voisins NDP ou les enregistrements DNS AAAA.",
+        "difficulty": "medium",
         "tags": [
-          "cidr",
-          "subnetting"
+          "ipv6",
+          "nmap",
+          "reconnaissance"
         ]
       },
       {
@@ -313,35 +314,39 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Quelle affirmation décrit correctement TCP ?",
+        "id": "q9",
+        "question": "Lors d'un SYN scan, la cible répond à la sonde par un paquet RST. Quel état Nmap affiche-t-il pour ce port ?",
         "options": [
-          "Protocole orienté connexion garantissant une livraison ordonnée",
-          "Protocole sans connexion privilégiant la rapidité",
-          "Protocole utilisé principalement par DNS et le streaming vidéo",
-          "Protocole qui n'utilise jamais de numéros de séquence"
+          "closed",
+          "open",
+          "filtered",
+          "open|filtered"
         ],
         "correct": 0,
-        "explanation": "Le chapitre définit TCP comme un protocole orienté connexion garantissant la livraison ordonnée et sans perte des données.",
-        "difficulty": "easy",
+        "explanation": "D'après le tableau des états Nmap du chapitre, un RST signifie que le port est joignable mais que rien n'y écoute : closed. Un SYN-ACK donne open, l'absence de réponse filtered.",
+        "difficulty": "medium",
         "tags": [
-          "tcp"
+          "nmap",
+          "tcp",
+          "rst"
         ]
       },
       {
-        "id": "q4",
-        "question": "Sur quel port standard tourne le service RDP (Bureau à distance Windows) ?",
+        "id": "q10",
+        "question": "Quelle affirmation décrit correctement QUIC ?",
         "options": [
-          "3389",
-          "445",
-          "1433",
-          "5985"
+          "Un transport fiable construit sur UDP, généralement sur le port 443, qui intègre TLS 1.3 et sert de base à HTTP/3",
+          "Une extension de TCP qui supprime le three-way handshake",
+          "Un protocole de couche 2 qui remplace Ethernet",
+          "Un protocole UDP sans chiffrement destiné au streaming vidéo"
         ],
         "correct": 0,
-        "explanation": "Le tableau des ports courants du chapitre indique que RDP utilise le port TCP 3389.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre présente QUIC (RFC 9000) comme un transport sur UDP 443 qui réimplémente fiabilité et contrôle de congestion, chiffre presque tout grâce à TLS 1.3 intégré et porte HTTP/3.",
+        "difficulty": "medium",
         "tags": [
-          "ports"
+          "quic",
+          "udp",
+          "http3"
         ]
       },
       {
@@ -379,20 +384,20 @@
         ]
       },
       {
-        "id": "q7",
-        "question": "Dans quel contexte privilégier un timing `-T1` plutôt que `-T4` avec Nmap ?",
+        "id": "q11",
+        "question": "Tu lances `nmap 10.10.0.10` sans sudo ni privilèges particuliers. Quel type de scan TCP Nmap réalise-t-il ?",
         "options": [
-          "Quand la discrétion face à une surveillance active prime sur la vitesse du scan",
-          "Quand le réseau local est fiable et qu'aucune détection n'est à craindre",
-          "Quand on scanne uniquement les ports UDP les plus courants",
-          "Quand on veut forcer un scan Connect complet plutôt qu'un SYN scan"
+          "Un Connect scan (-sT), avec handshake complet",
+          "Un SYN scan (-sS), comme toujours par défaut",
+          "Un scan UDP (-sU)",
+          "Un ACK scan (-sA)"
         ],
         "correct": 0,
-        "explanation": "Le chapitre recommande de réserver les timings lents (-T1/-T2) aux contextes où la discrétion prime réellement sur la vitesse, par exemple un test en boîte noire avec surveillance active.",
+        "explanation": "Le chapitre précise que le SYN scan exige de forger des paquets bruts, donc des privilèges root : sans eux, Nmap bascule automatiquement sur le Connect scan, plus lent et plus visible.",
         "difficulty": "medium",
         "tags": [
           "nmap",
-          "timing"
+          "privileges"
         ]
       },
       {
@@ -405,7 +410,7 @@
           "Le scan FIN chiffre systématiquement ses paquets via TLS"
         ],
         "correct": 0,
-        "explanation": "Le chapitre indique que le scan FIN envoie un paquet FIN seul, utile pour contourner des pare-feu basiques qui ne surveillent que l'établissement de connexions via SYN.",
+        "explanation": "Le chapitre explique qu'un segment sans SYN reçu sur un port fermé provoque un RST alors qu'un port ouvert l'ignore : un pare-feu sans état qui ne bloque que les SYN laisse passer ces sondes, contrairement à un pare-feu à état. Contre Windows, qui répond RST partout, ces scans sont peu fiables.",
         "difficulty": "hard",
         "tags": [
           "nmap",
@@ -450,19 +455,21 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Que signifie un code de statut HTTP 301 ?",
+        "id": "q9",
+        "question": "Quel changement de TLS 1.3 garantit la confidentialité persistante (forward secrecy) pour toutes les connexions ?",
         "options": [
-          "Redirection permanente",
-          "Redirection temporaire",
-          "Accès refusé",
-          "Ressource introuvable"
+          "La suppression de l'échange de clés RSA statique au profit d'un Diffie-Hellman éphémère systématique",
+          "L'allongement des clés RSA à 4096 bits",
+          "Le passage de TCP à UDP",
+          "L'obligation de présenter un certificat client"
         ],
         "correct": 0,
-        "explanation": "Le tableau du chapitre associe 301 à une redirection permanente et 302 à une redirection temporaire.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre explique que TLS 1.3 n'autorise plus que des échanges Diffie-Hellman éphémères : le vol ultérieur de la clé privée du serveur ne permet plus de déchiffrer les échanges passés.",
+        "difficulty": "hard",
         "tags": [
-          "http"
+          "tls",
+          "tls13",
+          "forward-secrecy"
         ]
       },
       {
@@ -482,18 +489,20 @@
         ]
       },
       {
-        "id": "q5",
-        "question": "À quoi sert un enregistrement DNS de type CNAME ?",
+        "id": "q10",
+        "question": "Comment un navigateur apprend-il qu'un site prend en charge HTTP/3 ?",
         "options": [
-          "Créer un alias vers un autre nom de domaine",
-          "Associer un domaine à une adresse IPv6",
-          "Indiquer le serveur de messagerie du domaine",
-          "Lister les serveurs faisant autorité sur le domaine"
+          "Par l'en-tête de réponse Alt-Svc ou par l'enregistrement DNS de type HTTPS",
+          "Par le code de statut 301",
+          "Par l'en-tête Strict-Transport-Security",
+          "Par un enregistrement MX"
         ],
         "correct": 0,
-        "explanation": "Le tableau des enregistrements DNS du chapitre précise que CNAME crée un alias vers un autre nom de domaine.",
+        "explanation": "D'après le chapitre, le serveur annonce HTTP/3 via l'en-tête Alt-Svc (par exemple h3 sur le port 443) ou l'enregistrement DNS HTTPS (RFC 9460) ; le navigateur tente alors QUIC sur UDP 443 et se replie sur TCP en cas d'échec.",
         "difficulty": "medium",
         "tags": [
+          "http3",
+          "quic",
           "dns"
         ]
       },
@@ -862,19 +871,21 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Quelle option tcpdump permet d'enregistrer une capture dans un fichier au format pcap ?",
+        "id": "q9",
+        "question": "Pourquoi le filtre `tls.handshake.extensions_server_name` perd-il de son intérêt face à une connexion utilisant ECH (Encrypted Client Hello) ?",
         "options": [
-          "-w fichier.pcap",
-          "-c 20",
-          "-X",
-          "-A"
+          "Le vrai nom du site est chiffré ; le SNI visible ne contient plus que le nom public du fournisseur, souvent un CDN",
+          "ECH désactive complètement TLS",
+          "ECH remplace TCP par UDP",
+          "Wireshark refuse d'ouvrir les captures contenant ECH"
         ],
         "correct": 0,
-        "explanation": "Le tableau du chapitre indique que -w enregistre la capture dans un fichier pcap, réutilisable ensuite dans Wireshark.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre explique qu'avec ECH le SNI en clair ne montre plus que le nom public du fournisseur : le filtrage et l'analyse fondés sur le SNI deviennent inopérants sans déchiffrement.",
+        "difficulty": "hard",
         "tags": [
-          "tcpdump"
+          "tls",
+          "ech",
+          "wireshark"
         ]
       },
       {
@@ -982,35 +993,39 @@
         ]
       },
       {
-        "id": "q2",
-        "question": "Quelle est la différence entre DoS et DDoS ?",
+        "id": "q10",
+        "question": "Sur un réseau d'entreprise qui « n'utilise pas IPv6 », comment l'outil mitm6 détourne-t-il les résolutions DNS des postes Windows ?",
         "options": [
-          "Aucune différence",
-          "Le DDoS est distribué, mené depuis de multiples sources simultanément",
-          "Le DoS est plus dangereux",
-          "Le DDoS ne vise que les sites web"
+          "Il répond aux requêtes DHCPv6 des postes et se déclare serveur DNS IPv6, que Windows préfère à IPv4",
+          "Il exploite une vulnérabilité du noyau Windows",
+          "Il sature la table CAM du switch",
+          "Il casse la signature DNSSEC de la zone"
         ],
-        "correct": 1,
-        "explanation": "Un DDoS est mené depuis de nombreuses sources distribuées, rendant le blocage plus difficile qu’un DoS depuis une seule source.",
-        "difficulty": "easy",
+        "correct": 0,
+        "explanation": "Le chapitre explique que Windows active IPv6 et émet des requêtes DHCPv6 par défaut : mitm6 y répond, devient serveur DNS de la victime et peut rediriger ses résolutions. Parades : DHCPv6 Guard, RA Guard, blocage de DHCPv6 entrant.",
+        "difficulty": "hard",
         "tags": [
-          "ddos"
+          "ipv6",
+          "mitm6",
+          "dhcpv6"
         ]
       },
       {
-        "id": "q3",
-        "question": "Pourquoi l'ARP spoofing ne nécessite-t-il qu'un accès au même segment réseau que la victime ?",
+        "id": "q9",
+        "question": "Que capture un attaquant qui empoisonne les requêtes LLMNR et NBT-NS avec Responder sur un réseau Windows ?",
         "options": [
-          "Le protocole ARP ne comporte aucune authentification des réponses",
-          "ARP utilise systématiquement un chiffrement faible facile à casser",
-          "ARP nécessite des identifiants administrateur pour fonctionner",
-          "ARP ne peut être exploité qu'à distance, via Internet"
+          "Des hachages d'authentification NetNTLMv2, à casser hors ligne ou à relayer",
+          "Les clés privées TLS des serveurs web",
+          "Les tables de routage des routeurs",
+          "Les mots de passe Wi-Fi WPA3"
         ],
         "correct": 0,
-        "explanation": "Le chapitre explique que ARP associe IP et MAC sans aucune authentification, ce qui permet à un attaquant du même segment de répondre à la place de la vraie machine.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre décrit comment le poste victime, croyant joindre le nom demandé, se connecte à l'attaquant et s'authentifie en NTLM : celui-ci récupère un hachage NetNTLMv2. Parades : désactiver LLMNR et NBT-NS, exiger la signature SMB.",
+        "difficulty": "medium",
         "tags": [
-          "arp-spoofing"
+          "llmnr",
+          "responder",
+          "ntlm"
         ]
       },
       {

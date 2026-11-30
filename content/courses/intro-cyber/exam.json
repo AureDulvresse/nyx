@@ -90,14 +90,14 @@
       ],
       "correct": 0,
       "options": [
-        "Le phishing et le vol d'identifiants",
+        "L'exploitation de vulnérabilités, surtout connues et non corrigées",
         "L'exploitation de vulnérabilités zero-day",
         "Les attaques DDoS",
         "Le vol physique de matériel"
       ],
-      "question": "D'après les rapports cités dans le cours, quel est le vecteur d'accès initial le plus fréquent lors d'incidents de sécurité ?",
+      "question": "D'après l'édition 2026 du Verizon DBIR citée dans le cours, quel est le premier vecteur d'accès initial des violations ?",
       "difficulty": "medium",
-      "explanation": "Le phishing et le vol d'identifiants restent, année après année, le vecteur d'accès initial le plus fréquent."
+      "explanation": "Chapitre 1 : en 2026, l'exploitation de vulnérabilités (environ 31 % des accès initiaux) passe pour la première fois devant l'abus d'identifiants (environ 13 %) ; il s'agit surtout de failles connues non corrigées."
     },
     {
       "id": "e7",
@@ -180,20 +180,20 @@
       "explanation": "Un programme de bug bounty est décrit comme une autorisation de test permanente et publique, limitée à un scope défini."
     },
     {
-      "id": "e12",
-      "tags": [
-        "ceh-phases"
+      "id": "e49",
+      "question": "Depuis la version 19 de MITRE ATT&CK (avril 2026), en quelles tactiques l'ancienne tactique Defense Evasion a-t-elle été scindée ?",
+      "options": [
+        "Stealth et Defense Impairment",
+        "Persistence et Privilege Escalation",
+        "Discovery et Collection",
+        "Command and Control et Exfiltration"
       ],
       "correct": 0,
-      "options": [
-        "Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks",
-        "Scanning, Gaining Access, Reconnaissance, Covering Tracks, Maintaining Access",
-        "Gaining Access, Scanning, Reconnaissance, Maintaining Access, Covering Tracks",
-        "Reconnaissance, Gaining Access, Covering Tracks, Scanning, Maintaining Access"
-      ],
-      "question": "Dans quel ordre se déroulent les 5 phases du CEH ?",
-      "difficulty": "easy",
-      "explanation": "L'ordre officiel des 5 phases CEH est Reconnaissance, Scanning, Gaining Access, Maintaining Access, Covering Tracks."
+      "explanation": "Chapitre 3 : la v19 a scindé Defense Evasion en Stealth (se fondre dans l'activité légitime) et Defense Impairment (affaiblir les défenses), portant la matrice Enterprise à 15 tactiques.",
+      "difficulty": "hard",
+      "tags": [
+        "mitre-attack"
+      ]
     },
     {
       "id": "e13",
@@ -402,7 +402,7 @@
       ],
       "question": "Selon le parcours de certifications de Nyx, quelle certification suit directement le CEH pour développer une première approche 100% pratique ?",
       "difficulty": "medium",
-      "explanation": "L'eJPT est décrite comme la première certification 100% pratique, accessible en sortie de CEH."
+      "explanation": "Chapitre 5 : l'eJPT est la première certification 100 % pratique du parcours, accessible après le socle Security+ ou CEH."
     },
     {
       "id": "e26",
@@ -489,7 +489,7 @@
     },
     {
       "id": "e31",
-      "question": "Selon les rapports cités dans le cours (IBM Cost of a Data Breach, Verizon DBIR), quel est l'ordre de grandeur du délai moyen de détection d'une violation de données ?",
+      "question": "Selon l'édition 2026 du rapport IBM Cost of a Data Breach citée dans le cours, quel est l'ordre de grandeur du cycle moyen d'une violation, de la compromission au confinement ?",
       "options": [
         "Quelques heures",
         "Une semaine environ",
@@ -497,7 +497,7 @@
         "Plusieurs années"
       ],
       "correct": 2,
-      "explanation": "Le cours indique un délai moyen de détection souvent supérieur à 200 jours, ce qui illustre pourquoi la cybersécurité est devenue une priorité stratégique plutôt qu'un sujet purement technique.",
+      "explanation": "Chapitre 1 : le cycle complet d'une violation atteint environ 247 jours en moyenne (IBM 2026), d'où l'importance d'investir dans la détection et la réponse.",
       "difficulty": "medium",
       "tags": [
         "fondamentaux",
@@ -577,15 +577,15 @@
     },
     {
       "id": "e36",
-      "question": "Depuis la Loi de Programmation Militaire (LPM) de 2018, quel organisme peut, dans un cadre encadré, scanner des systèmes d'importance vitale (OIV) sans consentement préalable individuel systématique ?",
+      "question": "Qui peut, en vertu des lois de programmation militaire, mettre en œuvre des dispositifs de détection d'attaques chez les opérateurs de communications électroniques sans consentement individuel de chaque cible ?",
       "options": [
+        "Tout prestataire qualifié PASSI",
+        "L'ANSSI et les services de l'État habilités",
         "La CNIL",
-        "L'ANSSI",
-        "Interpol",
-        "Le C2iF"
+        "N'importe quel pentester disposant d'un contrat"
       ],
       "correct": 1,
-      "explanation": "La LPM de 2018 a renforcé les capacités de l'ANSSI, qui peut, dans un cadre légal strict de cyberdéfense nationale, mettre en œuvre des dispositifs de détection et d'analyse pour protéger les opérateurs d'importance vitale (OIV).",
+      "explanation": "Chapitre 2 (« Les prérogatives de l'État ») : ces prérogatives dérogatoires, inscrites dans le Code de la défense par les LPM, sont réservées à l'ANSSI et aux services habilités ; elles ne bénéficient pas aux prestataires privés.",
       "difficulty": "medium",
       "tags": [
         "légal",
@@ -800,6 +800,40 @@
       "tags": [
         "parcours",
         "veille"
+      ]
+    },
+    {
+      "id": "e50",
+      "question": "Quelle affirmation sur la transition de l'examen CompTIA Security+ est exacte selon le cours ?",
+      "options": [
+        "La SY0-801 est lancée depuis le 17 novembre 2026 et la SY0-701 reste disponible en anglais jusqu'au 11 juin 2027",
+        "La SY0-701 a été retirée le jour du lancement de la SY0-801",
+        "La SY0-801 passe à 150 questions en 4 heures",
+        "Un bon d'examen SY0-701 est automatiquement valable pour la SY0-801"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 5 : CompTIA a lancé la SY0-801 le 17 novembre 2026 ; la SY0-701 reste disponible jusqu'au 11 juin 2027, le format (90 questions, 90 minutes) ne change pas et un bon d'examen est lié à une version.",
+      "difficulty": "medium",
+      "tags": [
+        "security-plus",
+        "certifications"
+      ]
+    },
+    {
+      "id": "e51",
+      "question": "Quel texte européen impose, depuis le 11 septembre 2026, aux fabricants de produits numériques de signaler les vulnérabilités activement exploitées ?",
+      "options": [
+        "Le Cyber Resilience Act",
+        "DORA",
+        "Le RGPD",
+        "L'AI Act"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 2 : les obligations de signalement du Cyber Resilience Act (règlement UE 2024/2847) s'appliquent depuis le 11 septembre 2026 via la plateforme unique de l'ENISA ; le reste du règlement s'applique le 11 décembre 2027.",
+      "difficulty": "medium",
+      "tags": [
+        "cra",
+        "réglementation"
       ]
     }
   ],

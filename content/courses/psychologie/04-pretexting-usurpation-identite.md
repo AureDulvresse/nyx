@@ -63,7 +63,7 @@ jamais avoir eu besoin de badge lui-même.
 Rappel du cours Administration Systèmes et Réseaux (chapitre 8, durcissement) : une politique stricte de "un badge, une personne" (chacun badge individuellement, même en groupe) contre le tailgating physique, tout comme une politique de moindre privilège contre les abus de droits numériques — le principe de durcissement s'applique tout autant à la sécurité physique.
 </TipCallout>
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée (sans terminal)
 
@@ -78,7 +78,7 @@ Rappel du cours Administration Systèmes et Réseaux (chapitre 8, durcissement) 
 - Les scénarios courants exploitent des rôles de confiance apparente (technicien, nouvel employé, auditeur) pour justifier une demande intrusive.
 - Le tailgating exploite la politesse naturelle pour franchir un accès physique sécurisé sans authentification individuelle.
 
-## Questions de Révision
+## Questions de révision
 
 1. En quoi le prétexting diffère-t-il d'un simple email de phishing ponctuel ?
 2. Pourquoi un faux "nouvel employé" est-il un prétexte particulièrement efficace ?

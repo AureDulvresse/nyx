@@ -71,7 +71,7 @@ Les contre-mesures classiques contre le rejeu incluent l'ajout d'un horodatage v
 ]}
 />
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée (sans terminal)
 
@@ -86,7 +86,7 @@ Les contre-mesures classiques contre le rejeu incluent l'ajout d'un horodatage v
 - Les attaques par canal auxiliaire exploitent la mise en œuvre physique (temps, consommation électrique) plutôt que les mathématiques de l'algorithme.
 - Les attaques par rejeu et de l'homme du milieu se contrent respectivement par des nonces/horodatages et par une PKI correctement vérifiée.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi la force brute contre une clé AES-256 correctement générée est-elle considérée comme impraticable aujourd'hui ?
 2. Qu'est-ce qu'une attaque par canal auxiliaire, et en quoi diffère-t-elle d'une cryptanalyse mathématique classique ?

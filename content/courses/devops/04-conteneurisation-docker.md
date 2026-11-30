@@ -308,7 +308,7 @@ La première erreur est d'**oublier le fichier `.dockerignore`** : le dossier `.
 
 On voit aussi souvent la **forme shell de `CMD`**, qui empêche l'application de recevoir `SIGTERM` et transforme chaque `docker stop` en attente de dix secondes suivie d'un `SIGKILL`. Autre classique, **utiliser `localhost` pour joindre un autre service Compose** : à l'intérieur d'un conteneur, `localhost` désigne le conteneur lui-même, il faut utiliser le nom du service. Enfin, beaucoup confondent `docker compose down` et `docker compose down -v` : la seconde commande supprime aussi les volumes, donc les données de la base.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) avec Docker installé
 
@@ -333,7 +333,7 @@ On voit aussi souvent la **forme shell de `CMD`**, qui empêche l'application de
 - Un conteneur est un processus isolé par les namespaces et limité par les cgroups ; il partage le noyau de l'hôte.
 - Seul le digest SHA-256 identifie une image de façon immuable ; BuildKit apporte cache mounts, secrets de build et images multi-architectures.
 
-## Questions de Révision
+## Questions de révision
 
 1. En quoi la différence entre image et conteneur est-elle analogue à celle entre une classe et une instance ?
 2. Quelle est la différence de comportement entre `CMD` et `ENTRYPOINT` lorsqu'on passe une commande à `docker run` ?

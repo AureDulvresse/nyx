@@ -107,7 +107,7 @@ Un scan d'image en `--exit-code 1` combiné aux severities HIGH/CRITICAL est l'i
 
 ## Réduire la surface d'attaque : images distroless
 
-Chaque paquet présent dans une image est une surface d'attaque potentielle : un shell, un gestionnaire de paquets ou un compilateur inutiles à l'exécution de l'application sont autant d'outils qu'un attaquant pourra détourner après une compromission initiale. Les images **distroless** (projet Google) poussent cette logique à l'extrême : elles ne contiennent que le runtime strictement nécessaire à l'application (ex: la libc et le runtime Node.js), sans shell, sans gestionnaire de paquets, sans utilitaires système.
+Chaque paquet présent dans une image est une surface d'attaque potentielle : un shell, un gestionnaire de paquets ou un compilateur inutiles à l'exécution de l'application sont autant d'outils qu'un attaquant pourra détourner après une compromission initiale. Les images **distroless** (projet Google) poussent cette logique à l'extrême : elles ne contiennent que le runtime strictement nécessaire à l'application (ex. : la libc et le runtime Node.js), sans shell, sans gestionnaire de paquets, sans utilitaires système.
 
 <CompareTable
   titleA="Ubuntu complet (ubuntu:22.04)"
@@ -146,7 +146,7 @@ L'absence de shell dans une image distroless n'est pas qu'un confort de sécurit
 
 ## Exécution non-root dans le Dockerfile
 
-Par défaut, un conteneur Docker s'exécute avec l'utilisateur `root` si aucun `USER` n'est spécifié dans le Dockerfile. Si l'application est compromise (ex: exécution de code arbitraire via une dépendance vulnérable), le processus de l'attaquant hérite des privilèges root **à l'intérieur du conteneur** — ce qui facilite grandement une éventuelle évasion vers l'hôte.
+Par défaut, un conteneur Docker s'exécute avec l'utilisateur `root` si aucun `USER` n'est spécifié dans le Dockerfile. Si l'application est compromise (ex. : exécution de code arbitraire via une dépendance vulnérable), le processus de l'attaquant hérite des privilèges root **à l'intérieur du conteneur** — ce qui facilite grandement une éventuelle évasion vers l'hôte.
 
 ```dockerfile
 # ❌ Dockerfile vulnérable — root implicite, aucune restriction
@@ -324,7 +324,7 @@ La première erreur est de **scanner une fois et d'oublier** : une image sans CV
 
 On voit aussi des **secrets passés en `ARG` ou `ENV`** pendant le build, qui restent lisibles dans les métadonnées de l'image ; il faut utiliser `RUN --mount=type=secret`. Autre classique, **monter le socket Docker dans un runner CI** pour construire des images ; des outils sans démon comme BuildKit en mode rootless, Kaniko ou Buildah évitent cette exposition. Enfin, beaucoup **désactivent seccomp ou ajoutent `SYS_ADMIN`** pour « faire marcher » un outil, sans mesurer que cela rouvre la porte à l'évasion.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) + Docker local
 
@@ -351,7 +351,7 @@ On voit aussi des **secrets passés en `ARG` ou `ENV`** pendant le build, qui re
 - Falco détecte à l'exécution les comportements anormaux (shell dans un conteneur, écriture dans `/etc`), en complément des contrôles préventifs.
 - cosign/Sigstore permet de signer et vérifier la provenance d'une image, un sujet approfondi au chapitre 6 sur la sécurité de la chaîne d'approvisionnement.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi la colonne "Fixed Version" d'un rapport Trivy est-elle l'information la plus actionnable pour la remédiation ?
 2. Quels sont les deux éléments absents d'une image distroless qui limitent concrètement la post-exploitation après une compromission applicative ?

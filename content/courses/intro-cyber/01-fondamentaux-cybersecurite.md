@@ -124,9 +124,22 @@ Il faut aussi garder en tête les **menaces non malveillantes** : l'erreur de ma
 
 Quelques rapports annuels de référence aident à comprendre où se trouvent réellement les risques. Le **Verizon Data Breach Investigations Report** (DBIR) analyse chaque année des milliers d'incidents ; le rapport **Cost of a Data Breach** d'IBM, réalisé avec le Ponemon Institute, mesure le coût et la durée des violations ; en France, l'**ANSSI** publie un panorama annuel de la cybermenace.
 
-Leurs conclusions convergent depuis des années. Le **phishing et le vol d'identifiants** figurent, année après année, parmi les vecteurs d'accès initial les plus fréquents, bien avant l'exploitation de vulnérabilités inconnues dites **zero-day** ; l'exploitation de vulnérabilités connues sur les équipements exposés, comme les passerelles VPN, a cependant fortement progressé. Une **composante humaine** (erreur, négligence ou manipulation) est présente dans une majorité des violations. Enfin, les violations sont détectées tard : le cycle complet d'une violation, de la compromission à son confinement, dépasse les **200 jours** en moyenne dans les éditions récentes du rapport d'IBM, même si cette durée tend à diminuer. Le coût moyen d'une violation se compte en millions de dollars.
+Pendant des années, leurs conclusions ont placé le **vol d'identifiants** et le **phishing** en tête des vecteurs d'accès initial. L'édition 2026 du DBIR marque un tournant : l'**exploitation de vulnérabilités** devient pour la première fois le premier vecteur d'accès initial (environ 31 % des violations analysées), devant l'abus d'identifiants (environ 13 %). Il s'agit surtout de failles **connues**, souvent sur des équipements exposés à Internet comme les passerelles VPN et les pare-feu, que les organisations n'ont pas corrigées à temps, et non de vulnérabilités inconnues dites **zero-day**. Le même rapport observe que le délai médian de correction complète s'allonge.
 
-Les chiffres précis changent d'une édition à l'autre ; ce qui compte est l'ordre de grandeur et la tendance. Consulte toujours l'édition la plus récente avant de citer un chiffre.
+Deux constats, eux, ne changent pas. Une **composante humaine** (erreur, négligence ou manipulation) reste présente dans une majorité des violations, autour de 60 % selon le DBIR. Et les violations sont détectées tard : dans l'édition 2026 du rapport d'IBM, le cycle complet d'une violation, de la compromission à son confinement, atteint environ **247 jours** en moyenne, et le coût moyen mondial d'une violation avoisine **5 millions de dollars**.
+
+<CompareTable
+  titleA="Constat des rapports récents"
+  titleB="Ce que cela implique pour la défense"
+  rows={[
+    { a: "Exploitation de failles connues en tête des accès initiaux", b: "Inventorier ce qui est exposé à Internet et corriger en priorité les vulnérabilités activement exploitées (catalogue KEV, chapitre 4)" },
+    { a: "Abus d'identifiants et phishing toujours très présents", b: "MFA résistante au phishing, gestionnaire de mots de passe, détection des connexions anormales" },
+    { a: "Composante humaine dans une majorité des violations", b: "Sensibilisation continue et procédures qui ne reposent pas sur la vigilance d'une seule personne" },
+    { a: "Plus de 200 jours entre compromission et confinement", b: "Investir dans la détection et la réponse, pas seulement dans la prévention" },
+  ]}
+/>
+
+Les chiffres précis changent d'une édition à l'autre ; ce qui compte est l'ordre de grandeur et la tendance. Consulte toujours l'édition la plus récente avant de citer un chiffre, et cite toujours la source et l'année.
 
 <CehCallout>
 Ces constats expliquent pourquoi le CEH consacre un module entier à l'ingénierie sociale (Module 09) : une porte blindée ne sert à rien si quelqu'un en donne la clé. Retiens aussi la notion de zero-day : une vulnérabilité exploitée avant que l'éditeur n'ait publié de correctif.
@@ -182,7 +195,7 @@ Un bon RSSI (Responsable de la Sécurité des Systèmes d'Information) ne cherch
 
 La première erreur est de croire que la cybersécurité est une affaire purement technique. Les incidents les plus coûteux combinent presque toujours une faiblesse technique, une erreur humaine et un défaut d'organisation, comme l'absence de procédure de validation d'un virement. La deuxième est de confondre les termes : une vulnérabilité n'est pas une menace, et un risque n'est pas une vulnérabilité. La troisième est de réduire un incident à une seule propriété de la triade alors qu'il en touche souvent plusieurs, comme la double extorsion le montre.
 
-On surestime aussi souvent les attaques sophistiquées au détriment des risques banals : la majorité des organisations sont compromises par des identifiants volés, des correctifs non appliqués ou des erreurs de configuration, bien plus que par des zero-day. Enfin, croire que l'on est « trop petit pour être une cible » est dangereux : les attaques automatisées et opportunistes ne choisissent pas leurs victimes, elles cherchent les vulnérabilités.
+On surestime aussi souvent les attaques sophistiquées au détriment des risques banals : la majorité des organisations sont compromises par des correctifs non appliqués, des identifiants volés ou des erreurs de configuration, bien plus que par des zero-day. Enfin, croire que l'on est « trop petit pour être une cible » est dangereux : les attaques automatisées et opportunistes ne choisissent pas leurs victimes, elles cherchent les vulnérabilités.
 
 ## Lab — Mise en pratique
 
@@ -205,7 +218,7 @@ On surestime aussi souvent les attaques sophistiquées au détriment des risques
 - La triade CIA (Confidentialité, Intégrité, Disponibilité) structure toute analyse ; un DDoS touche la disponibilité, une fuite la confidentialité, une modification frauduleuse l'intégrité.
 - L'authenticité, la non-répudiation et la traçabilité complètent la triade ; le Parkerian Hexad ajoute possession, authenticité et utilité.
 - Les acteurs vont du script kiddie à l'APT étatique, en passant par l'hacktiviste et le cybercriminel organisé ; la menace interne reste sous-estimée.
-- Le phishing et le vol d'identifiants restent parmi les vecteurs d'accès initial les plus fréquents, et les violations sont souvent détectées après plus de 200 jours.
+- L'exploitation de vulnérabilités connues est devenue le premier vecteur d'accès initial (DBIR 2026), devant le vol d'identifiants et le phishing ; les violations mettent en moyenne plus de 200 jours à être détectées et confinées.
 - Moindre privilège, défense en profondeur, séparation des tâches et sécurité par défaut guident toute conception ; chaque mesure se négocie avec la fonctionnalité et la facilité d'utilisation.
 
 ## Questions de révision

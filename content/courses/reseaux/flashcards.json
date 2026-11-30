@@ -2,86 +2,337 @@
   {
     "id": "reseaux-001",
     "front": "Que signifie TCP ?",
-    "back": "Transmission Control Protocol"
+    "back": "Transmission Control Protocol : transport fiable et orienté connexion (handshake, numéros de séquence, accusés de réception, retransmissions).",
+    "chapter": 3
   },
   {
     "id": "reseaux-002",
     "front": "Quel port utilise HTTPS par défaut ?",
-    "back": "443"
+    "back": "443 (TCP pour HTTPS classique, UDP pour QUIC et HTTP/3).",
+    "chapter": 4
   },
   {
     "id": "reseaux-003",
     "front": "Combien de couches compte le modèle OSI ?",
-    "back": "7 couches : Application, Présentation, Session, Transport, Réseau, Liaison de données, Physique."
+    "back": "7 couches : Application, Présentation, Session, Transport, Réseau, Liaison de données, Physique.",
+    "chapter": 1
   },
   {
     "id": "reseaux-004",
     "front": "À quelle couche OSI se situe l'attaque ARP spoofing ?",
-    "back": "Couche 2 (liaison de données) — ARP associe IP et MAC sans aucune authentification."
+    "back": "Couche 2 (liaison de données) — ARP associe IP et MAC sans aucune authentification.",
+    "chapter": 1
   },
   {
     "id": "reseaux-005",
     "front": "Formule du nombre d'hôtes utilisables d'un sous-réseau",
-    "back": "2^(32 - préfixe) - 2, en retirant l'adresse réseau et l'adresse de broadcast."
+    "back": "2^(32 - préfixe) - 2, en retirant l'adresse réseau et l'adresse de broadcast.",
+    "chapter": 2
   },
   {
     "id": "reseaux-006",
     "front": "Quelles sont les plages d'adresses privées RFC 1918 ?",
-    "back": "10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16 — jamais routées sur Internet public."
+    "back": "10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16 — jamais routées sur Internet public.",
+    "chapter": 2
   },
   {
     "id": "reseaux-007",
     "front": "Quelles sont les 3 étapes du three-way handshake TCP ?",
-    "back": "SYN, puis SYN-ACK, puis ACK — la connexion est alors établie."
+    "back": "SYN, puis SYN-ACK, puis ACK — la connexion est alors établie.",
+    "chapter": 3
   },
   {
     "id": "reseaux-008",
     "front": "Sur quel port standard tourne le service SMB ?",
-    "back": "Port 445 (TCP), utilisé pour le partage de fichiers Windows."
+    "back": "Port 445 (TCP), utilisé pour le partage de fichiers Windows.",
+    "chapter": 3
   },
   {
     "id": "reseaux-009",
     "front": "Que signifie l'acronyme DORA en DHCP ?",
-    "back": "Discover, Offer, Request, Ack — les 4 étapes de l'attribution automatique d'une adresse IP."
+    "back": "Discover, Offer, Request, Ack — les 4 étapes de l'attribution automatique d'une adresse IP.",
+    "chapter": 4
   },
   {
     "id": "reseaux-010",
     "front": "Quel type d'enregistrement DNS indique le serveur de messagerie d'un domaine ?",
-    "back": "L'enregistrement MX (Mail Exchange)."
+    "back": "L'enregistrement MX (Mail Exchange).",
+    "chapter": 4
   },
   {
     "id": "reseaux-011",
     "front": "Qu'est-ce que le VLAN hopping ?",
-    "back": "Attaque exploitant le double tagging 802.1Q pour faire passer une trame d'un VLAN vers un autre sans routeur."
+    "back": "Attaque exploitant le double tagging 802.1Q pour faire passer une trame d'un VLAN vers un autre sans routeur.",
+    "chapter": 5
   },
   {
     "id": "reseaux-012",
     "front": "À quelle couche opère un switch, et à quelle couche un routeur ?",
-    "back": "Le switch en couche 2 (adresses MAC), le routeur en couche 3 (adresses IP)."
+    "back": "Le switch en couche 2 (adresses MAC), le routeur en couche 3 (adresses IP).",
+    "chapter": 5
   },
   {
     "id": "reseaux-013",
     "front": "Différence entre pare-feu stateless et stateful ?",
-    "back": "Le stateless filtre chaque paquet isolément ; le stateful suit l'état des connexions et autorise le trafic retour légitime."
+    "back": "Le stateless filtre chaque paquet isolément ; le stateful suit l'état des connexions et autorise le trafic retour légitime.",
+    "chapter": 6
   },
   {
     "id": "reseaux-014",
     "front": "Le NAT est-il à lui seul une mesure de sécurité ?",
-    "back": "Non — il masque l'adressage interne mais ne filtre rien ; un port forwarding mal configuré expose la machine."
+    "back": "Non — il masque l'adressage interne mais ne filtre rien ; un port forwarding mal configuré expose la machine.",
+    "chapter": 6
   },
   {
     "id": "reseaux-015",
     "front": "Quelle option tcpdump enregistre une capture au format pcap ?",
-    "back": "-w fichier.pcap, réutilisable ensuite dans Wireshark pour une analyse graphique."
+    "back": "-w fichier.pcap, réutilisable ensuite dans Wireshark pour une analyse graphique.",
+    "chapter": 7
   },
   {
     "id": "reseaux-016",
     "front": "Comment les SYN cookies neutralisent-ils un SYN flood ?",
-    "back": "En encodant l'état de la connexion dans le numéro de séquence du SYN-ACK, sans mémoriser de demi-connexion."
+    "back": "En encodant l'état de la connexion dans le numéro de séquence du SYN-ACK, sans mémoriser de demi-connexion.",
+    "chapter": 8
   },
   {
     "id": "reseaux-017",
     "front": "Différence entre DoS et DDoS ?",
-    "back": "Un DoS provient d'une seule source ; un DDoS est distribué depuis de multiples sources simultanément."
+    "back": "Un DoS provient d'une seule source ; un DDoS est distribué depuis de multiples sources simultanément.",
+    "chapter": 8
+  },
+  {
+    "id": "reseaux-018",
+    "chapter": 1,
+    "front": "Quelle unité de données (PDU) correspond à chaque couche basse ?",
+    "back": "Couche 1 : bit ; couche 2 : trame ; couche 3 : paquet ; couche 4 : segment (TCP) ou datagramme (UDP)."
+  },
+  {
+    "id": "reseaux-019",
+    "chapter": 1,
+    "front": "Quelles couches OSI la couche Application du modèle TCP/IP regroupe-t-elle ?",
+    "back": "Les couches 7 (Application), 6 (Présentation) et 5 (Session)."
+  },
+  {
+    "id": "reseaux-020",
+    "chapter": 1,
+    "front": "Qu'est-ce qui change à chaque saut entre deux routeurs : les adresses MAC ou les adresses IP ?",
+    "back": "Les adresses MAC, réécrites par chaque routeur ; les adresses IP restent constantes de bout en bout (hors NAT)."
+  },
+  {
+    "id": "reseaux-021",
+    "chapter": 1,
+    "front": "Valeurs d'EtherType à connaître",
+    "back": "0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP, 0x8100 trame taguée 802.1Q (VLAN)."
+  },
+  {
+    "id": "reseaux-022",
+    "chapter": 1,
+    "front": "Pourquoi la MSS vaut-elle souvent 1460 octets sur Ethernet ?",
+    "back": "MTU de 1500 octets moins 20 octets d'en-tête IPv4 et 20 octets d'en-tête TCP."
+  },
+  {
+    "id": "reseaux-023",
+    "chapter": 2,
+    "front": "Calcul rapide : réseau et broadcast de 172.16.45.130/26",
+    "back": "Taille de bloc 256 - 192 = 64 : réseau 172.16.45.128, broadcast 172.16.45.191, hôtes .129 à .190 (62)."
+  },
+  {
+    "id": "reseaux-024",
+    "chapter": 2,
+    "front": "Qu'est-ce que le VLSM ?",
+    "back": "Variable Length Subnet Masking : des sous-réseaux de tailles différentes selon le besoin réel, en servant d'abord les plus grands."
+  },
+  {
+    "id": "reseaux-025",
+    "chapter": 2,
+    "front": "Que désigne la plage 100.64.0.0/10 ?",
+    "back": "L'espace partagé du CGNAT des opérateurs (RFC 6598) : l'IP « publique » est partagée entre plusieurs clients."
+  },
+  {
+    "id": "reseaux-026",
+    "chapter": 2,
+    "front": "Deux règles de compression d'une adresse IPv6",
+    "back": "Supprimer les zéros en tête de chaque groupe et remplacer une seule suite de groupes nuls par « :: »."
+  },
+  {
+    "id": "reseaux-027",
+    "chapter": 2,
+    "front": "Comment découvre-t-on des hôtes IPv6 sur le lien local ?",
+    "back": "Par un ping au multicast ff02::1 puis lecture de la table des voisins NDP (ip -6 neigh) : un /64 est trop grand pour être balayé."
+  },
+  {
+    "id": "reseaux-028",
+    "chapter": 3,
+    "front": "Que signifient les états Nmap open, closed et filtered pour un SYN scan ?",
+    "back": "open : SYN-ACK reçu ; closed : RST reçu ; filtered : aucune réponse ou erreur ICMP d'interdiction."
+  },
+  {
+    "id": "reseaux-029",
+    "chapter": 3,
+    "front": "Pourquoi le scan UDP est-il lent et ambigu ?",
+    "back": "Un port UDP ouvert répond rarement, comme un port filtré, et les messages ICMP « port unreachable » des ports fermés sont limités en débit."
+  },
+  {
+    "id": "reseaux-030",
+    "chapter": 3,
+    "front": "Qu'est-ce que QUIC ?",
+    "back": "Transport fiable sur UDP (RFC 9000), généralement sur le port 443, chiffré par TLS 1.3 intégré, base d'HTTP/3."
+  },
+  {
+    "id": "reseaux-031",
+    "chapter": 3,
+    "front": "Que signifie une accumulation de sockets en SYN-RECV ? Et en CLOSE-WAIT ?",
+    "back": "SYN-RECV en masse : SYN flood probable. CLOSE-WAIT en masse : l'application locale ne ferme pas ses connexions (bug, fuite de sockets)."
+  },
+  {
+    "id": "reseaux-032",
+    "chapter": 4,
+    "front": "Qu'apporte la poignée de main TLS 1.3 par rapport à TLS 1.2 ?",
+    "back": "Un seul aller-retour, Diffie-Hellman éphémère obligatoire (confidentialité persistante), suppression des algorithmes faibles, certificat chiffré."
+  },
+  {
+    "id": "reseaux-033",
+    "chapter": 4,
+    "front": "Durée de vie maximale d'un certificat TLS public fin 2026",
+    "back": "200 jours depuis le 15 mars 2026 (ballot SC-081), puis 100 jours en mars 2027 et 47 jours en mars 2029 : le renouvellement doit être automatisé (ACME)."
+  },
+  {
+    "id": "reseaux-034",
+    "chapter": 4,
+    "front": "DNSSEC chiffre-t-il les requêtes DNS ?",
+    "back": "Non : il les signe (authenticité, intégrité). Le chiffrement du trajet relève de DoT (port 853) et DoH (port 443)."
+  },
+  {
+    "id": "reseaux-035",
+    "chapter": 4,
+    "front": "Comment corriger un transfert de zone AXFR ouvert ?",
+    "back": "Limiter le transfert aux serveurs secondaires (allow-transfer sous BIND) et l'authentifier avec une clé TSIG."
+  },
+  {
+    "id": "reseaux-036",
+    "chapter": 5,
+    "front": "Quels sont les trois comportements d'un switch face à une trame ?",
+    "back": "Il apprend la MAC source, commute vers le port connu de la MAC destination, et inonde si la destination est inconnue ou en diffusion."
+  },
+  {
+    "id": "reseaux-037",
+    "chapter": 5,
+    "front": "Structure du tag 802.1Q",
+    "back": "4 octets insérés après la MAC source : TPID 0x8100, priorité (3 bits), DEI (1 bit), VID (12 bits, soit 4094 VLANs utilisables)."
+  },
+  {
+    "id": "reseaux-038",
+    "chapter": 5,
+    "front": "Différence entre port d'accès et trunk",
+    "back": "Le port d'accès appartient à un seul VLAN, trames non taguées ; le trunk transporte plusieurs VLANs taguées, sauf le VLAN natif."
+  },
+  {
+    "id": "reseaux-039",
+    "chapter": 5,
+    "front": "Quelles configurations empêchent le VLAN hopping ?",
+    "back": "switchport mode access et nonegotiate (DTP coupé) sur les ports utilisateurs, VLAN natif dédié et inutilisé, liste explicite des VLANs autorisés sur les trunks."
+  },
+  {
+    "id": "reseaux-040",
+    "chapter": 5,
+    "front": "Que fait 802.1X de plus que port security ?",
+    "back": "Il authentifie réellement chaque équipement (supplicant, authenticator, serveur RADIUS) au lieu de se fier à une adresse MAC usurpable."
+  },
+  {
+    "id": "reseaux-041",
+    "chapter": 6,
+    "front": "Que signifie la règle nftables « ct state established,related accept » ?",
+    "back": "Accepter le trafic retour des connexions déjà suivies par conntrack, sans règle explicite dans les deux sens."
+  },
+  {
+    "id": "reseaux-042",
+    "chapter": 6,
+    "front": "Qu'est-ce que le PAT (NAT overload) ?",
+    "back": "Plusieurs adresses privées partagent une adresse publique, les connexions étant distinguées par des numéros de port."
+  },
+  {
+    "id": "reseaux-043",
+    "chapter": 6,
+    "front": "Ports et caractéristiques de WireGuard",
+    "back": "UDP, port 51820 par convention, intégré au noyau Linux depuis la 5.6, cryptographie fixe (Curve25519, ChaCha20-Poly1305)."
+  },
+  {
+    "id": "reseaux-044",
+    "chapter": 6,
+    "front": "Principal risque du split tunneling",
+    "back": "Le poste reste exposé directement à Internet ; s'il est compromis, il peut pivoter vers le réseau d'entreprise par le tunnel."
+  },
+  {
+    "id": "reseaux-045",
+    "chapter": 6,
+    "front": "Principe du Zero Trust (NIST SP 800-207)",
+    "back": "Ne jamais faire confiance, toujours vérifier : chaque requête est authentifiée et autorisée selon l'identité, l'équipement et le contexte, quelle que soit la position réseau."
+  },
+  {
+    "id": "reseaux-046",
+    "chapter": 7,
+    "front": "Différence entre filtre de capture et filtre d'affichage",
+    "back": "Le filtre de capture (BPF, ex. « port 80 ») agit avant l'enregistrement ; le filtre d'affichage Wireshark (ex. « tcp.port == 80 ») agit après, sur la vue."
+  },
+  {
+    "id": "reseaux-047",
+    "chapter": 7,
+    "front": "Différence entre tcpdump -X, -XX et -A",
+    "back": "-X : hexadécimal et ASCII depuis l'en-tête IP ; -XX : idem avec l'en-tête Ethernet ; -A : ASCII seul."
+  },
+  {
+    "id": "reseaux-048",
+    "chapter": 7,
+    "front": "Filtre Wireshark des SYN initiaux",
+    "back": "tcp.flags.syn == 1 && tcp.flags.ack == 0 : un début de connexion par paquet, utile pour repérer un balayage."
+  },
+  {
+    "id": "reseaux-049",
+    "chapter": 7,
+    "front": "Par où commencer l'analyse d'une grosse capture ?",
+    "back": "Par le menu Statistics : Protocol Hierarchy, Conversations, Endpoints, I/O Graphs, puis Expert Information."
+  },
+  {
+    "id": "reseaux-050",
+    "chapter": 7,
+    "front": "Comment déchiffrer TLS ou QUIC dans un environnement que tu contrôles ?",
+    "back": "Faire écrire les clés de session par le navigateur ou curl via SSLKEYLOGFILE, puis indiquer ce fichier dans les préférences TLS de Wireshark."
+  },
+  {
+    "id": "reseaux-051",
+    "chapter": 7,
+    "front": "Signes d'un tunnel DNS dans une capture",
+    "back": "Nombreuses requêtes vers un même domaine, sous-domaines très longs et aléatoires (forte entropie), forte proportion de TXT (dns.qry.type == 16)."
+  },
+  {
+    "id": "reseaux-052",
+    "chapter": 8,
+    "front": "Quelle fonctionnalité de switch neutralise l'ARP spoofing, et sur quoi s'appuie-t-elle ?",
+    "back": "Le Dynamic ARP Inspection, qui s'appuie sur la table de liaison IP-MAC construite par le DHCP snooping."
+  },
+  {
+    "id": "reseaux-053",
+    "chapter": 8,
+    "front": "Empoisonnement LLMNR / NBT-NS : principe et parades",
+    "back": "Répondre aux requêtes de repli (UDP 5355 et 137) pour capturer des hachages NetNTLMv2 ; parades : désactiver LLMNR et NetBIOS, exiger la signature SMB."
+  },
+  {
+    "id": "reseaux-054",
+    "chapter": 8,
+    "front": "Que fait l'outil mitm6 ?",
+    "back": "Il répond aux requêtes DHCPv6 des postes Windows et se déclare serveur DNS IPv6 ; parades : DHCPv6 Guard, RA Guard, blocage de DHCPv6 entrant."
+  },
+  {
+    "id": "reseaux-055",
+    "chapter": 8,
+    "front": "Comment HSTS empêche-t-il le SSL stripping ?",
+    "back": "Le navigateur n'accède plus au domaine qu'en HTTPS et interdit de contourner une alerte de certificat ; la liste de préchargement protège même la première visite."
+  },
+  {
+    "id": "reseaux-056",
+    "chapter": 8,
+    "front": "Quel protocole offre le plus fort facteur d'amplification documenté ?",
+    "back": "Memcached (UDP 11211) : de ×10 000 à ×51 000, contre ×28 à ×54 pour DNS et ×556,9 pour NTP monlist."
   }
 ]

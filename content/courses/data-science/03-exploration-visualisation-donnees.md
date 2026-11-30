@@ -98,12 +98,12 @@ La méthode `describe` donne pour chaque colonne numérique le nombre de valeurs
   titleA="Type de graphique"
   titleB="Usage typique"
   rows={[
-    { a: "Histogramme", b: "Visualiser la distribution d'une variable numérique unique (ex : durée des connexions)" },
-    { a: "Nuage de points (scatter plot)", b: "Visualiser la relation entre deux variables numériques (ex : taille de paquet vs durée)" },
+    { a: "Histogramme", b: "Visualiser la distribution d'une variable numérique unique (ex. : durée des connexions)" },
+    { a: "Nuage de points (scatter plot)", b: "Visualiser la relation entre deux variables numériques (ex. : taille de paquet vs durée)" },
     { a: "Diagramme en boîte (boxplot)", b: "Comparer la distribution d'une variable entre plusieurs groupes, et repérer les valeurs aberrantes" },
     { a: "Matrice de corrélation (heatmap)", b: "Visualiser les corrélations entre de nombreuses variables simultanément" },
-    { a: "Graphique temporel (time series)", b: "Visualiser l'évolution d'une variable dans le temps (ex : volume de trafic par heure)" },
-    { a: "Diagramme en barres", b: "Comparer des effectifs entre catégories (ex : alertes par protocole ou par règle)" },
+    { a: "Graphique temporel (time series)", b: "Visualiser l'évolution d'une variable dans le temps (ex. : volume de trafic par heure)" },
+    { a: "Diagramme en barres", b: "Comparer des effectifs entre catégories (ex. : alertes par protocole ou par règle)" },
 ]}
 />
 
@@ -151,7 +151,7 @@ Sur le nuage de points, deux amas apparaissent nettement : un nuage diffus de co
 ## Repérer des motifs révélateurs
 
 <Steps steps={[
-  { title: "Examiner les distributions individuelles", description: "Une distribution bimodale (deux pics) peut indiquer que la variable mélange en réalité deux populations distinctes (ex : trafic légitime et trafic automatisé)." },
+  { title: "Examiner les distributions individuelles", description: "Une distribution bimodale (deux pics) peut indiquer que la variable mélange en réalité deux populations distinctes (ex. : trafic légitime et trafic automatisé)." },
   { title: "Examiner les corrélations entre variables", description: "Une forte corrélation entre deux variables peut indiquer une redondance (l'une des deux suffit) ou une relation causale à creuser." },
   { title: "Examiner l'évolution temporelle", description: "Une rupture nette dans une série temporelle (volume de connexions, taux d'erreur) coïncide souvent avec un changement d'infrastructure ou un incident." },
 ]} />
