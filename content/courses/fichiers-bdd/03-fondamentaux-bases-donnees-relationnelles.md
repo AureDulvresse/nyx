@@ -92,7 +92,7 @@ Au-delà des clés, le schéma peut imposer d'autres règles. `NOT NULL` interdi
   titleA="Concept"
   titleB="Définition"
   rows={[
-    { a: "Clé primaire", b: "Identifiant unique d'une ligne dans une table, jamais nul (ex : id_utilisateur)" },
+    { a: "Clé primaire", b: "Identifiant unique d'une ligne dans une table, jamais nul (ex. : id_utilisateur)" },
     { a: "Clé étrangère", b: "Référence vers la clé primaire d'une autre table, créant une relation entre les deux" },
     { a: "Intégrité référentielle", b: "Garantie, assurée par le SGBDR, qu'une clé étrangère pointe toujours vers une ligne existante" },
     { a: "Contrainte UNIQUE", b: "Interdit deux valeurs identiques dans une colonne, comme une adresse email" },

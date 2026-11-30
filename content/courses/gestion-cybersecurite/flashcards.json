@@ -1,0 +1,296 @@
+[
+  {
+    "id": "gestion-cybersecurite-001",
+    "chapter": 1,
+    "front": "Gouvernance ou management de la sécurité : quelle différence ?",
+    "back": "La gouvernance (direction) vérifie qu'on fait les bonnes choses : objectifs, appétence au risque, moyens, contrôle. Le management (RSSI, DSI, métiers) s'assure qu'on les fait bien : planifier, mettre en œuvre, contrôler, améliorer."
+  },
+  {
+    "id": "gestion-cybersecurite-002",
+    "chapter": 1,
+    "front": "Quels sont les quatre processus de gouvernance d'ISO/IEC 27014:2020 ?",
+    "back": "Évaluer, orienter, surveiller, communiquer."
+  },
+  {
+    "id": "gestion-cybersecurite-003",
+    "chapter": 1,
+    "front": "Qui est en général le propriétaire d'un risque ?",
+    "back": "Le responsable métier qui a la responsabilité et l'autorité pour le gérer (par exemple le directeur financier pour la fraude au virement), pas le RSSI, qui conseille et alerte."
+  },
+  {
+    "id": "gestion-cybersecurite-004",
+    "chapter": 1,
+    "front": "Modèle des trois lignes de l'IIA (2020)",
+    "back": "1re ligne : management opérationnel qui gère les risques. 2e ligne : expertise et surveillance (RSSI, risques, conformité). 3e ligne : audit interne, assurance indépendante pour la direction."
+  },
+  {
+    "id": "gestion-cybersecurite-005",
+    "chapter": 1,
+    "front": "Règle d'or d'une matrice RACI",
+    "back": "Un seul A (approbateur) par activité, et au moins un R (réalisateur)."
+  },
+  {
+    "id": "gestion-cybersecurite-006",
+    "chapter": 1,
+    "front": "Appétence au risque",
+    "back": "Niveau et type de risque qu'une organisation accepte pour atteindre ses objectifs ; elle doit être concrète et vérifiable (seuils), jamais « risque zéro »."
+  },
+  {
+    "id": "gestion-cybersecurite-007",
+    "chapter": 1,
+    "front": "Les six catégories de la fonction Govern du NIST CSF 2.0",
+    "back": "GV.OC contexte, GV.RM stratégie de gestion des risques, GV.RR rôles et responsabilités, GV.PO politique, GV.OV supervision, GV.SC chaîne d'approvisionnement."
+  },
+  {
+    "id": "gestion-cybersecurite-008",
+    "chapter": 2,
+    "front": "Qu'est-ce qu'un SMSI ?",
+    "back": "Système de management de la sécurité de l'information : la manière documentée et répétable dont une organisation décide, organise, contrôle et améliore sa sécurité (ISO/IEC 27001)."
+  },
+  {
+    "id": "gestion-cybersecurite-009",
+    "chapter": 2,
+    "front": "Clauses 4 à 10 d'ISO/IEC 27001:2022",
+    "back": "4 contexte, 5 leadership, 6 planification, 7 support, 8 fonctionnement, 9 évaluation des performances, 10 amélioration."
+  },
+  {
+    "id": "gestion-cybersecurite-010",
+    "chapter": 2,
+    "front": "Amendement ISO/IEC 27001:2022/Amd 1:2024",
+    "back": "Ajoute la prise en compte du changement climatique dans les enjeux (4.1) et les exigences des parties intéressées (4.2)."
+  },
+  {
+    "id": "gestion-cybersecurite-011",
+    "chapter": 2,
+    "front": "Logique de la clause 6.1.3",
+    "back": "Partir des risques, déterminer les mesures nécessaires, les comparer à l'Annexe A pour ne rien oublier, produire la déclaration d'applicabilité et le plan de traitement, faire accepter les risques résiduels."
+  },
+  {
+    "id": "gestion-cybersecurite-012",
+    "chapter": 2,
+    "front": "Contenu de la déclaration d'applicabilité",
+    "back": "Pour chaque mesure de l'Annexe A : retenue ou exclue, justification, état de mise en œuvre."
+  },
+  {
+    "id": "gestion-cybersecurite-013",
+    "chapter": 2,
+    "front": "Clause 9.3",
+    "back": "Revue de direction : à intervalles planifiés, avec des éléments d'entrée imposés (risques, audits, non-conformités, indicateurs, parties intéressées) et des décisions en sortie."
+  },
+  {
+    "id": "gestion-cybersecurite-014",
+    "chapter": 2,
+    "front": "Clause 6.3, nouvelle en 2022",
+    "back": "Planification des modifications : les changements du SMSI se font de façon planifiée."
+  },
+  {
+    "id": "gestion-cybersecurite-015",
+    "chapter": 3,
+    "front": "ISO/IEC 27005:2022",
+    "back": "Lignes directrices, non certifiables, pour gérer les risques de sécurité de l'information ; alignées sur ISO 31000 et au service des clauses 6.1.2, 6.1.3 et 8.2 d'ISO/IEC 27001."
+  },
+  {
+    "id": "gestion-cybersecurite-016",
+    "chapter": 3,
+    "front": "Que comprennent les critères de risque ?",
+    "back": "Échelles de conséquences, échelles de vraisemblance, méthode de calcul du niveau de risque, critères d'acceptation et qui peut accepter quel niveau."
+  },
+  {
+    "id": "gestion-cybersecurite-017",
+    "chapter": 3,
+    "front": "Approche par les événements vs par les actifs",
+    "back": "Événements : part des sources de risque et des événements redoutés (stratégique). Actifs : part de l'inventaire, cherche menaces et vulnérabilités (opérationnel, détaillé)."
+  },
+  {
+    "id": "gestion-cybersecurite-018",
+    "chapter": 3,
+    "front": "Actif primaire vs actif support",
+    "back": "Primaire : information ou processus de valeur (fichier clients, paie). Support : ce sur quoi il repose (serveur, logiciel, réseau, personne, prestataire)."
+  },
+  {
+    "id": "gestion-cybersecurite-019",
+    "chapter": 3,
+    "front": "Les quatre éléments d'un risque bien formulé",
+    "back": "Une source, un événement, un chemin (cause), une conséquence ; plus un propriétaire."
+  },
+  {
+    "id": "gestion-cybersecurite-020",
+    "chapter": 3,
+    "front": "Options de traitement selon ISO/IEC 27005",
+    "back": "Modifier (réduire), éviter, partager, conserver (accepter)."
+  },
+  {
+    "id": "gestion-cybersecurite-021",
+    "chapter": 3,
+    "front": "Quand revoir le registre des risques ?",
+    "back": "Au moins annuellement et à chaque changement important : incident significatif, vulnérabilité exploitée, nouveau fournisseur critique, changement réglementaire."
+  },
+  {
+    "id": "gestion-cybersecurite-022",
+    "chapter": 4,
+    "front": "EBIOS Risk Manager",
+    "back": "Méthode d'analyse de risque de l'ANSSI (2018), guide en version 1.5 depuis 2024, alignée sur ISO/IEC 27005:2022."
+  },
+  {
+    "id": "gestion-cybersecurite-023",
+    "chapter": 4,
+    "front": "Les cinq ateliers d'EBIOS RM",
+    "back": "1 cadrage et socle de sécurité, 2 sources de risque, 3 scénarios stratégiques, 4 scénarios opérationnels, 5 traitement du risque."
+  },
+  {
+    "id": "gestion-cybersecurite-024",
+    "chapter": 4,
+    "front": "Socle de sécurité",
+    "back": "Référentiels applicables (hygiène ANSSI, ISO/IEC 27001, réglementation) et état de leur application ; couvre l'hygiène de base pour concentrer l'analyse sur les attaques ciblées."
+  },
+  {
+    "id": "gestion-cybersecurite-025",
+    "chapter": 4,
+    "front": "Couple SR/OV",
+    "back": "Source de risque / objectif visé, par exemple groupe cybercriminel / extorsion ; évalué selon la motivation, les ressources et l'activité."
+  },
+  {
+    "id": "gestion-cybersecurite-026",
+    "chapter": 4,
+    "front": "Niveau de menace d'une partie prenante (atelier 3)",
+    "back": "(Dépendance × pénétration) / (maturité cyber × confiance) ; zones danger, contrôle, veille."
+  },
+  {
+    "id": "gestion-cybersecurite-027",
+    "chapter": 4,
+    "front": "Gravité et vraisemblance dans EBIOS RM",
+    "back": "La gravité vient de l'événement redouté du scénario stratégique ; la vraisemblance vient du scénario opérationnel."
+  },
+  {
+    "id": "gestion-cybersecurite-028",
+    "chapter": 4,
+    "front": "PACS",
+    "back": "Plan d'amélioration continue de la sécurité, produit à l'atelier 5 : mesures, responsables, échéances, coûts, sur la durée du cycle."
+  },
+  {
+    "id": "gestion-cybersecurite-029",
+    "chapter": 5,
+    "front": "Pyramide documentaire de la sécurité",
+    "back": "Politique générale, politiques thématiques, standards, procédures, guides et consignes."
+  },
+  {
+    "id": "gestion-cybersecurite-030",
+    "chapter": 5,
+    "front": "Clause 5.2 et mesure A.5.1",
+    "back": "5.2 : politique de sécurité approuvée par la direction. A.5.1 : politiques thématiques approuvées, publiées, communiquées, reconnues et revues."
+  },
+  {
+    "id": "gestion-cybersecurite-031",
+    "chapter": 5,
+    "front": "Six qualités d'une règle applicable",
+    "back": "Courte, normative (doit / devrait / peut), vérifiable, attribuée, réaliste, reliée à un risque ou une exigence."
+  },
+  {
+    "id": "gestion-cybersecurite-032",
+    "chapter": 5,
+    "front": "Contenu d'une dérogation",
+    "back": "Règle et périmètre de l'écart, justification, analyse du risque, mesures compensatoires, durée limitée, acceptation au bon niveau, inscription au registre."
+  },
+  {
+    "id": "gestion-cybersecurite-033",
+    "chapter": 5,
+    "front": "Sensibilisation, formation, éducation (NIST SP 800-50 Rev. 1)",
+    "back": "Sensibilisation : attirer l'attention de tous. Formation : compétences liées au rôle. Éducation : expertise durable."
+  },
+  {
+    "id": "gestion-cybersecurite-034",
+    "chapter": 5,
+    "front": "Étapes d'un programme de sensibilisation",
+    "back": "Analyser les besoins (risques, incidents, rôles), concevoir, déployer, mesurer les comportements, améliorer."
+  },
+  {
+    "id": "gestion-cybersecurite-035",
+    "chapter": 5,
+    "front": "Pourquoi ne pas sanctionner une erreur signalée de bonne foi ?",
+    "back": "Pour préserver les signalements, première source d'alerte ; la sanction est réservée aux violations délibérées (processus disciplinaire, A.6.4)."
+  },
+  {
+    "id": "gestion-cybersecurite-036",
+    "chapter": 6,
+    "front": "Principe de la gestion des tiers",
+    "back": "On externalise une activité, jamais la responsabilité de sa sécurité."
+  },
+  {
+    "id": "gestion-cybersecurite-037",
+    "chapter": 6,
+    "front": "Mesures de l'Annexe A sur les fournisseurs",
+    "back": "A.5.19 relations fournisseurs, A.5.20 accords, A.5.21 chaîne d'approvisionnement TIC, A.5.22 surveillance et changements, A.5.23 services cloud."
+  },
+  {
+    "id": "gestion-cybersecurite-038",
+    "chapter": 6,
+    "front": "Cycle de vie de la relation fournisseur",
+    "back": "Inventaire et classement, évaluation avant contrat, contractualisation, suivi, fin de relation."
+  },
+  {
+    "id": "gestion-cybersecurite-039",
+    "chapter": 6,
+    "front": "Piège du certificat ISO/IEC 27001 d'un fournisseur",
+    "back": "Il ne vaut que par son périmètre : vérifier qu'il couvre le service et les équipes de la prestation, l'accréditation de l'organisme et la validité."
+  },
+  {
+    "id": "gestion-cybersecurite-040",
+    "chapter": 6,
+    "front": "Plan d'assurance sécurité (PAS)",
+    "back": "Annexe contractuelle dans laquelle le prestataire décrit comment il répond aux exigences de sécurité du client pour cette prestation."
+  },
+  {
+    "id": "gestion-cybersecurite-041",
+    "chapter": 6,
+    "front": "Clauses de sécurité indispensables",
+    "back": "Exigences de sécurité, notification des incidents, droit d'audit, sous-traitance ultérieure, localisation des données, gestion des accès, continuité, réversibilité."
+  },
+  {
+    "id": "gestion-cybersecurite-042",
+    "chapter": 6,
+    "front": "Responsabilité partagée dans le cloud",
+    "back": "Quel que soit le modèle (IaaS, PaaS, SaaS), identités, configurations et données restent sous la responsabilité du client."
+  },
+  {
+    "id": "gestion-cybersecurite-043",
+    "chapter": 7,
+    "front": "Clause 9.1 d'ISO/IEC 27001:2022",
+    "back": "Déterminer quoi surveiller et mesurer, les méthodes, quand, qui mesure, quand et par qui les résultats sont analysés."
+  },
+  {
+    "id": "gestion-cybersecurite-044",
+    "chapter": 7,
+    "front": "Familles d'indicateurs",
+    "back": "Mise en œuvre, efficacité, efficience, risque (KRI), impact."
+  },
+  {
+    "id": "gestion-cybersecurite-045",
+    "chapter": 7,
+    "front": "KPI vs KRI",
+    "back": "KPI : mesure l'atteinte d'un objectif. KRI : signale l'évolution d'une exposition et déclenche une alerte au-delà d'un seuil."
+  },
+  {
+    "id": "gestion-cybersecurite-046",
+    "chapter": 7,
+    "front": "Contenu d'une fiche indicateur",
+    "back": "Nom, objectif ou risque lié, définition, formule, source, fréquence, cible, seuils, responsables, limites."
+  },
+  {
+    "id": "gestion-cybersecurite-047",
+    "chapter": 7,
+    "front": "Tableau de bord de la direction",
+    "back": "Une page, des tendances, le lien avec l'appétence au risque et les risques majeurs, un langage métier, des décisions demandées."
+  },
+  {
+    "id": "gestion-cybersecurite-048",
+    "chapter": 7,
+    "front": "Correction vs action corrective",
+    "back": "La correction traite le symptôme (désactiver le compte) ; l'action corrective traite la cause pour éviter la récurrence (automatiser la désactivation au départ RH)."
+  },
+  {
+    "id": "gestion-cybersecurite-049",
+    "chapter": 7,
+    "front": "Références pour mesurer la sécurité",
+    "back": "ISO/IEC 27004:2016 et NIST SP 800-55 volumes 1 et 2 (décembre 2024)."
+  }
+]

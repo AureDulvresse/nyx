@@ -11,6 +11,11 @@
       "title": "Gary Kessler — File Signatures Table",
       "url": "https://www.garykessler.net/library/file_sigs.html",
       "type": "link"
+    },
+    {
+      "title": "OWASP Cheat Sheet — File Upload",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "type": "article"
     }
   ],
   "3": [
@@ -39,6 +44,11 @@
       "title": "sqlmap — Documentation officielle",
       "url": "https://sqlmap.org/",
       "type": "tool"
+    },
+    {
+      "title": "OWASP Cheat Sheet — SQL Injection Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "type": "article"
     }
   ],
   "7": [

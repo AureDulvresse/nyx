@@ -1,0 +1,18 @@
+{
+  "title": "Sécurité des bases de données",
+  "description": "Protéger une base de données en production, côté administrateur et défenseur : durcissement, authentification, moindre privilège, chiffrement, audit, sauvegardes, NoSQL, cloud managé et conformité, sur PostgreSQL, MySQL/MariaDB, SQL Server et MongoDB.",
+  "category": "Défensif",
+  "icon": "DatabaseIcon",
+  "color": "#0369a1",
+  "order": 28,
+  "dependsOn": ["fichiers-bdd"],
+  "chapters": [
+    { "number": 1, "title": "Modèle de menaces et durcissement de l'installation" },
+    { "number": 2, "title": "Authentification et gestion des secrets" },
+    { "number": 3, "title": "Autorisations, moindre privilège et défense contre l'injection côté base" },
+    { "number": 4, "title": "Chiffrement en transit, au repos et gestion des clés" },
+    { "number": 5, "title": "Journalisation, audit et détection" },
+    { "number": 6, "title": "Sauvegardes chiffrées, restauration testée et résilience" },
+    { "number": 7, "title": "NoSQL, cloud managé et conformité" }
+  ]
+}

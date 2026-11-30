@@ -26,9 +26,32 @@ services:
       - REDIS_URL=redis://redis:6379
       - PIPER_URL=http://piper:8000
       - NEXTAUTH_URL=http://localhost:8080
+      - TUSD_URL=http://tusd:8080
+      - MEDIA_DIR=/media
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - uploads_data:/app/storage
+      - media_data:/media
+    networks:
+      - nyx_default
+    restart: unless-stopped
+
+  tusd:
+    image: tusproject/tusd:v2.10.4
+    command:
+      - -upload-dir=/srv/tusd-data
+      - -base-path=/media-upload/
+      - -behind-proxy
+      - -max-size=4294967296
+      - -disable-download
+      - -disable-termination
+      - -hooks-http=http://app:3000/api/media/hook
+      - -hooks-http-forward-headers=Cookie
+      # 60 s : en dev, la première compilation de la route du hook dépasse les 15 s par défaut.
+      - -hooks-http-timeout=60s
+      - -hooks-enabled-events=pre-create,post-finish
+    volumes:
+      - media_data:/srv/tusd-data
     networks:
       - nyx_default
     restart: unless-stopped
@@ -51,3 +74,4 @@ networks:
 
 volumes:
   uploads_data:
+  media_data:

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "admin-linux-serveur-001",
+    "chapter": 1,
+    "front": "MCO et MCS",
+    "back": "Maintien en conditions opérationnelles (disponibilité, supervision, sauvegardes) et maintien en conditions de sécurité (correctifs, durcissement, gestion des accès)."
+  },
+  {
+    "id": "admin-linux-serveur-002",
+    "chapter": 1,
+    "front": "Critère n°1 pour choisir une distribution serveur",
+    "back": "La durée et la qualité du support de sécurité : Debian stable, Ubuntu LTS, RHEL ou un dérivé compatible (AlmaLinux, Rocky)."
+  },
+  {
+    "id": "admin-linux-serveur-003",
+    "chapter": 1,
+    "front": "Cycle de vie d'un serveur",
+    "back": "Provisionnement → installation minimale → post-installation et durcissement → production et inventaire → MCO/MCS → montée de version → décommissionnement avec effacement des données."
+  },
+  {
+    "id": "admin-linux-serveur-004",
+    "chapter": 1,
+    "front": "Format des sources apt sur Ubuntu 24.04 et Debian 13",
+    "back": "deb822 : fichiers .sources dans /etc/apt/sources.list.d/, avec un champ Signed-By qui lie chaque dépôt à sa clé."
+  },
+  {
+    "id": "admin-linux-serveur-005",
+    "chapter": 1,
+    "front": "Geler une version de paquet",
+    "back": "apt-mark hold paquet (Debian/Ubuntu) ; dnf versionlock add paquet (RHEL). Attention : un gel oublié bloque aussi les correctifs."
+  },
+  {
+    "id": "admin-linux-serveur-006",
+    "chapter": 1,
+    "front": "Vérifier l'intégrité des fichiers d'un paquet",
+    "back": "dpkg --verify paquet (Debian/Ubuntu) ou rpm -V paquet (RHEL) : signale les fichiers modifiés hors mise à jour."
+  },
+  {
+    "id": "admin-linux-serveur-007",
+    "chapter": 1,
+    "front": "Mises à jour de sécurité automatiques",
+    "back": "unattended-upgrades (/etc/apt/apt.conf.d/50unattended-upgrades) sur Debian/Ubuntu ; dnf-automatic avec dnf-automatic.timer sur RHEL. À superviser."
+  },
+  {
+    "id": "admin-linux-serveur-008",
+    "chapter": 1,
+    "front": "Savoir s'il faut redémarrer",
+    "back": "Debian/Ubuntu : /var/run/reboot-required et needrestart. RHEL : dnf needs-restarting -r."
+  },
+  {
+    "id": "admin-linux-serveur-009",
+    "chapter": 2,
+    "front": "Requires= vs After=",
+    "back": "Requires= (ou Wants=) exprime une dépendance ; After= exprime un ordre. Sans After=, les unités démarrent en parallèle."
+  },
+  {
+    "id": "admin-linux-serveur-010",
+    "chapter": 2,
+    "front": "network-online.target",
+    "back": "À demander avec Wants= ET After= pour un service qui doit joindre le réseau au démarrage ; network.target ne garantit pas d'adresse configurée."
+  },
+  {
+    "id": "admin-linux-serveur-011",
+    "chapter": 2,
+    "front": "Créer un drop-in systemd",
+    "back": "systemctl edit unité → /etc/systemd/system/unité.d/override.conf. Pour remplacer ExecStart=, le vider d'abord par une ligne ExecStart= vide."
+  },
+  {
+    "id": "admin-linux-serveur-012",
+    "chapter": 2,
+    "front": "Redémarrage automatique sans boucle",
+    "back": "Restart=on-failure + RestartSec= + StartLimitIntervalSec= et StartLimitBurst= : après trop d'échecs, l'unité passe en failed."
+  },
+  {
+    "id": "admin-linux-serveur-013",
+    "chapter": 2,
+    "front": "Limiter les ressources d'un service",
+    "back": "MemoryHigh= (ralentit), MemoryMax= (OOM killer sur ce service), CPUQuota=, TasksMax= : cgroups v2."
+  },
+  {
+    "id": "admin-linux-serveur-014",
+    "chapter": 2,
+    "front": "Tester une expression de timer",
+    "back": "systemd-analyze calendar --iterations=3 'expression'. Puis activer le .timer et tester le .service avec systemctl start."
+  },
+  {
+    "id": "admin-linux-serveur-015",
+    "chapter": 2,
+    "front": "Rendre journald persistant et borné",
+    "back": "Drop-in dans /etc/systemd/journald.conf.d/ : Storage=persistent, SystemMaxUse=, SystemKeepFree=, MaxRetentionSec=."
+  },
+  {
+    "id": "admin-linux-serveur-016",
+    "chapter": 2,
+    "front": "Codes d'échec systemd courants",
+    "back": "203/EXEC : binaire introuvable ; 217/USER : utilisateur inexistant ; 226/NAMESPACE : chemin de confinement absent ; start-limit-hit : trop d'échecs."
+  },
+  {
+    "id": "admin-linux-serveur-017",
+    "chapter": 3,
+    "front": "Trois familles de comptes",
+    "back": "Nominatifs (une personne, clé SSH, sudo), de service (--system, nologin), d'urgence (break-glass dans un coffre-fort, console uniquement)."
+  },
+  {
+    "id": "admin-linux-serveur-018",
+    "chapter": 3,
+    "front": "usermod -aG",
+    "back": "Ajoute un groupe secondaire. Sans -a, usermod -G remplace tous les groupes secondaires."
+  },
+  {
+    "id": "admin-linux-serveur-019",
+    "chapter": 3,
+    "front": "Bonnes pratiques sudoers.d",
+    "back": "Un fichier par rôle, droits 0440, nom sans point ni ~, vérifié avec visudo -c ; commandes complètes plutôt que ALL."
+  },
+  {
+    "id": "admin-linux-serveur-020",
+    "chapter": 3,
+    "front": "Traçabilité sudo",
+    "back": "Defaults use_pty, logfile=\"/var/log/sudo.log\", log_output (sessions rejouables avec sudoreplay)."
+  },
+  {
+    "id": "admin-linux-serveur-021",
+    "chapter": 3,
+    "front": "Modifier PAM sans casser",
+    "back": "Debian/Ubuntu : pam-auth-update. RHEL : authselect (profil + fonctionnalités, authselect check). Garder une session root ouverte pendant le test."
+  },
+  {
+    "id": "admin-linux-serveur-022",
+    "chapter": 3,
+    "front": "SSSD",
+    "back": "Démon qui relie Linux à un annuaire (Active Directory via realm join, FreeIPA/IdM) et met les identités en cache."
+  },
+  {
+    "id": "admin-linux-serveur-023",
+    "chapter": 3,
+    "front": "Offboarding Linux",
+    "back": "Désactiver dans l'annuaire, verrouiller les comptes locaux, retirer les clés SSH partout, changer les secrets partagés, terminer sessions et tâches, tracer."
+  },
+  {
+    "id": "admin-linux-serveur-024",
+    "chapter": 3,
+    "front": "lastlog sur Debian 13",
+    "back": "last, lastb et lastlog sont retirés (non compatibles 2038) ; remplaçants : wtmpdb last et lastlog2, à installer."
+  },
+  {
+    "id": "admin-linux-serveur-025",
+    "chapter": 4,
+    "front": "Couches du stockage Linux",
+    "back": "Disque → partition GPT → RAID et LUKS facultatifs → LVM (PV, VG, LV) → système de fichiers → point de montage."
+  },
+  {
+    "id": "admin-linux-serveur-026",
+    "chapter": 4,
+    "front": "Agrandir un LV à chaud",
+    "back": "lvextend -r -L +10G /dev/vg/lv : agrandit le volume et le système de fichiers (resize2fs ou xfs_growfs)."
+  },
+  {
+    "id": "admin-linux-serveur-027",
+    "chapter": 4,
+    "front": "VG plein",
+    "back": "Ajouter un disque : pvcreate /dev/vdc puis vgextend vg /dev/vdc ; ou agrandir le disque virtuel puis growpart et pvresize."
+  },
+  {
+    "id": "admin-linux-serveur-028",
+    "chapter": 4,
+    "front": "ext4 vs XFS",
+    "back": "ext4 (Debian/Ubuntu) : réductible hors ligne. XFS (RHEL) : agrandissable à chaud mais jamais réductible."
+  },
+  {
+    "id": "admin-linux-serveur-029",
+    "chapter": 4,
+    "front": "fstab sûr",
+    "back": "Source par UUID ou LABEL, nofail pour les volumes non critiques, _netdev pour le réseau ; tester avec findmnt --verify et mount -a avant de redémarrer."
+  },
+  {
+    "id": "admin-linux-serveur-030",
+    "chapter": 4,
+    "front": "Instantané LVM",
+    "back": "lvcreate -s : utile avant une opération risquée, à supprimer juste après. Pas une sauvegarde : mêmes disques, invalide s'il se remplit."
+  },
+  {
+    "id": "admin-linux-serveur-031",
+    "chapter": 4,
+    "front": "Disque plein sans fichier visible",
+    "back": "Vérifier les inodes (df -i) et les fichiers supprimés encore ouverts (lsof +L1)."
+  },
+  {
+    "id": "admin-linux-serveur-032",
+    "chapter": 4,
+    "front": "Quotas XFS",
+    "back": "Option de montage uquota/pquota, puis xfs_quota -x -c 'limit bsoft=5g bhard=6g user' /point ; rapport : report -h."
+  },
+  {
+    "id": "admin-linux-serveur-033",
+    "chapter": 5,
+    "front": "Configuration réseau par distribution",
+    "back": "Ubuntu : Netplan → systemd-networkd. RHEL : NetworkManager (nmcli, keyfile). Debian : souvent ifupdown. Un seul gestionnaire par interface."
+  },
+  {
+    "id": "admin-linux-serveur-034",
+    "chapter": 5,
+    "front": "netplan try",
+    "back": "Applique une configuration et revient automatiquement à l'ancienne si on ne confirme pas avant le délai."
+  },
+  {
+    "id": "admin-linux-serveur-035",
+    "chapter": 5,
+    "front": "Filet de sécurité pare-feu",
+    "back": "systemd-run --on-active=5min pour restaurer l'ancienne configuration, puis l'annuler après avoir testé une nouvelle connexion."
+  },
+  {
+    "id": "admin-linux-serveur-036",
+    "chapter": 5,
+    "front": "nftables en production",
+    "back": "Un fichier /etc/nftables.conf commenté et versionné, vérifié par nft -c -f, chargé atomiquement par nft -f."
+  },
+  {
+    "id": "admin-linux-serveur-037",
+    "chapter": 5,
+    "front": "firewalld --permanent",
+    "back": "Sans --permanent : actif mais perdu au rechargement. Avec --permanent : appliqué seulement après firewall-cmd --reload."
+  },
+  {
+    "id": "admin-linux-serveur-038",
+    "chapter": 5,
+    "front": "ProxyJump",
+    "back": "Option SSH (-J) qui tunnelise la connexion via un bastion sans exposer la clé ni l'agent, contrairement à l'agent forwarding."
+  },
+  {
+    "id": "admin-linux-serveur-039",
+    "chapter": 5,
+    "front": "Certificats SSH",
+    "back": "Une CA signe les clés (ssh-keygen -s ca -I id -n principaux -V +8h) ; les serveurs font confiance via TrustedUserCAKeys."
+  },
+  {
+    "id": "admin-linux-serveur-040",
+    "chapter": 5,
+    "front": "Ordre de lecture sshd_config.d",
+    "back": "Pour chaque option, la première valeur lue l'emporte : fichiers numérotés, vérifier avec sshd -t et sshd -T."
+  },
+  {
+    "id": "admin-linux-serveur-041",
+    "chapter": 6,
+    "front": "Rôle d'un reverse proxy",
+    "back": "Point unique de terminaison TLS, sert le statique, applique limites et en-têtes, cache l'application qui écoute sur 127.0.0.1."
+  },
+  {
+    "id": "admin-linux-serveur-042",
+    "chapter": 6,
+    "front": "Sites nginx Debian vs RHEL",
+    "back": "Debian/Ubuntu : sites-available + lien dans sites-enabled. RHEL : /etc/nginx/conf.d/*.conf. Toujours nginx -t avant reload."
+  },
+  {
+    "id": "admin-linux-serveur-043",
+    "chapter": 6,
+    "front": "En-têtes de proxy",
+    "back": "Host, X-Real-IP, X-Forwarded-For, X-Forwarded-Proto ; l'application ne doit les croire que venant du proxy."
+  },
+  {
+    "id": "admin-linux-serveur-044",
+    "chapter": 6,
+    "front": "HTTP-01 vs DNS-01",
+    "back": "HTTP-01 : fichier sur le port 80 public. DNS-01 : enregistrement TXT, requis pour les wildcards et les serveurs internes."
+  },
+  {
+    "id": "admin-linux-serveur-045",
+    "chapter": 6,
+    "front": "Durée des certificats publics",
+    "back": "Let's Encrypt : 90 j, puis 64 j (fév. 2027) et 45 j (fév. 2028) ; CA/B Forum : 47 j maximum en mars 2029. Automatiser et superviser."
+  },
+  {
+    "id": "admin-linux-serveur-046",
+    "chapter": 6,
+    "front": "Configuration TLS moderne nginx",
+    "back": "ssl_protocols TLSv1.2 TLSv1.3 ; HSTS introduit avec une durée courte ; http2 on (nginx ≥ 1.25.1), sinon listen 443 ssl http2."
+  },
+  {
+    "id": "admin-linux-serveur-047",
+    "chapter": 6,
+    "front": "SELinux et reverse proxy",
+    "back": "setsebool -P httpd_can_network_connect on ; contenu hors standard : semanage fcontext -t httpd_sys_content_t puis restorecon."
+  },
+  {
+    "id": "admin-linux-serveur-048",
+    "chapter": 6,
+    "front": "Diagnostiquer un 502",
+    "back": "Application arrêtée, mauvaise adresse/port, ou refus SELinux : systemctl status, ss -tlnp, error.log, ausearch -m AVC."
+  },
+  {
+    "id": "admin-linux-serveur-049",
+    "chapter": 7,
+    "front": "RPO et RTO",
+    "back": "RPO : perte de données maximale admissible (fréquence des sauvegardes). RTO : durée d'interruption admissible (méthode de restauration)."
+  },
+  {
+    "id": "admin-linux-serveur-050",
+    "chapter": 7,
+    "front": "Sauvegarde et rançongiciel",
+    "back": "Au moins une copie hors ligne ou immuable ; le serveur sauvegardé ne doit pas pouvoir effacer ses sauvegardes."
+  },
+  {
+    "id": "admin-linux-serveur-051",
+    "chapter": 7,
+    "front": "Commandes restic essentielles",
+    "back": "init, backup, snapshots, forget --keep-daily 7 --keep-weekly 4 --prune, check, restore latest --target."
+  },
+  {
+    "id": "admin-linux-serveur-052",
+    "chapter": 7,
+    "front": "Sauvegarder PostgreSQL",
+    "back": "pg_dump --format=custom par base + pg_dumpall --globals-only ; jamais de copie des fichiers à chaud."
+  },
+  {
+    "id": "admin-linux-serveur-053",
+    "chapter": 7,
+    "front": "node_exporter",
+    "back": "Exporteur Prometheus des métriques système, port 9100, à n'ouvrir qu'au serveur Prometheus ; textfile collector pour les métriques maison."
+  },
+  {
+    "id": "admin-linux-serveur-054",
+    "chapter": 7,
+    "front": "Bonne alerte",
+    "back": "Demande une action humaine, a une durée minimale (for:), anticipe (predict_linear) plutôt que de constater."
+  },
+  {
+    "id": "admin-linux-serveur-055",
+    "chapter": 7,
+    "front": "logrotate postrotate",
+    "back": "Commande exécutée après rotation pour faire rouvrir ses journaux à l'application (HUP ou reload) ; sinon copytruncate."
+  },
+  {
+    "id": "admin-linux-serveur-056",
+    "chapter": 7,
+    "front": "Pourquoi centraliser les journaux",
+    "back": "Conserver une copie hors de portée d'un attaquant root, survivre à la perte du serveur, permettre la corrélation par le SOC."
+  },
+  {
+    "id": "admin-linux-serveur-057",
+    "chapter": 8,
+    "front": "Idempotence",
+    "back": "Plusieurs exécutions donnent le même résultat qu'une seule. Vérifier avant de modifier ; écrire via fichier temporaire, validation, puis mv."
+  },
+  {
+    "id": "admin-linux-serveur-058",
+    "chapter": 8,
+    "front": "Ansible en une phrase",
+    "back": "Outil sans agent qui applique en SSH un état décrit dans des playbooks YAML, avec des modules idempotents."
+  },
+  {
+    "id": "admin-linux-serveur-059",
+    "chapter": 8,
+    "front": "validate: dans Ansible",
+    "back": "Fait vérifier le fichier par l'outil adapté (visudo -cf %s, sshd -t -f %s, nft -c -f %s) avant de l'installer."
+  },
+  {
+    "id": "admin-linux-serveur-060",
+    "chapter": 8,
+    "front": "Handlers Ansible",
+    "back": "Exécutés une seule fois en fin de jeu, seulement si une tâche qui les notifie a changé quelque chose."
+  },
+  {
+    "id": "admin-linux-serveur-061",
+    "chapter": 8,
+    "front": "CIS Benchmarks",
+    "back": "Référentiel par distribution, profils Level 1 et Level 2 (Server/Workstation), contrôles avec audit et correction."
+  },
+  {
+    "id": "admin-linux-serveur-062",
+    "chapter": 8,
+    "front": "Guide ANSSI-BP-028",
+    "back": "« Recommandations de configuration d'un système GNU/Linux », v2.0 (2022), niveaux minimal, intermédiaire, renforcé, élevé."
+  },
+  {
+    "id": "admin-linux-serveur-063",
+    "chapter": 8,
+    "front": "OpenSCAP",
+    "back": "oscap xccdf eval --profile … --report rapport.html ssg-…-ds.xml ; profils CIS et ANSSI fournis par scap-security-guide (ComplianceAsCode)."
+  },
+  {
+    "id": "admin-linux-serveur-064",
+    "chapter": 8,
+    "front": "Démarche face à un refus SELinux",
+    "back": "ausearch -m AVC → audit2why → booléen (setsebool -P), contexte (semanage fcontext + restorecon) ou port (semanage port). Jamais setenforce 0."
+  }
+]

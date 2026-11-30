@@ -336,7 +336,7 @@ On voit aussi des **conditions de confiance OIDC trop larges**, des **actions ti
 - La protection de branche (pull request, revue obligatoire, CI verte) et la signature GPG des commits/tags garantissent qu'aucun code non vérifié n'atteint la production.
 - Un secret committé en clair reste récupérable dans l'historique Git même après suppression du fichier — la seule remédiation valable est la révocation immédiate côté fournisseur cloud.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) — lab **devops-001, "Le Pipeline Compromis"** (catégorie devops)
 
@@ -358,8 +358,7 @@ On voit aussi des **conditions de confiance OIDC trop larges**, des **actions ti
 - La protection de branche (pull request, revue obligatoire, CI verte) et la signature des commits/tags (GPG, SSH ou gitsign) garantissent qu'aucun code non vérifié n'atteint la production.
 - Un secret committé en clair reste récupérable dans l'historique Git même après suppression du fichier — la seule remédiation valable est la révocation immédiate côté fournisseur cloud.
 
-
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi un runner CI éphémère réduit-il l'impact d'une compromission par rapport à un runner persistant ?
 2. Qu'apporte concrètement l'authentification OIDC entre un pipeline CI et un fournisseur cloud, par rapport à des clés d'accès statiques stockées en secret CI ?

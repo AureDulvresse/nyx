@@ -2,76 +2,223 @@
   {
     "id": "redaction-rapports-001",
     "front": "Quel est le véritable livrable d'une mission de pentest ?",
-    "back": "Le rapport, pas l'exploit technique — sans preuve documentée, une vulnérabilité trouvée n'a aucune valeur pour le client."
+    "back": "Le rapport, pas l'exploit technique — sans preuve documentée, une vulnérabilité trouvée n'a aucune valeur pour le client.",
+    "chapter": 1
   },
   {
     "id": "redaction-rapports-002",
     "front": "Que signifie « documentation vivante » en sécurité ?",
-    "back": "Un document mis à jour en continu et jamais figé (runbook, procédure), contrairement à un rapport signé et définitif."
+    "back": "Un document mis à jour en continu et jamais figé (runbook, procédure), contrairement à un rapport signé et définitif.",
+    "chapter": 1
   },
   {
     "id": "redaction-rapports-003",
     "front": "Quels sont les trois publics principaux d'un rapport de pentest ?",
-    "back": "Direction/RSSI, équipe technique/DevOps, et juridique/conformité — chacun avec des attentes de lecture différentes."
+    "back": "Direction/RSSI, équipe technique/DevOps, et juridique/conformité — chacun avec des attentes de lecture différentes.",
+    "chapter": 1
   },
   {
     "id": "redaction-rapports-004",
     "front": "Quelle taille maximale doit avoir une synthèse exécutive ?",
-    "back": "Une page maximum — c'est souvent la seule partie du rapport réellement lue par la direction."
+    "back": "Une page maximum — c'est souvent la seule partie du rapport réellement lue par la direction.",
+    "chapter": 2
   },
   {
     "id": "redaction-rapports-005",
     "front": "Pourquoi rédiger la synthèse exécutive en dernier ?",
-    "back": "Pour garantir qu'elle reflète fidèlement l'ensemble des findings, y compris ceux découverts tardivement pendant la mission."
+    "back": "Pour garantir qu'elle reflète fidèlement l'ensemble des findings, y compris ceux découverts tardivement pendant la mission.",
+    "chapter": 2
   },
   {
     "id": "redaction-rapports-006",
     "front": "Que doit contenir l'annexe technique d'un rapport de pentest ?",
-    "back": "Les sorties brutes complètes des outils (nmap, burp, sqlmap), logs et captures — réservées à l'équipe qui corrige."
+    "back": "Les sorties brutes complètes des outils (nmap, burp, sqlmap), logs et captures — réservées à l'équipe qui corrige.",
+    "chapter": 2
   },
   {
     "id": "redaction-rapports-007",
     "front": "Qu'est-ce qu'une preuve de concept (PoC) reproductible ?",
-    "back": "Une requête, commande ou payload exacte permettant à quelqu'un d'autre de rejouer la faille, avec la réponse observée."
+    "back": "Une requête, commande ou payload exacte permettant à quelqu'un d'autre de rejouer la faille, avec la réponse observée.",
+    "chapter": 3
   },
   {
     "id": "redaction-rapports-008",
-    "front": "Quel niveau de sévérité correspond à un score CVSS proche de 9.8 ?",
-    "back": "Critique — typique d'une injection SQL exploitable à distance, sans authentification ni interaction utilisateur."
+    "front": "Quel score obtient une injection SQL à distance, sans compte ni interaction, donnant un contrôle total de la base ?",
+    "back": "Critique : 9.8 en CVSS 3.1 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H) et 9.3 en CVSS 4.0 (AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N).",
+    "chapter": 3
   },
   {
     "id": "redaction-rapports-009",
     "front": "Pourquoi ne jamais donner un score CVSS sans son vecteur ?",
-    "back": "Parce que le client ne peut pas vérifier ni justifier le calcul sans le vecteur complet (ex: AV:N/AC:L/PR:N...)."
+    "back": "Sans le vecteur complet et la version (CVSS:4.0/AV:N/AC:L/…), le client ne peut ni vérifier ni discuter le calcul.",
+    "chapter": 3
   },
   {
     "id": "redaction-rapports-010",
     "front": "Quelle est la différence entre confinement et éradication en réponse à incident ?",
-    "back": "Le confinement arrête la propagation immédiate ; l'éradication supprime la cause ; la remédiation corrige durablement pour éviter la récidive."
+    "back": "Le confinement arrête la propagation immédiate ; l'éradication supprime la cause ; la remédiation corrige durablement pour éviter la récidive.",
+    "chapter": 4
   },
   {
     "id": "redaction-rapports-011",
     "front": "Pourquoi horodater une timeline d'incident avec un fuseau explicite ?",
-    "back": "Pour éviter des timelines incohérentes quand plusieurs équipes ou pays sont impliqués, ce qui ralentirait l'investigation."
+    "back": "Pour éviter des timelines incohérentes quand plusieurs équipes ou pays sont impliqués, ce qui ralentirait l'investigation.",
+    "chapter": 4
   },
   {
     "id": "redaction-rapports-012",
     "front": "En quoi un runbook diffère-t-il fondamentalement d'un rapport d'incident ?",
-    "back": "Le runbook est écrit avant la crise, prescriptif et vivant ; le rapport est écrit après, descriptif et figé une fois validé."
+    "back": "Le runbook est écrit avant la crise, prescriptif et vivant ; le rapport est écrit après, descriptif et figé une fois validé.",
+    "chapter": 4
   },
   {
     "id": "redaction-rapports-013",
     "front": "Quel avantage offre la rédaction d'un rapport en Markdown plutôt qu'en Word ?",
-    "back": "Il peut être versionné dans Git comme du code, avec un historique clair des révisions avant livraison finale."
+    "back": "Il peut être versionné dans Git comme du code, avec un historique clair des révisions avant livraison finale.",
+    "chapter": 5
   },
   {
     "id": "redaction-rapports-014",
     "front": "À quoi servent des plateformes comme PlexTrac ou Dradis ?",
-    "back": "À industrialiser la rédaction via une bibliothèque de fiches de vulnérabilité réutilisables plutôt que rédiger à chaque fois depuis zéro."
+    "back": "À industrialiser la rédaction via une bibliothèque de fiches de vulnérabilité réutilisables plutôt que rédiger à chaque fois depuis zéro.",
+    "chapter": 5
   },
   {
     "id": "redaction-rapports-015",
     "front": "Que faut-il éviter de projeter lors d'une restitution orale devant un public mixte ?",
-    "back": "Les sorties brutes de terminal (ex: 100 lignes de sqlmap) — elles n'apportent rien à la direction et ralentissent la réunion."
+    "back": "Les sorties brutes de terminal (ex: 100 lignes de sqlmap) — elles n'apportent rien à la direction et ralentissent la réunion.",
+    "chapter": 5
+  },
+  {
+    "id": "redaction-rapports-016",
+    "chapter": 1,
+    "front": "Quelle clause d'ISO/IEC 27001:2022 encadre les informations documentées ?",
+    "back": "La clause 7.5 : création, mise à jour, maîtrise des versions, diffusion et conservation des documents."
+  },
+  {
+    "id": "redaction-rapports-017",
+    "chapter": 1,
+    "front": "Quel marquage TLP 2.0 convient en général à un rapport de pentest ?",
+    "back": "TLP:AMBER+STRICT (partage limité à l'organisation destinataire) ou TLP:RED (destinataires nommés uniquement)."
+  },
+  {
+    "id": "redaction-rapports-018",
+    "chapter": 1,
+    "front": "Comment prouver qu'un rapport livré n'a pas été modifié ?",
+    "back": "Communiquer son empreinte SHA-256 par un canal séparé, livrer un PDF signé et tenir un contrôle documentaire versionné."
+  },
+  {
+    "id": "redaction-rapports-019",
+    "chapter": 1,
+    "front": "Comment écrire un constat de façon neutre ?",
+    "back": "Décrire le fait observable et son risque (« l'application ne valide pas les entrées ») plutôt que juger les équipes (« les développeurs ont été négligents »)."
+  },
+  {
+    "id": "redaction-rapports-020",
+    "chapter": 2,
+    "front": "Pourquoi indiquer l'adresse source du testeur dans le périmètre ?",
+    "back": "Pour que le client distingue dans ses journaux les actions du pentester de celles d'un attaquant réel pendant la même période."
+  },
+  {
+    "id": "redaction-rapports-021",
+    "chapter": 2,
+    "front": "À quoi sert le récit d'attaque dans un rapport de pentest ?",
+    "back": "À montrer comment plusieurs failles s'enchaînent jusqu'à la compromission et où une seule défense aurait rompu la chaîne."
+  },
+  {
+    "id": "redaction-rapports-022",
+    "chapter": 2,
+    "front": "Quelle est la règle d'or quand on reformule un constat pour la direction ?",
+    "back": "Conclusion d'abord, conséquence métier plutôt que mécanisme ; on simplifie le vocabulaire, jamais la gravité."
+  },
+  {
+    "id": "redaction-rapports-023",
+    "chapter": 2,
+    "front": "Pourquoi lister les artefacts laissés sur le système en annexe ?",
+    "back": "Pour que le client supprime webshells, fichiers et comptes de test, qui deviendraient sinon des portes dérobées involontaires."
+  },
+  {
+    "id": "redaction-rapports-024",
+    "chapter": 3,
+    "front": "Quelles sont les onze métriques de base de CVSS 4.0 ?",
+    "back": "AV, AC, AT, PR, UI, puis VC, VI, VA (système vulnérable) et SC, SI, SA (systèmes suivants)."
+  },
+  {
+    "id": "redaction-rapports-025",
+    "chapter": 3,
+    "front": "Par quoi la métrique Scope de CVSS 3.1 est-elle remplacée en CVSS 4.0 ?",
+    "back": "Par des impacts séparés sur le système vulnérable (VC, VI, VA) et sur les systèmes suivants (SC, SI, SA)."
+  },
+  {
+    "id": "redaction-rapports-026",
+    "chapter": 3,
+    "front": "Différence entre AC et AT en CVSS 4.0 ?",
+    "back": "AC : protections actives que l'attaquant doit contourner (ASLR, chiffrement). AT : conditions de déploiement qu'il ne contrôle pas (course critique, position d'interception)."
+  },
+  {
+    "id": "redaction-rapports-027",
+    "chapter": 3,
+    "front": "Que signifient CVSS-B, CVSS-BT, CVSS-BE et CVSS-BTE ?",
+    "back": "Les groupes de métriques utilisés : Base seule, Base + Threat, Base + Environmental, ou les trois."
+  },
+  {
+    "id": "redaction-rapports-028",
+    "chapter": 3,
+    "front": "Pourquoi une PoC doit-elle rester minimale ?",
+    "back": "Lire trois lignes prouve qu'on peut lire toute la table ; extraire la base entière crée une violation de données sans renforcer la preuve."
+  },
+  {
+    "id": "redaction-rapports-029",
+    "chapter": 3,
+    "front": "Quels sont les trois niveaux d'une recommandation actionnable ?",
+    "back": "Le correctif de la cause, une mesure de défense en profondeur, et la méthode de vérification de la correction."
+  },
+  {
+    "id": "redaction-rapports-030",
+    "chapter": 4,
+    "front": "Quels délais de notification impose NIS2 pour un incident important ?",
+    "back": "Alerte précoce sous 24 heures, notification sous 72 heures, rapport final au plus tard un mois après (article 23)."
+  },
+  {
+    "id": "redaction-rapports-031",
+    "chapter": 4,
+    "front": "Qu'est-ce que neutraliser (defang) un IOC ?",
+    "back": "Écrire hxxp et entourer les points de crochets (exemple[.]com) pour qu'aucun lien malveillant ne soit cliquable."
+  },
+  {
+    "id": "redaction-rapports-032",
+    "chapter": 4,
+    "front": "Pourquoi un post-mortem doit-il être « sans reproche » (blameless) ?",
+    "back": "Désigner un coupable pousse à cacher les incidents futurs ; on analyse processus et contrôles, pas les personnes."
+  },
+  {
+    "id": "redaction-rapports-033",
+    "chapter": 4,
+    "front": "Quels délais DORA s'appliquent à un incident TIC majeur ?",
+    "back": "Notification initiale sous 4 h après classification (24 h max après connaissance), rapport intermédiaire sous 72 h, rapport final sous un mois."
+  },
+  {
+    "id": "redaction-rapports-034",
+    "chapter": 5,
+    "front": "À quoi sert l'option --reference-doc de Pandoc ?",
+    "back": "À appliquer les styles d'un modèle .docx (charte du cabinet ou du client) lors de l'export en Word."
+  },
+  {
+    "id": "redaction-rapports-035",
+    "chapter": 5,
+    "front": "Pourquoi ne pas utiliser Serpico aujourd'hui ?",
+    "back": "Il n'est plus maintenu : un outil sans correctifs de sécurité ne doit pas stocker des données de mission sensibles."
+  },
+  {
+    "id": "redaction-rapports-036",
+    "chapter": 5,
+    "front": "Que signifie BLUF dans une restitution orale ?",
+    "back": "Bottom Line Up Front : annoncer le verdict d'abord, puis le justifier."
+  },
+  {
+    "id": "redaction-rapports-037",
+    "chapter": 5,
+    "front": "Pourquoi ne jamais signaler la sévérité par la couleur seule ?",
+    "back": "Les lecteurs daltoniens et les impressions en noir et blanc perdraient l'information : le niveau s'écrit toujours en toutes lettres."
   }
 ]

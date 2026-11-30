@@ -2,86 +2,283 @@
   {
     "id": "linux-001",
     "front": "Quelle commande liste les processus en cours ?",
-    "back": "ps aux"
+    "back": "ps aux",
+    "chapter": 3
   },
   {
     "id": "linux-002",
     "front": "Quelle commande change les permissions d’un fichier ?",
-    "back": "chmod"
+    "back": "chmod",
+    "chapter": 2
   },
   {
     "id": "linux-003",
     "front": "Qu'est-ce que Kali Linux ?",
-    "back": "Distribution basée sur Debian, maintenue par Offensive Security, embarquant plus de 600 outils de pentest, d'audit et de forensique."
+    "back": "Une distribution dérivée de Debian, en publication continue (rolling), maintenue par OffSec (ex-Offensive Security), qui embarque plusieurs centaines d'outils de pentest, d'audit et de forensique.",
+    "chapter": 1
   },
   {
     "id": "linux-004",
     "front": "Que contient le répertoire /usr/share/wordlists ?",
-    "back": "Les dictionnaires utilisés pour les attaques par bruteforce, comme les listes de mots de passe courantes."
+    "back": "Les dictionnaires utilisés pour le bruteforce, dont rockyou.txt (fourni compressé en .gz). Sur une image minimale, il faut installer le paquet wordlists ou seclists.",
+    "chapter": 1
   },
   {
     "id": "linux-005",
     "front": "Que fait le raccourci `cd -` dans un terminal ?",
-    "back": "Il ramène instantanément au répertoire précédent, utile pour naviguer entre plusieurs dossiers de travail."
+    "back": "Il ramène instantanément au répertoire précédent, utile pour naviguer entre plusieurs dossiers de travail.",
+    "chapter": 1
   },
   {
     "id": "linux-006",
     "front": "Que fait le bit SGID (`chmod g+s`) sur un binaire ?",
-    "back": "Le binaire s'exécute avec les droits de son groupe propriétaire, plutôt que ceux de l'utilisateur qui le lance."
+    "back": "Le binaire s'exécute avec les droits de son groupe propriétaire, plutôt que ceux de l'utilisateur qui le lance.",
+    "chapter": 2
   },
   {
     "id": "linux-007",
     "front": "Commande pour trouver tous les binaires SUID d'un système",
-    "back": "`find / -perm -4000 -type f 2>/dev/null` — réflexe classique de post-exploitation et d'audit."
+    "back": "`find / -perm -4000 -type f 2>/dev/null` — réflexe classique de post-exploitation et d'audit.",
+    "chapter": 2
   },
   {
     "id": "linux-008",
     "front": "Qu'est-ce que GTFOBins ?",
-    "back": "Un catalogue en ligne listant, pour des binaires Unix courants, la commande exacte permettant d'en abuser pour élever ses privilèges."
+    "back": "Un catalogue en ligne listant, pour des binaires Unix courants, la commande exacte permettant d'en abuser pour élever ses privilèges.",
+    "chapter": 2
   },
   {
     "id": "linux-009",
     "front": "Que signifie un PPID égal à 1 pour un processus suspect ?",
-    "back": "Le processus a été orphelinisé (détaché de son terminal), une technique souvent utilisée pour faire persister un reverse shell."
+    "back": "Le processus est orphelin : son parent a disparu et il a été rattaché à PID 1. Souvent le signe d'un reverse shell détaché de son terminal, mais beaucoup de démons légitimes ont aussi PPID 1 : à croiser avec /proc/PID/exe et les connexions.",
+    "chapter": 3
   },
   {
     "id": "linux-010",
     "front": "Commande pour lister les services systemd actuellement démarrés",
-    "back": "`systemctl list-units --type=service --state=running`"
+    "back": "`systemctl list-units --type=service --state=running`",
+    "chapter": 3
   },
   {
     "id": "linux-011",
     "front": "Différence entre les signaux SIGTERM et SIGKILL",
-    "back": "SIGTERM (15) demande un arrêt propre du processus ; SIGKILL (9) le termine immédiatement, sans possibilité de nettoyage."
+    "back": "SIGTERM (15) demande un arrêt propre du processus ; SIGKILL (9) le termine immédiatement, sans possibilité de nettoyage.",
+    "chapter": 3
   },
   {
     "id": "linux-012",
     "front": "Que fait `set -euo pipefail` en tête d'un script Bash ?",
-    "back": "Arrête le script à la première erreur (-e), signale les variables non définies (-u), et propage les échecs dans les pipes (pipefail)."
+    "back": "Arrête le script à la première erreur (-e), signale les variables non définies (-u), et propage les échecs dans les pipes (pipefail).",
+    "chapter": 4
   },
   {
     "id": "linux-013",
     "front": "Pourquoi éviter `eval` sur une entrée utilisateur non filtrée ?",
-    "back": "Cela permet l'exécution de code arbitraire injecté par l'utilisateur, un risque classique d'injection de commande."
+    "back": "Cela permet l'exécution de code arbitraire injecté par l'utilisateur, un risque classique d'injection de commande.",
+    "chapter": 4
   },
   {
     "id": "linux-014",
     "front": "Que fait la commande `trap` dans un script Bash ?",
-    "back": "Elle exécute du code de nettoyage même si le script est interrompu, par exemple supprimer un fichier temporaire à la sortie (EXIT)."
+    "back": "Elle exécute du code de nettoyage même si le script est interrompu, par exemple supprimer un fichier temporaire à la sortie (EXIT).",
+    "chapter": 4
   },
   {
     "id": "linux-015",
     "front": "Quelle commande moderne remplace `ifconfig` ?",
-    "back": "`ip a`, issue de la suite iproute2, qui remplace net-tools devenu obsolète sur les distributions récentes."
+    "back": "`ip a`, issue de la suite iproute2, qui remplace net-tools devenu obsolète sur les distributions récentes.",
+    "chapter": 5
   },
   {
     "id": "linux-016",
     "front": "Qu'est-ce qu'une politique de pare-feu deny-by-default ?",
-    "back": "Tout le trafic entrant est bloqué par défaut (`iptables -P INPUT DROP`) ; seules des règles explicites autorisent un trafic précis."
+    "back": "Tout le trafic entrant est bloqué par défaut (policy drop en nftables, iptables -P INPUT DROP) ; seules des règles explicites autorisent un trafic précis, plus le loopback et les connexions établies.",
+    "chapter": 5
   },
   {
     "id": "linux-017",
     "front": "Quelles mesures durcissent l'accès SSH d'un serveur ?",
-    "back": "Désactiver l'authentification par mot de passe (clé SSH uniquement), interdire le login root direct, et installer fail2ban."
+    "back": "Authentification par clé uniquement (PasswordAuthentication no, clé Ed25519), interdiction du login root (PermitRootLogin no), fail2ban, et test de la configuration avec sshd -t avant rechargement.",
+    "chapter": 5
+  },
+  {
+    "id": "linux-018",
+    "chapter": 1,
+    "front": "Quel est le shell interactif par défaut de Kali, et quel fichier configure ses alias ?",
+    "back": "Zsh depuis Kali 2020.4, configuré par ~/.zshrc. Bash (~/.bashrc) reste le shell des scripts, des serveurs et des conteneurs."
+  },
+  {
+    "id": "linux-019",
+    "chapter": 1,
+    "front": "Différence entre `>` et `>>` en redirection",
+    "back": "`>` écrase le fichier cible, `>>` ajoute à la fin. `2>` redirige la sortie d'erreur, par exemple vers /dev/null."
+  },
+  {
+    "id": "linux-020",
+    "chapter": 1,
+    "front": "Comment mettre à jour une Kali Linux (distribution rolling) ?",
+    "back": "`sudo apt update && sudo apt full-upgrade -y` : full-upgrade accepte d'ajouter ou de retirer des dépendances."
+  },
+  {
+    "id": "linux-021",
+    "chapter": 1,
+    "front": "Que faire face à une erreur de clé manquante (« Missing key ») lors d'apt update sur Kali ?",
+    "back": "Mettre à jour le trousseau officiel kali-archive-keyring.gpg (nouvelle clé depuis avril 2025), jamais désactiver la vérification des signatures."
+  },
+  {
+    "id": "linux-022",
+    "chapter": 2,
+    "front": "Quelles permissions donne un umask 077 à un nouveau fichier ?",
+    "back": "600 (rw-------) : le fichier est privé à son propriétaire. Le umask courant 022 donne 644."
+  },
+  {
+    "id": "linux-023",
+    "chapter": 2,
+    "front": "Différence entre lien physique et lien symbolique",
+    "back": "Un lien physique est un second nom du même inode ; un lien symbolique est un fichier contenant un chemin, qui peut pointer vers rien si la cible est supprimée."
+  },
+  {
+    "id": "linux-024",
+    "chapter": 2,
+    "front": "Que fait `chattr +i` sur un fichier ?",
+    "back": "Le rend immuable : ni modification, ni suppression, ni renommage, même par root, jusqu'à `chattr -i`. On le détecte avec `lsattr`."
+  },
+  {
+    "id": "linux-025",
+    "chapter": 3,
+    "front": "Quelles entrées de /proc/PID révèlent l'identité réelle d'un processus ?",
+    "back": "`exe` (binaire réel), `cmdline` (arguments), `cwd` (répertoire de travail), `fd/` (fichiers et sockets ouverts)."
+  },
+  {
+    "id": "linux-026",
+    "chapter": 3,
+    "front": "Comment lister les timers systemd et pourquoi les inspecter ?",
+    "back": "`systemctl list-timers --all` : comme cron, ils déclenchent des tâches planifiées et peuvent servir de persistance."
+  },
+  {
+    "id": "linux-027",
+    "chapter": 3,
+    "front": "Que révèle `systemctl cat nom.service` ?",
+    "back": "L'unité effective avec ses surcharges : ExecStart (ce qui s'exécute), User (identité, root si absente), [Install] (déclenchement)."
+  },
+  {
+    "id": "linux-028",
+    "chapter": 4,
+    "front": "Que vaut `$?` et que fait `||` ?",
+    "back": "`$?` contient le code de retour de la dernière commande (0 = succès) ; `cmd1 || cmd2` exécute cmd2 seulement si cmd1 échoue."
+  },
+  {
+    "id": "linux-029",
+    "chapter": 4,
+    "front": "Idiome pour classer des occurrences par fréquence",
+    "back": "`sort | uniq -c | sort -rn` — le premier sort est indispensable car uniq ne fusionne que les lignes consécutives."
+  },
+  {
+    "id": "linux-030",
+    "chapter": 4,
+    "front": "À quoi sert ShellCheck ?",
+    "back": "Analyse statique de scripts shell : variables sans guillemets, read sans -r, comparaisons erronées, avec explication de chaque avertissement."
+  },
+  {
+    "id": "linux-031",
+    "chapter": 5,
+    "front": "Où rendre un réglage sysctl permanent sur Debian 13 / Kali récente ?",
+    "back": "Dans un fichier de /etc/sysctl.d/ (ex. 99-durcissement.conf), puis `sysctl --system`. /etc/sysctl.conf n'est plus lu depuis Debian 13."
+  },
+  {
+    "id": "linux-032",
+    "chapter": 5,
+    "front": "Pourquoi fail2ban peut-il refuser de démarrer sur un système récent ?",
+    "back": "Sans rsyslog, /var/log/auth.log n'existe pas : il faut `backend = systemd` dans /etc/fail2ban/jail.local."
+  },
+  {
+    "id": "linux-033",
+    "chapter": 5,
+    "front": "Comment rendre des règles nftables persistantes ?",
+    "back": "Les enregistrer dans /etc/nftables.conf (`nft list ruleset`), vérifier avec `nft -c -f`, et activer le service nftables."
+  },
+  {
+    "id": "linux-034",
+    "chapter": 6,
+    "front": "Quel champ de /etc/passwd fait d'un compte un root ?",
+    "back": "L'UID (3e champ) égal à 0, quel que soit le nom. Un second compte UID 0 est une persistance classique."
+  },
+  {
+    "id": "linux-035",
+    "chapter": 6,
+    "front": "Que signifient `$y$`, `$6$` et `$1$` dans /etc/shadow ?",
+    "back": "yescrypt (défaut moderne), SHA-512 crypt, MD5 crypt (obsolète). `!` ou `*` = compte verrouillé."
+  },
+  {
+    "id": "linux-036",
+    "chapter": 6,
+    "front": "Quels groupes sont quasi équivalents à root ?",
+    "back": "sudo/wheel, docker, lxd/incus, disk ; adm et shadow donnent accès à des informations sensibles (journaux, empreintes)."
+  },
+  {
+    "id": "linux-037",
+    "chapter": 6,
+    "front": "Pourquoi utiliser visudo et /etc/sudoers.d/ ?",
+    "back": "visudo vérifie la syntaxe avant d'enregistrer ; un fichier séparé par règle dans /etc/sudoers.d/ facilite la revue."
+  },
+  {
+    "id": "linux-038",
+    "chapter": 6,
+    "front": "Quels pièges rendent une règle sudo dangereuse ?",
+    "back": "Éditeur, paginateur ou interpréteur autorisé, script modifiable, joker, env_keep de LD_PRELOAD, NOPASSWD généralisé."
+  },
+  {
+    "id": "linux-039",
+    "chapter": 6,
+    "front": "Les quatre types de modules PAM",
+    "back": "auth (identité), account (droit de se connecter), password (changement de mot de passe), session (préparation de la session)."
+  },
+  {
+    "id": "linux-040",
+    "chapter": 6,
+    "front": "Étapes d'une énumération de privesc Linux",
+    "back": "id et groupes → sudo -l et version → SUID/capabilities → cron/timers/services → fichiers modifiables et PATH → secrets → services internes → noyau."
+  },
+  {
+    "id": "linux-041",
+    "chapter": 7,
+    "front": "Depuis quand rsyslog n'est-il plus installé par défaut sur Debian ?",
+    "back": "Depuis Debian 12 : le journal systemd persistant (/var/log/journal/) est la source principale."
+  },
+  {
+    "id": "linux-042",
+    "chapter": 7,
+    "front": "Filtres journalctl essentiels",
+    "back": "-u service, -p priorité, -b démarrage, --since/--until, _COMM=programme, _UID=n, -o short-iso pour des dates non ambiguës."
+  },
+  {
+    "id": "linux-043",
+    "chapter": 7,
+    "front": "Syntaxe d'une surveillance de fichier auditd",
+    "back": "`-w /etc/passwd -p wa -k comptes` (r lecture, w écriture, x exécution, a attribut), retrouvée avec `ausearch -k comptes -i`."
+  },
+  {
+    "id": "linux-044",
+    "chapter": 7,
+    "front": "Qu'est-ce que l'auid ?",
+    "back": "L'identifiant de l'utilisateur ayant ouvert la session, conservé après sudo ou su : il désigne l'humain derrière une action root."
+  },
+  {
+    "id": "linux-045",
+    "chapter": 7,
+    "front": "Comment repérer une date falsifiée avec touch ?",
+    "back": "Avec stat : touch change mtime et atime mais pas la ctime, mise à jour par le noyau. mtime ancienne + ctime récente = suspect."
+  },
+  {
+    "id": "linux-046",
+    "chapter": 7,
+    "front": "Que remplace wtmpdb et lastlog2 dans Debian 13 ?",
+    "back": "Les commandes last, lastb et lastlog, retirées d'util-linux."
+  },
+  {
+    "id": "linux-047",
+    "chapter": 7,
+    "front": "Meilleure parade contre l'effacement des journaux",
+    "back": "La centralisation en temps réel (SIEM, rsyslog distant, systemd-journal-upload), complétée par la rotation, la rétention et la synchronisation horaire."
   }
 ]

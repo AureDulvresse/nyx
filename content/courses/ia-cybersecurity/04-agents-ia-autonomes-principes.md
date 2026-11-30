@@ -25,7 +25,7 @@ Ce chapitre pose les bases conceptuelles nécessaires avant d'aborder, au chapit
 Un simple modèle de classification reçoit une entrée et produit une sortie unique, sans mémoire entre deux appels et sans interaction avec le reste du système d'information. Un agent combine un modèle, généralement un LLM, avec trois capacités supplémentaires : enchaîner plusieurs actions successives vers un objectif, appeler des outils externes, et maintenir un contexte et un état sur plusieurs étapes.
 
 <CompareTable
-  titleA="Modèle simple (ex : classificateur de phishing)"
+  titleA="Modèle simple (ex. : classificateur de phishing)"
   titleB="Agent IA autonome"
   rows={[
     { a: "Reçoit une entrée, produit une sortie unique", b: "Peut effectuer plusieurs actions successives pour atteindre un objectif" },

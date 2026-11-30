@@ -114,13 +114,21 @@ export function TodayPage({
           <h2 className="flex items-center gap-2 font-display text-lg">
             <SparklesIcon size={18} /> Ta séance du jour
           </h2>
-          <p className="mt-1 text-sm text-text-secondary">Dans cet ordre : réviser ce qui s’efface, avancer, puis consolider.</p>
+          <p className="mt-1 text-sm text-text-secondary">
+            D’abord une séance d’environ {plan.estimatedMinutes} min.
+            {plan.additionalMinutes > 0 && ` En plus si tu le souhaites : ${plan.additionalMinutes} min.`}
+          </p>
           <ol className="mt-5 space-y-2.5">
             {plan.tasks.map((task) => (
               <li key={task.kind} className="flex items-center gap-4 rounded-2xl bg-surface/90 px-4 py-3.5 shadow-card">
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="font-semibold text-text-primary">{task.title}</span>
+                    {task.optional && (
+                      <span className="rounded-full bg-surface-raised px-2 py-0.5 text-[11px] text-text-muted">
+                        En plus
+                      </span>
+                    )}
                     {task.minutes !== undefined && (
                       <span className="flex items-center gap-1 text-xs text-text-muted">
                         <Clock01Icon size={13} /> {task.minutes} min

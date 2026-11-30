@@ -7,7 +7,16 @@ export class PrismaCommandLogRepository implements ICommandLogRepository {
     return prisma.commandLogEntry.create({ data: { sessionId, command } })
   }
 
+  async saveResult(id: string, output: string, exitCode: number): Promise<void> {
+    await prisma.commandLogEntry.update({ where: { id }, data: { output, exitCode } })
+  }
+
   async findBySession(sessionId: string): Promise<CommandLogEntry[]> {
-    return prisma.commandLogEntry.findMany({ where: { sessionId }, orderBy: { executedAt: 'asc' } })
+    const entries = await prisma.commandLogEntry.findMany({
+      where: { sessionId },
+      orderBy: { executedAt: 'desc' },
+      take: 100,
+    })
+    return entries.reverse()
   }
 }

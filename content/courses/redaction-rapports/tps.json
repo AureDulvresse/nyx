@@ -1,0 +1,263 @@
+{
+  "3": {
+    "title": "Rédiger une fiche de vulnérabilité complète et la scorer en CVSS 4.0",
+    "environment": "Terminal Kali (Nyx Shell) et éditeur de texte, sans cible réseau : le TP part d'un constat fourni",
+    "requiresTerminal": true,
+    "objectives": [
+      "Transformer des notes de test brutes en fiche de vulnérabilité structurée",
+      "Rédiger une preuve de concept reproductible, horodatée et sans secret en clair",
+      "Construire et justifier un vecteur CVSS 4.0, puis le comparer à son équivalent CVSS 3.1",
+      "Écrire un impact compréhensible par la direction et une recommandation actionnable par l'équipe technique"
+    ],
+    "steps": [
+      {
+        "title": "Créer l'espace de travail",
+        "description": "Objectif : séparer les éléments de travail du reste de ton espace et éviter de modifier d’autres fichiers. À faire : crée `~/tp-fiche`, place-toi dans ce dossier et vérifie son chemin avant d’y enregistrer les notes puis la fiche finale. À observer : la commande doit afficher le dossier de travail vide ou son contenu initial ; toutes les productions des étapes suivantes resteront regroupées ici.",
+        "code": "mkdir -p ~/tp-fiche && cd ~/tp-fiche && ls -la",
+        "validation": {
+          "command": "mkdir -p ~/tp-fiche && cd ~/tp-fiche && ls -la",
+          "exitCode": 0,
+          "outputIncludes": [
+            "total"
+          ]
+        },
+        "tags": [
+          "organisation-mission"
+        ]
+      },
+      {
+        "title": "Récupérer les notes brutes du constat",
+        "description": "Objectif : partir de vraies notes de terrain, incomplètes, comme celles qu'on prend pendant un test. À faire : enregistre ces notes fictives, qui décrivent une faille d'autorisation (IDOR) sur une API de factures : un client connecté obtient la facture d'un autre client en changeant le numéro dans l'URL. À observer : relève tout ce qui manque pour en faire une fiche (titre, horodatage UTC, impact, recommandation) et repère le jeton d'authentification laissé en clair, qu'il faudra masquer.",
+        "code": "cat > notes.txt << 'EOF'\n05/03 11h42 (heure de Paris) compte client1 (role client)\nGET /api/v2/factures/10452 -> 200, facture de client1\nGET /api/v2/factures/10453 -> 200, facture d'un AUTRE client (nom, adresse, montant)\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjbGllbnQxIn0.s3cr3tS1gnatur3\nids sequentiels, ~18000 factures d'apres le dernier numero vu\npas de rate limit constate\nEOF\ncat notes.txt",
+        "rubric": [
+          {
+            "id": "notes-saved",
+            "label": "Le fichier notes.txt contient les six lignes de notes fournies."
+          },
+          {
+            "id": "gaps-identified",
+            "label": "Les éléments manquants pour une fiche (titre, horodatage UTC, impact, recommandation) sont listés."
+          },
+          {
+            "id": "secret-spotted",
+            "label": "Le jeton Bearer en clair est identifié comme un secret à masquer."
+          }
+        ],
+        "tags": [
+          "fiche-vulnerabilite",
+          "masquage"
+        ]
+      },
+      {
+        "title": "Convertir l'horodatage en UTC",
+        "description": "Objectif : rendre l’horodatage comparable à des journaux situés dans d’autres fuseaux. À faire : les notes fictives indiquent le 5 mars 2026 à 11 h 42, heure de Paris (UTC+1) ; retire une heure et formate la valeur en ISO 8601 UTC. À observer : le résultat attendu est `2026-03-05T10:42:00Z` ; conserve cette valeur et le fuseau d’origine dans la preuve pour éviter toute ambiguïté.",
+        "code": "date -u -d '2026-03-05 11:42 +0100' +%Y-%m-%dT%H:%M:%SZ",
+        "validation": {
+          "command": "date -u -d '2026-03-05 11:42 +0100' +%Y-%m-%dT%H:%M:%SZ",
+          "exitCode": 0,
+          "outputIncludes": [
+            "2026-03-05T10:42:00Z"
+          ]
+        },
+        "tags": [
+          "horodatage",
+          "poc"
+        ]
+      },
+      {
+        "title": "Rédiger le titre et la description",
+        "description": "Crée fiche.md avec un identifiant stable et un titre qui nomme la faille et le composant (par exemple « VULN-03 — Accès aux factures d'autres clients par modification de l'identifiant dans /api/v2/factures/{id} »). Rédige une description de trois à cinq phrases : ce que fait l'API, ce qui manque (le contrôle que la facture appartient bien au demandeur), pourquoi c'est exploitable. Ajoute les références CWE-639 et OWASP A01:2025 Broken Access Control.",
+        "rubric": [
+          {
+            "id": "stable-id",
+            "label": "La fiche possède un identifiant stable et un titre qui nomme la faille et le composant."
+          },
+          {
+            "id": "missing-control",
+            "label": "La description explique le contrôle d’autorisation manquant et la conséquence exploitable."
+          },
+          {
+            "id": "references",
+            "label": "Les références CWE-639 et OWASP A01:2025 sont présentes."
+          }
+        ],
+        "tags": [
+          "fiche-vulnerabilite",
+          "titre"
+        ]
+      },
+      {
+        "title": "Rédiger la preuve de concept",
+        "description": "Écris les prérequis (un compte de rôle client), les étapes numérotées, les deux requêtes exactes, l'extrait de réponse qui prouve l'accès (données masquées) et l'horodatage UTC. Précise que seules deux factures ont été consultées pour la preuve et qu'aucune n'a été conservée.",
+        "rubric": [
+          {
+            "id": "preconditions",
+            "label": "Le rôle utilisé, le périmètre et les prérequis sont explicités."
+          },
+          {
+            "id": "reproducible",
+            "label": "Les requêtes et étapes permettent à un autre auditeur de reproduire le constat."
+          },
+          {
+            "id": "evidence",
+            "label": "La preuve distingue les deux factures et inclut un horodatage UTC."
+          },
+          {
+            "id": "minimize-data",
+            "label": "Les données personnelles et secrets sont masqués ; aucune donnée inutile n’est conservée."
+          }
+        ],
+        "tags": [
+          "poc",
+          "reproductibilite"
+        ]
+      },
+      {
+        "title": "Masquer le jeton",
+        "description": "Objectif : empêcher qu’un secret d’authentification soit diffusé dans la fiche ou dans un rapport. À faire : remplace tout jeton Bearer par le marqueur prévu, puis utilise la recherche pour repérer les chaînes JWT restantes. À observer : le résultat attendu est l’absence de correspondance ; la commande modifie la fiche sur place, donc relis le texte masqué et ne copie jamais un jeton réel dans un dépôt ou un outil externe.",
+        "code": "sed -i -E 's/Bearer [A-Za-z0-9._-]+/Bearer [JETON MASQUÉ]/g' fiche.md\ngrep -nE 'eyJ[A-Za-z0-9_-]+\\.' fiche.md || echo 'Aucun jeton en clair'",
+        "validation": {
+          "command": "grep -nE 'eyJ[A-Za-z0-9_-]+\\.' fiche.md || echo 'Aucun jeton en clair'",
+          "exitCode": 0,
+          "outputIncludes": [
+            "Aucun jeton en clair"
+          ]
+        },
+        "tags": [
+          "masquage"
+        ]
+      },
+      {
+        "title": "Construire le vecteur CVSS 4.0",
+        "description": "Objectif : produire un score vérifiable, justifié métrique par métrique. À faire : choisis chacune des onze métriques de base (AV, AC, AT, PR, UI, VC, VI, VA, SC, SI, SA) et justifie-la en une phrase dans la fiche. Indices : l'API est accessible depuis Internet, aucune protection n'est à contourner, aucune condition particulière n'est requise, un compte client est nécessaire, aucune autre personne n'intervient, des données d'autres clients sont lues sans être modifiées. Génère le score avec le calculateur CVSS 4.0 du FIRST et note-le sous la forme « CVSS-B score — vecteur ». À observer : un compte requis donne PR:L, et l'absence de modification donne VI:N ; le chapitre 3 montre qu'un vecteur proche vaut 7.1 (Élevée).",
+        "rubric": [
+          {
+            "id": "eleven-metrics",
+            "label": "Les onze métriques de base sont renseignées, chacune avec une phrase de justification."
+          },
+          {
+            "id": "pr-low",
+            "label": "PR:L est retenu, car un compte client est nécessaire."
+          },
+          {
+            "id": "nomenclature",
+            "label": "Le score est noté avec sa nomenclature (CVSS-B) et le vecteur complet généré par le calculateur FIRST."
+          }
+        ],
+        "tags": [
+          "cvss-4",
+          "vecteur"
+        ]
+      },
+      {
+        "title": "Vérifier la forme du vecteur",
+        "description": "Objectif : repérer une erreur de syntaxe avant la relecture du score. À faire : lance la vérification sur la fiche et contrôle que le vecteur comporte le préfixe CVSS 4.0, les métriques dans le bon ordre et des valeurs autorisées. À observer : si rien ne s’affiche, le vecteur est absent ou mal formé ; cette expression ne valide pas la justesse des choix ni du score, qui doivent être comparés au calculateur FIRST. Pour cette faille, la validation attend un vecteur qui commence par `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N` : si ce n'est pas le cas, reviens sur tes justifications de l'étape précédente.",
+        "code": "grep -oE 'CVSS:4\\.0/AV:[NALP]/AC:[LH]/AT:[NP]/PR:[NLH]/UI:[NPA]/VC:[HLN]/VI:[HLN]/VA:[HLN]/SC:[HLN]/SI:[HLN]/SA:[HLN]' fiche.md || echo 'Vecteur absent ou invalide'",
+        "validation": {
+          "command": "grep -oE 'CVSS:4\\.0/AV:[NALP]/AC:[LH]/AT:[NP]/PR:[NLH]/UI:[NPA]/VC:[HLN]/VI:[HLN]/VA:[HLN]/SC:[HLN]/SI:[HLN]/SA:[HLN]' fiche.md || echo 'Vecteur absent ou invalide'",
+          "exitCode": 0,
+          "outputIncludes": [
+            "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N"
+          ]
+        },
+        "tags": [
+          "cvss-4",
+          "vecteur"
+        ]
+      },
+      {
+        "title": "Comparer avec CVSS 3.1",
+        "description": "Objectif : savoir expliquer à un client habitué à CVSS 3.1 pourquoi le score change. À faire : écris le vecteur CVSS 3.1 de la même faille (avec la métrique S, absente de la version 4.0) et son score avec le calculateur 3.1 du FIRST, puis rédige une phrase destinée au client qui explique l'écart. À observer : pour un vecteur comparable, le chapitre 3 montre un passage de 6.5 (Moyenne) en 3.1 à 7.1 (Élevée) en 4.0 ; la situation n'a pas changé, seule l'échelle de calcul a évolué.",
+        "rubric": [
+          {
+            "id": "vector-31",
+            "label": "Le vecteur CVSS 3.1 complet (avec S:U) et son score sont indiqués."
+          },
+          {
+            "id": "both-versions",
+            "label": "La fiche précise la version de CVSS de chaque score."
+          },
+          {
+            "id": "client-sentence",
+            "label": "Une phrase explique l'écart au client sans laisser croire à une aggravation de la situation."
+          }
+        ],
+        "tags": [
+          "correspondance-3-1",
+          "cvss-4"
+        ]
+      },
+      {
+        "title": "Rédiger l'impact pour les deux publics",
+        "description": "Écris l'impact en trois temps : le scénario (qui, depuis où, avec quel prérequis), la conséquence (quelles données, quel volume, en distinguant ce qui est démontré de ce qui est déduit) et l'effet pour l'entreprise (RGPD, confiance des clients). Écris ensuite la phrase unique qui figurera dans la synthèse exécutive, sans aucun terme technique.",
+        "rubric": [
+          {
+            "id": "scenario",
+            "label": "Le scénario précise l’acteur, le prérequis et le contexte d’exploitation."
+          },
+          {
+            "id": "evidence-vs-inference",
+            "label": "Les faits observés sont clairement séparés des impacts déduits."
+          },
+          {
+            "id": "business",
+            "label": "L’impact métier est expliqué sans exagérer le volume démontré."
+          },
+          {
+            "id": "executive-summary",
+            "label": "La synthèse exécutive résume le risque sans jargon technique."
+          }
+        ],
+        "tags": [
+          "impact",
+          "dirigeant"
+        ]
+      },
+      {
+        "title": "Rédiger la recommandation",
+        "description": "Donne le correctif (vérifier côté serveur, à chaque requête, que la facture appartient au compte authentifié), une mesure de défense en profondeur (identifiants non prédictibles, limitation de débit, journalisation des accès refusés) et la méthode de vérification (rejouer la PoC, test automatisé avec deux comptes).",
+        "rubric": [
+          {
+            "id": "server-check",
+            "label": "Le correctif impose côté serveur l’autorisation sur chaque facture demandée."
+          },
+          {
+            "id": "defense-in-depth",
+            "label": "Une mesure complémentaire est proposée sans la présenter comme un remplacement du correctif."
+          },
+          {
+            "id": "verification",
+            "label": "La recommandation inclut un test reproductible avec deux comptes distincts."
+          }
+        ],
+        "tags": [
+          "recommandation"
+        ]
+      },
+      {
+        "title": "Relire la fiche",
+        "description": "Affiche la structure de la fiche et vérifie que chaque section attendue est présente. Relis enfin la fiche en te demandant : un développeur peut-il en faire un ticket sans me poser de question, et un dirigeant comprend-il l'impact en une phrase ?",
+        "rubric": [
+          {
+            "id": "complete-sections",
+            "label": "Toutes les sections attendues sont présentes et cohérentes entre elles."
+          },
+          {
+            "id": "actionable",
+            "label": "Un développeur peut transformer le constat en ticket d’action sans ambiguïté."
+          },
+          {
+            "id": "safe-to-share",
+            "label": "Aucun secret ou donnée personnelle exploitable ne reste dans la fiche."
+          }
+        ],
+        "code": "grep -nE '^#{2,3} ' fiche.md\nwc -w fiche.md",
+        "tags": [
+          "fiche-vulnerabilite",
+          "relecture"
+        ]
+      }
+    ],
+    "targets": []
+  }
+}

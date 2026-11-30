@@ -61,7 +61,7 @@ Rappel du cours Psychologie & Ingénierie Sociale (chapitre 6) : si la mission i
 ]}
 />
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée (sans terminal)
 
@@ -76,7 +76,7 @@ Rappel du cours Psychologie & Ingénierie Sociale (chapitre 6) : si la mission i
 - Un debrief efficace adapte le niveau de détail à l'auditoire et se termine par un plan d'action daté et concret.
 - Ce cours réunit l'ensemble du parcours offensif Nyx — reconnaissance, exploitation, élévation, mouvement latéral, ingénierie sociale — dans une méthodologie de mission complète et professionnelle.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi un rapport racontant la chronologie complète d'une mission a-t-il souvent plus d'impact qu'une simple liste de vulnérabilités isolées ?
 2. Par quoi doit toujours s'ouvrir un debrief client, avant tout détail technique ?

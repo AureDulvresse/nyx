@@ -107,7 +107,7 @@ Une fois l'artefact prêt, encore faut-il décider *comment* il remplace la vers
   rows={[
     { a: "Rolling update", b: "Remplace les instances de l'ancienne version par la nouvelle progressivement, une par une. Avantage : aucune infrastructure supplémentaire requise, mécanisme natif de Kubernetes. Risque : les deux versions cohabitent pendant la transition — nécessite une compatibilité ascendante du schéma de données et de l'API." },
     { a: "Blue-Green", b: "Deux environnements identiques (bleu = actuel, vert = nouveau) tournent en parallèle ; le trafic bascule d'un coup du bleu vers le vert. Avantage : rollback instantané (rebasculer le trafic). Risque : coût double de l'infrastructure pendant la transition, et bascule brutale qui expose immédiatement 100% du trafic à un éventuel bug." },
-    { a: "Canary", b: "La nouvelle version ne reçoit d'abord qu'un faible pourcentage du trafic réel (ex: 5%), puis la proportion augmente progressivement si aucun signal d'alerte n'apparaît. Avantage : détecte un bug en conditions réelles avant l'exposition totale, risque limité au sous-ensemble de trafic initial. Risque : nécessite un monitoring fin et automatisé pour décider d'augmenter ou d'annuler la bascule, et gère mal les changements de schéma de données incompatibles." },
+    { a: "Canary", b: "La nouvelle version ne reçoit d'abord qu'un faible pourcentage du trafic réel (ex. : 5%), puis la proportion augmente progressivement si aucun signal d'alerte n'apparaît. Avantage : détecte un bug en conditions réelles avant l'exposition totale, risque limité au sous-ensemble de trafic initial. Risque : nécessite un monitoring fin et automatisé pour décider d'augmenter ou d'annuler la bascule, et gère mal les changements de schéma de données incompatibles." },
   ]}
 />
 
@@ -190,9 +190,9 @@ Le choix d'une stratégie de déploiement dépend fortement du niveau d'abstract
   titleA="Modèle"
   titleB="Ce que le fournisseur gère vs ce que l'équipe gère"
   rows={[
-    { a: "IaaS (Infrastructure as a Service)", b: "Le fournisseur gère le matériel physique, le réseau et la virtualisation. L'équipe gère l'OS, le runtime, les middlewares et le déploiement lui-même (ex: machines virtuelles brutes, Kubernetes auto-géré)." },
-    { a: "PaaS (Platform as a Service)", b: "Le fournisseur gère en plus l'OS et le runtime applicatif. L'équipe se concentre sur le code et sa configuration (ex: plateformes d'exécution managées, bases de données managées)." },
-    { a: "SaaS (Software as a Service)", b: "Le fournisseur gère l'application entière. L'équipe consomme un service fini via une interface ou une API (ex: outils de messagerie, CRM en ligne) — aucun déploiement applicatif de son côté." },
+    { a: "IaaS (Infrastructure as a Service)", b: "Le fournisseur gère le matériel physique, le réseau et la virtualisation. L'équipe gère l'OS, le runtime, les middlewares et le déploiement lui-même (ex. : machines virtuelles brutes, Kubernetes auto-géré)." },
+    { a: "PaaS (Platform as a Service)", b: "Le fournisseur gère en plus l'OS et le runtime applicatif. L'équipe se concentre sur le code et sa configuration (ex. : plateformes d'exécution managées, bases de données managées)." },
+    { a: "SaaS (Software as a Service)", b: "Le fournisseur gère l'application entière. L'équipe consomme un service fini via une interface ou une API (ex. : outils de messagerie, CRM en ligne) — aucun déploiement applicatif de son côté." },
   ]}
 />
 
@@ -249,7 +249,7 @@ Aucune stratégie de déploiement n'est complète sans un plan de retour arrièr
 
 <AttackDefenseTable rows={[
   { phase: "Détection", attack: "Un bug critique passe inaperçu car aucune métrique n'est surveillée après déploiement", defense: "Alertes automatiques sur le taux d'erreur, la latence et les logs applicatifs immédiatement après chaque déploiement" },
-  { phase: "Décision", attack: "Le rollback est décidé manuellement, avec retard, faute de seuils clairs", defense: "Seuils prédéfinis (ex: taux d'erreur > 5% pendant 2 minutes) déclenchant un rollback automatique" },
+  { phase: "Décision", attack: "Le rollback est décidé manuellement, avec retard, faute de seuils clairs", defense: "Seuils prédéfinis (ex. : taux d'erreur > 5% pendant 2 minutes) déclenchant un rollback automatique" },
   { phase: "Exécution", attack: "Le rollback nécessite un rebuild complet, prenant de longues minutes", defense: "Conserver l'ancienne version déployée (blue-green) ou versionner les artefacts pour un retour instantané à l'image précédente" },
   { phase: "Données", attack: "Une migration de schéma incompatible bloque le retour à l'ancienne version", defense: "Migrations de base de données rétrocompatibles (expand/contract pattern) qui tolèrent l'ancienne et la nouvelle version simultanément" },
 ]} />
@@ -297,7 +297,7 @@ La première erreur est de **reconstruire l'image pour chaque environnement**, c
 
 On voit aussi souvent des **migrations de schéma destructives couplées au déploiement du code**, qui rendent tout rollback impossible ; le pattern expand/contract existe précisément pour cela. Autre classique, **un canary sans critères d'arrêt définis à l'avance** : sans seuil objectif, personne n'ose interrompre la bascule. En GitOps, l'erreur courante est de **modifier le cluster à la main** pendant un incident, puis de voir l'agent annuler la correction parce que Git n'a pas été mis à jour. Enfin, les **feature flags jamais nettoyés** finissent par former une dette technique : chaque flag doit avoir une date de retrait.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) — cluster Kubernetes de lab
 
@@ -335,7 +335,7 @@ Ce chapitre — et ce cours — se referment sur la synthèse suivante :
 
 Ces huit briques forment la base opérationnelle complète d'une équipe DevOps moderne. Le cours suivant, **DevSecOps Avancé**, reprend exactement cette même chaîne — culture, Git, CI, conteneurs, orchestration, IaC, observabilité, déploiement — pour y intégrer la sécurité à chaque étape : scan de dépendances dans la CI, durcissement des images Docker, politiques réseau Kubernetes, détection de secrets dans l'IaC, et supervision de sécurité au moment du déploiement.
 
-## Questions de Révision
+## Questions de révision
 
 1. Quelle est la différence exacte entre continuous delivery et continuous deployment ?
 2. Pourquoi un rolling update impose-t-il une contrainte de compatibilité ascendante que le blue-green n'impose pas de la même façon ?

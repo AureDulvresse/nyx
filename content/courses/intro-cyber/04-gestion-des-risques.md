@@ -121,11 +121,11 @@ Le calcul de l'ALE offre une comparaison directe et parlante pour une direction 
 
 ## Prioriser les vulnérabilités
 
-Une organisation de taille moyenne découvre des milliers de vulnérabilités par an. Les corriger toutes immédiatement est impossible ; il faut prioriser, et la priorisation applique directement la logique de risque.
+Une organisation de taille moyenne découvre des milliers de vulnérabilités par an. Les corriger toutes immédiatement est impossible ; il faut prioriser, et la priorisation applique directement la logique de risque. L'enjeu est concret : dans l'édition 2026 du Verizon DBIR, l'exploitation de vulnérabilités connues est devenue le premier vecteur d'accès initial des violations, alors même que le délai de correction s'allongeait. Bien choisir ce que l'on corrige en premier est donc l'une des décisions de risque les plus rentables.
 
 **CVSS** (Common Vulnerability Scoring System), aujourd'hui en version **4.0**, mesure la **sévérité technique** d'une vulnérabilité sur une échelle de 0 à 10 : vecteur d'accès, complexité, privilèges requis, impact sur la confidentialité, l'intégrité et la disponibilité. Mais une faille notée 9,8 qui n'est jamais exploitée dans la nature peut être moins urgente qu'une faille notée 7,5 exploitée massivement. Deux sources complètent donc CVSS.
 
-**EPSS** (Exploit Prediction Scoring System), publié par le FIRST, estime la **probabilité** qu'une vulnérabilité soit exploitée dans les 30 jours, à partir de données observées ; le score est mis à jour quotidiennement. Le catalogue **KEV** (Known Exploited Vulnerabilities) de la CISA recense les vulnérabilités dont l'**exploitation active** est avérée ; les agences fédérales américaines ont l'obligation de les corriger dans des délais fixés, et de nombreuses organisations dans le monde l'utilisent comme liste de priorité absolue.
+**EPSS** (Exploit Prediction Scoring System), publié par le FIRST, estime la **probabilité** qu'une vulnérabilité soit exploitée dans les 30 jours, à partir de données d'exploitation observées ; le score, issu d'un modèle d'apprentissage automatique (version 4 depuis mars 2025), est mis à jour quotidiennement. EPSS est une probabilité, pas une sévérité : une faille notée 0,9 a environ 90 % de chances d'être exploitée quelque part dans les 30 jours, quel que soit son impact. Le catalogue **KEV** (Known Exploited Vulnerabilities) de la CISA recense les vulnérabilités dont l'**exploitation active** est avérée ; les agences fédérales américaines ont l'obligation de les corriger dans des délais fixés, et de nombreuses organisations dans le monde l'utilisent comme liste de priorité absolue.
 
 ```mermaid
 flowchart TD

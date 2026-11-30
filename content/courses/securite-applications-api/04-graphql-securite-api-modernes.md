@@ -24,7 +24,7 @@ Le chapitre 2 a présenté la sécurité des API REST. Ce chapitre aborde **Grap
 Une API REST expose de nombreux endpoints, un par ressource et par action : `GET /utilisateurs/42`, `GET /utilisateurs/42/commandes`. Une API GraphQL expose généralement **un unique point d'entrée**, souvent `/graphql`, auquel le client envoie une requête décrivant précisément les données souhaitées. Le serveur répond avec exactement cette forme.
 
 ```graphql
-# Requete GraphQL typique : le client choisit precisement les champs demandes
+# Requête GraphQL typique : le client choisit précisément les champs demandés
 query {
   utilisateur(id: "42") {
     nom
@@ -54,11 +54,11 @@ Une vulnérabilité BOLA peut être plus difficile à repérer en GraphQL qu'en 
 La bonne pratique est de placer l'autorisation dans la **couche métier** appelée par les resolvers, et non dans chaque resolver de façon dispersée. Ainsi, quelle que soit la façon dont une donnée est atteinte dans le graphe, la même règle s'applique.
 
 ```javascript
-// Autorisation dans la couche metier, appelee par tous les resolvers
+// Autorisation dans la couche métier, appelée par tous les resolvers
 const resolvers = {
   Utilisateur: {
     commandes: (parent, _args, ctx) =>
-      commandeService.listerPour(parent.id, ctx.utilisateur), // verifie le droit d'acces
+      commandeService.listerPour(parent.id, ctx.utilisateur), // vérifie le droit d'accès
   },
 }
 ```
@@ -69,9 +69,9 @@ GraphQL propose nativement l'**introspection** : interroger l'API pour obtenir l
 
 ```mermaid
 flowchart LR
-    A["Requête d'introspection"] --> B["Schema complet de l'API"]
+    A["Requête d'introspection"] --> B["Schéma complet de l'API"]
     B --> C["Types, champs, mutations, arguments"]
-    C --> D["Reconnaissance instantanee pour un attaquant"]
+    C --> D["Reconnaissance instantanée pour un attaquant"]
 ```
 
 <TipCallout>
@@ -86,6 +86,32 @@ L'**imbrication profonde** exploite les relations cycliques du schéma : un util
 
 Les **alias** permettent de demander plusieurs fois le même champ sous des noms différents dans une seule requête.
 
+```graphql
+# Imbrication cyclique : quelques lignes, mais 100 x 100 x 100 x 100 objets potentiels
+query {
+  utilisateur(id: "42") {
+    commandes(premiers: 100) {
+      client {
+        commandes(premiers: 100) {
+          client {
+            commandes(premiers: 100) { id }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+```graphql
+# Alias : la même mutation de connexion tentée trois fois en une seule requête HTTP
+mutation {
+  essai1: connexion(email: "victime@exemple.fr", motDePasse: "azerty") { jeton }
+  essai2: connexion(email: "victime@exemple.fr", motDePasse: "123456") { jeton }
+  essai3: connexion(email: "victime@exemple.fr", motDePasse: "soleil") { jeton }
+}
+```
+
 Le **batching** consiste à regrouper de nombreuses opérations en un seul envoi HTTP. Il contourne une limitation de débit qui compterait les requêtes HTTP plutôt que les opérations, et a été utilisé pour accélérer des tentatives répétées sur des mutations sensibles comme la connexion ou la vérification d'un code.
 
 <Steps steps={[
@@ -97,6 +123,33 @@ Le **batching** consiste à regrouper de nombreuses opérations en un seul envoi
   { title: "Utiliser des requêtes persistées", description: "Pour une API consommée uniquement par vos propres clients, n'accepter que des requêtes pré-enregistrées identifiées par leur empreinte." },
 ]} />
 
+Concrètement, la plupart des serveurs GraphQL acceptent des **règles de validation** exécutées avant toute résolution : la requête trop profonde ou trop coûteuse est rejetée sans qu'aucun resolver ne soit appelé.
+
+```javascript
+// Apollo Server : introspection et suggestions coupées en production, profondeur bornée
+import { ApolloServer } from '@apollo/server'
+import depthLimit from 'graphql-depth-limit'
+
+const production = process.env.NODE_ENV === 'production'
+
+const serveur = new ApolloServer({
+  typeDefs,
+  resolvers,
+  introspection: !production,          // schéma non exposé en production
+  hideSchemaDetailsFromClientErrors: production, // pas de « Did you mean… ? »
+  validationRules: [depthLimit(6)],    // au-delà de 6 niveaux : requête refusée
+  includeStacktraceInErrorResponses: !production,
+})
+```
+
+<TipCallout>
+Sans introspection, un attaquant peut encore reconstituer une partie du schéma grâce aux **suggestions de champs** (« Did you mean commandes ? ») que renvoient certains serveurs quand un champ est mal orthographié ; des outils comme Clairvoyance automatisent cette reconstruction. Désactive aussi ces suggestions en production. À l'inverse, pour auditer une API GraphQL dans un périmètre autorisé, des outils comme graphql-cop ou l'extension InQL de Burp Suite vérifient rapidement ces réglages.
+</TipCallout>
+
+### Les requêtes persistées
+
+Pour une API consommée uniquement par tes propres applications, les **requêtes persistées** (ou liste d'opérations autorisées) sont la défense la plus forte : au build du front-end, chaque requête GraphQL est enregistrée côté serveur sous son empreinte SHA-256. En production, le client n'envoie plus que l'empreinte et les variables ; toute requête inconnue est refusée. L'attaquant perd alors la possibilité de composer ses propres requêtes, ce qui neutralise à la fois l'imbrication malveillante, les alias abusifs et la reconnaissance. Cette défense ne convient pas à une API publique dont les clients écrivent leurs propres requêtes ; il faut alors s'appuyer sur l'analyse de complexité.
+
 <AuditCallout>
 Ces limites relèvent de la catégorie API4 (Unrestricted Resource Consumption) de l'OWASP API Security Top 10 2023 et de la gestion de la capacité attendue par l'ISO/IEC 27001:2022 (annexe A, thème technologique). L'OWASP publie une GraphQL Cheat Sheet qui récapitule ces mesures et constitue une bonne grille d'audit.
 </AuditCallout>
@@ -104,6 +157,12 @@ Ces limites relèvent de la catégorie API4 (Unrestricted Resource Consumption) 
 ## Les injections restent possibles
 
 GraphQL n'est qu'une couche d'accès : si un resolver construit une requête SQL ou NoSQL par concaténation d'un argument, l'injection est exactement la même qu'en REST (chapitre 3 du cours Sécurité Web). Le typage du schéma aide (un argument déclaré `Int` rejette une chaîne), mais un argument de type `String` reste une entrée non fiable à paramétrer et à valider.
+
+## CSRF et erreurs : deux pièges propres à GraphQL
+
+Beaucoup de serveurs GraphQL acceptent aussi les requêtes `GET` (la requête passe dans l'URL) ou des corps `application/x-www-form-urlencoded`. Si l'API s'authentifie par cookie de session, un site malveillant peut alors déclencher une **mutation** depuis le navigateur de la victime : c'est un CSRF classique. Les parades : n'accepter les mutations qu'en `POST` avec `Content-Type: application/json`, exiger un en-tête personnalisé (Apollo Server active par défaut une protection de ce type), et utiliser des cookies `SameSite`.
+
+GraphQL renvoie souvent une réponse `200` contenant un tableau `errors`, même en cas d'échec. Deux conséquences : la supervision qui ne compte que les codes HTTP d'erreur ne voit rien d'une attaque par force brute, et des messages trop bavards (trace de pile, requête SQL, nom de table) fuient vers le client. On journalise donc les erreurs par opération côté serveur et on renvoie au client des messages génériques.
 
 ## Les autres API modernes : gRPC et WebSockets
 
@@ -142,7 +201,9 @@ Les erreurs typiques sont : transposer la logique REST en protégeant seulement 
 - GraphQL expose généralement un unique point d'entrée où le client compose lui-même sa requête ; on raisonne par champ et par coût, plus par endpoint.
 - BOLA est plus subtile en GraphQL : l'autorisation doit être appliquée dans la couche métier appelée par chaque resolver.
 - L'introspection révèle tout le schéma ; elle doit être désactivée en production, sans pour autant remplacer l'autorisation.
-- Imbrication, alias et batching permettent un déni de service ; on les limite par profondeur, complexité, plafonds et rate limiting pondéré.
+- Imbrication, alias et batching permettent un déni de service ou une force brute ; on les limite par profondeur, complexité, plafonds et rate limiting pondéré, appliqués comme règles de validation avant toute résolution.
+- Les requêtes persistées (liste d'opérations autorisées) sont la défense la plus forte pour une API consommée par ses seuls clients.
+- Les suggestions de champs permettent de reconstituer un schéma sans introspection ; les mutations acceptées en GET ou en formulaire ouvrent la porte au CSRF.
 - Les injections restent possibles dans les resolvers ; gRPC et WebSockets exigent les mêmes principes d'authentification, d'autorisation et de limitation.
 
 ## Questions de révision
@@ -154,3 +215,5 @@ Les erreurs typiques sont : transposer la logique REST en protégeant seulement 
 5. Qu'est-ce que le batching, et pourquoi contourne-t-il une limitation de débit naïve ?
 6. Quelles mesures combinées limitent le risque de déni de service via GraphQL ?
 7. Quels points de vigilance partagent gRPC et les WebSockets avec GraphQL ?
+8. Comment les alias permettent-ils une attaque par force brute en une seule requête HTTP ?
+9. Pourquoi les requêtes persistées neutralisent-elles la plupart des attaques propres à GraphQL, et dans quel cas ne peut-on pas les utiliser ?

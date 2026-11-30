@@ -57,27 +57,61 @@ flowchart LR
 ### Exemple de pipeline
 
 ```yaml
-# Extrait de pipeline GitHub Actions : controles de securite a la pull request
+# Extrait de pipeline GitHub Actions : contrôles de sécurité à la pull request
 name: securite
-on: [pull_request]
+on: [pull_request]          # jamais pull_request_target pour exécuter du code d'une fork
+
+permissions:
+  contents: read            # jeton de CI en lecture seule par défaut
 
 jobs:
   sast:
     runs-on: ubuntu-latest
-    container: semgrep/semgrep
+    container: semgrep/semgrep   # en production : épingler l'image par empreinte (@sha256:...)
     steps:
-      - uses: actions/checkout@v4
-      - run: semgrep scan --config auto --error   # echoue si une regle bloquante est violee
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: semgrep scan --config auto --error   # échoue si une règle bloquante est violée
 
   sca:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: trivy fs --scanners vuln --severity CRITICAL --exit-code 1 .
-        # seul le niveau critique bloque ; les autres niveaux sont remontes sans bloquer
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scanners: vuln
+          severity: CRITICAL   # seul le niveau critique bloque ; le reste est remonté ailleurs
+          exit-code: "1"
 ```
 
-Les actions tierces utilisées dans un pipeline font elles-mêmes partie de la chaîne d'approvisionnement : en production, on les épingle par empreinte de commit plutôt que par étiquette, et on limite les permissions du jeton de CI au strict nécessaire.
+Trois détails de ce fichier sont des mesures de sécurité à part entière. Les actions sont **épinglées par SHA de commit**, avec la version en commentaire pour la lisibilité : une étiquette comme `v6` peut être réécrite par un attaquant, comme l'ont montré les compromissions de tj-actions/changed-files (2025) et de trivy-action (2026) au chapitre 6 ; Dependabot et Renovate savent mettre à jour ces SHA automatiquement. Le bloc `permissions` réduit le jeton `GITHUB_TOKEN` à la lecture, et `persist-credentials: false` évite que ce jeton reste écrit sur le disque du runner pour les étapes suivantes. Enfin, le déclencheur `pull_request` exécute le code d'une contribution externe **sans** accès aux secrets du dépôt, contrairement à `pull_request_target`, à l'origine de nombreuses compromissions de dépôts open source.
+
+<TipCallout>
+Les fichiers de workflow sont du code, et ils se testent comme du code. Un analyseur statique dédié comme zizmor signale les actions non épinglées, les permissions excessives, les déclencheurs dangereux et les injections de modèles (une variable `github.event.pull_request.title` insérée telle quelle dans un `run:` permet à l'auteur d'une pull request d'exécuter ses propres commandes). Ajoute-le au pipeline qui protège… le pipeline.
+</TipCallout>
+
+### Signer et attester à la publication
+
+Le workflow de publication, déclenché sur la branche principale, construit l'image, génère son SBOM, puis la signe sans clé avec Sigstore (chapitre 6). Il a besoin d'une seule permission supplémentaire : `id-token: write`, qui lui permet d'obtenir un jeton OIDC éphémère prouvant son identité. Aucun secret de signature n'est stocké dans le dépôt.
+
+```yaml
+# Extrait du workflow de publication : signature sans clé de l'image construite
+permissions:
+  contents: read
+  packages: write     # pousser l'image dans le registre
+  id-token: write     # obtenir un jeton OIDC pour Sigstore (aucune clé stockée)
+
+steps:
+  # ... installation de cosign (action sigstore/cosign-installer, épinglée par SHA),
+  # puis build et push de l'image, dont l'empreinte est exposée en sortie de l'étape « build »
+  - run: cosign sign --yes "ghcr.io/exemple/boutique@${{ steps.build.outputs.digest }}"
+```
+
+À l'autre bout, le cluster n'admet que les images signées par ce workflow précis (vérification de l'identité et de l'émetteur OIDC, comme vu au chapitre 6). Le pipeline produit ainsi une **preuve vérifiable** de ce qu'il a construit, pas seulement un artefact.
 
 ## Bloquer ou alerter : la politique de criticité graduée
 
@@ -148,6 +182,7 @@ Les erreurs courantes sont : empiler les outils sans définir qui traite les ale
   { title: "Rédiger un processus d'exception", description: "Définis les informations obligatoires d'une exception : justification, approbateur, mesure compensatoire, date d'expiration." },
   { title: "Construire le pipeline", description: "Sur le projet de lab, ajoute un contrôle SAST et un contrôle SCA à la pull request, en ne bloquant que le niveau critique." },
   { title: "Vérifier le comportement", description: "Introduis volontairement une dépendance vulnérable de faible sévérité puis une critique, et observe que seule la seconde bloque la fusion." },
+  { title: "Durcir le workflow", description: "Épingle chaque action par SHA de commit, ajoute un bloc permissions en lecture seule et persist-credentials: false, puis analyse le dossier des workflows avec zizmor et corrige ses alertes.", code: "zizmor .github/workflows/" },
   { title: "Définir les indicateurs", description: "Choisis trois indicateurs pour suivre l'efficacité du programme et explique comment les mesurer." },
 ]} />
 
@@ -155,7 +190,8 @@ Les erreurs courantes sont : empiler les outils sans définir qui traite les ale
 
 - Le DevSecOps automatise la sécurité à chaque étape du pipeline et en fait une responsabilité partagée, dans le prolongement du SSDLC.
 - SAST et SCA s'intègrent tôt (code et dépendances), tandis que le DAST nécessite une application déployée en environnement de test.
-- SBOM, scan et signature des artefacts relient le pipeline à la sécurité de la chaîne d'approvisionnement.
+- SBOM, scan et signature sans clé des artefacts (permission id-token: write, aucune clé stockée) relient le pipeline à la sécurité de la chaîne d'approvisionnement.
+- Le pipeline se protège lui-même : actions épinglées par SHA, jeton en lecture seule, persist-credentials: false, jamais pull_request_target pour du code externe, workflows analysés (zizmor).
 - Une politique de criticité graduée, bloquant seulement le critique et les nouvelles failles, évite le contournement par les équipes.
 - Les exceptions doivent être formelles et temporaires, et le programme se pilote par des indicateurs comme le délai de correction.
 
@@ -168,5 +204,7 @@ Les erreurs courantes sont : empiler les outils sans définir qui traite les ale
 5. Pourquoi est-il judicieux de ne bloquer que les nouvelles vulnérabilités introduites par une modification ?
 6. Pourquoi les actions tierces d'un pipeline font-elles partie de la chaîne d'approvisionnement ?
 7. Quels indicateurs permettent de mesurer l'efficacité réelle d'un programme DevSecOps ?
+8. Pourquoi épingler une action par SHA de commit plutôt que par étiquette de version, et comment garder ces SHA à jour ?
+9. À quoi sert la permission id-token: write dans un workflow de publication ?
 
 Félicitations, tu viens de terminer le cours **Sécurité des Applications et des API** ! Tu maîtrises désormais la sécurité applicative au-delà de la correction de vulnérabilités déjà présentes : de la conception (modélisation des menaces) à la mise en production automatisée (DevSecOps), en passant par les risques spécifiques aux API modernes, aux microservices et à la chaîne d'approvisionnement logicielle. Ces compétences complètent directement le cours Sécurité Web (OWASP) et préparent le cours DevSecOps Avancé.

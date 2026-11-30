@@ -18,22 +18,22 @@
     "steps": [
       {
         "title": "Détecter l’injection",
-        "description": "Lance sqlmap sur un paramètre suspect.",
+        "description": "Objectif : déterminer si le paramètre de démonstration réagit comme une entrée vulnérable, sans conclure sur la seule présence d’un message. À faire : exécute la vérification uniquement contre la boutique isolée du lab, à l’adresse déjà configurée. À observer : note le paramètre, le type d’indice et le moteur éventuellement détecté ; considère le résultat comme une piste à confirmer, jamais comme une autorisation de tester une autre cible.",
         "code": "sqlmap -u \"http://10.10.0.10/produit.php?id=1\" --batch"
       },
       {
         "title": "Lister les bases de données",
-        "description": "Énumère les bases accessibles depuis le point d’injection.",
+        "description": "Objectif : comprendre quelles bases de données de test sont visibles depuis le point vulnérable du lab. À faire : limite l’exercice à la cible isolée indiquée et relève les noms renvoyés sans tenter d’accéder à un autre service. À observer : confirme si la base attendue `shop` apparaît ; l’énumération reste une preuve d’exposition, pas une nécessité pour un test sur un système réel.",
         "code": "sqlmap -u \"http://10.10.0.10/produit.php?id=1\" --batch --dbs"
       },
       {
         "title": "Lister les tables d’une base",
-        "description": "Cible une base précise et liste ses tables.",
+        "description": "Objectif : examiner la structure de la base synthétique `shop` après l’étape précédente. À faire : reste dans le lab et relève les noms de tables retournés, sans élargir le périmètre. À observer : identifie la table prévue par l’exercice et explique pourquoi la possibilité de l’énumérer augmente l’exposition de la base.",
         "code": "sqlmap -u \"http://10.10.0.10/produit.php?id=1\" --batch -D shop --tables"
       },
       {
         "title": "Extraire une table sensible",
-        "description": "Extrait le contenu complet de la table des utilisateurs.",
+        "description": "Objectif : démontrer l’impact sur les seules données factices du lab. À faire : limite l’extraction à la table synthétique prévue et n’exporte ni ne conserve de données réelles. À observer : relève uniquement les champs nécessaires pour expliquer le risque ; la présence de données de compte confirme un impact de confidentialité et doit conduire à arrêter l’exploration.",
         "code": "sqlmap -u \"http://10.10.0.10/produit.php?id=1\" --batch -D shop -T users --dump"
       }
     ]
@@ -57,16 +57,16 @@
     "steps": [
       {
         "title": "Identifier le message d’échec",
-        "description": "Tente une connexion avec des identifiants invalides et note le message exact renvoyé par le formulaire."
+        "description": "Objectif : établir le comportement normal du formulaire en cas d’identifiants invalides. À faire : effectue une seule tentative avec un compte fictif et relève le texte, le code HTTP et le comportement de la page. À observer : le message exact servira à interpréter la réponse du lab ; n’utilise pas de compte réel et n’enchaîne pas de tentatives manuelles."
       },
       {
         "title": "Construire la commande Hydra",
-        "description": "Lance Hydra contre le formulaire de connexion avec une wordlist.",
+        "description": "Objectif : observer, dans le lab isolé uniquement, pourquoi les tests automatisés d’authentification doivent être strictement contrôlés. À faire : conserve l’adresse de la cible fournie et les paramètres fictifs de l’exercice ; la commande utilise une liste de mots et peut générer de nombreuses tentatives. À observer : compare la réponse au marqueur d’échec relevé à l’étape précédente et respecte immédiatement toute limite ou consigne d’arrêt. Ne lance jamais ce test contre un service tiers.",
         "code": "hydra -l admin -P /usr/share/wordlists/rockyou.txt 10.10.0.10 http-post-form \"/login.php:username=^USER^&password=^PASS^:Invalid credentials\""
       },
       {
         "title": "Analyser le résultat",
-        "description": "Une fois un identifiant valide trouvé, documente-le et arrête immédiatement toute tentative supplémentaire."
+        "description": "Objectif : interpréter le résultat sans prolonger inutilement le test. À faire : arrête l’exercice dès le premier succès éventuel, ne réutilise pas le mot de passe et consigne une version masquée de la preuve. À observer : vérifie que le succès correspond bien à la réponse attendue du lab ; mentionne aussi le contrôle défensif à renforcer, comme la limitation des tentatives et la surveillance des échecs."
       }
     ]
   }

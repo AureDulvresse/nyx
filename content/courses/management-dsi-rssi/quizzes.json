@@ -1,0 +1,1076 @@
+{
+  "1": {
+    "title": "Quiz — Les métiers du pilotage",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelles sont les deux grandes missions d'un DSI ?",
+        "options": [
+          "Auditer et sanctionner",
+          "Faire tourner le SI (run) et le transformer (build)",
+          "Rédiger les contrats et les politiques RGPD",
+          "Détecter et répondre aux incidents"
+        ],
+        "correct": 1,
+        "explanation": "Le DSI garantit le fonctionnement des services numériques et conduit les projets de transformation (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "dsi"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Dans un grand groupe, qu'est-ce qui distingue généralement un CISO groupe d'un RSSI de filiale ?",
+        "options": [
+          "Le CISO est un dirigeant qui définit la stratégie pour l'ensemble des filiales, les RSSI la déclinent localement",
+          "Le CISO est un auditeur externe",
+          "Le CISO ne s'occupe que du cloud",
+          "Il n'y a aucune différence, ce sont deux traductions du même poste"
+        ],
+        "correct": 0,
+        "explanation": "CISO traduit RSSI, mais dans les groupes il désigne souvent un niveau dirigeant au-dessus des RSSI locaux (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "ciso",
+          "rssi"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qui accepte en principe les risques résiduels dans une organisation ?",
+        "options": [
+          "Le RSSI, puisqu'il connaît le mieux les risques",
+          "Le prestataire SOC",
+          "Le DPO",
+          "Les propriétaires de risques et la direction, avec une trace écrite"
+        ],
+        "correct": 3,
+        "explanation": "Le RSSI éclaire la décision ; les propriétaires de risques et la direction décident et assument (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "rssi",
+          "responsabilite"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que garantit l'article 38 du RGPD au DPO ?",
+        "options": [
+          "Un salaire minimal fixé par la loi",
+          "Le droit de décider des finalités des traitements",
+          "L'absence d'instructions pour l'exercice de ses missions et un rapport direct au plus haut niveau de la direction",
+          "Une immunité pénale totale"
+        ],
+        "correct": 2,
+        "explanation": "Le DPO ne reçoit aucune instruction, ne peut être pénalisé pour ses missions et fait rapport au niveau le plus élevé de la direction (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "dpo",
+          "independance-dpo"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon l'arrêt X-FAB Dresden (C-453/21) de la CJUE, quel cumul pose problème pour un DPO ?",
+        "options": [
+          "Être salarié de l'organisation",
+          "Exercer des fonctions qui le conduisent à déterminer les finalités et les moyens de traitements",
+          "Avoir une formation juridique",
+          "Travailler à temps partiel"
+        ],
+        "correct": 1,
+        "explanation": "Le conflit d'intérêts naît de fonctions qui amènent à décider des finalités et moyens des traitements, apprécié au cas par cas (chapitre 1).",
+        "difficulty": "hard",
+        "tags": [
+          "dpo",
+          "independance-dpo"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel est le principal risque d'un RSSI rattaché hiérarchiquement à la DSI ?",
+        "options": [
+          "Un conflit d'intérêts : il contrôle celui dont il dépend, et ses alertes peuvent être filtrées",
+          "Un manque de compétences techniques",
+          "L'impossibilité légale d'exercer",
+          "Un coût salarial plus élevé"
+        ],
+        "correct": 0,
+        "explanation": "Le rattachement à la DSI n'est pas interdit, mais il exige un droit d'alerte direct vers la direction pour préserver l'indépendance (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "rattachement"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Qu'est-ce qui protège le plus l'indépendance d'un RSSI, quel que soit son rattachement ?",
+        "options": [
+          "Un bureau éloigné de la DSI",
+          "Un contrat de prestataire externe",
+          "Une certification CISSP",
+          "Un droit d'alerte direct vers la direction générale ou le comité d'audit, inscrit dans sa lettre de mission"
+        ],
+        "correct": 3,
+        "explanation": "Le canal d'alerte formalisé compte davantage que l'organigramme (chapitre 1).",
+        "difficulty": "medium",
+        "tags": [
+          "rattachement"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel cadre de l'ENISA décrit douze profils de rôles en cybersécurité, dont le Chief Information Security Officer ?",
+        "options": [
+          "Le NIST CSF 2.0",
+          "COBIT 2019",
+          "L'ECSF (European Cybersecurity Skills Framework)",
+          "ISO/IEC 27002"
+        ],
+        "correct": 2,
+        "explanation": "L'ECSF de l'ENISA décrit douze profils ; l'ANSSI et le Cigref proposent aussi des référentiels de métiers (chapitre 1).",
+        "difficulty": "easy",
+        "tags": [
+          "referentiels-metiers"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Gouvernance du SI",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle norme s'adresse à l'organe de direction pour la gouvernance des technologies de l'information ?",
+        "options": [
+          "ISO/IEC 27001",
+          "ISO 9001",
+          "ISO/IEC 38500",
+          "ISO/IEC 27005"
+        ],
+        "correct": 2,
+        "explanation": "ISO/IEC 38500, dont la troisième édition date de 2024, décrit principes et modèle de gouvernance du SI pour la direction (chapitre 2).",
+        "difficulty": "easy",
+        "tags": [
+          "gouvernance-si"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quels sont les cinq domaines de COBIT 2019 ?",
+        "options": [
+          "Identify, Protect, Detect, Respond, Recover",
+          "EDM, APO, BAI, DSS, MEA",
+          "Plan, Do, Check, Act, Improve",
+          "Run, Build, Change, Audit, Govern"
+        ],
+        "correct": 1,
+        "explanation": "COBIT 2019 range 40 objectifs dans EDM (gouvernance) et APO, BAI, DSS, MEA (management) (chapitre 2).",
+        "difficulty": "easy",
+        "tags": [
+          "cobit"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel domaine COBIT 2019 relève de la gouvernance plutôt que du management ?",
+        "options": [
+          "EDM — Évaluer, diriger et surveiller",
+          "DSS — Délivrer, servir et soutenir",
+          "APO — Aligner, planifier et organiser",
+          "BAI — Bâtir, acquérir et implémenter"
+        ],
+        "correct": 0,
+        "explanation": "EDM porte les cinq objectifs de gouvernance ; les quatre autres domaines relèvent du management (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "cobit"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "À quoi servent les facteurs de conception (design factors) de COBIT ?",
+        "options": [
+          "À calculer le ROSI",
+          "À noter les fournisseurs",
+          "À certifier les auditeurs",
+          "À adapter le système de gouvernance au contexte de l'organisation et à prioriser les objectifs"
+        ],
+        "correct": 3,
+        "explanation": "Stratégie, profil de risque, menace, taille… orientent les objectifs à prioriser (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "cobit"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel objectif COBIT 2019 porte directement sur la gestion de la sécurité ?",
+        "options": [
+          "MEA04 — Assurance gérée",
+          "BAI08 — Connaissance gérée",
+          "APO13 — Sécurité gérée",
+          "APO05 — Portefeuille géré"
+        ],
+        "correct": 2,
+        "explanation": "APO13 (Sécurité gérée) et DSS05 (Services de sécurité gérés) concernent directement le RSSI (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "cobit"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle pratique ITIL constitue le point de contrôle où l'on vérifie qu'une mise en production respecte les exigences de sécurité ?",
+        "options": [
+          "La gestion des niveaux de service",
+          "L'habilitation des changements (change enablement)",
+          "La gestion des actifs financiers",
+          "La gestion des relations"
+        ],
+        "correct": 1,
+        "explanation": "Un changement non maîtrisé est une porte d'entrée ; l'habilitation des changements est le point de contrôle (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "itil"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel est le défaut le plus courant concernant la sécurité dans un schéma directeur ?",
+        "options": [
+          "Elle n'apparaît que comme un projet isolé en fin de liste, au lieu d'être dans le diagnostic, les principes d'architecture et chaque projet",
+          "Elle y occupe trop de place",
+          "Elle est confiée au DPO",
+          "Elle est chiffrée en ROSI"
+        ],
+        "correct": 0,
+        "explanation": "La sécurité doit irriguer diagnostic, cible et chaque projet, en plus de quelques projets propres (chapitre 2).",
+        "difficulty": "medium",
+        "tags": [
+          "schema-directeur"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans une grille de priorisation pondérée (valeur 35 %, risque 30 %, urgence 20 %, faisabilité 15 %), quel est le score d'un projet noté 2, 5, 4, 4 ?",
+        "options": [
+          "3,20",
+          "4,00",
+          "3,75",
+          "3,60"
+        ],
+        "correct": 3,
+        "explanation": "0,35×2 + 0,30×5 + 0,20×4 + 0,15×4 = 0,70 + 1,50 + 0,80 + 0,60 = 3,60 (chapitre 2).",
+        "difficulty": "hard",
+        "tags": [
+          "portefeuille-projets"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Piloter la sécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelles sont les trois questions auxquelles répond une stratégie de sécurité ?",
+        "options": [
+          "Qui, quoi, combien",
+          "Quelle norme, quel auditeur, quelle date",
+          "Quel outil, quel fournisseur, quel prix",
+          "Où en sommes-nous, où voulons-nous être, comment y aller"
+        ],
+        "correct": 3,
+        "explanation": "Diagnostic, ambition, trajectoire : la stratégie se décline ensuite en feuille de route (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "strategie-securite"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi combiner un diagnostic par la maturité et un diagnostic par les risques ?",
+        "options": [
+          "Parce que la loi l'impose",
+          "Pour doubler le budget d'audit",
+          "Le premier vérifie qu'on n'oublie rien face à un référentiel, le second identifie les scénarios capables de mettre l'organisation à genoux",
+          "Parce que le NIST CSF interdit l'analyse de risques"
+        ],
+        "correct": 2,
+        "explanation": "Les deux regards se complètent : couverture et priorisation (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "strategie-securite",
+          "priorisation"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Lequel de ces chantiers est typiquement un gain rapide (quick win) ?",
+        "options": [
+          "Refonte complète de l'architecture réseau",
+          "MFA sur les accès distants et la messagerie",
+          "Certification ISO/IEC 27001",
+          "Changement de culture de sécurité"
+        ],
+        "correct": 1,
+        "explanation": "Les gains rapides réduisent vite un risque majeur pour un effort limité (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "feuille-de-route",
+          "priorisation"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel est le premier facteur d'échec des feuilles de route selon le chapitre ?",
+        "options": [
+          "La capacité réelle des équipes, surestimée",
+          "Le manque de référentiels",
+          "L'absence de diagramme de Gantt",
+          "Le choix des couleurs du tableau de bord"
+        ],
+        "correct": 0,
+        "explanation": "Vingt projets pour une DSI saturée donnent cinq projets à moitié faits (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "feuille-de-route"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est la différence entre un KPI et un KRI ?",
+        "options": [
+          "Aucune",
+          "Le KPI est financier, le KRI technique",
+          "Le KRI est réservé aux auditeurs",
+          "Le KPI mesure l'avancement ou l'efficacité de ce que l'on fait, le KRI l'évolution d'une exposition avec un seuil d'alerte"
+        ],
+        "correct": 3,
+        "explanation": "Exemples : part des comptes à privilèges sous MFA (KPI), nombre de systèmes exposés à une faille activement exploitée (KRI) (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "kpi-kri"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quelle question est propre au conseil d'administration plutôt qu'au comité de sécurité ?",
+        "options": [
+          "Quelles dérogations accorder ce mois-ci ?",
+          "Quel correctif appliquer en priorité ?",
+          "La direction maîtrise-t-elle le risque cyber, et que se passerait-il en cas d'attaque majeure ?",
+          "Quel analyste est d'astreinte ?"
+        ],
+        "correct": 2,
+        "explanation": "Le conseil exerce une surveillance : il veut être sûr que le risque est identifié, porté et proportionné (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "reporting-direction"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Lequel est un piège du reporting aux dirigeants ?",
+        "options": [
+          "Un message clé en une phrase",
+          "Un tableau de chiffres techniques comme « 1 245 alertes bloquées »",
+          "Une décision demandée avec deux options chiffrées",
+          "Une situation exprimée par rapport à l'appétence au risque"
+        ],
+        "correct": 1,
+        "explanation": "Les chiffres techniques ne disent rien du risque et suggèrent faussement que tout va bien (chapitre 3).",
+        "difficulty": "easy",
+        "tags": [
+          "reporting-direction"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Pourquoi présenter une décision avec deux options chiffrées ?",
+        "options": [
+          "Pour que la direction décide en connaissance de cause et que la décision, y compris l'acceptation d'un risque, soit tracée",
+          "Pour forcer la direction à choisir l'option la plus chère",
+          "Parce qu'ISO/IEC 27001 impose deux options",
+          "Pour éviter d'avoir à faire une recommandation"
+        ],
+        "correct": 0,
+        "explanation": "La direction peut accepter le risque ; l'essentiel est que le choix soit éclairé et documenté (chapitre 3).",
+        "difficulty": "medium",
+        "tags": [
+          "reporting-direction",
+          "responsabilite"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Budget et arbitrages",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Comment calcule-t-on la perte annuelle attendue (ALE) ?",
+        "options": [
+          "ALE = SLE × ARO",
+          "ALE = SLE + ARO",
+          "ALE = coût de la mesure / SLE",
+          "ALE = ARO / SLE"
+        ],
+        "correct": 0,
+        "explanation": "La perte unitaire attendue multipliée par le taux annuel d'occurrence (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "cout-du-risque"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Un scénario coûte 400 000 EUR par occurrence et survient une fois tous les huit ans. Quelle est son ALE ?",
+        "options": [
+          "3 200 000 EUR",
+          "400 000 EUR",
+          "8 000 EUR",
+          "50 000 EUR"
+        ],
+        "correct": 3,
+        "explanation": "ARO = 1/8 = 0,125 ; ALE = 400 000 × 0,125 = 50 000 EUR (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "cout-du-risque"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle est la formule du ROSI présentée par l'ENISA ?",
+        "options": [
+          "(ALE − SLE) / ARO",
+          "coût / ALE",
+          "(ALE × taux de réduction − coût) / coût",
+          "ALE × coût"
+        ],
+        "correct": 2,
+        "explanation": "Perte évitée moins coût, rapportée au coût (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "rosi"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Une mesure coûte 30 000 EUR par an et réduit de 70 % un risque dont l'ALE est de 120 000 EUR. Quel est son ROSI ?",
+        "options": [
+          "70 %",
+          "180 %",
+          "280 %",
+          "−30 %"
+        ],
+        "correct": 1,
+        "explanation": "Perte évitée 84 000 ; (84 000 − 30 000) / 30 000 = 1,8 soit 180 % (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "rosi"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Lequel n'est PAS une limite du ROSI ?",
+        "options": [
+          "Il permet de comparer plusieurs options entre elles",
+          "Il ignore la superposition des couches de défense",
+          "Il ignore les bénéfices indirects comme la conformité",
+          "Il hérite des incertitudes de l'ALE"
+        ],
+        "correct": 0,
+        "explanation": "Comparer des options est précisément son usage pertinent ; ses limites sont l'incertitude, l'approche mesure par mesure et les bénéfices indirects (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "rosi"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "En France, que conditionne l'article L. 12-10-1 du Code des assurances issu de la LOPMI ?",
+        "options": [
+          "Le paiement de la rançon par l'assureur",
+          "La notification à la CNIL",
+          "L'obligation de souscrire une assurance cyber",
+          "L'indemnisation des pertes liées à une cyberattaque au dépôt d'une plainte dans les 72 heures"
+        ],
+        "correct": 3,
+        "explanation": "L'indemnisation suppose une plainte dans les 72 heures suivant la connaissance de l'atteinte (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "assurance-cyber"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Sur quel critère choisir entre plusieurs offres d'un outil de sécurité ?",
+        "options": [
+          "Le prix de la première année de licence",
+          "La notoriété du fournisseur",
+          "Le coût total de possession sur trois à cinq ans, après un POC aux critères définis à l'avance",
+          "Le nombre de fonctionnalités"
+        ],
+        "correct": 2,
+        "explanation": "Le TCO inclut intégration, exploitation, formation et sortie ; le POC vérifie l'adéquation au besoin (chapitre 4).",
+        "difficulty": "medium",
+        "tags": [
+          "achats-securite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle affirmation sur l'externalisation est correcte ?",
+        "options": [
+          "On peut externaliser une activité et la responsabilité qui va avec",
+          "On peut externaliser une activité, jamais sa responsabilité",
+          "La stratégie de sécurité gagne à être confiée à un MSSP",
+          "Un contrat de SOC n'a pas besoin de clause de réversibilité"
+        ],
+        "correct": 1,
+        "explanation": "Le pilotage du prestataire et la responsabilité restent internes ; le contrat fixe périmètre, niveaux de service, rôles et réversibilité (chapitre 4).",
+        "difficulty": "easy",
+        "tags": [
+          "externalisation",
+          "mssp"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Manager une équipe sécurité",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel principe d'organisation d'équipe évite une dépendance dangereuse ?",
+        "options": [
+          "Concentrer chaque compétence critique sur la meilleure personne",
+          "Prévoir au moins un suppléant, interne ou chez un prestataire, pour chaque activité essentielle",
+          "Externaliser toute l'équipe",
+          "Recruter uniquement des seniors"
+        ],
+        "correct": 1,
+        "explanation": "Une personne unique sur une compétence critique est une fragilité majeure, surtout en crise (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "organisation-securite"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi une fiche de poste exigeant dix ans d'expérience et cinq certifications pour un poste intermédiaire est-elle contre-productive ?",
+        "options": [
+          "Elle décourage les bons candidats et attire ceux qui gonflent leur CV",
+          "Elle est illégale",
+          "Elle augmente les salaires",
+          "Elle empêche les mises en situation"
+        ],
+        "correct": 0,
+        "explanation": "Il faut distinguer compétences indispensables à l'embauche et compétences acquérables en quelques mois (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "recrutement"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qu'apporte une mise en situation lors d'un recrutement ?",
+        "options": [
+          "Elle remplace l'entretien de motivation",
+          "Elle est réservée aux postes de direction",
+          "Elle permet d'éviter les grilles d'évaluation",
+          "Elle évalue concrètement la démarche, la rigueur et la communication sur une tâche proche du poste"
+        ],
+        "correct": 3,
+        "explanation": "Les qualités les plus prédictives s'observent mieux en situation, avec une grille définie à l'avance (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "recrutement"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel cadre du NIST décrit les rôles de travail en cybersécurité par des énoncés de tâches, connaissances et compétences ?",
+        "options": [
+          "NIST SP 800-61",
+          "NIST CSF 2.0",
+          "NICE Workforce Framework (NIST SP 800-181 rév. 1)",
+          "NIST SP 800-53"
+        ],
+        "correct": 2,
+        "explanation": "Le NICE Framework et l'ECSF de l'ENISA structurent fiches de poste et matrices de compétences (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "competences"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Dans une matrice de compétences, quel constat appelle une action prioritaire ?",
+        "options": [
+          "Une compétence avec trois référents",
+          "Une compétence critique, comme la réponse à incident, avec un seul référent",
+          "Une compétence de niveau 1 chez un junior",
+          "Une compétence non critique sans référent"
+        ],
+        "correct": 1,
+        "explanation": "Une seule personne autonome sur une compétence critique crée une dépendance dangereuse (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "competences",
+          "montee-en-competence"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Lequel de ces leviers prévient l'épuisement d'une équipe d'astreinte ?",
+        "options": [
+          "Dimensionner le roulement et organiser des relèves et du repos après intervention",
+          "Valoriser les nuits blanches héroïques",
+          "Supprimer les retours d'expérience",
+          "Ne jamais filtrer les demandes urgentes"
+        ],
+        "correct": 0,
+        "explanation": "La culture du héros épuise et masque les défauts d'organisation (chapitre 5).",
+        "difficulty": "easy",
+        "tags": [
+          "retention"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que distingue la culture juste (just culture) ?",
+        "options": [
+          "Les salariés juniors et seniors",
+          "Les risques acceptés et refusés",
+          "Les incidents internes et externes",
+          "L'erreur humaine, le comportement à risque et la violation délibérée, seule cette dernière appelant une sanction"
+        ],
+        "correct": 3,
+        "explanation": "Sans culture juste, personne ne signale ses erreurs, et le signalement est le comportement le plus utile (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "culture-securite"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel indicateur mesure le mieux une culture de sécurité ?",
+        "options": [
+          "Le nombre de diapositives de la formation",
+          "Le taux de participation à la session annuelle seule",
+          "Le taux et le délai de signalement des courriels suspects",
+          "Le nombre d'outils de sécurité déployés"
+        ],
+        "correct": 2,
+        "explanation": "On mesure des comportements, pas seulement la participation (chapitre 5).",
+        "difficulty": "medium",
+        "tags": [
+          "culture-securite"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — Communiquer et influencer",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel message convient le mieux à un comité de direction ?",
+        "options": [
+          "« Une CVE notée 9,8 affecte notre VPN »",
+          "« Nous avons 14 vulnérabilités critiques »",
+          "« Nos agences pourraient être fermées une semaine ; je vous demande de financer le correctif »",
+          "« L'attaquant pourrait faire un mouvement latéral »"
+        ],
+        "correct": 2,
+        "explanation": "Avec les dirigeants : impact métier et décision demandée, pas de jargon technique (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "communication-dirigeants"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "En quoi consiste le principe de la pyramide de Barbara Minto ?",
+        "options": [
+          "Partir des faits pour arriver à la conclusion",
+          "Commencer par la conclusion, puis donner les arguments, puis les détails",
+          "Présenter trois options de coût croissant",
+          "Hiérarchiser les risques par gravité"
+        ],
+        "correct": 1,
+        "explanation": "C'est l'inverse de la démarche scientifique familière aux profils techniques (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "pyramide-minto"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans une cartographie pouvoir et intérêt, comment traiter un acteur au pouvoir fort et à l'intérêt faible ?",
+        "options": [
+          "Le satisfaire : l'informer des décisions qui le concernent sans le surcharger",
+          "Le gérer de près en l'associant à chaque décision",
+          "L'ignorer",
+          "En faire un champion"
+        ],
+        "correct": 0,
+        "explanation": "Pouvoir fort et intérêt faible : satisfaire ; pouvoir fort et intérêt fort : gérer de près (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "parties-prenantes"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quels sont les trois piliers de l'influence sans autorité présentés dans le chapitre ?",
+        "options": [
+          "Budget, titre, rattachement",
+          "Normes, audits, sanctions",
+          "Peur, urgence, conformité",
+          "Crédibilité, relations, réciprocité"
+        ],
+        "correct": 3,
+        "explanation": "L'influence d'un RSSI repose sur des analyses justes, des relations entretenues et l'aide rendue (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "influence"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Que fait un RSSI quand un désaccord sur un risque persiste avec un directeur métier ?",
+        "options": [
+          "Il bloque le projet techniquement",
+          "Il cède pour préserver la relation",
+          "Il documente le risque, propose des options et fait remonter la décision au propriétaire du risque ou à la direction, qui l'assume par écrit",
+          "Il saisit directement le régulateur"
+        ],
+        "correct": 2,
+        "explanation": "Le RSSI n'arbitre pas seul les risques des autres (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "influence",
+          "responsabilite"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "En négociation, quelle distinction aide à trouver une solution ?",
+        "options": [
+          "Entre budget et planning",
+          "Entre position et intérêt de l'interlocuteur",
+          "Entre interne et externe",
+          "Entre écrit et oral"
+        ],
+        "correct": 1,
+        "explanation": "On ne négocie pas des positions, on cherche une solution qui satisfait les intérêts, comme un MFA sans saisie de code pour des commerciaux (chapitre 6).",
+        "difficulty": "medium",
+        "tags": [
+          "influence"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle est la première étape du modèle de conduite du changement de Kotter ?",
+        "options": [
+          "Créer un sentiment d'urgence",
+          "Obtenir des victoires rapides",
+          "Ancrer le changement dans la culture",
+          "Former tous les utilisateurs"
+        ],
+        "correct": 0,
+        "explanation": "Les huit étapes commencent par l'urgence et la coalition, et se terminent par l'ancrage dans la culture (chapitre 6).",
+        "difficulty": "easy",
+        "tags": [
+          "conduite-changement"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Des comptables connaissent la procédure de contre-appel mais ne l'appliquent pas. Selon ADKAR, où se situe probablement le blocage ?",
+        "options": [
+          "Awareness (conscience)",
+          "Knowledge (connaissance)",
+          "Aucun, ADKAR ne s'applique pas",
+          "Desire ou Ability (désir ou capacité)"
+        ],
+        "correct": 3,
+        "explanation": "Ils savent comment faire ; le problème est le désir ou la capacité réelle, et une formation de plus ne servira à rien (chapitre 6).",
+        "difficulty": "hard",
+        "tags": [
+          "conduite-changement"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Gérer une crise cyber",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu'est-ce qui distingue une crise cyber d'un incident ?",
+        "options": [
+          "Le nombre de machines touchées seulement",
+          "L'intervention d'un prestataire",
+          "La présence d'un rançongiciel",
+          "La crise dépasse les capacités habituelles et menace les activités essentielles, exigeant une organisation et des décisions exceptionnelles"
+        ],
+        "correct": 3,
+        "explanation": "Les critères de déclenchement se fixent à l'avance et sont validés par la direction (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "crise-cyber"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle phase suit « Alerter, mobiliser, endiguer » dans le guide de l'ANSSI sur la crise d'origine cyber ?",
+        "options": [
+          "Payer et restaurer",
+          "Auditer et certifier",
+          "Maintenir la confiance et comprendre l'attaque",
+          "Licencier et recruter"
+        ],
+        "correct": 2,
+        "explanation": "Viennent ensuite la relance des activités métiers puis la capitalisation (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "crise-cyber"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qui préside en principe la cellule de crise stratégique ?",
+        "options": [
+          "Le prestataire de réponse à incident",
+          "Le directeur général ou son représentant désigné",
+          "L'analyste SOC d'astreinte",
+          "Le DPO"
+        ],
+        "correct": 1,
+        "explanation": "La cellule stratégique décide ; la cellule opérationnelle, pilotée par le RSSI ou le DSI, exécute (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "cellule-crise"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi prévoir un canal de communication indépendant du système d'information ?",
+        "options": [
+          "Parce que l'attaquant peut lire la messagerie compromise et que les outils peuvent être indisponibles",
+          "Pour économiser des licences",
+          "Parce que la loi l'interdit",
+          "Pour communiquer avec la presse"
+        ],
+        "correct": 0,
+        "explanation": "Une cellule qui se coordonne par une messagerie compromise livre sa stratégie à l'attaquant (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "cellule-crise"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle est la position des autorités françaises et européennes sur le paiement d'une rançon ?",
+        "options": [
+          "Elles le recommandent si les sauvegardes sont absentes",
+          "Elles n'ont pas de position",
+          "Elles l'imposent pour les entités essentielles",
+          "Elles le déconseillent : aucune garantie de déchiffrement ni de non-publication, et financement de nouvelles attaques"
+        ],
+        "correct": 3,
+        "explanation": "La décision appartient à la direction, éclairée par le juridique et l'état réel des sauvegardes (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "decisions-crise"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Selon l'ANSSI, quelle posture de communication adopter face à un rançongiciel qui paralyse visiblement un service ?",
+        "options": [
+          "Réactive : attendre les questions des journalistes",
+          "Le silence total jusqu'à la fin de l'investigation",
+          "Proactive : l'information est déjà publique, il faut expliquer, rassurer et préserver la réputation",
+          "Laisser l'assureur communiquer"
+        ],
+        "correct": 2,
+        "explanation": "Pour une attaque invisible de l'extérieur, une posture réactive peut se justifier ; le choix revient aux dirigeants (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "communication-crise"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Laquelle de ces règles de communication de crise est correcte ?",
+        "options": [
+          "Affirmer rapidement qu'aucune donnée n'a été volée pour rassurer",
+          "Ne rien affirmer qui ne soit vérifié et informer l'interne d'abord",
+          "Informer les salariés en dernier",
+          "Multiplier les porte-paroles"
+        ],
+        "correct": 1,
+        "explanation": "L'interne d'abord, des messages clés validés, un porte-parole désigné, aucune affirmation non vérifiée (chapitre 7).",
+        "difficulty": "easy",
+        "tags": [
+          "communication-crise"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Dans un exercice de simulation, quel est le rôle de la cellule d'animation ?",
+        "options": [
+          "Jouer les acteurs extérieurs et envoyer les stimuli selon un chronogramme",
+          "Restaurer les sauvegardes",
+          "Rédiger la politique de sécurité",
+          "Évaluer les salariés individuellement"
+        ],
+        "correct": 0,
+        "explanation": "Elle joue journalistes, clients, autorités ou attaquants ; le retour d'expérience se fait à chaud puis à froid (chapitre 7).",
+        "difficulty": "medium",
+        "tags": [
+          "exercice-crise"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Responsabilité des dirigeants et carrière",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelles obligations l'article 20 de NIS2 impose-t-il aux organes de direction ?",
+        "options": [
+          "Approuver les mesures de gestion des risques, superviser leur mise en œuvre et suivre une formation",
+          "Rédiger eux-mêmes la politique de sécurité",
+          "Obtenir une certification CISSP",
+          "Nommer un DPO"
+        ],
+        "correct": 0,
+        "explanation": "Ils peuvent être tenus responsables des violations de ces obligations (chapitre 8).",
+        "difficulty": "easy",
+        "tags": [
+          "nis2-dirigeants"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle mesure l'article 32 de NIS2 permet-il à l'encontre des dirigeants d'une entité essentielle ?",
+        "options": [
+          "Une peine de prison automatique",
+          "Aucune mesure individuelle",
+          "La saisie de leurs biens personnels",
+          "L'interdiction temporaire d'exercer des fonctions de direction si les mesures exigées ne sont pas prises"
+        ],
+        "correct": 3,
+        "explanation": "Cette possibilité vise les entités essentielles, lorsque les mesures n'ont pas été prises dans le délai imparti (chapitre 8).",
+        "difficulty": "medium",
+        "tags": [
+          "nis2-dirigeants"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel est l'état de la transposition de NIS2 en France fin novembre 2026 ?",
+        "options": [
+          "Transposée et en vigueur depuis octobre 2024",
+          "Abandonnée au profit de DORA",
+          "Non achevée : le projet de loi résilience est en fin de procédure parlementaire et des décrets doivent suivre",
+          "Remplacée par le RGPD"
+        ],
+        "correct": 2,
+        "explanation": "La Commission a saisi la CJUE en 2026 ; l'ANSSI a publié une version de travail du ReCyF (chapitre 8).",
+        "difficulty": "medium",
+        "tags": [
+          "nis2-dirigeants"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Que prévoit l'article 5 de DORA pour l'organe de direction d'une entité financière ?",
+        "options": [
+          "Il délègue entièrement le risque TIC au RSSI",
+          "Il porte la responsabilité ultime de la gestion du risque lié aux TIC et doit maintenir ses connaissances",
+          "Il est exempté s'il a souscrit une assurance",
+          "Il ne doit intervenir qu'en cas d'incident majeur"
+        ],
+        "correct": 1,
+        "explanation": "Il définit, approuve, supervise et répond du cadre de gestion du risque TIC (chapitre 8).",
+        "difficulty": "medium",
+        "tags": [
+          "dora"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon la jurisprudence française, quelles conditions rendent valable une délégation de pouvoirs ?",
+        "options": [
+          "Compétence, autorité et moyens nécessaires",
+          "Un titre et un bureau",
+          "Une certification et cinq ans d'ancienneté",
+          "Un accord du DPO"
+        ],
+        "correct": 0,
+        "explanation": "Un RSSI sans budget ni pouvoir de décision ne remplit pas ces conditions (chapitre 8).",
+        "difficulty": "hard",
+        "tags": [
+          "delegation-pouvoirs"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Qu'est-ce qui protège le mieux la direction et le RSSI en cas d'incident grave ?",
+        "options": [
+          "L'absence d'écrits",
+          "Un contrat MSSP",
+          "Une politique de sécurité de cent pages",
+          "La traçabilité : comptes rendus, acceptations de risques signées, alertes écrites, plans suivis"
+        ],
+        "correct": 3,
+        "explanation": "Il s'agit de démontrer que les risques étaient connus et les décisions prises en connaissance de cause (chapitre 8).",
+        "difficulty": "medium",
+        "tags": [
+          "responsabilite"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quel est le principal écart à combler pour un profil technique qui vise un poste de RSSI ?",
+        "options": [
+          "La maîtrise des outils offensifs",
+          "La programmation bas niveau",
+          "La gestion des risques, les finances et la communication avec les dirigeants",
+          "Les certifications réseau"
+        ],
+        "correct": 2,
+        "explanation": "Sa crédibilité technique est un atout ; le poste exige en plus risques, budget, management et communication (chapitre 8).",
+        "difficulty": "easy",
+        "tags": [
+          "carriere"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel est l'objectif principal des 30 premiers jours d'un nouveau RSSI ?",
+        "options": [
+          "Remplacer tous les outils de sécurité",
+          "Écouter et comprendre, tout en vérifiant en urgence les fondamentaux vitaux, puis rédiger une note d'étonnement",
+          "Réorganiser l'équipe",
+          "Présenter une feuille de route sur trois ans"
+        ],
+        "correct": 1,
+        "explanation": "La feuille de route vient vers le 90e jour, après le diagnostic et les gains rapides (chapitre 8).",
+        "difficulty": "medium",
+        "tags": [
+          "prise-de-poste"
+        ]
+      }
+    ]
+  }
+}

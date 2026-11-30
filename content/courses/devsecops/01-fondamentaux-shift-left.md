@@ -183,7 +183,7 @@ La première erreur est d'**empiler les outils sans propriétaire** : cinq scann
 
 On voit aussi des équipes qui **modélisent les menaces de l'application mais jamais celles du pipeline**, alors que le pipeline détient les identifiants de production. Autre erreur classique, **mesurer le nombre de vulnérabilités trouvées** plutôt que le délai de correction : une équipe qui ajoute un scanner verra mécaniquement ce nombre exploser sans être moins sûre. Enfin, beaucoup d'organisations **oublient les dépendances du pipeline lui-même** : actions tierces, images de runners, scripts téléchargés avec `curl | bash`, autant de code exécuté avec les secrets du projet.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Terminal Nyx Shell — pas de conteneur cible pour ce premier chapitre, exercice de modélisation sur documents
 
@@ -208,7 +208,7 @@ On voit aussi des équipes qui **modélisent les menaces de l'application mais j
 - Le chiffre « x30 » est un ordre de grandeur pédagogique à la source contestée : l'argument du shift-left repose surtout sur la rapidité du retour au développeur.
 - Ce cours (DevSecOps Avancé) suppose acquis DevOps Fondamentaux et se distingue de Sécurité des Applications et des API en couvrant l'infrastructure et la machinerie du pipeline, pas la couche applicative.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi la phrase « la sécurité est l'affaire de tous », affichée seule, ne suffit-elle pas à définir une pratique DevSecOps mature ?
 2. Que signifie concrètement le coût « exponentiel » d'une vulnérabilité découverte en production plutôt qu'en conception ?

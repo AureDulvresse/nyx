@@ -23,6 +23,10 @@ L'angle de ce chapitre est **défensif**. Les techniques d'attaque par injection
 
 À la fin de ce chapitre, tu sauras établir le modèle de menace d'une base, créer des rôles aux droits minimaux, durcir la configuration réseau et l'authentification d'un serveur PostgreSQL, activer le chiffrement en transit, écrire des requêtes paramétrées, et mettre en place une journalisation exploitable par un SOC.
 
+<TipCallout>
+Ce chapitre couvre les **fondamentaux** de la sécurité des bases de données, ce qu'un développeur ou un administrateur doit appliquer par défaut. Le durcissement avancé — benchmarks CIS détaillés, Row-Level Security poussée, audit cryptographique, conformité approfondie — est traité dans le cours dédié **Sécurité des bases de données** (`securite-bdd`), à suivre après ce socle.
+</TipCallout>
+
 ## Le modèle de menace d'une base de données
 
 Avant de durcir, il faut savoir contre quoi. Une base de données peut être attaquée par plusieurs chemins, et chacun appelle des défenses différentes.

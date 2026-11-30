@@ -50,7 +50,7 @@ Sur un domaine de taille réelle (plusieurs milliers d'objets), une énumératio
 Rappel du cours Administration Systèmes et Réseaux (chapitre 2, modèle de tiering) : un domaine correctement durci selon ce modèle réduit drastiquement le nombre de chemins d'attaque exploitables identifiés par BloodHound — l'absence de chemin court vers l'Admin du domaine est précisément l'objectif d'un durcissement AD réussi.
 </WarningCallout>
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée (sans terminal)
 
@@ -65,7 +65,7 @@ Rappel du cours Administration Systèmes et Réseaux (chapitre 2, modèle de tie
 - BloodHound rend praticable en quelques minutes une analyse qui serait humainement impossible à mener manuellement sur un domaine de taille réelle.
 - Un domaine correctement durci selon le modèle de tiering réduit drastiquement les chemins d'attaque exploitables.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi BloodHound est-il devenu quasi incontournable dans les missions de pentest Active Directory réelles ?
 2. Décris les grandes étapes d'une chaîne d'attaque AD, depuis un compte standard jusqu'à Admin du domaine.

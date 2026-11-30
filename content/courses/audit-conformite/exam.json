@@ -1,0 +1,798 @@
+{
+  "title": "Examen final — Audit interne et conformité",
+  "passingPercentage": 70,
+  "questions": [
+    {
+      "id": "e1",
+      "question": "Quelles sont les deux grandes catégories de missions de l'audit interne selon l'IIA ?",
+      "options": [
+        "Détection et réponse",
+        "Assurance et conseil",
+        "Contrôle et sanction",
+        "Certification et accréditation"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 1 : missions d'assurance (évaluer objectivement et conclure) et missions de conseil (accompagner sans responsabilité de gestion).",
+      "difficulty": "easy",
+      "tags": [
+        "audit-interne"
+      ]
+    },
+    {
+      "id": "e2",
+      "question": "À qui le responsable de l'audit interne doit-il rendre compte fonctionnellement pour garantir son indépendance ?",
+      "options": [
+        "Au directeur financier",
+        "Au DSI",
+        "Au RSSI",
+        "Au conseil ou au comité d'audit"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 1 : le rattachement fonctionnel au conseil ou au comité d'audit, qui approuve la charte, le plan et intervient dans la nomination, fonde l'indépendance.",
+      "difficulty": "easy",
+      "tags": [
+        "independance"
+      ]
+    },
+    {
+      "id": "e3",
+      "question": "Que précise l'exigence thématique de l'IIA sur la cybersécurité ?",
+      "options": [
+        "Quand l'audit interne audite la cybersécurité, il doit couvrir un socle minimal : gouvernance, gestion des risques et contrôles cyber",
+        "Elle remplace ISO/IEC 27001",
+        "Elle interdit les missions de conseil en cybersécurité",
+        "Elle oblige toute fonction d'audit à auditer la cybersécurité chaque année"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 1 : applicable depuis le 5 février 2026, elle ne rend pas l'audit cyber obligatoire mais encadre son contenu minimal.",
+      "difficulty": "medium",
+      "tags": [
+        "gias"
+      ]
+    },
+    {
+      "id": "e4",
+      "question": "Quels acteurs relèvent de la deuxième ligne dans le modèle des trois lignes ? (deux réponses)",
+      "options": [
+        "Le RSSI",
+        "Le responsable conformité",
+        "Les administrateurs systèmes",
+        "L'audit interne"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Chapitre 1 : RSSI, risques, conformité et DPO sont des rôles de deuxième ligne ; les administrateurs sont en première ligne et l'audit interne en troisième.",
+      "difficulty": "medium",
+      "tags": [
+        "trois-lignes"
+      ]
+    },
+    {
+      "id": "e5",
+      "question": "À quelle fréquence minimale la fonction d'audit interne doit-elle faire l'objet d'une évaluation externe de qualité selon les GIAS ?",
+      "options": [
+        "Chaque année",
+        "Tous les trois ans",
+        "Tous les cinq ans",
+        "Jamais, l'auto-évaluation suffit"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 1 : une évaluation externe par un évaluateur qualifié et indépendant au moins tous les cinq ans.",
+      "difficulty": "medium",
+      "tags": [
+        "gias"
+      ]
+    },
+    {
+      "id": "e6",
+      "question": "Qu'apporte l'actualisation de juillet 2026 du modèle des trois lignes ?",
+      "options": [
+        "Elle fusionne deuxième et troisième lignes",
+        "Elle ajoute une quatrième ligne",
+        "Elle conserve la structure et insiste sur la coordination entre fournisseurs d'assurance et la complémentarité assurance/conseil",
+        "Elle supprime le rôle du conseil"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 1 : la prise de position de 2026 ne change pas le modèle de 2020 sur le fond.",
+      "difficulty": "hard",
+      "tags": [
+        "trois-lignes"
+      ]
+    },
+    {
+      "id": "e7",
+      "question": "L'audit interne peut-il s'appuyer sur les travaux d'un contrôle permanent réalisé par le RSSI ?",
+      "options": [
+        "Oui, après avoir évalué la qualité et l'objectivité de ces travaux",
+        "Oui, sans vérification",
+        "Seulement si le RSSI est certifié CISA",
+        "Jamais"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 1 : la coordination (reliance) évite les doublons, à condition d'évaluer la fiabilité des travaux sur lesquels on s'appuie.",
+      "difficulty": "medium",
+      "tags": [
+        "trois-lignes",
+        "plan-audit-risques"
+      ]
+    },
+    {
+      "id": "e8",
+      "question": "Quels sont les quatre articles de fond d'ISO 19011 ?",
+      "options": [
+        "Contexte, leadership, planification, support",
+        "Plan, Do, Check, Act",
+        "Identifier, protéger, détecter, répondre",
+        "Principes, management du programme, réalisation d'un audit, compétences des auditeurs"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 2 : articles 4 à 7 ; contexte, leadership, etc. sont les clauses d'ISO/IEC 27001.",
+      "difficulty": "medium",
+      "tags": [
+        "iso-19011"
+      ]
+    },
+    {
+      "id": "e9",
+      "question": "Qu'est-ce qu'un audit combiné ?",
+      "options": [
+        "Plusieurs organismes auditent ensemble le même audité",
+        "Plusieurs systèmes de management sont audités ensemble chez un même audité",
+        "Un audit interne suivi d'un audit externe",
+        "Un audit organisationnel complété par un pentest"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 2 : combiné = plusieurs systèmes de management ; conjoint = plusieurs organismes auditeurs.",
+      "difficulty": "medium",
+      "tags": [
+        "types-audit"
+      ]
+    },
+    {
+      "id": "e10",
+      "question": "Dans une lettre de mission, laquelle de ces phrases définit le champ de l'audit ?",
+      "options": [
+        "« Politique de gestion des accès v3 »",
+        "« Tenant cloud et annuaire interne, du 1er janvier au 30 septembre, hors environnements de test »",
+        "« Export IAM du 14/10 »",
+        "« Évaluer si les accès privilégiés sont maîtrisés »"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 2 : le champ fixe l'étendue et les limites (périmètre, période, exclusions).",
+      "difficulty": "easy",
+      "tags": [
+        "criteres-audit"
+      ]
+    },
+    {
+      "id": "e11",
+      "question": "Que doit faire l'auditeur si la faisabilité de l'audit n'est pas réunie lors du déclenchement ?",
+      "options": [
+        "Annuler sans explication",
+        "Réduire le champ sans prévenir",
+        "Commencer quand même et le signaler au rapport",
+        "En informer le commanditaire et proposer une alternative"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 2 : article 6.2 d'ISO 19011 ; faute d'informations, de coopération ou de ressources, on le dit et on propose une solution.",
+      "difficulty": "medium",
+      "tags": [
+        "programme-audit"
+      ]
+    },
+    {
+      "id": "e12",
+      "question": "Qu'est-ce qu'un lieu virtuel au sens d'ISO 19011:2026 ?",
+      "options": [
+        "Un environnement en ligne où l'organisation exerce une activité, comme un tenant cloud ou une plateforme SaaS",
+        "Un site non visité par l'auditeur",
+        "Une maquette de l'infrastructure",
+        "Une salle de réunion visio"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 2 : pour une organisation entièrement en ligne, l'essentiel de l'audit se déroule dans ces lieux virtuels.",
+      "difficulty": "medium",
+      "tags": [
+        "audit-a-distance"
+      ]
+    },
+    {
+      "id": "e13",
+      "question": "Quel est le rôle d'un expert technique dans une équipe d'audit ?",
+      "options": [
+        "Représenter l'audité",
+        "Diriger l'équipe",
+        "Apporter une connaissance spécialisée sans être membre auditeur de l'équipe",
+        "Rédiger seul le rapport"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 2 : l'expert technique appuie l'équipe sur un sujet pointu (scanner, cloud) sous la responsabilité de l'auditeur.",
+      "difficulty": "easy",
+      "tags": [
+        "programme-audit"
+      ]
+    },
+    {
+      "id": "e14",
+      "question": "Quelles affirmations sur une liste de contrôle d'audit sont justes ? (deux réponses)",
+      "options": [
+        "Elle relie chaque question à un critère et à une preuve attendue",
+        "Elle doit être remplie par l'audité avant la visite",
+        "Elle ne doit pas empêcher l'auditeur de suivre une piste inattendue",
+        "Elle remplace les entretiens"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Chapitre 2 : la liste de contrôle est un outil de l'auditeur, avec questions ouvertes, critères et preuves, pas un questionnaire figé.",
+      "difficulty": "medium",
+      "tags": [
+        "criteres-audit",
+        "entretien-audit"
+      ]
+    },
+    {
+      "id": "e15",
+      "question": "Quel est le but principal de la réunion d'ouverture ?",
+      "options": [
+        "Former les audités à la norme",
+        "Présenter les premiers constats",
+        "Confirmer objectifs, champ, critères et plan, et fixer les règles de communication et de confidentialité",
+        "Négocier le tarif"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 3 : brève, elle cadre la mission et désigne les interlocuteurs.",
+      "difficulty": "easy",
+      "tags": [
+        "preuves-audit"
+      ]
+    },
+    {
+      "id": "e16",
+      "question": "Un export « liste des administrateurs » t'est envoyé par courriel sous forme de tableur. Comment renforcer sa fiabilité ?",
+      "options": [
+        "Faire exécuter la requête devant toi ou l'exécuter avec un compte de lecture, conserver requête, date, nombre de lignes et empreinte",
+        "Le convertir en PDF",
+        "Le comparer à celui de l'an dernier uniquement",
+        "Le faire signer par le DSI"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 3 : une extraction obtenue directement par l'auditeur, tracée et horodatée, est bien plus fiable qu'un fichier transmis.",
+      "difficulty": "medium",
+      "tags": [
+        "preuves-audit"
+      ]
+    },
+    {
+      "id": "e17",
+      "question": "Pourquoi privilégier l'analyse de 100 % d'une population quand c'est possible ?",
+      "options": [
+        "Parce qu'elle est toujours plus rapide qu'un entretien",
+        "Parce que l'audité le préfère",
+        "Parce qu'ISO 19011 interdit l'échantillonnage",
+        "Parce qu'elle élimine le risque d'échantillonnage et produit une preuve exhaustive"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 3 : un rapprochement par script (départs RH contre comptes actifs) couvre toute la population ; chaque exception doit ensuite être investiguée.",
+      "difficulty": "medium",
+      "tags": [
+        "echantillonnage"
+      ]
+    },
+    {
+      "id": "e18",
+      "question": "Quelles qualités rendent une preuve d'audit convaincante ? (deux réponses)",
+      "options": [
+        "Pertinente pour le critère et la période",
+        "Fournie oralement par un dirigeant",
+        "Fiable, par exemple produite par un système et obtenue directement",
+        "Volumineuse, quel que soit son lien avec le critère"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Chapitre 3 : pertinence, fiabilité et suffisance ; le volume sans pertinence n'apporte rien.",
+      "difficulty": "medium",
+      "tags": [
+        "preuves-audit"
+      ]
+    },
+    {
+      "id": "e19",
+      "question": "Dans la rubrique « cause » d'un constat, que faut-il écrire ?",
+      "options": [
+        "Le nom de la personne fautive",
+        "La cause racine qui explique l'écart, sur laquelle la recommandation pourra agir",
+        "La référence de la norme",
+        "Le montant de l'amende possible"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 3 : on audite des processus, pas des personnes ; une recommandation durable traite la cause racine.",
+      "difficulty": "medium",
+      "tags": [
+        "constat-audit",
+        "cause-racine"
+      ]
+    },
+    {
+      "id": "e20",
+      "question": "Qu'est-ce qu'une observation (point sensible) dans un rapport d'audit ?",
+      "options": [
+        "Un écart majeur",
+        "Une situation sans écart avéré, mais qui pourrait en produire un si rien n'est fait",
+        "Une bonne pratique",
+        "Une demande de l'audité"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 3 : l'observation alerte sans constater de non-conformité.",
+      "difficulty": "easy",
+      "tags": [
+        "classement-non-conformite"
+      ]
+    },
+    {
+      "id": "e21",
+      "question": "Trois comptes de prestataires partis sont encore actifs. Quelle est la correction, par opposition à l'action corrective ?",
+      "options": [
+        "Désigner un propriétaire du tenant",
+        "Vérifier dans six mois que le problème ne se reproduit pas",
+        "Mettre à jour la procédure de sortie",
+        "Désactiver immédiatement les trois comptes"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 3 : la correction élimine l'écart constaté ; l'action corrective agit sur la cause ; la vérification d'efficacité vient ensuite.",
+      "difficulty": "medium",
+      "tags": [
+        "suivi-actions"
+      ]
+    },
+    {
+      "id": "e22",
+      "question": "La direction refuse de traiter un risque que l'audit juge excessif. Que prévoient les normes ?",
+      "options": [
+        "Le responsable de l'audit en discute avec la direction et, faute d'accord, porte la question devant le conseil",
+        "Le constat est retiré",
+        "L'auditeur alerte la presse",
+        "L'auditeur corrige lui-même"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 3 : principe 15 des GIAS ; l'acceptation d'un risque excessif doit être portée à la connaissance du conseil.",
+      "difficulty": "hard",
+      "tags": [
+        "suivi-actions",
+        "ethique-audit"
+      ]
+    },
+    {
+      "id": "e23",
+      "question": "Quel est le rôle d'ISO/IEC 17021-1 ?",
+      "options": [
+        "Définir le contrôle interne",
+        "Définir les mesures de l'Annexe A",
+        "Fixer les exigences applicables à tout organisme qui audite et certifie des systèmes de management",
+        "Guider l'audit interne d'un SMSI"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 4 : ISO/IEC 17021-1 s'applique à tous les certificateurs, ISO/IEC 27006-1 la complète pour les SMSI.",
+      "difficulty": "medium",
+      "tags": [
+        "cycle-certification"
+      ]
+    },
+    {
+      "id": "e24",
+      "question": "Pourquoi le responsable du SMSI ne devrait-il pas auditer lui-même son système ?",
+      "options": [
+        "Parce qu'il n'a pas accès aux documents",
+        "Parce qu'il n'est pas certifié",
+        "Parce qu'il auditerait son propre travail, contrairement à l'exigence d'objectivité et d'impartialité de la clause 9.2",
+        "Parce que la norme impose un prestataire externe"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 4 : solutions réalistes : collègue d'un autre service formé, échange d'auditeurs avec un partenaire, prestataire.",
+      "difficulty": "easy",
+      "tags": [
+        "audit-interne-smsi",
+        "independance"
+      ]
+    },
+    {
+      "id": "e25",
+      "question": "Lors de la préparation à la certification, une entreprise crée en trois semaines tous ses documents et les antidate. Qu'en penser ?",
+      "options": [
+        "C'est repérable par l'auditeur et l'antidatation relève de la fraude ; mieux vaut décaler l'audit",
+        "C'est acceptable si les documents sont bien rédigés",
+        "C'est obligatoire pour l'étape 1",
+        "C'est une bonne pratique de préparation"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 4 : un SMSI de façade se voit (documents du même jour, indicateurs sans historique) ; antidater est une fraude.",
+      "difficulty": "easy",
+      "tags": [
+        "cycle-certification",
+        "ethique-audit"
+      ]
+    },
+    {
+      "id": "e26",
+      "question": "Quelle est la date de fin de la transition vers ISO/IEC 27001:2022 ?",
+      "options": [
+        "17 janvier 2025",
+        "9 janvier 2025",
+        "31 décembre 2024",
+        "31 octobre 2025"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 4 : depuis le 31 octobre 2025, tous les certificats valides se réfèrent à la version 2022.",
+      "difficulty": "medium",
+      "tags": [
+        "cycle-certification"
+      ]
+    },
+    {
+      "id": "e27",
+      "question": "Comment l'organisme de certification détermine-t-il la durée de l'audit ?",
+      "options": [
+        "Au forfait, quelle que soit l'organisation",
+        "À partir du nombre de personnes dans le périmètre et de la complexité du SMSI, selon ISO/IEC 27006-1",
+        "Selon le chiffre d'affaires",
+        "Selon le nombre de mesures retenues dans la déclaration d'applicabilité seulement"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 4 : un périmètre artificiellement réduit pour diminuer ce temps est repérable et questionné.",
+      "difficulty": "hard",
+      "tags": [
+        "cycle-certification"
+      ]
+    },
+    {
+      "id": "e28",
+      "question": "Quel point l'auditeur vérifie-t-il pour la clause 5 (leadership) ?",
+      "options": [
+        "La configuration des pare-feu",
+        "Que la direction connaît les objectifs et risques majeurs et a alloué des ressources, par un entretien avec elle",
+        "La liste des fournisseurs",
+        "Le calcul des indicateurs"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 4 : le leadership s'audite auprès de la direction, pas seulement auprès du RSSI.",
+      "difficulty": "medium",
+      "tags": [
+        "piste-audit"
+      ]
+    },
+    {
+      "id": "e29",
+      "question": "Quelle combinaison d'audits répond le mieux à : « Un attaquant interne peut-il devenir administrateur du domaine ? »",
+      "options": [
+        "Audit de certification ISO/IEC 27001",
+        "Revue documentaire de la PSSI",
+        "Audit organisationnel seul",
+        "Test d'intrusion interne et audit de configuration de l'annuaire"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 5 : on démontre le chemin d'attaque puis on l'explique par la configuration.",
+      "difficulty": "medium",
+      "tags": [
+        "types-audit-technique"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Que dois-tu vérifier avant de retenir un prestataire PASSI ?",
+      "options": [
+        "La portée exacte de sa qualification : les activités d'audit couvertes",
+        "Qu'il a son siège en France",
+        "Qu'il propose le tarif le plus bas",
+        "Qu'il est certifié ISO 9001"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 5 : un prestataire qualifié pour les tests d'intrusion ne l'est pas forcément pour l'audit organisationnel.",
+      "difficulty": "easy",
+      "tags": [
+        "passi"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Pendant un test, tu trouves des traces d'une compromission antérieure. Que prévoit une bonne convention d'audit ?",
+      "options": [
+        "Attendre le rapport final pour le signaler",
+        "Continuer le test pour en savoir plus",
+        "Arrêter le test sur la zone et alerter immédiatement le contact désigné",
+        "Nettoyer les traces"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 5 : la convention fixe la conduite en cas de découverte critique ou de compromission, pour préserver les preuves et la sécurité.",
+      "difficulty": "medium",
+      "tags": [
+        "convention-audit"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Quelles affirmations sur ISO/IEC TS 27008 sont justes ? (deux réponses)",
+      "options": [
+        "Elle guide l'évaluation technique des mesures de sécurité",
+        "Elle définit les exigences d'un SMSI",
+        "Elle distingue examen, entretien et test",
+        "Elle remplace la qualification PASSI"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Chapitre 5 : elle complète ISO/IEC 27007 en vérifiant que les mesures font réellement ce qu'on attend d'elles.",
+      "difficulty": "medium",
+      "tags": [
+        "iso27008"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Pourquoi relier un constat technique à sa cause organisationnelle ?",
+      "options": [
+        "Parce que la convention l'impose",
+        "Pour rallonger le rapport",
+        "Parce qu'une vulnérabilité corrigée sans traiter sa cause réapparaîtra ailleurs",
+        "Pour identifier un coupable"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 5 : transformer dix vulnérabilités en trois causes structurelles a plus de valeur pour la direction.",
+      "difficulty": "easy",
+      "tags": [
+        "cause-racine"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Qu'est-ce qu'un contrôle complémentaire laissé à la charge du client dans un rapport SOC 2 d'un fournisseur cloud ?",
+      "options": [
+        "Un contrôle que le client doit lui-même mettre en œuvre (ses comptes, ses configurations) pour que l'assurance soit complète",
+        "Une exception relevée par l'auditeur du fournisseur",
+        "Une clause de pénalité",
+        "Un contrôle que le fournisseur réalise deux fois"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 5 : l'auditeur teste ces contrôles chez le client ; le rapport du fournisseur ne les couvre pas.",
+      "difficulty": "hard",
+      "tags": [
+        "audit-fournisseur"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Le cadre juridique de l'autorisation de test est détaillé dans quel cours de la plateforme ?",
+      "options": [
+        "Gestion de la cybersécurité",
+        "Sécurité web (OWASP)",
+        "Rédaction de rapports",
+        "Droit et réglementation de la cybersécurité"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 5 : l'autorisation écrite et la responsabilité contractuelle sont traitées dans les chapitres 1 et 4 du cours de droit.",
+      "difficulty": "easy",
+      "tags": [
+        "convention-audit"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Quelle norme ISO propose un cadre générique pour un système de management de la conformité ?",
+      "options": [
+        "ISO/IEC 27002",
+        "ISO 37301",
+        "ISO 19011",
+        "ISO/IEC 27005"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 6 : ISO 37301:2021 organise l'identification des obligations, les risques de non-conformité, la surveillance et l'amélioration.",
+      "difficulty": "medium",
+      "tags": [
+        "registre-exigences"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Quels délais de notification NIS2 impose-t-elle pour un incident important ?",
+      "options": [
+        "4 h, 24 h, 72 h",
+        "Alerte précoce 24 h, notification 72 h, rapport final sous un mois",
+        "72 h uniquement",
+        "Une semaine, puis trois mois"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 6 : article 23 de NIS2 ; l'auditeur vérifie que le processus tient ces délais, y compris le week-end.",
+      "difficulty": "easy",
+      "tags": [
+        "nis2"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Que prévoit l'article 32 de NIS2 pour les entités essentielles ?",
+      "options": [
+        "Une certification ISO/IEC 27001 obligatoire",
+        "Un audit PASSI annuel obligatoire",
+        "Aucune supervision",
+        "Une supervision proactive pouvant inclure des audits de sécurité réguliers et ciblés par un organisme indépendant"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 6 : supervision ex ante pour les entités essentielles (article 32), ex post pour les entités importantes (article 33).",
+      "difficulty": "hard",
+      "tags": [
+        "nis2"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Que doit contenir le registre d'informations exigé par DORA ?",
+      "options": [
+        "Les informations sur tous les accords contractuels avec des prestataires de services TIC",
+        "La cartographie des risques",
+        "Les résultats des TLPT",
+        "La liste des incidents"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 6 : l'auditeur vérifie sa complétude et sa cohérence avec les contrats réels.",
+      "difficulty": "medium",
+      "tags": [
+        "dora"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Quels documents servent à valider la conformité PCI DSS ? (deux réponses)",
+      "options": [
+        "Un rapport de conformité (ROC) établi par un QSA ou un ISA",
+        "Un certificat ISO/IEC 27001",
+        "Un questionnaire d'auto-évaluation (SAQ), accompagné d'une attestation de conformité (AOC)",
+        "Un rapport PASSI"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Chapitre 6 : ROC ou SAQ selon le niveau de l'entité, toujours avec une AOC.",
+      "difficulty": "medium",
+      "tags": [
+        "pci-dss"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Pourquoi l'auditeur vérifie-t-il en priorité la segmentation dans un audit PCI DSS ?",
+      "options": [
+        "Parce que le QSA ne la regarde pas",
+        "Parce qu'elle est facultative",
+        "Parce qu'elle justifie un périmètre réduit : une segmentation non testée rend le périmètre déclaré douteux",
+        "Parce qu'elle remplace le chiffrement"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 6 : réduire le périmètre est la meilleure stratégie, à condition que la segmentation soit réelle et testée.",
+      "difficulty": "hard",
+      "tags": [
+        "pci-dss"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Dans une matrice de contrôles commune, quel est le piège principal ?",
+      "options": [
+        "Relier un contrôle à plusieurs exigences",
+        "Avoir trop de propriétaires",
+        "Présumer qu'une correspondance est exacte sans vérifier les détails propres à chaque référentiel",
+        "Utiliser un tableur"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 6 : PCI DSS impose des détails (périodicités, périmètre) qu'une formulation générique ne couvre pas toujours.",
+      "difficulty": "medium",
+      "tags": [
+        "matrice-controles"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Quelle composante du COSO regroupe l'intégrité, la supervision par le conseil et la clarté des responsabilités ?",
+      "options": [
+        "Environnement de contrôle",
+        "Information et communication",
+        "Activités de pilotage",
+        "Activités de contrôle"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 7 : l'environnement de contrôle est le socle des quatre autres composantes.",
+      "difficulty": "medium",
+      "tags": [
+        "coso"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Un administrateur revoit lui-même ses propres droits, sans liste de référence. Quelle est la conclusion ?",
+      "options": [
+        "Il faut augmenter l'échantillon",
+        "Contrôle compensatoire",
+        "Contrôle efficace",
+        "Déficience de conception : inutile de tester l'efficacité opérationnelle"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 7 : un contrôle mal conçu ne réduit pas le risque ; on le constate dès le test de conception.",
+      "difficulty": "medium",
+      "tags": [
+        "test-controle"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Le MFA et la séparation des tâches sont des contrôles :",
+      "options": [
+        "Détectifs",
+        "Préventifs",
+        "Correctifs",
+        "Compensatoires"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 7 : ils empêchent l'événement indésirable ; la revue de journaux est détective, la restauration corrective.",
+      "difficulty": "easy",
+      "tags": [
+        "test-controle"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Comment limiter l'effet de la loi de Goodhart sur les indicateurs ?",
+      "options": [
+        "Supprimer les cibles",
+        "Lire les indicateurs par paires, par exemple délai de correction et nombre d'exceptions accordées",
+        "Multiplier les indicateurs",
+        "Ne les publier qu'une fois par an"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 7 : quand une mesure devient un objectif, elle peut être manipulée ; une paire d'indicateurs révèle les contournements.",
+      "difficulty": "medium",
+      "tags": [
+        "indicateurs"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Quelles vérifications l'auditeur fait-il sur un outil GRC ? (deux réponses)",
+      "options": [
+        "La qualité des preuves stockées, et pas seulement les taux affichés",
+        "La couleur des tableaux de bord",
+        "La sécurité de l'outil, qui concentre la cartographie des faiblesses",
+        "Le nombre de licences achetées"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Chapitre 7 : un taux de conformité fondé sur des auto-évaluations non vérifiées reflète du déclaratif ; et l'outil est une cible de choix.",
+      "difficulty": "medium",
+      "tags": [
+        "grc"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Peux-tu verser des preuves d'audit confidentielles dans un outil d'IA générative grand public pour rédiger plus vite ?",
+      "options": [
+        "Oui, si tu supprimes le nom du client",
+        "Oui, l'IA est neutre",
+        "Oui, si c'est plus rapide",
+        "Non, sauf outil autorisé avec garanties contractuelles ; et tu relis chaque affirmation, la responsabilité reste la tienne"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 7 : confidentialité et conscience professionnelle s'appliquent aussi aux outils d'IA.",
+      "difficulty": "easy",
+      "tags": [
+        "ethique-audit"
+      ]
+    }
+  ]
+}

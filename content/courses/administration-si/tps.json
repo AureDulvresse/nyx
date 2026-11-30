@@ -10,17 +10,17 @@
     "steps": [
       {
         "title": "Vérifier l’état du service",
-        "description": "Affiche le statut détaillé d’un service en échec.",
+        "description": "Objectif : distinguer un service arrêté d’un service en échec avant toute action. À faire : consulte l’état de `nginx` et repère son état, son code de sortie, les dernières lignes de journal et l’heure du problème. À observer : note le premier message d’erreur exploitable ; un simple état `inactive` ne donne pas encore la cause.",
         "code": "systemctl status nginx"
       },
       {
         "title": "Consulter les logs du service",
-        "description": "Affiche les 50 dernières lignes de log du service concerné.",
+        "description": "Objectif : remonter de l’état du service à la cause probable de l’incident. À faire : lis les événements récents de `nginx` dans l’ordre et repère les erreurs précédant l’arrêt, par exemple une configuration invalide ou un port indisponible. À observer : conserve l’heure et le message précis pour les comparer au statut ; ne confonds pas les avertissements anciens avec la cause actuelle.",
         "code": "journalctl -u nginx -n 50 --no-pager"
       },
       {
         "title": "Redémarrer et vérifier",
-        "description": "Redémarre le service puis confirme qu’il est bien actif.",
+        "description": "Objectif : vérifier la reprise après diagnostic, pas masquer une panne non comprise. À faire : redémarre le service du lab puis contrôle son état immédiatement. À observer : `active` confirme le démarrage, mais vérifie aussi que le service reste stable et qu’aucune nouvelle erreur n’apparaît dans les journaux.",
         "code": "systemctl restart nginx && systemctl is-active nginx"
       }
     ]

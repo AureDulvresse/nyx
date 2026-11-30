@@ -121,7 +121,7 @@ Voisins : ['intrusion' 'intrusion' 'intrusion'] -> intrusion
 Les trois voisins les plus proches (à 20, 30 et 120 unités) sont des intrusions : la nouvelle connexion est classée « intrusion ». Remarque que le volume, exprimé en centaines de Mo, domine totalement la distance ; sur de vraies données, il faudrait standardiser les caractéristiques, comme on l'a vu au chapitre 2.
 
 <TipCallout>
-Le choix de k influence fortement le résultat : un k trop petit (ex : 1) rend le modèle très sensible au bruit d'un seul exemple mal étiqueté ; un k trop grand lisse excessivement les frontières entre classes, au risque de perdre en précision sur des cas limites.
+Le choix de k influence fortement le résultat : un k trop petit (ex. : 1) rend le modèle très sensible au bruit d'un seul exemple mal étiqueté ; un k trop grand lisse excessivement les frontières entre classes, au risque de perdre en précision sur des cas limites.
 </TipCallout>
 
 Avec k = 1, si l'exemple le plus proche est une intrusion étiquetée « normal » par erreur, la prédiction sera fausse, sans aucun garde-fou. Avec k = 3 ou plus, ce mauvais exemple est mis en minorité par ses voisins. On choisit souvent un k impair en classification binaire pour éviter les égalités, et on le règle par validation croisée (chapitre 7).

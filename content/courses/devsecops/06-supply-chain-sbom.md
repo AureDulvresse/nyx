@@ -113,7 +113,7 @@ Génère toujours deux SBOM distincts quand c'est possible : un pour le code sou
   titleA="Sans SBOM ni signature"
   titleB="Avec SBOM à jour et signature"
   rows={[
-    { a: "Identifier les services touchés par une CVE : SSH sur chaque serveur, grep manuel, plusieurs jours", b: "Requête sur l'inventaire centralisé (ex: Dependency-Track) : réponse en quelques minutes" },
+    { a: "Identifier les services touchés par une CVE : SSH sur chaque serveur, grep manuel, plusieurs jours", b: "Requête sur l'inventaire centralisé (ex. : Dependency-Track) : réponse en quelques minutes" },
     { a: "Aucune certitude que le binaire déployé correspond au code audité", b: "Vérification cryptographique immédiate de la provenance avant tout rollback ou patch" },
     { a: "Communication de crise basée sur des estimations approximatives", b: "Rapport précis et daté à fournir aux clients ou régulateurs dans l'heure" },
     { a: "Risque de re-déployer une image compromise sans le savoir", b: "Rejet automatique par la politique d'admission si la signature ou le SBOM est absent" },
@@ -138,7 +138,7 @@ Les attaques ont continué de s'industrialiser. En septembre 2025, plusieurs paq
 Ces deux attaques contournent tout audit de licence ou de qualité de code classique : le paquet malveillant n'est visible dans aucun diff de code applicatif, car il n'a jamais été ajouté intentionnellement — c'est la résolution de nom elle-même qui est piégée.
 </WarningCallout>
 
-Contre-mesures concrètes : retarder l'adoption des nouvelles versions de quelques jours quand l'outillage le permet (Renovate propose un délai minimal de publication), désactiver l'exécution des scripts d'installation quand ils ne sont pas nécessaires (`npm ci --ignore-scripts`), scoper les paquets internes (`@monentreprise/paquet-interne`), configurer les registres pour interdire explicitement la résolution externe des scopes privés, verrouiller les versions avec des lockfiles (`package-lock.json`, `poetry.lock`) et vérifier leurs hashes, et scanner les nouvelles dépendances avec des outils dédiés (ex: Socket.dev, OSV-Scanner) qui détectent les comportements suspects à l'installation (accès réseau, lecture de variables d'environnement).
+Contre-mesures concrètes : retarder l'adoption des nouvelles versions de quelques jours quand l'outillage le permet (Renovate propose un délai minimal de publication), désactiver l'exécution des scripts d'installation quand ils ne sont pas nécessaires (`npm ci --ignore-scripts`), scoper les paquets internes (`@monentreprise/paquet-interne`), configurer les registres pour interdire explicitement la résolution externe des scopes privés, verrouiller les versions avec des lockfiles (`package-lock.json`, `poetry.lock`) et vérifier leurs hashes, et scanner les nouvelles dépendances avec des outils dédiés (ex. : Socket.dev, OSV-Scanner) qui détectent les comportements suspects à l'installation (accès réseau, lecture de variables d'environnement).
 
 ### Évaluer une dépendance avant de l'adopter avec OpenSSF Scorecard
 
@@ -167,7 +167,7 @@ Les valeurs ci-dessus sont illustratives : le score d'un projet évolue avec ses
 
 Un SBOM dit ce qu'un artefact contient ; une signature prouve *qui* l'a produit et *qu'il n'a pas été altéré* depuis. Historiquement, signer des artefacts impliquait de gérer des clés privées à vie longue — un fardeau opérationnel (rotation, révocation, stockage sécurisé) que peu d'équipes géraient correctement.
 
-Sigstore résout ce problème avec le **keyless signing** : plutôt qu'une clé privée statique, chaque signature utilise une clé éphémère générée à la volée, certifiée via OpenID Connect (l'identité du pipeline CI, ex: un compte GitHub Actions), puis journalisée dans un registre public et immuable (Rekor, un log transparent basé sur un arbre de Merkle). La clé n'existe que le temps de la signature — impossible à voler ou à faire fuiter, car elle n'est jamais stockée.
+Sigstore résout ce problème avec le **keyless signing** : plutôt qu'une clé privée statique, chaque signature utilise une clé éphémère générée à la volée, certifiée via OpenID Connect (l'identité du pipeline CI, ex. : un compte GitHub Actions), puis journalisée dans un registre public et immuable (Rekor, un log transparent basé sur un arbre de Merkle). La clé n'existe que le temps de la signature — impossible à voler ou à faire fuiter, car elle n'est jamais stockée.
 
 ```mermaid
 sequenceDiagram
@@ -245,7 +245,7 @@ gh attestation verify oci://ghcr.io/myorg/myapp@sha256:<digest> --owner myorg
 Le projet `slsa-framework/slsa-github-generator` fournit des workflows réutilisables qui produisent une provenance de niveau 3, vérifiable avec l'outil `slsa-verifier`.
 
 <AuditCallout>
-Atteindre SLSA niveau 3 exige une plateforme de build qui génère elle-même la provenance de façon isolée du code utilisateur (ex: GitHub Actions avec des workflows réutilisables signés, ou des builders dédiés comme ceux du projet SLSA) — un simple ajout de `cosign sign` en fin de pipeline ne suffit pas à lui seul à atteindre ce niveau.
+Atteindre SLSA niveau 3 exige une plateforme de build qui génère elle-même la provenance de façon isolée du code utilisateur (ex. : GitHub Actions avec des workflows réutilisables signés, ou des builders dédiés comme ceux du projet SLSA) — un simple ajout de `cosign sign` en fin de pipeline ne suffit pas à lui seul à atteindre ce niveau.
 </AuditCallout>
 
 ## Fermer la boucle : vérifier à l'admission
@@ -284,7 +284,7 @@ La première erreur est de **générer un SBOM et de ne jamais l'exploiter** : u
 
 On voit aussi des équipes qui **signent un tag au lieu d'un digest**, ou qui **signent mais ne vérifient nulle part**, ni en CI ni à l'admission. Autre confusion fréquente, **croire qu'une signature garantit l'absence de vulnérabilité** : elle prouve la provenance et l'intégrité, pas la qualité du contenu, ce qui explique qu'on combine signature, SBOM et scan. Enfin, beaucoup **citent encore SLSA niveau 4** ou les anciennes définitions de la version 0.1, qui ne correspondent plus au référentiel actuel.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) — image applicative de démonstration avec dépendances vulnérables connues
 
@@ -311,7 +311,7 @@ On voit aussi des équipes qui **signent un tag au lieu d'un digest**, ou qui **
 - OpenSSF Scorecard note l'hygiène d'un projet open source (Pinned-Dependencies, Token-Permissions, Signed-Releases…) et s'applique aussi à tes propres dépôts.
 - Le trusted publishing (OIDC) et la provenance npm réduisent le risque de compromission des comptes de publication, cause des incidents npm de 2025.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi un SBOM permet-il de répondre en quelques minutes à une CVE comme Log4Shell, là où son absence peut demander plusieurs jours ?
 2. Quelle est la différence d'usage principale entre les formats CycloneDX et SPDX ?

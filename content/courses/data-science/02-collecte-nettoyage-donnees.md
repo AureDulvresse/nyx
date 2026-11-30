@@ -94,7 +94,7 @@ Trois leçons se dégagent. D'abord, **compte toujours les lignes non parsées**
 ## Traiter les valeurs manquantes
 
 <Steps steps={[
-  { title: "Identifier le motif de l'absence", description: "Une valeur manquante au hasard n'a pas le même traitement qu'une absence systématique (ex : un champ jamais rempli pour un type d'événement particulier)." },
+  { title: "Identifier le motif de l'absence", description: "Une valeur manquante au hasard n'a pas le même traitement qu'une absence systématique (ex. : un champ jamais rempli pour un type d'événement particulier)." },
   { title: "Suppression", description: "Retirer les lignes ou colonnes avec trop de valeurs manquantes — acceptable si la perte d'information reste limitée." },
   { title: "Imputation", description: "Remplacer par une valeur estimée (moyenne, médiane, ou valeur prédite) — préserve la taille du jeu de données mais introduit une estimation." },
 ]} />
@@ -206,9 +206,9 @@ Ce résultat illustre l'**effet de masquage** : avec le z-score classique, la co
   titleA="Valeur aberrante (outlier)"
   titleB="Traitement possible"
   rows={[
-    { a: "Erreur de saisie ou de capture (ex : âge de 999 ans)", b: "Correction ou suppression — c'est une erreur, pas une donnée réelle" },
-    { a: "Événement rare mais réel (ex : pic de trafic légitime lors d'un lancement produit)", b: "Conservation — c'est une information précieuse, pas du bruit" },
-    { a: "Anomalie de sécurité (ex : exfiltration de données)", b: "Conservation ET investigation — c'est potentiellement l'objet même de la détection" },
+    { a: "Erreur de saisie ou de capture (ex. : âge de 999 ans)", b: "Correction ou suppression — c'est une erreur, pas une donnée réelle" },
+    { a: "Événement rare mais réel (ex. : pic de trafic légitime lors d'un lancement produit)", b: "Conservation — c'est une information précieuse, pas du bruit" },
+    { a: "Anomalie de sécurité (ex. : exfiltration de données)", b: "Conservation ET investigation — c'est potentiellement l'objet même de la détection" },
 ]}
 />
 
@@ -229,7 +229,7 @@ flowchart TD
 ## Normaliser et standardiser les données
 
 <Steps steps={[
-  { title: "Standardisation (z-score)", description: "Recentre les données autour d'une moyenne de 0 avec un écart-type de 1 — utile quand des variables ont des échelles très différentes (ex : durée en secondes vs taille en octets)." },
+  { title: "Standardisation (z-score)", description: "Recentre les données autour d'une moyenne de 0 avec un écart-type de 1 — utile quand des variables ont des échelles très différentes (ex. : durée en secondes vs taille en octets)." },
   { title: "Normalisation min-max", description: "Ramène toutes les valeurs entre 0 et 1 — utile quand on veut préserver la forme de la distribution d'origine." },
 ]} />
 

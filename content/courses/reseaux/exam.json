@@ -815,6 +815,66 @@
         "dhcp-starvation",
         "contre-mesures"
       ]
+    },
+    {
+      "id": "e48",
+      "tags": [
+        "quic",
+        "http3",
+        "udp"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "options": [
+        "QUIC fonctionne au-dessus d'UDP, généralement sur le port 443",
+        "QUIC intègre TLS 1.3 et chiffre la quasi-totalité de ses en-têtes de transport",
+        "QUIC est un protocole de couche 2 qui remplace Ethernet",
+        "HTTP/3 transmet les données en clair pour accélérer les échanges"
+      ],
+      "question": "Quelles affirmations sur QUIC et HTTP/3 sont exactes ? (2 réponses)",
+      "difficulty": "medium",
+      "explanation": "QUIC (RFC 9000) est un transport fiable sur UDP 443 qui embarque TLS 1.3 (chapitre 3) ; HTTP/3 (RFC 9114) s'appuie dessus (chapitre 4). Les équipements qui inspectent HTTPS sur TCP n'en voient presque rien."
+    },
+    {
+      "id": "e49",
+      "tags": [
+        "llmnr",
+        "ntlm",
+        "contre-mesures"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "options": [
+        "Désactiver LLMNR et NetBIOS sur TCP/IP par stratégie de groupe",
+        "Exiger la signature SMB",
+        "Ouvrir le port UDP 5355 sur le pare-feu périmétrique",
+        "Passer tous les switches en mode hub"
+      ],
+      "question": "Quelles mesures neutralisent l'empoisonnement LLMNR / NBT-NS et le relais NTLM qui en découle ? (2 réponses)",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 8 explique que Responder exploite les protocoles de repli non authentifiés LLMNR et NBT-NS : on les désactive, et la signature SMB empêche de relayer l'authentification NTLM capturée."
+    },
+    {
+      "id": "e50",
+      "tags": [
+        "hsts",
+        "mitm",
+        "tls"
+      ],
+      "correct": 0,
+      "options": [
+        "Le navigateur sait avant même la première visite qu'il doit utiliser exclusivement HTTPS pour ce domaine",
+        "HSTS chiffre les requêtes DNS",
+        "HSTS empêche l'ARP spoofing sur le segment",
+        "HSTS remplace le certificat du serveur par une clé partagée"
+      ],
+      "question": "Pourquoi le SSL stripping échoue-t-il contre un domaine protégé par HSTS avec préchargement ?",
+      "difficulty": "medium",
+      "explanation": "Le chapitre 8 montre que le SSL stripping exploite la première requête en HTTP clair ; HSTS force HTTPS et interdit de contourner une alerte de certificat, et la liste de préchargement couvre même la première visite."
     }
   ],
   "passingPercentage": 70

@@ -74,7 +74,7 @@ La couche réseau achemine des **paquets** d'un réseau à un autre, potentielle
 
 ### Couche 4 : Transport
 
-La couche transport assure la communication **de bout en bout entre deux applications**, identifiées par des **numéros de port**. **TCP** (Transmission Control Protocol) offre une livraison fiable et ordonnée, avec établissement de connexion ; **UDP** (User Datagram Protocol) envoie des datagrammes sans garantie, mais avec très peu de surcoût. L'unité de données s'appelle **segment** pour TCP et **datagramme** pour UDP. Le scan de ports et le SYN flood se situent ici. Le chapitre 3 y est entièrement consacré.
+La couche transport assure la communication **de bout en bout entre deux applications**, identifiées par des **numéros de port**. **TCP** (Transmission Control Protocol) offre une livraison fiable et ordonnée, avec établissement de connexion ; **UDP** (User Datagram Protocol) envoie des datagrammes sans garantie, mais avec très peu de surcoût. L'unité de données s'appelle **segment** pour TCP et **datagramme** pour UDP. Le scan de ports et le SYN flood se situent ici. **QUIC**, le transport chiffré d'HTTP/3 construit au-dessus d'UDP, brouille un peu cette frontière, puisqu'il intègre lui-même TLS : il illustre bien que les protocoles modernes se rangent rarement dans une seule case. Le chapitre 3 est entièrement consacré à cette couche.
 
 ### Couche 5 : Session
 
@@ -270,7 +270,7 @@ Voici à quoi ressemble la sortie de l'étape 4 sur une machine virtuelle typiqu
 10:42:01.121010 08:00:27:ab:cd:ef > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.1 tell 192.168.10.5, length 28
 ```
 
-Remarque l'option `mss 1460` dans le segment SYN : c'est exactement 1500 octets de MTU moins 20 octets d'en-tête IP et 20 octets d'en-tête TCP.
+Les adresses varient selon ton environnement : example.com, en particulier, a changé d'hébergement et donc d'adresse IP depuis la capture de cet exemple. Remarque l'option `mss 1460` dans le segment SYN : c'est exactement 1500 octets de MTU moins 20 octets d'en-tête IP et 20 octets d'en-tête TCP.
 
 ## À retenir
 

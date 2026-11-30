@@ -60,6 +60,7 @@ async function syncCourse(c: LoadedCourse): Promise<void> {
     const data = {
       title: tp.title,
       environment: tp.environment,
+      requiresTerminal: tp.requiresTerminal,
       objectives: tp.objectives,
       targets: tp.targets ?? [],
       steps: tp.steps,

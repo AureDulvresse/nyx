@@ -10,17 +10,17 @@
     "steps": [
       {
         "title": "Filtrer les échecs d’authentification",
-        "description": "Isole les lignes correspondant à des échecs de connexion.",
+        "description": "Objectif : réduire le journal aux événements d’authentification échouée pour quantifier les tentatives. À faire : vérifie que le marqueur `AUTH_FAILED` correspond au format du fichier, puis lis le comptage décroissant produit par le pipeline. À observer : note les adresses et volumes dominants avec la période couverte ; un grand nombre d’échecs est un indicateur à investiguer, pas une attribution de l’incident.",
         "code": "grep 'AUTH_FAILED' auth.log | awk '{print $5}' | sort | uniq -c | sort -rn"
       },
       {
         "title": "Identifier l’IP suspecte",
-        "description": "Repère l’adresse IP avec le plus grand nombre d’échecs suivis d’un succès.",
+        "description": "Objectif : rechercher si une adresse déjà observée dans les échecs apparaît ensuite lors d’une authentification réussie. À faire : remplace le marqueur par l’adresse candidate issue de l’étape précédente et compare les horodatages des événements. À observer : un succès après des échecs renforce une hypothèse de compte compromis, mais vérifie le compte, la période et le contexte avant de conclure.",
         "code": "grep 'AUTH_SUCCESS' auth.log | grep <ip_suspecte>"
       },
       {
         "title": "Corréler avec les logs proxy",
-        "description": "Vérifie si un volume de données inhabituel a transité depuis cette IP peu après la connexion.",
+        "description": "Objectif : corréler l’activité d’authentification avec les requêtes proxy du même lab. À faire : filtre les événements de l’adresse candidate et examine l’heure, la destination, le statut et le volume lorsqu’ils sont présents. À observer : une activité inhabituelle peu après la connexion peut indiquer une action à examiner ; compare-la au comportement normal et conserve les horodatages pour étayer la conclusion.",
         "code": "grep <ip_suspecte> proxy.log"
       }
     ]

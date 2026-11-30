@@ -1,77 +1,458 @@
 [
   {
+    "id": "NEW-ch3-a",
+    "chapter": 3,
+    "front": "Comment confirmer une injection SQL sans message d'erreur ?",
+    "back": "En comparant deux conditions logiques : si `id=1 AND 1=1` renvoie la page normale et `id=1 AND 1=2` une page vide, la condition est évaluée côté base, l'injection est confirmée (boolean-blind)."
+  },
+  {
+    "id": "NEW-ch3-b",
+    "chapter": 3,
+    "front": "À quoi sert information_schema dans une injection UNION ?",
+    "back": "C'est le catalogue système standard décrivant bases, tables et colonnes ; on y lit par exemple information_schema.tables pour énumérer les tables de la base courante. En SQLite, c'est sqlite_master."
+  },
+  {
+    "id": "NEW-ch3-c",
+    "chapter": 3,
+    "front": "Pourquoi un ORDER BY contrôlé par l'utilisateur est-il dangereux dans un ORM ?",
+    "back": "Un nom de colonne ou un sens de tri ne peut pas être lié comme une valeur ; s'il vient du client, il faut le valider contre une liste blanche de colonnes autorisées, jamais le concaténer."
+  },
+  {
+    "id": "NEW-ch3-d",
+    "chapter": 3,
+    "front": "Que prouvent les tamper scripts de sqlmap (ex. space2comment) sur l'efficacité d'un WAF ?",
+    "back": "Ils réécrivent la charge pour franchir un filtrage de signatures sans en changer l'effet sur la base : un WAF se contourne, il ne corrige jamais la vulnérabilité, qui reste dans le code."
+  },
+  {
+    "id": "NEW-ch9-a",
+    "chapter": 9,
+    "front": "Injection de commandes OS : correction fiable",
+    "back": "Éviter le shell et appeler le programme avec un tableau d'arguments (execFile en Node, subprocess.run([...]) en Python) ; l'entrée devient un argument inerte. Filtrer les métacaractères est une liste noire contournable."
+  },
+  {
+    "id": "NEW-ch9-b",
+    "chapter": 9,
+    "front": "Comment détecter une injection de commandes aveugle ?",
+    "back": "Par un effet de bord observable : un délai (`; sleep 5`) ou une requête réseau sortante vers un serveur d'écoute contrôlé (détection hors bande), puisque aucune sortie n'est renvoyée dans la réponse."
+  },
+  {
+    "id": "NEW-ch9-c",
+    "chapter": 9,
+    "front": "SSTI (Server-Side Template Injection) : détection et impact",
+    "back": "Soumettre `{{7*7}}` : si la page renvoie 49, l'entrée est évaluée par le moteur de template. Impact typique : exécution de code (RCE). Cause : un gabarit construit à partir d'une entrée au lieu de la passer en variable."
+  },
+  {
+    "id": "NEW-ch9-d",
+    "chapter": 9,
+    "front": "Traversée de chemin : mécanisme et défense",
+    "back": "Des séquences ../ (ou leurs encodages %2e%2e%2f) remontent l'arborescence pour lire des fichiers hors zone. Défense : canonicaliser le chemin réel et vérifier qu'il reste dans le répertoire autorisé, plus une liste blanche."
+  },
+  {
+    "id": "NEW-ch9-e",
+    "chapter": 9,
+    "front": "Upload de fichiers : pourquoi le danger vient de l'exécution",
+    "back": "Le risque maximal n'est pas le fichier mais qu'il soit servi et interprété par le serveur. Défenses : liste blanche d'extensions, renommage par identifiant généré, stockage hors racine web sans droit d'exécution."
+  },
+  {
+    "id": "NEW-ch9-f",
+    "chapter": 9,
+    "front": "XXE : comment la neutraliser ?",
+    "back": "Désactiver la résolution des DTD et des entités externes dans le parseur XML (propriété disallow-doctype-decl). Beaucoup de bibliothèques modernes le font par défaut, mais il faut le vérifier."
+  },
+  {
+    "id": "NEW-ch9-g",
+    "chapter": 9,
+    "front": "LFI vs simple traversée de chemin",
+    "back": "La traversée de chemin lit un fichier hors zone ; l'inclusion de fichier local (LFI, ex. include() en PHP) fait interpréter le fichier lu, ce qui peut aller jusqu'à l'exécution de code."
+  },
+  {
     "id": "web-security-001",
-    "front": "Que signifie l'acronyme OWASP ?",
-    "back": "Open Web Application Security Project — organisation qui publie le classement des risques de sécurité web les plus critiques (OWASP Top 10)."
+    "chapter": 1,
+    "front": "Que signifie l'acronyme OWASP et quel est son projet le plus connu ?",
+    "back": "Open Worldwide Application Security Project (anciennement Open Web Application Security Project) : fondation à but non lucratif qui publie notamment l'OWASP Top 10, le WSTG, l'ASVS et les Cheat Sheets."
   },
   {
     "id": "web-security-002",
+    "chapter": 1,
     "front": "Pourquoi un pare-feu réseau ne suffit-il pas à sécuriser une application web ?",
-    "back": "Le port 443 doit rester ouvert pour que le service fonctionne ; la sécurité doit donc se jouer dans le code et la configuration de l'application."
+    "back": "Le port 443 doit rester ouvert pour que le service fonctionne ; la sécurité doit donc se jouer dans le code et la configuration de l'application. Un WAF aide en défense en profondeur mais ne corrige rien."
   },
   {
     "id": "web-security-003",
-    "front": "À quoi sert l'onglet Repeater de Burp Suite ?",
-    "back": "À modifier une requête HTTP interceptée et à la renvoyer à volonté pour observer les changements de réponse."
+    "chapter": 2,
+    "front": "À quoi sert l'outil Repeater de Burp Suite ?",
+    "back": "À modifier une requête HTTP capturée et à la renvoyer à volonté pour observer les changements de réponse : le cœur du test manuel (envoi avec Ctrl+R)."
   },
   {
     "id": "web-security-004",
+    "chapter": 2,
     "front": "Pourquoi inclure les extensions .bak, .old, ~ dans une découverte de contenu ?",
-    "back": "Ces fichiers de sauvegarde oubliés contiennent parfois le code source complet, y compris des identifiants codés en dur."
+    "back": "Ces fichiers de sauvegarde oubliés ne sont pas interprétés par le serveur et livrent parfois le code source complet, y compris des identifiants codés en dur."
   },
   {
     "id": "web-security-005",
+    "chapter": 3,
     "front": "Injection SQL boolean-blind",
-    "back": "Technique où la page ne renvoie aucune donnée, mais son comportement (vrai/faux) diffère selon la véracité de la condition injectée."
+    "back": "Technique où la page ne renvoie aucune donnée, mais son comportement (vrai/faux) diffère selon la véracité de la condition injectée ; l'information s'extrait caractère par caractère."
   },
   {
     "id": "web-security-006",
+    "chapter": 3,
     "front": "Quelle est la seule protection réellement fiable contre l'injection SQL ?",
-    "back": "Les requêtes préparées (prepared statements) avec paramètres liés, plutôt que la concaténation directe d'entrées utilisateur."
+    "back": "Les requêtes préparées (prepared statements) avec paramètres liés, qui figent la structure de la requête avant d'y injecter la donnée, plutôt que la concaténation d'entrées utilisateur."
   },
   {
     "id": "web-security-007",
+    "chapter": 3,
     "front": "À quoi sert l'option --dump de sqlmap ?",
-    "back": "Elle extrait et affiche le contenu complet d'une table de base de données identifiée."
+    "back": "Elle extrait et affiche le contenu complet d'une table identifiée ; on la réserve aux cibles autorisées et on cible le paramètre avec -p après avoir confirmé l'injection."
   },
   {
     "id": "web-security-008",
+    "chapter": 4,
     "front": "Différence entre XSS stocké et XSS réfléchi ?",
-    "back": "Le stocké est enregistré côté serveur et touche chaque visiteur sans piège ; le réfléchi est renvoyé immédiatement et nécessite de piéger la victime via un lien."
+    "back": "Le stocké est enregistré côté serveur et touche chaque visiteur sans piège ; le réfléchi est renvoyé immédiatement dans la réponse et nécessite de piéger la victime via un lien."
   },
   {
     "id": "web-security-009",
+    "chapter": 4,
     "front": "Rôle de l'attribut HttpOnly sur un cookie de session ?",
-    "back": "Il rend le cookie inaccessible à JavaScript (document.cookie), limitant l'impact d'un XSS même réussi."
+    "back": "Il rend le cookie inaccessible à JavaScript (document.cookie), ce qui empêche son vol direct par un XSS, sans empêcher le script d'agir au nom de l'utilisateur."
   },
   {
     "id": "web-security-010",
+    "chapter": 5,
     "front": "Pourquoi des messages d'erreur de connexion différenciés sont-ils risqués ?",
-    "back": "Ils permettent d'énumérer les comptes valides (\"utilisateur inconnu\" vs \"mot de passe incorrect\") sans casser aucun mot de passe."
+    "back": "Ils permettent d'énumérer les comptes valides (« utilisateur inconnu » vs « mot de passe incorrect ») sans casser aucun mot de passe. Même risque sur « mot de passe oublié » et l'inscription : réponse générique et temps égalisé."
   },
   {
     "id": "web-security-011",
+    "chapter": 5,
     "front": "Un JWT est-il chiffré par défaut ?",
-    "back": "Non, il est seulement signé — son payload reste lisible par quiconque le décode en Base64."
+    "back": "Non, il est seulement signé : sa charge utile, encodée en Base64url, est lisible par quiconque possède le jeton. La signature garantit l'intégrité, pas la confidentialité."
   },
   {
     "id": "web-security-012",
+    "chapter": 6,
     "front": "Définition d'une IDOR (Insecure Direct Object Reference)",
-    "back": "Exposition d'une référence directe à une ressource (ex: identifiant dans une URL) sans vérifier que l'utilisateur est autorisé à y accéder."
+    "back": "Exposition d'une référence directe à une ressource (identifiant dans une URL, un paramètre ou un corps JSON) sans vérifier côté serveur que l'utilisateur est autorisé à y accéder. Dans une API : BOLA."
   },
   {
     "id": "web-security-013",
+    "chapter": 6,
     "front": "Élévation de privilèges horizontale vs verticale ?",
-    "back": "Horizontale : accès aux données d'un utilisateur de même niveau. Verticale : accès à des fonctionnalités d'un niveau de privilège supérieur."
+    "back": "Horizontale : accès aux données d'un utilisateur de même niveau (BOLA). Verticale : accès à des fonctionnalités d'un niveau de privilège supérieur (BFLA)."
   },
   {
     "id": "web-security-014",
+    "chapter": 7,
     "front": "Que cible une SSRF via l'adresse 169.254.169.254 en environnement cloud ?",
-    "back": "Le endpoint de métadonnées de l'instance, pouvant exposer des identifiants IAM temporaires sensibles."
+    "back": "Le service de métadonnées de l'instance, qui peut exposer des identifiants temporaires du rôle attaché (cas Capital One, 2019). Parade : IMDSv2 imposé (jeton obtenu par PUT) et rôle au moindre privilège."
   },
   {
     "id": "web-security-015",
+    "chapter": 8,
     "front": "Que mesure le score CVSS ?",
-    "back": "La sévérité d'une vulnérabilité de 0 à 10 selon des critères objectifs (vecteur d'attaque, complexité, privilèges requis, impact)."
+    "back": "La gravité d'une vulnérabilité, de 0 à 10, selon des critères objectifs (vecteur d'attaque, complexité, privilèges, interaction, impacts). Pas la probabilité d'exploitation, qui relève de l'EPSS."
+  },
+  {
+    "id": "web-security-016",
+    "chapter": 1,
+    "front": "Les trois premières catégories de l'OWASP Top 10:2025 et leur équivalent 2021 ?",
+    "back": "A01 Broken Access Control (A01:2021 + SSRF A10:2021) ; A02 Security Misconfiguration (A05:2021) ; A03 Software Supply Chain Failures (élargit A06:2021 Vulnerable and Outdated Components)."
+  },
+  {
+    "id": "web-security-017",
+    "chapter": 1,
+    "front": "Quelle est la nouvelle catégorie A10 de l'OWASP Top 10:2025 ?",
+    "back": "Mishandling of Exceptional Conditions : erreurs et exceptions mal gérées (comportement fail-open, messages d'erreur verbeux, état incohérent après une panne)."
+  },
+  {
+    "id": "web-security-018",
+    "chapter": 1,
+    "front": "Qu'est-ce qu'une origine au sens du navigateur ?",
+    "back": "Le triplet schéma + hôte + port (ex. https://banque.lab:443). Changer l'un des trois donne une origine différente."
+  },
+  {
+    "id": "web-security-019",
+    "chapter": 1,
+    "front": "Que permet et qu'interdit la politique de même origine (SOP) ?",
+    "back": "Un script peut envoyer des requêtes vers une autre origine, mais ne peut pas lire la réponse, le DOM ni le stockage de cette origine (sauf assouplissement volontaire par CORS)."
+  },
+  {
+    "id": "web-security-020",
+    "chapter": 1,
+    "front": "Que révèle un 403 par rapport à un 404 lors d'une cartographie ?",
+    "back": "Le 403 indique une ressource qui existe mais dont l'accès est interdit ; le 404 une ressource introuvable. Un 403 sur /admin est donc une piste à creuser."
+  },
+  {
+    "id": "web-security-021",
+    "chapter": 1,
+    "front": "Comment intercepter le HTTPS avec Burp sans configurer son navigateur ?",
+    "back": "Utiliser le navigateur Chromium intégré (Proxy > Intercept > Open browser), déjà réglé sur 127.0.0.1:8080 et confiant dans le certificat de Burp. Avec un autre navigateur : proxy + import du certificat CA de Burp."
+  },
+  {
+    "id": "web-security-022",
+    "chapter": 2,
+    "front": "Que révèle crt.sh en reconnaissance passive ?",
+    "back": "Les sous-domaines inscrits dans les journaux de transparence des certificats (Certificate Transparency), y compris ceux qui ne sont liés nulle part (staging, dev-api...)."
+  },
+  {
+    "id": "web-security-023",
+    "chapter": 2,
+    "front": "Qu'est-ce qu'un virtual host et comment le découvre-t-on ?",
+    "back": "Un site servi par le même serveur/IP et choisi d'après l'en-tête Host. On l'énumère en faisant varier Host (gobuster vhost, ffuf -H \"Host: FUZZ.domaine\") et en comparant les réponses."
+  },
+  {
+    "id": "web-security-024",
+    "chapter": 2,
+    "front": "Filtres ffuf -fc, -fs et -fw ?",
+    "back": "-fc filtre par code de statut, -fs par taille en octets, -fw par nombre de mots (utile si la taille varie légèrement). -ac calibre automatiquement."
+  },
+  {
+    "id": "web-security-025",
+    "chapter": 2,
+    "front": "Intruder : Pitchfork ou Cluster bomb ?",
+    "back": "Pitchfork parcourt plusieurs listes en parallèle (ligne 1 avec ligne 1) ; Cluster bomb teste toutes les combinaisons. Sniper : une liste, une position à la fois ; Battering ram : même valeur partout."
+  },
+  {
+    "id": "web-security-026",
+    "chapter": 2,
+    "front": "Où chercher la documentation d'une API pendant la reconnaissance ?",
+    "back": "/swagger.json, /openapi.json, /v3/api-docs, /swagger-ui/, /api-docs, /redoc ; pour GraphQL, l'introspection sur /graphql. Sans oublier les chemins /api/ dans les fichiers JS."
+  },
+  {
+    "id": "web-security-027",
+    "chapter": 2,
+    "front": "Différence entre HTTP history et Logger dans Burp ?",
+    "back": "HTTP history enregistre le trafic passé par le proxy (navigateur) ; Logger enregistre toutes les requêtes émises par tous les outils de Burp (Repeater, Intruder, extensions)."
+  },
+  {
+    "id": "web-security-028",
+    "chapter": 4,
+    "front": "XSS DOM : source et sink ?",
+    "back": "Source : donnée contrôlable par l'attaquant (location.hash, postMessage, document.referrer). Sink : fonction qui l'interprète (innerHTML, eval, document.write). Faille = chemin source → sink sans assainissement."
+  },
+  {
+    "id": "web-security-029",
+    "chapter": 4,
+    "front": "Pourquoi les listes noires anti-XSS échouent-elles ?",
+    "back": "Elles se contournent : gestionnaires d'événements, variation de casse, imbrication, encodages, URL javascript:. Seuls l'encodage contextuel et l'assainissement par liste blanche corrigent."
+  },
+  {
+    "id": "web-security-030",
+    "chapter": 4,
+    "front": "Échappatoires des frameworks à auditer pour le XSS",
+    "back": "React : dangerouslySetInnerHTML ; Vue : v-html ; Angular : bypassSecurityTrustHtml/Url ; templates : |safe, |raw, th:utext."
+  },
+  {
+    "id": "web-security-031",
+    "chapter": 4,
+    "front": "Composantes d'une CSP stricte recommandée",
+    "back": "script-src 'nonce-…' 'strict-dynamic' ; object-src 'none' ; base-uri 'none' ; report-to. Déployer d'abord en Content-Security-Policy-Report-Only."
+  },
+  {
+    "id": "web-security-032",
+    "chapter": 4,
+    "front": "À quoi sert Trusted Types ?",
+    "back": "Avec require-trusted-types-for 'script', le navigateur refuse les chaînes brutes dans les sinks DOM et exige un objet produit par une politique déclarée (souvent DOMPurify) : défense contre le XSS DOM."
+  },
+  {
+    "id": "web-security-033",
+    "chapter": 4,
+    "front": "Faut-il encore utiliser X-XSS-Protection ?",
+    "back": "Non : il est obsolète (filtre retiré des navigateurs). On l'omet ou on le fixe à 0, et on s'appuie sur l'encodage et la CSP."
+  },
+  {
+    "id": "web-security-034",
+    "chapter": 5,
+    "front": "Password spraying vs credential stuffing ?",
+    "back": "Spraying : quelques mots de passe courants essayés sur beaucoup de comptes (passe sous le verrouillage). Stuffing : rejeu de couples identifiant/mot de passe issus de fuites d'autres sites."
+  },
+  {
+    "id": "web-security-035",
+    "chapter": 5,
+    "front": "NIST SP 800-63B-4 : trois règles clés sur les mots de passe ?",
+    "back": "15 caractères minimum en facteur unique (64 acceptés, collage autorisé) ; pas de règles de composition ni de rotation forcée ; vérification contre une liste de mots de passe interdits/compromis."
+  },
+  {
+    "id": "web-security-036",
+    "chapter": 5,
+    "front": "Qu'est-ce que la fixation de session ?",
+    "back": "L'attaquant impose à la victime un identifiant de session connu ; si l'application le conserve après la connexion, il partage la session authentifiée. Parade : régénérer l'identifiant à la connexion."
+  },
+  {
+    "id": "web-security-037",
+    "chapter": 5,
+    "front": "Que garantit le préfixe de cookie __Host- ?",
+    "back": "Le navigateur n'accepte le cookie que s'il est Secure, a Path=/ et n'a pas d'attribut Domain : il ne peut être ni posé ni écrasé par un sous-domaine."
+  },
+  {
+    "id": "web-security-038",
+    "chapter": 5,
+    "front": "Quelle MFA résiste au phishing par relais (adversary-in-the-middle) ?",
+    "back": "Les passkeys / clés FIDO2 (WebAuthn), car la signature est liée à l'origine du site. SMS, TOTP et push restent relayables ou sujets à la fatigue MFA."
+  },
+  {
+    "id": "web-security-039",
+    "chapter": 5,
+    "front": "Règles d'or de vérification d'un JWT (RFC 8725) ?",
+    "back": "Liste blanche d'algorithmes fixée côté serveur (jamais lue dans l'en-tête), rejet de alg none, secret long ou clés asymétriques, vérification de exp, iss et aud, kid/jku maîtrisés."
+  },
+  {
+    "id": "web-security-040",
+    "chapter": 6,
+    "front": "BOLA et BFLA (OWASP API Security Top 10 2023) ?",
+    "back": "API1 BOLA : autorisation au niveau objet absente (IDOR d'API). API5 BFLA : autorisation au niveau fonction absente (un utilisateur appelle une fonction d'admin)."
+  },
+  {
+    "id": "web-security-041",
+    "chapter": 6,
+    "front": "Mass assignment : définition et parade ?",
+    "back": "Le serveur lie tout le JSON reçu à l'objet métier, laissant le client modifier des champs comme role ou isAdmin. Parade : liste blanche des champs modifiables par opération (DTO), rejet des champs inattendus."
+  },
+  {
+    "id": "web-security-042",
+    "chapter": 6,
+    "front": "Pourquoi renvoyer 404 plutôt que 403 pour l'objet d'un autre utilisateur ?",
+    "back": "Le 404 ne confirme pas l'existence de la ressource, ce qui limite l'énumération ; dans les deux cas l'accès est refusé côté serveur."
+  },
+  {
+    "id": "web-security-043",
+    "chapter": 6,
+    "front": "Que fait l'extension Burp Autorize ?",
+    "back": "Elle rejoue chaque requête du compte privilégié avec la session d'un compte peu privilégié et sans session, puis compare les réponses pour signaler les contournements d'autorisation."
+  },
+  {
+    "id": "web-security-044",
+    "chapter": 6,
+    "front": "RBAC, ABAC, ReBAC ?",
+    "back": "RBAC : permissions par rôle. ABAC : décision sur des attributs (propriétaire, contexte). ReBAC : décision sur des relations entre objets. RBAC seul ne couvre pas la propriété d'un objet (IDOR)."
+  },
+  {
+    "id": "web-security-045",
+    "chapter": 7,
+    "front": "Où se trouve le SSRF dans l'OWASP Top 10 2025 ?",
+    "back": "Intégré à A01:2025 Broken Access Control ; il formait sa propre catégorie A10 dans l'édition 2021."
+  },
+  {
+    "id": "web-security-046",
+    "chapter": 7,
+    "front": "Cite quatre contournements classiques d'un filtre SSRF par liste de blocage.",
+    "back": "Écritures alternatives d'IP (127.1, 2130706433, 0x7f000001), IPv6 ([::1]), redirection 302 vers l'interne, DNS rebinding (ou domaine résolvant vers l'interne), schémas file:// ou gopher://."
+  },
+  {
+    "id": "web-security-047",
+    "chapter": 7,
+    "front": "SSRF aveugle : comment le confirmer ?",
+    "back": "Par détection hors bande : fournir une URL vers un serveur contrôlé (Burp Collaborator, interactsh, serveur du lab) et observer l'arrivée d'une requête DNS ou HTTP."
+  },
+  {
+    "id": "web-security-048",
+    "chapter": 7,
+    "front": "Quels sont les principaux en-têtes de sécurité HTTP modernes ?",
+    "back": "Content-Security-Policy (dont frame-ancestors), Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy. X-XSS-Protection est obsolète."
+  },
+  {
+    "id": "web-security-049",
+    "chapter": 7,
+    "front": "A10:2025 Mishandling of Exceptional Conditions : de quoi s'agit-il ?",
+    "back": "Nouvelle catégorie 2025 : erreurs et exceptions mal gérées — échec ouvert (fail-open), messages d'erreur verbeux (traces, chemins, SQL), état incohérent après une transaction interrompue."
+  },
+  {
+    "id": "web-security-050",
+    "chapter": 7,
+    "front": "Qu'est-ce qu'un SBOM et quels en sont les deux formats standards ?",
+    "back": "Software Bill of Materials : inventaire lisible par machine des composants d'un logiciel et de leurs versions. Formats : CycloneDX (OWASP) et SPDX (Linux Foundation, ISO/IEC 5962)."
+  },
+  {
+    "id": "web-security-051",
+    "chapter": 7,
+    "front": "A03:2025 Software Supply Chain Failures : que couvre-t-elle de plus que l'ancienne A06:2021 ?",
+    "back": "Au-delà des composants vulnérables et obsolètes : dépendances volontairement piégées (xz-utils, ver npm Shai-Hulud, typosquatting) et compromission de la chaîne de construction et de publication."
+  },
+  {
+    "id": "web-security-052",
+    "chapter": 8,
+    "front": "WSTG, ASVS, Top 10 : quel rôle pour chacun ?",
+    "back": "WSTG (v4.2) : comment tester (cas de test identifiés). ASVS 5.0 : quoi vérifier (exigences vérifiables, 3 niveaux). Top 10:2025 : quoi prioriser (sensibilisation, pas une méthodologie)."
+  },
+  {
+    "id": "web-security-053",
+    "chapter": 8,
+    "front": "Que doivent contenir des règles d'engagement ?",
+    "back": "Périmètre et hors-périmètre, dates et horaires, approche (boîte noire/grise/blanche), comptes de test, exclusions (pas de DoS...), contact d'urgence et conduite en cas de découverte critique."
+  },
+  {
+    "id": "web-security-054",
+    "chapter": 8,
+    "front": "CVSS 4.0 : principales nouveautés par rapport à la 3.1 ?",
+    "back": "Suppression de Scope ; ajout d'Attack Requirements (AT) ; UI Passive/Active ; impacts séparés système vulnérable (VC/VI/VA) et systèmes en aval (SC/SI/SA) ; nomenclature CVSS-B, BT, BE, BTE."
+  },
+  {
+    "id": "web-security-055",
+    "chapter": 8,
+    "front": "CVSS, EPSS, CISA KEV : que mesure chacun ?",
+    "back": "CVSS : gravité. EPSS (FIRST) : probabilité d'exploitation dans les 30 jours. CISA KEV : catalogue des vulnérabilités dont l'exploitation est avérée."
+  },
+  {
+    "id": "web-security-056",
+    "chapter": 8,
+    "front": "Principe de preuve minimale",
+    "back": "Démontrer la faille et son impact potentiel sans exploiter au-delà du nécessaire : par exemple afficher la version du SGBD plutôt qu'extraire la table clients. Masquer toute donnée personnelle dans les preuves."
+  },
+  {
+    "id": "web-security-057",
+    "chapter": 8,
+    "front": "Quelles sont les rubriques d'une fiche de vulnérabilité ?",
+    "back": "Identifiant, titre, sévérité avec version et vecteur CVSS, statut, description, preuve reproductible, impact métier, recommandation précise, détection transitoire, références (OWASP 2025, WSTG)."
+  },
+  {
+    "id": "web-security-058",
+    "chapter": 10,
+    "front": "Les trois conditions d'un CSRF",
+    "back": "1) une action qui modifie un état ; 2) une session portée uniquement par un cookie (ajouté automatiquement) ; 3) des paramètres entièrement prévisibles. Supprimer une condition bloque l'attaque."
+  },
+  {
+    "id": "web-security-059",
+    "chapter": 10,
+    "front": "SameSite Strict / Lax / None",
+    "back": "Strict : jamais en cross-site. Lax : seulement navigation de premier niveau en GET. None : toujours (exige Secure). Toujours le poser explicitement."
+  },
+  {
+    "id": "web-security-060",
+    "chapter": 10,
+    "front": "Origine vs site",
+    "back": "Origine = schéma + hôte + port. Site = schéma + domaine enregistrable. app.nyx.lab et blog.nyx.lab : origines différentes, même site (SameSite ne les sépare pas)."
+  },
+  {
+    "id": "web-security-061",
+    "chapter": 10,
+    "front": "Défenses CSRF recommandées par l'OWASP",
+    "back": "Jeton synchronisé ou double-submit signé lié à la session, SameSite explicite, vérification Origin / Sec-Fetch-Site (Fetch Metadata), réauthentification pour les actions critiques."
+  },
+  {
+    "id": "web-security-062",
+    "chapter": 10,
+    "front": "CORS protège-t-il du CSRF ?",
+    "back": "Non : CORS ne contrôle que la lecture des réponses par un script. La requête part et s'exécute côté serveur quand même."
+  },
+  {
+    "id": "web-security-063",
+    "chapter": 10,
+    "front": "Configurations CORS dangereuses",
+    "back": "Origine reflétée, origine null autorisée ou regex non ancrée, combinées à Access-Control-Allow-Credentials: true. Défense : liste blanche exacte + Vary: Origin."
+  },
+  {
+    "id": "web-security-064",
+    "chapter": 10,
+    "front": "Défense contre le clickjacking",
+    "back": "CSP frame-ancestors 'none' ou 'self' (et X-Frame-Options DENY/SAMEORIGIN pour les anciens navigateurs). Le frame busting en JavaScript est contournable."
+  },
+  {
+    "id": "web-security-065",
+    "chapter": 10,
+    "front": "BOLA vs BFLA (OWASP API Top 10 2023)",
+    "back": "BOLA (API1) : accès à l'objet d'un autre utilisateur (horizontal). BFLA (API5) : appel d'une fonction réservée à un rôle supérieur (vertical). Test : rejouer avec le jeton d'un autre compte."
   }
 ]

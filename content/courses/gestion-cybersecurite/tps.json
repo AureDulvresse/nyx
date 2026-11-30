@@ -1,0 +1,621 @@
+{
+  "3": {
+    "title": "Construire un registre et un plan de traitement des risques",
+    "environment": "Réflexion guidée (sans terminal) — cas TerraPay, éditeur SaaS de paie",
+    "requiresTerminal": false,
+    "objectives": [
+      "Reconnaître un risque correctement formulé et le relier à son propriétaire",
+      "Appliquer des critères de risque et d'acceptation validés par la direction",
+      "Choisir une option de traitement adaptée et organiser l'acceptation des risques résiduels"
+    ],
+    "steps": [
+      {
+        "title": "Formuler les risques",
+        "description": "Objectif : distinguer un risque exploitable d'une simple menace. Action : lis les formulations proposées pour TerraPay et repère celles qui contiennent une source, un événement, un chemin et une conséquence. Résultat attendu : seules les formulations complètes permettent d'identifier un propriétaire et des mesures.",
+        "tags": [
+          "identification-risques",
+          "registre-risques"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les formulations exploitables, puis associe chaque risque à son propriétaire métier le plus probable.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "formulations",
+              "prompt": "Quelles formulations sont des risques complets et exploitables ?",
+              "tags": [
+                "identification-risques"
+              ],
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "f1",
+                  "label": "Un groupe cybercriminel exploite l'accès à distance non corrigé pour chiffrer la plateforme de paie, empêchant le versement des salaires des clients pendant plusieurs jours."
+                },
+                {
+                  "id": "f2",
+                  "label": "Risque de phishing."
+                },
+                {
+                  "id": "f3",
+                  "label": "Un fraudeur se fait passer pour un client par courriel et obtient la modification de son IBAN de versement, provoquant un virement détourné."
+                },
+                {
+                  "id": "f4",
+                  "label": "Les hackers sont de plus en plus nombreux en Afrique centrale."
+                }
+              ],
+              "correctOptionIds": [
+                "f1",
+                "f3"
+              ],
+              "hints": [
+                "Cherche les phrases qui disent qui agit, comment, et ce que cela coûte à l'activité."
+              ],
+              "explanation": "Les formulations 1 et 3 décrivent une source, un chemin, un événement et une conséquence métier ; les deux autres ne sont que des menaces ou des constats généraux (chapitre 3)."
+            },
+            {
+              "id": "proprietaires",
+              "prompt": "Associe chaque risque à son propriétaire le plus probable.",
+              "tags": [
+                "proprietaire-risque"
+              ],
+              "selection": "matching",
+              "options": [
+                {
+                  "id": "dg-ops",
+                  "label": "Directeur des opérations (service de paie)"
+                },
+                {
+                  "id": "daf",
+                  "label": "Directeur administratif et financier"
+                },
+                {
+                  "id": "rssi",
+                  "label": "RSSI"
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "p-rancon",
+                  "label": "Chiffrement de la plateforme de paie"
+                },
+                {
+                  "id": "p-iban",
+                  "label": "Virement détourné après changement d'IBAN"
+                }
+              ],
+              "correctOptionIds": [
+                "dg-ops",
+                "daf"
+              ],
+              "hints": [
+                "Le RSSI éclaire la décision, il ne la porte pas."
+              ],
+              "explanation": "Le propriétaire est le responsable métier qui a l'autorité pour traiter le risque ; le RSSI conseille et alerte mais n'est en général pas propriétaire (chapitres 1 et 3)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Appliquer les critères",
+        "description": "Objectif : utiliser la matrice et les critères d'acceptation du chapitre 3. Action : le risque de chiffrement est noté conséquence 4 (critique) et vraisemblance 3 (probable). Résultat attendu : tu sais déterminer le niveau et qui peut décider.",
+        "tags": [
+          "criteres-risque"
+        ],
+        "exercise": {
+          "instructions": "Réponds aux deux questions à partir de la matrice et du tableau des critères d'acceptation du chapitre 3.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "niveau",
+              "prompt": "Quel est le niveau de ce risque selon la matrice du chapitre ?",
+              "tags": [
+                "criteres-risque"
+              ],
+              "selection": "single",
+              "options": [
+                {
+                  "id": "faible",
+                  "label": "Faible"
+                },
+                {
+                  "id": "moyen",
+                  "label": "Moyen"
+                },
+                {
+                  "id": "eleve",
+                  "label": "Élevé"
+                },
+                {
+                  "id": "critique",
+                  "label": "Critique"
+                }
+              ],
+              "correctOptionIds": [
+                "critique"
+              ],
+              "hints": [
+                "Repère la ligne « 3 Probable » et la colonne « 4 Critique »."
+              ],
+              "explanation": "Avec une vraisemblance probable (3) et une conséquence critique (4), la matrice du chapitre donne un niveau critique."
+            },
+            {
+              "id": "decision",
+              "prompt": "Que prévoient les critères d'acceptation pour ce niveau ?",
+              "tags": [
+                "criteres-risque",
+                "appetence-risque"
+              ],
+              "selection": "single",
+              "options": [
+                {
+                  "id": "accepter",
+                  "label": "Acceptable en l'état par le propriétaire du risque"
+                },
+                {
+                  "id": "rssi",
+                  "label": "Acceptation par le RSSI seul après une revue annuelle"
+                },
+                {
+                  "id": "inacceptable",
+                  "label": "Inacceptable : traitement immédiat ou arrêt de l'activité, décision de la direction générale"
+                }
+              ],
+              "correctOptionIds": [
+                "inacceptable"
+              ],
+              "hints": [
+                "Plus le niveau est élevé, plus l'autorité qui décide est haut placée."
+              ],
+              "explanation": "Un risque critique est hors appétence : il impose un traitement immédiat, sous l'autorité de la direction générale."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Choisir les options de traitement",
+        "description": "Objectif : relier une décision de gestion à l'option de traitement d'ISO/IEC 27005. Action : associe chaque décision de TerraPay à l'option qu'elle met en œuvre. Résultat attendu : tu distingues modifier, éviter, partager et conserver.",
+        "tags": [
+          "traitement-risques"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque décision à une option de traitement.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "options",
+              "prompt": "Quelle option de traitement chaque décision applique-t-elle ?",
+              "tags": [
+                "traitement-risques"
+              ],
+              "selection": "matching",
+              "options": [
+                {
+                  "id": "modifier",
+                  "label": "Modifier (réduire)"
+                },
+                {
+                  "id": "eviter",
+                  "label": "Éviter"
+                },
+                {
+                  "id": "partager",
+                  "label": "Partager"
+                },
+                {
+                  "id": "conserver",
+                  "label": "Conserver (accepter)"
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "d-mfa",
+                  "label": "Imposer la MFA et des correctifs sous 72 h sur l'accès à distance"
+                },
+                {
+                  "id": "d-portail",
+                  "label": "Fermer définitivement l'ancien portail clients non maintenu"
+                },
+                {
+                  "id": "d-assur",
+                  "label": "Souscrire une cyber-assurance couvrant les pertes d'exploitation"
+                },
+                {
+                  "id": "d-rh",
+                  "label": "Garder l'outil interne de planning, risque faible, avec revue annuelle"
+                }
+              ],
+              "correctOptionIds": [
+                "modifier",
+                "eviter",
+                "partager",
+                "conserver"
+              ],
+              "hints": [
+                "Renoncer à un actif revient à éviter le risque qu'il porte.",
+                "Une assurance ne fait que partager les conséquences financières."
+              ],
+              "explanation": "MFA et correctifs réduisent le risque ; retirer l'ancien portail l'évite ; l'assurance le partage sans transférer la responsabilité ; l'acceptation motivée le conserve (chapitre 3)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Faire accepter le risque résiduel",
+        "description": "Objectif : sécuriser la dernière étape de la clause 6.1.3. Action : après les mesures, le risque de chiffrement est ramené au niveau moyen. Résultat attendu : tu sais ce que doit contenir l'acceptation.",
+        "tags": [
+          "risque-residuel",
+          "proprietaire-risque"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les éléments indispensables d'une acceptation de risque résiduel.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "acceptation",
+              "prompt": "Quels éléments une acceptation de risque résiduel doit-elle comporter ?",
+              "tags": [
+                "risque-residuel"
+              ],
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "sig",
+                  "label": "La décision signée et datée du propriétaire du risque, au niveau prévu par les critères"
+                },
+                {
+                  "id": "revue",
+                  "label": "Une date de revue"
+                },
+                {
+                  "id": "silence",
+                  "label": "L'absence d'objection pendant le comité suffit"
+                },
+                {
+                  "id": "cvss",
+                  "label": "Le score CVSS de chaque vulnérabilité du système"
+                }
+              ],
+              "correctOptionIds": [
+                "sig",
+                "revue"
+              ],
+              "hints": [
+                "Une acceptation implicite n'existe pas : il faut une trace."
+              ],
+              "explanation": "Une acceptation est une décision formelle, signée, datée et revue ; le silence n'est pas une acceptation (chapitre 3)."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "4": {
+    "title": "Mener une étude EBIOS Risk Manager simplifiée",
+    "environment": "Réflexion guidée (sans terminal) — cas Kanga Finance, microfinance et paiement mobile",
+    "requiresTerminal": false,
+    "objectives": [
+      "Ordonner les ateliers d'EBIOS RM et situer leurs livrables",
+      "Évaluer le niveau de menace des parties prenantes de l'écosystème",
+      "Distinguer scénario stratégique et scénario opérationnel, gravité et vraisemblance"
+    ],
+    "steps": [
+      {
+        "title": "Ordonner les ateliers",
+        "description": "Objectif : maîtriser l'enchaînement de la méthode de l'ANSSI. Action : classe les ateliers et rattache des livrables à leur atelier. Résultat attendu : tu sais où se produit chaque livrable de l'étude.",
+        "tags": [
+          "ebios-rm"
+        ],
+        "exercise": {
+          "instructions": "Classe les cinq ateliers dans l'ordre, puis associe chaque livrable à son atelier.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "ordre",
+              "prompt": "Classe les ateliers d'EBIOS RM dans l'ordre.",
+              "tags": [
+                "ebios-rm"
+              ],
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "a4",
+                  "label": "Scénarios opérationnels"
+                },
+                {
+                  "id": "a1",
+                  "label": "Cadrage et socle de sécurité"
+                },
+                {
+                  "id": "a5",
+                  "label": "Traitement du risque"
+                },
+                {
+                  "id": "a2",
+                  "label": "Sources de risque"
+                },
+                {
+                  "id": "a3",
+                  "label": "Scénarios stratégiques"
+                }
+              ],
+              "correctOptionIds": [
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5"
+              ],
+              "hints": [
+                "On commence par fixer le cadre, on termine par décider."
+              ],
+              "explanation": "L'étude va du cadrage au traitement : cadrage et socle, sources de risque, scénarios stratégiques, scénarios opérationnels, traitement (chapitre 4)."
+            },
+            {
+              "id": "livrables",
+              "prompt": "Dans quel atelier produit-on chacun de ces livrables ?",
+              "tags": [
+                "ebios-rm",
+                "pacs"
+              ],
+              "selection": "matching",
+              "options": [
+                {
+                  "id": "a1",
+                  "label": "Cadrage et socle de sécurité"
+                },
+                {
+                  "id": "a2",
+                  "label": "Sources de risque"
+                },
+                {
+                  "id": "a3",
+                  "label": "Scénarios stratégiques"
+                },
+                {
+                  "id": "a4",
+                  "label": "Scénarios opérationnels"
+                },
+                {
+                  "id": "a5",
+                  "label": "Traitement du risque"
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "l-er",
+                  "label": "Événements redoutés et leur gravité"
+                },
+                {
+                  "id": "l-srov",
+                  "label": "Couples source de risque / objectif visé retenus"
+                },
+                {
+                  "id": "l-carto",
+                  "label": "Cartographie de la menace de l'écosystème"
+                },
+                {
+                  "id": "l-pacs",
+                  "label": "Plan d'amélioration continue de la sécurité"
+                }
+              ],
+              "correctOptionIds": [
+                "a1",
+                "a2",
+                "a3",
+                "a5"
+              ],
+              "hints": [
+                "La cartographie des parties prenantes prépare les chemins d'attaque stratégiques."
+              ],
+              "explanation": "Les événements redoutés et leur gravité relèvent de l'atelier 1, les couples SR/OV de l'atelier 2, la cartographie de l'écosystème de l'atelier 3 et le PACS de l'atelier 5."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Retenir les sources de risque",
+        "description": "Objectif : se concentrer sur des attaquants réalistes. Action : parmi les couples proposés pour Kanga Finance, choisis ceux qui méritent des scénarios. Résultat attendu : quelques couples pertinents, les autres étant couverts par le socle.",
+        "tags": [
+          "sources-de-risque"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les deux couples SR/OV les plus pertinents pour une microfinance qui opère un service de paiement mobile.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "srov",
+              "prompt": "Quels couples SR/OV retiens-tu ?",
+              "tags": [
+                "sources-de-risque"
+              ],
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "crim",
+                  "label": "Groupe cybercriminel / extorsion par rançongiciel (motivation forte, activité forte dans le secteur)"
+                },
+                {
+                  "id": "fraude",
+                  "label": "Fraudeurs organisés / détournement de fonds via le paiement mobile (motivation forte)"
+                },
+                {
+                  "id": "hackti",
+                  "label": "Hacktiviste / défiguration du site vitrine (motivation faible, couvert par le socle)"
+                },
+                {
+                  "id": "etat",
+                  "label": "Service de renseignement étatique / espionnage (motivation faible pour cette cible)"
+                }
+              ],
+              "correctOptionIds": [
+                "crim",
+                "fraude"
+              ],
+              "hints": [
+                "Évalue la motivation de chaque source pour cette cible précise, pas sa puissance en général."
+              ],
+              "explanation": "On retient les couples dont la motivation, les ressources et l'activité constatée sont élevées pour cette cible ; les autres restent couverts par le socle de sécurité (chapitre 4)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Cartographier l'écosystème",
+        "description": "Objectif : appliquer la formule du guide. Action : l'infogérant est noté dépendance 4, pénétration 4, maturité 2, confiance 2 ; l'agence de communication dépendance 1, pénétration 1, maturité 2, confiance 3. Résultat attendu : tu identifies la partie prenante critique.",
+        "tags": [
+          "ecosysteme"
+        ],
+        "exercise": {
+          "instructions": "Calcule (dépendance × pénétration) / (maturité × confiance) pour chaque partie prenante.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "infogerant",
+              "prompt": "Quel est le niveau de menace de l'infogérant ?",
+              "tags": [
+                "ecosysteme"
+              ],
+              "selection": "single",
+              "options": [
+                {
+                  "id": "n1",
+                  "label": "1"
+                },
+                {
+                  "id": "n2",
+                  "label": "2"
+                },
+                {
+                  "id": "n4",
+                  "label": "4"
+                },
+                {
+                  "id": "n16",
+                  "label": "16"
+                }
+              ],
+              "correctOptionIds": [
+                "n4"
+              ],
+              "hints": [
+                "Calcule d'abord le numérateur, puis le dénominateur."
+              ],
+              "explanation": "(4 × 4) / (2 × 2) = 16 / 4 = 4 : l'infogérant est en zone de danger, c'est une partie prenante critique."
+            },
+            {
+              "id": "effet",
+              "prompt": "Quelle mesure réduit le plus le niveau de menace de l'infogérant ?",
+              "tags": [
+                "ecosysteme",
+                "tiers"
+              ],
+              "selection": "single",
+              "options": [
+                {
+                  "id": "bastion",
+                  "label": "Faire passer ses accès par un bastion contrôlé par Kanga Finance, avec MFA et comptes nominatifs"
+                },
+                {
+                  "id": "plus-acces",
+                  "label": "Lui donner davantage de privilèges pour accélérer ses interventions"
+                },
+                {
+                  "id": "ignorer",
+                  "label": "Ne rien changer, puisqu'il a signé un contrat"
+                }
+              ],
+              "correctOptionIds": [
+                "bastion"
+              ],
+              "hints": [
+                "Parmi les quatre critères, lequel peux-tu réduire techniquement ?"
+              ],
+              "explanation": "Réduire la pénétration et augmenter la maîtrise des accès diminue le niveau de menace ; un contrat seul ne change pas l'exposition technique."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Construire et évaluer les scénarios",
+        "description": "Objectif : relier scénario stratégique et scénario opérationnel. Action : classe les étapes du mode opératoire de l'attaque passant par l'infogérant, puis identifie l'origine de la gravité. Résultat attendu : tu sais d'où viennent gravité et vraisemblance.",
+        "tags": [
+          "scenarios-strategiques",
+          "scenarios-operationnels"
+        ],
+        "exercise": {
+          "instructions": "Ordonne les phases du scénario opérationnel, puis réponds à la question sur la gravité.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "phases",
+              "prompt": "Classe les étapes du scénario opérationnel dans l'ordre connaître, rentrer, trouver, exploiter.",
+              "tags": [
+                "scenarios-operationnels"
+              ],
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "exploiter",
+                  "label": "Exfiltrer la base clients et chiffrer les serveurs"
+                },
+                {
+                  "id": "connaitre",
+                  "label": "Rechercher les techniciens de l'infogérant sur les réseaux professionnels"
+                },
+                {
+                  "id": "trouver",
+                  "label": "Se connecter via l'outil d'accès distant et élever ses privilèges"
+                },
+                {
+                  "id": "rentrer",
+                  "label": "Hameçonner un technicien et voler ses identifiants"
+                }
+              ],
+              "correctOptionIds": [
+                "connaitre",
+                "rentrer",
+                "trouver",
+                "exploiter"
+              ],
+              "hints": [
+                "La reconnaissance précède toujours l'accès initial."
+              ],
+              "explanation": "Le guide structure les modes opératoires en connaître, rentrer, trouver, exploiter (chapitre 4)."
+            },
+            {
+              "id": "gravite",
+              "prompt": "D'où vient la gravité de ce scénario de risque ?",
+              "tags": [
+                "scenarios-strategiques"
+              ],
+              "selection": "single",
+              "options": [
+                {
+                  "id": "er",
+                  "label": "De l'événement redouté le plus grave atteint par le scénario stratégique (indisponibilité du paiement mobile, G4)"
+                },
+                {
+                  "id": "vrais",
+                  "label": "De la vraisemblance du scénario opérationnel"
+                },
+                {
+                  "id": "etapes",
+                  "label": "Du nombre d'étapes du mode opératoire"
+                }
+              ],
+              "correctOptionIds": [
+                "er"
+              ],
+              "hints": [
+                "Gravité et vraisemblance ne viennent pas du même niveau d'analyse."
+              ],
+              "explanation": "La gravité vient des événements redoutés du scénario stratégique ; la vraisemblance vient du scénario opérationnel."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1075 @@
+{
+  "1": {
+    "title": "Quiz — Métier, cycle de vie et paquets",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que recouvre l'acronyme MCS dans le métier d'administrateur ?",
+        "options": [
+          "La migration des comptes serveurs",
+          "Le monitoring centralisé des services",
+          "Le maintien en conditions de sécurité : correctifs, durcissement, gestion des accès",
+          "La mise en conformité du stockage"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 1 distingue le MCO (maintien en conditions opérationnelles) et le MCS, maintien en conditions de sécurité.",
+        "difficulty": "easy",
+        "tags": [
+          "mco-mcs"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quel est le premier critère de choix d'une distribution pour un serveur de production ?",
+        "options": [
+          "La nouveauté des logiciels fournis",
+          "La durée et la qualité du support de sécurité",
+          "L'interface graphique",
+          "Le nombre de paquets disponibles"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 1 explique qu'on choisit une distribution serveur d'abord pour la durée de son support de sécurité.",
+        "difficulty": "easy",
+        "tags": [
+          "distribution-serveur",
+          "cycle-de-support"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi CentOS Stream n'est-il pas adapté à un serveur de production qu'on veut stable ?",
+        "options": [
+          "Il n'utilise pas dnf",
+          "Il ne reçoit aucune mise à jour",
+          "Il n'est pas gratuit",
+          "C'est la branche de développement qui précède RHEL, pas une copie stable"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 1 précise que CentOS Stream est la branche amont de RHEL, pas une reconstruction stable comme AlmaLinux ou Rocky.",
+        "difficulty": "medium",
+        "tags": [
+          "distribution-serveur"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel risque limite le champ Signed-By d'une source apt au format deb822 ?",
+        "options": [
+          "Qu'une clé de dépôt tiers puisse signer des paquets se faisant passer pour ceux de la distribution",
+          "Qu'un dépôt soit trop lent",
+          "Que le cache apt se remplisse",
+          "Que deux dépôts aient le même nom"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 1 explique que Signed-By lie chaque dépôt à une clé précise, qui ne peut donc pas signer d'autres dépôts.",
+        "difficulty": "medium",
+        "tags": [
+          "apt",
+          "depots"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quelle commande applique uniquement les correctifs de sécurité sur RHEL ?",
+        "options": [
+          "dnf upgrade --security",
+          "dnf check-update --critical",
+          "dnf history undo security",
+          "dnf versionlock security"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 1 présente dnf updateinfo list --security puis dnf upgrade --security.",
+        "difficulty": "easy",
+        "tags": [
+          "dnf",
+          "correctifs"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel est le principal danger d'un apt-mark hold oublié ?",
+        "options": [
+          "Il bloque aussi les correctifs de sécurité du paquet pendant des mois",
+          "Il supprime le paquet",
+          "Il empêche le redémarrage",
+          "Il désactive unattended-upgrades"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 1 range le gel oublié parmi les erreurs fréquentes : il bloque aussi les correctifs.",
+        "difficulty": "medium",
+        "tags": [
+          "apt",
+          "correctifs"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Sur Debian ou Ubuntu, quel fichier signale qu'un redémarrage est nécessaire après une mise à jour ?",
+        "options": [
+          "/etc/apt/reboot.conf",
+          "/var/log/apt/reboot.log",
+          "/var/run/reboot-required",
+          "/etc/needrestart/required"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 1 montre /var/run/reboot-required et reboot-required.pkgs ; sur RHEL, dnf needs-restarting -r joue ce rôle.",
+        "difficulty": "easy",
+        "tags": [
+          "redemarrage"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quelle nouveauté de Debian 13 surprend souvent les administrateurs ?",
+        "options": [
+          "Le fichier /etc/sysctl.conf n'est plus lu ; les réglages vont dans /etc/sysctl.d/",
+          "Le retour de SysVinit",
+          "La suppression d'apt au profit de dnf",
+          "L'abandon de systemd-journald"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 1 cite deux nouveautés : /tmp en tmpfs et /etc/sysctl.conf qui n'est plus lu.",
+        "difficulty": "medium",
+        "tags": [
+          "debian-13"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — systemd en profondeur",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Où l'administrateur doit-il placer ses propres unités et surcharges systemd ?",
+        "options": [
+          "/etc/systemd/system/",
+          "/run/systemd/system/",
+          "/usr/lib/systemd/system/",
+          "/var/lib/systemd/"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 2 réserve /usr/lib/systemd/system/ aux paquets ; /etc/systemd/system/ est le territoire de l'administrateur.",
+        "difficulty": "easy",
+        "tags": [
+          "systemd-unites"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Deux unités sont liées seulement par Requires=. Que se passe-t-il au démarrage ?",
+        "options": [
+          "La dépendance démarre toujours en premier",
+          "Elles démarrent en parallèle, sans ordre garanti",
+          "L'unité dépendante ne démarre jamais",
+          "systemd refuse la configuration"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 2 rappelle que Requires= exprime une dépendance et After= un ordre : sans After=, les deux démarrent en parallèle.",
+        "difficulty": "medium",
+        "tags": [
+          "systemd-dependances"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Que fait systemd quand un service dépasse sa limite MemoryMax= ?",
+        "options": [
+          "Il ralentit le service",
+          "Il agrandit la mémoire swap",
+          "L'OOM killer tue ce service, et lui seul",
+          "Il redémarre la machine"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 2 explique que MemoryHigh ralentit et que MemoryMax déclenche l'OOM killer sur le service concerné.",
+        "difficulty": "medium",
+        "tags": [
+          "cgroups"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Comment remplacer l'ExecStart d'une unité fournie par un paquet dans un drop-in ?",
+        "options": [
+          "Modifier le fichier du paquet",
+          "Ajouter simplement une nouvelle ligne ExecStart=",
+          "Ajouter une ligne ExecStart= vide puis la nouvelle ligne ExecStart=",
+          "Supprimer l'unité et la recréer"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 2 précise que les directives multiples s'ajoutent : il faut d'abord vider ExecStart= puis le redéfinir.",
+        "difficulty": "hard",
+        "tags": [
+          "drop-in"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quel code d'état indique que le binaire d'ExecStart est introuvable ou non exécutable ?",
+        "options": [
+          "status=217/USER",
+          "status=226/NAMESPACE",
+          "status=203/EXEC",
+          "start-limit-hit"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 2 liste 203/EXEC (binaire), 217/USER (utilisateur absent) et 226/NAMESPACE (chemin de confinement absent).",
+        "difficulty": "medium",
+        "tags": [
+          "diagnostic-systemd"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Dans un timer systemd, à quoi sert Persistent=true ?",
+        "options": [
+          "À rattraper une exécution manquée pendant que la machine était éteinte",
+          "À conserver la sortie du service",
+          "À empêcher la désactivation du timer",
+          "À exécuter le service en continu"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 2 compare cron et les timers : Persistent=true rattrape l'exécution manquée.",
+        "difficulty": "easy",
+        "tags": [
+          "timers"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle commande teste une expression OnCalendar et affiche ses prochaines occurrences ?",
+        "options": [
+          "systemctl list-timers --test",
+          "systemd-run --verify",
+          "journalctl --calendar",
+          "systemd-analyze calendar"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 2 utilise systemd-analyze calendar --iterations=3 pour vérifier une expression.",
+        "difficulty": "easy",
+        "tags": [
+          "timers"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel réglage journald plafonne l'espace disque total occupé par le journal ?",
+        "options": [
+          "MaxRetentionSec=",
+          "RateLimitBurst=",
+          "SystemMaxUse=",
+          "ForwardToSyslog="
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 2 configure SystemMaxUse= (plafond), SystemKeepFree= et MaxRetentionSec= (durée).",
+        "difficulty": "medium",
+        "tags": [
+          "journald"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Identités sur un parc de serveurs",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la règle centrale de gestion des comptes d'administration ?",
+        "options": [
+          "Un compte admin partagé avec un mot de passe robuste",
+          "La traçabilité : chaque action rattachée à une personne grâce à des comptes nominatifs",
+          "Utiliser root directement pour éviter sudo",
+          "Un mot de passe identique sur tous les serveurs"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 3 fait de la traçabilité la règle centrale, ce qu'empêche un compte partagé.",
+        "difficulty": "easy",
+        "tags": [
+          "comptes-nominatifs"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que provoque usermod -G adm-web andiaye sans l'option -a ?",
+        "options": [
+          "Rien de différent",
+          "Le compte est verrouillé",
+          "Le groupe adm-web est créé",
+          "L'utilisateur perd tous ses autres groupes secondaires"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 3 souligne que sans -a (append), usermod -G remplace tous les groupes secondaires.",
+        "difficulty": "medium",
+        "tags": [
+          "gestion-comptes"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Comment créer un compte de service pour une application ?",
+        "options": [
+          "useradd -m -s /bin/bash app",
+          "useradd -o -u 0 app",
+          "adduser app sudo",
+          "useradd --system --shell /usr/sbin/nologin app"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 3 crée les comptes de service avec --system, sans shell de connexion (nologin).",
+        "difficulty": "easy",
+        "tags": [
+          "comptes-de-service"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Pourquoi un fichier de /etc/sudoers.d/ nommé adm.web peut-il être ignoré ?",
+        "options": [
+          "Les noms doivent commencer par un chiffre",
+          "Les fichiers doivent avoir l'extension .conf",
+          "sudo ignore les fichiers dont le nom contient un point ou finit par ~",
+          "sudo ne lit que le premier fichier"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 3 rappelle cette règle de nommage, avec des droits 0440 et visudo -c.",
+        "difficulty": "hard",
+        "tags": [
+          "sudoers"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Sur RHEL, quel outil faut-il utiliser pour activer le verrouillage après échecs (faillock) ?",
+        "options": [
+          "pam-auth-update",
+          "visudo",
+          "Éditer /etc/pam.d/system-auth à la main",
+          "authselect enable-feature with-faillock"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 3 explique qu'authselect génère les fichiers PAM sur RHEL ; une édition manuelle serait écrasée.",
+        "difficulty": "medium",
+        "tags": [
+          "pam",
+          "authselect"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel composant relie un serveur Linux à Active Directory ou FreeIPA et met les identités en cache ?",
+        "options": [
+          "nscd",
+          "SSSD",
+          "Kerberos seul",
+          "rsyslog"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 3 présente SSSD, configuré par realm join, qui met en cache les identités de l'annuaire.",
+        "difficulty": "easy",
+        "tags": [
+          "annuaire",
+          "sssd"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Que recommande la révision 4 du NIST SP 800-63B au sujet du changement périodique des mots de passe ?",
+        "options": [
+          "Un changement tous les 30 jours",
+          "Un changement tous les 90 jours",
+          "Le remplacer par un changement annuel",
+          "Ne pas l'imposer sans raison, mais exiger longueur et refus des mots de passe compromis"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 3 résume la position de la révision 4 (2025) : pas de rotation forcée sans soupçon de compromission.",
+        "difficulty": "medium",
+        "tags": [
+          "politique-mots-de-passe"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Lors du départ d'un collaborateur, quelle étape est la plus souvent oubliée ?",
+        "options": [
+          "Désactiver le compte dans l'annuaire",
+          "Retirer sa clé SSH des authorized_keys, y compris ceux de comptes partagés",
+          "Envoyer un courriel à l'équipe",
+          "Supprimer ses fichiers personnels"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 3 montre qu'une clé oubliée dans un authorized_keys laisse un accès des années après le départ.",
+        "difficulty": "medium",
+        "tags": [
+          "offboarding"
+        ]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Stockage",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi référence-t-on un système de fichiers par UUID dans /etc/fstab ?",
+        "options": [
+          "Les noms comme /dev/sdb1 peuvent changer d'un démarrage à l'autre",
+          "C'est plus court",
+          "L'UUID accélère le montage",
+          "Les étiquettes sont interdites"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 4 explique que les noms de périphériques peuvent changer, par exemple après l'ajout d'un disque.",
+        "difficulty": "easy",
+        "tags": [
+          "fstab"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle commande agrandit un volume logique ET son système de fichiers en une fois ?",
+        "options": [
+          "lvresize --fs-only",
+          "lvextend -r -L +10G /dev/vg_data/lv_pgsql",
+          "resize2fs -L +10G",
+          "vgextend -r"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 4 utilise lvextend -r, qui appelle resize2fs ou xfs_growfs selon le système de fichiers.",
+        "difficulty": "easy",
+        "tags": [
+          "lvm"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dans LVM, quel objet regroupe des volumes physiques en un réservoir d'espace ?",
+        "options": [
+          "Le volume logique (LV)",
+          "Le groupe de volumes (VG)",
+          "La partition GPT",
+          "Le point de montage"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 4 décrit la hiérarchie PV, VG, LV : le VG est le réservoir dans lequel on découpe les LV.",
+        "difficulty": "easy",
+        "tags": [
+          "lvm"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Peut-on réduire un système de fichiers XFS ?",
+        "options": [
+          "Oui, à chaud",
+          "Non, il faut sauvegarder, recréer et restaurer",
+          "Oui, mais seulement démonté",
+          "Oui, avec xfs_growfs -s"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 4 compare ext4 (réduction hors ligne possible) et XFS (réduction impossible).",
+        "difficulty": "medium",
+        "tags": [
+          "systemes-de-fichiers"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Pourquoi un instantané LVM n'est-il pas une sauvegarde ?",
+        "options": [
+          "Il est chiffré",
+          "Il réside sur les mêmes disques que l'original et devient invalide s'il se remplit",
+          "Il ne peut pas être fusionné",
+          "Il est supprimé au redémarrage"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 4 prévient : l'instantané est temporaire, sur les mêmes disques, et ralentit les écritures.",
+        "difficulty": "medium",
+        "tags": [
+          "lvm",
+          "instantanes"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "À quoi sert l'option nofail dans une ligne fstab ?",
+        "options": [
+          "À vérifier le système de fichiers au démarrage",
+          "À empêcher l'exécution de binaires",
+          "À monter en lecture seule",
+          "À permettre au serveur de démarrer même si ce volume est absent"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 4 réserve nofail aux volumes non critiques (disque de sauvegarde, partage réseau).",
+        "difficulty": "medium",
+        "tags": [
+          "fstab"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Quelle commande vérifie /etc/fstab avant un redémarrage ?",
+        "options": [
+          "fsck -A",
+          "blkid -t",
+          "mount --check",
+          "findmnt --verify"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 4 recommande findmnt --verify puis mount -a avant tout redémarrage.",
+        "difficulty": "easy",
+        "tags": [
+          "fstab"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Un disque affiche de l'espace libre mais aucun fichier ne peut être créé. Quelle cause vérifier en premier ?",
+        "options": [
+          "Les quotas réseau",
+          "L'épuisement des inodes, visible avec df -i",
+          "Le mode SELinux",
+          "La table GPT"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 4 cite l'épuisement des inodes et les fichiers supprimés encore ouverts (lsof +L1) comme causes cachées.",
+        "difficulty": "medium",
+        "tags": [
+          "diagnostic-disque"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "title": "Quiz — Réseau, pare-feu et accès SSH",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel outil configure le réseau par défaut sur Ubuntu Server 24.04 ?",
+        "options": [
+          "ifupdown",
+          "NetworkManager uniquement",
+          "Netplan, qui génère la configuration pour systemd-networkd",
+          "dhclient"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 5 présente Netplan (YAML dans /etc/netplan/) avec le moteur systemd-networkd sur Ubuntu Server.",
+        "difficulty": "easy",
+        "tags": [
+          "config-reseau"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que fait la commande netplan try ?",
+        "options": [
+          "Elle teste la connectivité Internet",
+          "Elle applique la configuration et revient automatiquement à l'ancienne sans confirmation",
+          "Elle valide la syntaxe sans appliquer",
+          "Elle redémarre le serveur"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 5 fait de netplan try l'outil de sécurité par excellence à distance.",
+        "difficulty": "medium",
+        "tags": [
+          "config-reseau",
+          "changement-a-distance"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Sur RHEL 10, sous quel format NetworkManager stocke-t-il les profils de connexion ?",
+        "options": [
+          "ifcfg dans /etc/sysconfig/network-scripts/",
+          "YAML dans /etc/netplan/",
+          "keyfile dans /etc/NetworkManager/system-connections/",
+          "/etc/network/interfaces"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 5 indique que RHEL 10 n'utilise plus que le format keyfile.",
+        "difficulty": "medium",
+        "tags": [
+          "config-reseau"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quel est l'intérêt d'un set nftables avec flags timeout ?",
+        "options": [
+          "Accélérer le chargement du fichier",
+          "Gérer une liste d'adresses dont les entrées expirent seules, sans réécrire les règles",
+          "Limiter le débit de chaque règle",
+          "Journaliser les paquets refusés"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 5 utilise un ensemble bannis avec timeout, mécanisme employé par fail2ban ou CrowdSec.",
+        "difficulty": "medium",
+        "tags": [
+          "nftables"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Avec firewalld, que se passe-t-il pour une règle ajoutée sans --permanent ?",
+        "options": [
+          "Elle est appliquée au prochain redémarrage seulement",
+          "Elle est refusée",
+          "Elle est active immédiatement mais perdue au prochain rechargement",
+          "Elle est enregistrée mais pas appliquée"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 5 explique ce mécanisme, utile pour tester ; une règle --permanent nécessite --reload.",
+        "difficulty": "medium",
+        "tags": [
+          "firewalld"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi préférer ProxyJump à l'agent forwarding pour passer par un bastion ?",
+        "options": [
+          "ProxyJump est plus rapide",
+          "ProxyJump chiffre deux fois",
+          "L'agent forwarding est incompatible avec Ed25519",
+          "Avec ProxyJump, la clé privée et l'agent restent sur le poste ; un root malveillant du bastion ne peut pas les utiliser"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 5 déconseille l'agent forwarding, exploitable depuis un bastion compromis.",
+        "difficulty": "medium",
+        "tags": [
+          "bastion"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans /etc/ssh/sshd_config.d/, quelle valeur l'emporte si une option est définie deux fois ?",
+        "options": [
+          "La dernière lue",
+          "La plus restrictive",
+          "La première lue",
+          "Celle de sshd_config"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 5 rappelle que pour sshd, la première valeur lue l'emporte, d'où les fichiers numérotés.",
+        "difficulty": "hard",
+        "tags": [
+          "sshd-config"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel avantage principal apportent les certificats SSH à courte durée de validité ?",
+        "options": [
+          "Le départ d'un administrateur ne laisse aucune clé valable sur les serveurs",
+          "Ils remplacent le pare-feu",
+          "Ils évitent d'utiliser des clés",
+          "Ils permettent l'authentification par mot de passe"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 5 montre que les serveurs font confiance à la CA, et que les certificats expirent en quelques heures.",
+        "difficulty": "medium",
+        "tags": [
+          "certificats-ssh"
+        ]
+      }
+    ]
+  },
+  "6": {
+    "title": "Quiz — nginx, reverse proxy et TLS",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle commande faut-il toujours exécuter avant de recharger nginx ?",
+        "options": [
+          "nginx -t",
+          "nginx -s stop",
+          "nginx -V",
+          "systemctl daemon-reload"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 fait de nginx -t le réflexe absolu avant systemctl reload nginx.",
+        "difficulty": "easy",
+        "tags": [
+          "nginx"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi transmettre X-Forwarded-Proto à l'application derrière le proxy ?",
+        "options": [
+          "Pour qu'elle sache que le client utilise HTTPS et génère des liens corrects",
+          "Pour compresser les réponses",
+          "Pour activer HTTP/2",
+          "Pour masquer la version de nginx"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 explique que sans ces en-têtes, l'application génère des liens http:// et voit toutes les requêtes venir de 127.0.0.1.",
+        "difficulty": "medium",
+        "tags": [
+          "reverse-proxy"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Quel défi ACME est nécessaire pour obtenir un certificat wildcard ?",
+        "options": [
+          "HTTP-01",
+          "TLS-ALPN-01 uniquement",
+          "DNS-01",
+          "Aucun, les wildcards sont interdits"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 6 réserve DNS-01 aux wildcards et aux serveurs non joignables depuis Internet.",
+        "difficulty": "medium",
+        "tags": [
+          "acme"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quelle commande teste le renouvellement des certificats certbot sans rien modifier ?",
+        "options": [
+          "certbot certificates",
+          "certbot renew --dry-run",
+          "certbot revoke --test",
+          "certbot --nginx --check"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 6 utilise certbot renew --dry-run et vérifie le timer systemd de renouvellement.",
+        "difficulty": "easy",
+        "tags": [
+          "certbot"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Selon le calendrier annoncé par Let's Encrypt, quelle durée de vie auront ses certificats à partir de février 2028 ?",
+        "options": [
+          "90 jours",
+          "45 jours",
+          "64 jours",
+          "6 jours obligatoirement"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 6 cite 64 jours en février 2027 puis 45 jours en février 2028, et 47 jours maximum pour toutes les autorités en 2029.",
+        "difficulty": "medium",
+        "tags": [
+          "duree-certificats"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quels protocoles le profil « intermediate » de Mozilla autorise-t-il ?",
+        "options": [
+          "SSLv3 à TLS 1.3",
+          "TLS 1.2 et TLS 1.3",
+          "TLS 1.0 à TLS 1.3",
+          "TLS 1.3 uniquement"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 6 applique ce profil : ssl_protocols TLSv1.2 TLSv1.3.",
+        "difficulty": "easy",
+        "tags": [
+          "tls"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Pourquoi introduire HSTS avec une durée courte au départ ?",
+        "options": [
+          "HSTS est difficile à annuler : il faut d'abord vérifier que tous les sous-domaines fonctionnent en HTTPS",
+          "Les navigateurs refusent les longues durées",
+          "Pour économiser de la bande passante",
+          "Parce que Let's Encrypt l'exige"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 recommande de commencer court, vérifier, puis allonger.",
+        "difficulty": "medium",
+        "tags": [
+          "hsts"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Sur RHEL, nginx renvoie 502 alors que l'application écoute bien sur 127.0.0.1:8000. Quel réglage vérifier ?",
+        "options": [
+          "Le booléen SELinux httpd_can_network_connect",
+          "La directive server_tokens",
+          "Le module http2",
+          "La taille de client_max_body_size"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 6 montre que SELinux interdit par défaut à httpd_t les connexions sortantes : setsebool -P httpd_can_network_connect on.",
+        "difficulty": "medium",
+        "tags": [
+          "selinux",
+          "diagnostic-web"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "title": "Quiz — Sauvegardes, supervision et journaux",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel objectif métier fixe la fréquence des sauvegardes ?",
+        "options": [
+          "Le RPO, perte de données maximale admissible",
+          "Le RTO",
+          "Le SLA réseau",
+          "Le MTBF"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 rappelle que le RPO fixe la fréquence et le RTO la méthode de restauration.",
+        "difficulty": "easy",
+        "tags": [
+          "rpo-rto"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle mesure protège le mieux les sauvegardes contre un rançongiciel devenu root sur le serveur ?",
+        "options": [
+          "Compresser les sauvegardes",
+          "Sauvegarder plus souvent sur le même disque",
+          "Une copie hors ligne ou immuable, que le serveur sauvegardé ne peut pas effacer",
+          "Renommer le dépôt de sauvegarde"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 7 insiste : au moins une copie hors ligne ou immuable, et pas d'identifiants de suppression sur le serveur sauvegardé.",
+        "difficulty": "medium",
+        "tags": [
+          "sauvegarde-immuable"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qu'apporte la déduplication de restic ?",
+        "options": [
+          "Le chiffrement des données",
+          "La réplication de base de données",
+          "La compression des journaux",
+          "Chaque sauvegarde est complète à la restauration mais ne stocke que les blocs nouveaux"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 7 explique que les blocs déjà présents ne sont jamais stockés deux fois.",
+        "difficulty": "easy",
+        "tags": [
+          "restic"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Comment sauvegarder une base PostgreSQL de façon cohérente ?",
+        "options": [
+          "Utiliser pg_dump (ou un outil de sauvegarde physique dédié)",
+          "Copier /var/lib/postgresql à chaud",
+          "Prendre un instantané du fichier de configuration",
+          "Arrêter la supervision"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 interdit la copie des fichiers à chaud et utilise pg_dump --format=custom et pg_dumpall --globals-only.",
+        "difficulty": "easy",
+        "tags": [
+          "sauvegarde-bdd"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Sur quel port node_exporter expose-t-il ses métriques par défaut ?",
+        "options": [
+          "9090",
+          "3000",
+          "9100",
+          "9093"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 7 indique le port 9100, à ouvrir uniquement au serveur Prometheus.",
+        "difficulty": "easy",
+        "tags": [
+          "prometheus"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Pourquoi une alerte predict_linear sur l'espace disque est-elle plus utile qu'un seuil fixe ?",
+        "options": [
+          "Elle anticipe le remplissage au rythme actuel au lieu de constater un seuil atteint",
+          "Elle consomme moins de ressources",
+          "Elle ne déclenche jamais de faux positifs",
+          "Elle remplace la sauvegarde"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 préfère anticiper : le disque sera-t-il plein dans 24 h au rythme actuel ?",
+        "difficulty": "medium",
+        "tags": [
+          "alertes"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Dans une règle logrotate, à quoi sert le bloc postrotate ?",
+        "options": [
+          "À demander à l'application de rouvrir ses fichiers journaux après la rotation",
+          "À compresser le fichier",
+          "À supprimer les anciens fichiers",
+          "À envoyer les journaux au serveur central"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 7 explique que sans postrotate, l'application écrit dans le fichier renommé.",
+        "difficulty": "medium",
+        "tags": [
+          "logrotate"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Quel est le principal intérêt de sécurité de la centralisation des journaux ?",
+        "options": [
+          "Économiser de l'espace disque",
+          "Accélérer journalctl",
+          "Un attaquant root sur le serveur ne peut pas effacer la copie centralisée, et le SOC peut corréler",
+          "Supprimer le besoin de logrotate"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 7 présente la centralisation comme protection contre l'effacement et condition de la corrélation.",
+        "difficulty": "medium",
+        "tags": [
+          "centralisation-journaux"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "title": "Quiz — Automatisation et durcissement",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qu'est-ce qu'un script d'administration idempotent ?",
+        "options": [
+          "Un script dont plusieurs exécutions donnent le même résultat qu'une seule, sans doublon ni erreur",
+          "Un script qui ne s'exécute qu'une fois",
+          "Un script écrit en Python",
+          "Un script signé"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 8 définit l'idempotence et montre un script qui vérifie avant de modifier.",
+        "difficulty": "easy",
+        "tags": [
+          "idempotence"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Comment Ansible se connecte-t-il aux serveurs gérés ?",
+        "options": [
+          "Par un agent installé sur chaque serveur",
+          "Par une API web sur chaque serveur",
+          "Par SNMP",
+          "En SSH, sans agent"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 8 présente Ansible comme sans agent, utilisant SSH et le bastion du chapitre 5.",
+        "difficulty": "easy",
+        "tags": [
+          "ansible"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "À quoi sert l'option validate: du module template ou copy ?",
+        "options": [
+          "À vérifier la syntaxe YAML du playbook",
+          "À valider le certificat SSH",
+          "À faire vérifier le fichier par l'outil adapté (visudo, sshd -t, nft -c) avant de l'installer",
+          "À demander une confirmation à l'utilisateur"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 8 en fait l'équivalent automatisé des réflexes visudo -c, sshd -t et nft -c.",
+        "difficulty": "medium",
+        "tags": [
+          "ansible"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Quand un handler Ansible est-il exécuté ?",
+        "options": [
+          "Avant chaque tâche",
+          "Uniquement en mode --check",
+          "À chaque exécution du playbook",
+          "Une fois, à la fin, seulement si une tâche qui le notifie a changé quelque chose"
+        ],
+        "correct": 3,
+        "explanation": "Le chapitre 8 l'illustre avec le rechargement de SSH, exécuté seulement si la configuration a changé.",
+        "difficulty": "medium",
+        "tags": [
+          "ansible"
+        ]
+      },
+      {
+        "id": "q5",
+        "question": "Quels sont les niveaux du guide ANSSI-BP-028 v2.0 ?",
+        "options": [
+          "Level 1 et Level 2",
+          "Minimal, intermédiaire, renforcé et élevé",
+          "Bronze, argent, or",
+          "Basique, standard, premium"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre 8 compare les niveaux ANSSI aux profils Level 1 et Level 2 des CIS Benchmarks.",
+        "difficulty": "medium",
+        "tags": [
+          "anssi-bp-028"
+        ]
+      },
+      {
+        "id": "q6",
+        "question": "Quel outil évalue la conformité d'un serveur RHEL à un profil CIS ou ANSSI ?",
+        "options": [
+          "OpenSCAP (oscap) avec le contenu scap-security-guide",
+          "Lynis uniquement",
+          "nmap",
+          "aa-status"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 8 utilise oscap xccdf eval avec les profils ComplianceAsCode.",
+        "difficulty": "easy",
+        "tags": [
+          "openscap"
+        ]
+      },
+      {
+        "id": "q7",
+        "question": "Face à un refus SELinux, quelle est la bonne démarche ?",
+        "options": [
+          "setenforce 0 puis redémarrer",
+          "Désactiver SELinux dans /etc/selinux/config",
+          "Lire le refus (ausearch), le comprendre (audit2why), corriger avec un booléen, un contexte ou un port",
+          "Réinstaller le paquet concerné"
+        ],
+        "correct": 2,
+        "explanation": "Le chapitre 8 détaille la démarche et rappelle de ne jamais désactiver le MAC.",
+        "difficulty": "medium",
+        "tags": [
+          "selinux"
+        ]
+      },
+      {
+        "id": "q8",
+        "question": "Où placer les ajustements locaux d'un profil AppArmor fourni par un paquet ?",
+        "options": [
+          "Dans /etc/apparmor.d/local/",
+          "Dans le profil lui-même",
+          "Dans /usr/share/apparmor/",
+          "Dans /etc/selinux/"
+        ],
+        "correct": 0,
+        "explanation": "Le chapitre 8 indique que /etc/apparmor.d/local/ n'est pas écrasé par les mises à jour.",
+        "difficulty": "hard",
+        "tags": [
+          "apparmor"
+        ]
+      }
+    ]
+  }
+}

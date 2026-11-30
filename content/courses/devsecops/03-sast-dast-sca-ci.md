@@ -326,7 +326,7 @@ La première erreur est le **gate décoratif** : un scan en `continue-on-error: 
 
 On voit aussi des équipes qui **activent dix outils redondants** produisant chacun le même finding sous un identifiant différent : mieux vaut peu d'outils, bien réglés, dont les résultats sont centralisés en SARIF. Autre classique, **prioriser uniquement au score CVSS**, alors qu'une CVE Medium présente dans le catalogue KEV est bien plus urgente qu'une Critical jamais exploitée et inatteignable. Enfin, les **suppressions sans justification ni date** et les **DAST non authentifiés** donnent un faux sentiment de couverture.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée + terminal Nyx Shell (dry-run de configuration CI)
 
@@ -351,7 +351,7 @@ On voit aussi des équipes qui **activent dix outils redondants** produisant cha
 - Le format SARIF centralise les résultats de tous les outils et les affiche directement dans la pull request ; des règles Semgrep maison encodent les conventions du projet.
 - Un DAST doit être authentifié et ne viser qu'un environnement autorisé.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi un scan de sécurité qui se contente d'afficher un rapport dans les logs CI, sans faire échouer le job, a-t-il en pratique un effet quasi nul ?
 2. Qu'est-ce qu'une baseline dans le contexte d'un quality gate de sécurité, et pourquoi est-elle indispensable pour activer un gate sur un projet existant ?

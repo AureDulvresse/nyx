@@ -1,0 +1,709 @@
+{
+  "3": {
+    "title": "Mener un test d'audit — de la population au constat",
+    "environment": "Exercice guidé sans terminal : audit fictif de la gestion des changements d'une banque de microfinance",
+    "requiresTerminal": false,
+    "objectives": [
+      "Distinguer objectif, champ, critère et preuve dans un cadrage de mission",
+      "Vérifier la complétude d'une population et dimensionner un échantillon défendable",
+      "Hiérarchiser des preuves selon leur fiabilité",
+      "Construire un constat complet, le classer et définir son suivi"
+    ],
+    "steps": [
+      {
+        "title": "Cadrer la mission",
+        "description": "Objectif : savoir à quoi sert chaque élément de la lettre de mission. À faire : relie chaque extrait de la lettre de mission de l'audit des changements à la notion qu'il illustre. À observer : seul le critère permet de conclure à une non-conformité ; les autres éléments bornent ou alimentent l'audit.",
+        "tags": [
+          "criteres-audit"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque extrait à la notion correspondante. Toutes les associations doivent être justes.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "cadrage",
+              "prompt": "Quelle notion chaque extrait illustre-t-il ?",
+              "selection": "matching",
+              "tags": [
+                "criteres-audit"
+              ],
+              "prompts": [
+                {
+                  "id": "p-objectif",
+                  "label": "« Déterminer si chaque changement est approuvé avant sa mise en production »"
+                },
+                {
+                  "id": "p-champ",
+                  "label": "« Applications cœur bancaire et mobile money, du 1er janvier au 30 septembre 2026 »"
+                },
+                {
+                  "id": "p-critere",
+                  "label": "« Procédure de gestion des changements PRO-CHG v4, §3 »"
+                },
+                {
+                  "id": "p-preuve",
+                  "label": "« Export de l'outil de tickets du 12/10, 1 240 lignes »"
+                }
+              ],
+              "options": [
+                {
+                  "id": "objectif",
+                  "label": "Objectif d'audit"
+                },
+                {
+                  "id": "champ",
+                  "label": "Champ (scope)"
+                },
+                {
+                  "id": "critere",
+                  "label": "Critère d'audit"
+                },
+                {
+                  "id": "preuve",
+                  "label": "Preuve d'audit"
+                }
+              ],
+              "correctOptionIds": [
+                "objectif",
+                "champ",
+                "critere",
+                "preuve"
+              ],
+              "hints": [
+                "Le critère est la référence à laquelle on compare ; le champ fixe le périmètre et la période."
+              ],
+              "explanation": "L'objectif est la question à laquelle l'audit répond, le champ en fixe les limites, le critère sert de référence et la preuve est comparée au critère (chapitre 2)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Vérifier la complétude de la population",
+        "description": "Objectif : s'assurer que l'export reçu contient bien tous les changements de la période. À faire : choisis les vérifications qui établissent la complétude. À observer : un échantillon tiré d'une population incomplète ne prouve rien, même si tous les cas testés sont conformes.",
+        "tags": [
+          "echantillonnage",
+          "preuves-audit"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les deux vérifications pertinentes.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "completude",
+              "prompt": "Quelles vérifications établissent que la population des 1 240 changements est complète ?",
+              "selection": "multiple",
+              "tags": [
+                "echantillonnage",
+                "preuves-audit"
+              ],
+              "options": [
+                {
+                  "id": "rapprochement",
+                  "label": "Rapprocher le total avec un chiffre connu et indépendant, par exemple le rapport mensuel de la DSI"
+                },
+                {
+                  "id": "requete-devant",
+                  "label": "Faire exécuter la requête d'extraction devant toi et consigner la requête, la date et le nombre de lignes"
+                },
+                {
+                  "id": "signature",
+                  "label": "Faire signer le fichier par le responsable des changements"
+                },
+                {
+                  "id": "format",
+                  "label": "Vérifier que le fichier est au format CSV"
+                }
+              ],
+              "correctOptionIds": [
+                "rapprochement",
+                "requete-devant"
+              ],
+              "hints": [
+                "Une signature ou un format ne disent rien des lignes manquantes."
+              ],
+              "explanation": "Le rapprochement avec un total indépendant et l'extraction tracée sont les deux moyens classiques de prouver la complétude (chapitre 3)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Dimensionner l'échantillon",
+        "description": "Objectif : choisir une taille et une méthode d'échantillonnage défendables. À faire : le contrôle « approbation avant déploiement » s'exerce plusieurs fois par jour ; 85 des 1 240 changements sont des changements urgents. À observer : les changements urgents forment une sous-population plus risquée, à traiter à part.",
+        "tags": [
+          "echantillonnage"
+        ],
+        "exercise": {
+          "instructions": "Réponds aux deux questions.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "taille",
+              "prompt": "Quelle taille d'échantillon la pratique courante retient-elle pour un contrôle exécuté plusieurs fois par jour ?",
+              "selection": "single",
+              "tags": [
+                "echantillonnage"
+              ],
+              "options": [
+                {
+                  "id": "t1",
+                  "label": "1 à 2"
+                },
+                {
+                  "id": "t5",
+                  "label": "2 à 5"
+                },
+                {
+                  "id": "t15",
+                  "label": "5 à 15"
+                },
+                {
+                  "id": "t60",
+                  "label": "25 à 60"
+                }
+              ],
+              "correctOptionIds": [
+                "t60"
+              ],
+              "hints": [
+                "Plus le contrôle est fréquent, plus l'échantillon est grand."
+              ],
+              "explanation": "La pratique courante, non normative, retient 25 à 60 éléments pour un contrôle exécuté plusieurs fois par jour (chapitre 3)."
+            },
+            {
+              "id": "urgents",
+              "prompt": "Comment traiter les 85 changements urgents ?",
+              "selection": "single",
+              "tags": [
+                "echantillonnage"
+              ],
+              "options": [
+                {
+                  "id": "ignorer",
+                  "label": "Les exclure, car la procédure d'urgence est différente"
+                },
+                {
+                  "id": "separe",
+                  "label": "Les tester comme une sous-population distincte, par jugement ou de manière exhaustive"
+                },
+                {
+                  "id": "melanger",
+                  "label": "Les laisser dans la population globale sans attention particulière"
+                },
+                {
+                  "id": "declaration",
+                  "label": "Demander au responsable s'ils ont posé problème"
+                }
+              ],
+              "correctOptionIds": [
+                "separe"
+              ],
+              "hints": [
+                "Une sous-population plus risquée mérite un test ciblé."
+              ],
+              "explanation": "Les changements urgents contournent souvent le circuit normal : on les teste à part, voire en totalité (chapitres 3 et 7)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Hiérarchiser les preuves",
+        "description": "Objectif : savoir quelle preuve pèse le plus. À faire : classe ces quatre éléments du moins fiable au plus fiable. À observer : une preuve obtenue directement par l'auditeur et produite par un système l'emporte sur une déclaration.",
+        "tags": [
+          "preuves-audit"
+        ],
+        "exercise": {
+          "instructions": "Classe les preuves de la moins fiable à la plus fiable.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "fiabilite",
+              "prompt": "Ordonne ces preuves par fiabilité croissante.",
+              "selection": "ordering",
+              "tags": [
+                "preuves-audit"
+              ],
+              "options": [
+                {
+                  "id": "reexecution",
+                  "label": "Réexécution de la requête par l'auditeur lui-même avec un compte de lecture"
+                },
+                {
+                  "id": "declaration",
+                  "label": "Déclaration orale du responsable des changements"
+                },
+                {
+                  "id": "export-devant",
+                  "label": "Export de l'outil de tickets réalisé devant l'auditeur"
+                },
+                {
+                  "id": "capture",
+                  "label": "Capture d'écran envoyée par courriel"
+                }
+              ],
+              "correctOptionIds": [
+                "declaration",
+                "capture",
+                "export-devant",
+                "reexecution"
+              ],
+              "hints": [
+                "Une preuve écrite est plus fiable qu'une déclaration ; une preuve obtenue directement est plus fiable qu'une preuve transmise."
+              ],
+              "explanation": "Déclaration < document transmis < extraction observée < réexécution par l'auditeur (chapitre 3)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Construire le constat",
+        "description": "Objectif : rédiger un constat complet selon les cinq rubriques. À faire : sur 40 changements testés, 6 ont été déployés avant approbation, tous pendant un week-end de migration ; relie chaque phrase à sa rubrique. À observer : la cause porte sur le processus, jamais sur une personne.",
+        "tags": [
+          "constat-audit",
+          "cause-racine"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque phrase à la rubrique du constat.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "cinq-c",
+              "prompt": "À quelle rubrique appartient chaque phrase ?",
+              "selection": "matching",
+              "tags": [
+                "constat-audit",
+                "cause-racine"
+              ],
+              "prompts": [
+                {
+                  "id": "f-critere",
+                  "label": "La procédure PRO-CHG v4 §3 exige une approbation avant tout déploiement en production."
+                },
+                {
+                  "id": "f-condition",
+                  "label": "6 des 40 changements testés ont été déployés avant approbation, tous le week-end du 14 juin."
+                },
+                {
+                  "id": "f-cause",
+                  "label": "La procédure ne prévoit pas de circuit d'approbation pour les migrations planifiées hors heures ouvrées."
+                },
+                {
+                  "id": "f-consequence",
+                  "label": "Des modifications non validées peuvent atteindre la production et provoquer une indisponibilité ou une fraude."
+                },
+                {
+                  "id": "f-reco",
+                  "label": "Définir un circuit d'approbation d'astreinte et bloquer techniquement le déploiement sans approbation."
+                }
+              ],
+              "options": [
+                {
+                  "id": "critere",
+                  "label": "Critère"
+                },
+                {
+                  "id": "condition",
+                  "label": "Condition"
+                },
+                {
+                  "id": "cause",
+                  "label": "Cause"
+                },
+                {
+                  "id": "consequence",
+                  "label": "Conséquence"
+                },
+                {
+                  "id": "recommandation",
+                  "label": "Recommandation"
+                }
+              ],
+              "correctOptionIds": [
+                "critere",
+                "condition",
+                "cause",
+                "consequence",
+                "recommandation"
+              ],
+              "hints": [
+                "La condition décrit les faits chiffrés ; la cause explique pourquoi ils se sont produits."
+              ],
+              "explanation": "Les 5 C : critère, condition, cause, conséquence, recommandation ; la recommandation traite la cause (chapitre 3)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Classer et suivre",
+        "description": "Objectif : classer le constat et définir un suivi vérifiable. À faire : réponds sur le classement, puis relie chaque action à sa nature. À observer : une action n'est clôturée que sur preuve.",
+        "tags": [
+          "classement-non-conformite",
+          "suivi-actions"
+        ],
+        "exercise": {
+          "instructions": "Réponds aux deux questions.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "classement",
+              "prompt": "Les écarts sont concentrés sur un événement identifié et le contrôle fonctionne pour les autres changements. Quel classement retenir ?",
+              "selection": "single",
+              "tags": [
+                "classement-non-conformite"
+              ],
+              "options": [
+                {
+                  "id": "majeure",
+                  "label": "Non-conformité majeure"
+                },
+                {
+                  "id": "mineure",
+                  "label": "Non-conformité mineure"
+                },
+                {
+                  "id": "observation",
+                  "label": "Observation"
+                },
+                {
+                  "id": "amelioration",
+                  "label": "Piste d'amélioration"
+                }
+              ],
+              "correctOptionIds": [
+                "mineure"
+              ],
+              "hints": [
+                "L'écart est avéré mais ne remet pas en cause l'ensemble du processus."
+              ],
+              "explanation": "Un manquement avéré mais circonscrit, sans défaillance systémique, est usuellement une non-conformité mineure (chapitre 3)."
+            },
+            {
+              "id": "actions",
+              "prompt": "Relie chaque action à sa nature.",
+              "selection": "matching",
+              "tags": [
+                "suivi-actions"
+              ],
+              "prompts": [
+                {
+                  "id": "a1",
+                  "label": "Revoir a posteriori les 6 changements et faire approuver ou annuler chacun"
+                },
+                {
+                  "id": "a2",
+                  "label": "Créer un circuit d'approbation d'astreinte et un blocage technique"
+                },
+                {
+                  "id": "a3",
+                  "label": "Tester 20 changements hors heures ouvrées dans six mois"
+                }
+              ],
+              "options": [
+                {
+                  "id": "correction",
+                  "label": "Correction"
+                },
+                {
+                  "id": "corrective",
+                  "label": "Action corrective"
+                },
+                {
+                  "id": "efficacite",
+                  "label": "Vérification d'efficacité"
+                }
+              ],
+              "correctOptionIds": [
+                "correction",
+                "corrective",
+                "efficacite"
+              ],
+              "hints": [
+                "La correction traite l'écart constaté, l'action corrective traite la cause."
+              ],
+              "explanation": "Correction, action corrective puis vérification d'efficacité, clôturées sur preuve (chapitre 3)."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6": {
+    "title": "Construire une matrice de contrôles multi-référentiels",
+    "environment": "Exercice guidé sans terminal : fintech de paiement fictive soumise à DORA, au RGPD, à PCI DSS et peut-être à NIS2",
+    "requiresTerminal": false,
+    "objectives": [
+      "Classer les exigences selon leur source et identifier ce qui relève du juriste",
+      "Relier un contrôle interne aux exigences de plusieurs référentiels",
+      "Repérer une correspondance partielle au lieu de la présumer",
+      "Planifier les échéances de la conformité continue"
+    ],
+    "steps": [
+      {
+        "title": "Classer les sources d'exigences",
+        "description": "Objectif : savoir d'où vient chaque exigence, car la conséquence d'un manquement en dépend. À faire : relie chaque exigence à sa source. À observer : PCI DSS s'impose par contrat, pas par la loi.",
+        "tags": [
+          "registre-exigences"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque exigence à sa source.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "sources",
+              "prompt": "Quelle est la source de chaque exigence ?",
+              "selection": "matching",
+              "tags": [
+                "registre-exigences",
+                "pci-dss",
+                "rgpd"
+              ],
+              "prompts": [
+                {
+                  "id": "e-rgpd",
+                  "label": "Tester et évaluer régulièrement l'efficacité des mesures de sécurité (RGPD art. 32.1.d)"
+                },
+                {
+                  "id": "e-pci",
+                  "label": "Confirmer le périmètre de l'environnement des données de carte au moins une fois par an"
+                },
+                {
+                  "id": "e-iso",
+                  "label": "Réaliser un audit interne du SMSI pour conserver le certificat ISO/IEC 27001"
+                }
+              ],
+              "options": [
+                {
+                  "id": "legale",
+                  "label": "Obligation légale"
+                },
+                {
+                  "id": "contractuelle",
+                  "label": "Engagement contractuel"
+                },
+                {
+                  "id": "volontaire",
+                  "label": "Engagement volontaire"
+                }
+              ],
+              "correctOptionIds": [
+                "legale",
+                "contractuelle",
+                "volontaire"
+              ],
+              "hints": [
+                "PCI DSS est imposé par les réseaux de cartes via les contrats."
+              ],
+              "explanation": "Le RGPD est une obligation légale, PCI DSS un engagement contractuel, la certification ISO un choix volontaire (chapitre 6)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Isoler les questions juridiques",
+        "description": "Objectif : rester dans ton rôle d'auditeur. À faire : sélectionne les questions qui exigent une analyse juridique documentée par le juriste ou le DPO. À observer : l'auditeur vérifie l'existence et l'application de l'analyse, il ne la refait pas.",
+        "tags": [
+          "nis2",
+          "registre-exigences"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les deux questions qui relèvent d'une analyse juridique.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "juriste",
+              "prompt": "Quelles questions doivent être tranchées par une analyse juridique ?",
+              "selection": "multiple",
+              "tags": [
+                "nis2",
+                "registre-exigences"
+              ],
+              "options": [
+                {
+                  "id": "assujettissement",
+                  "label": "La fintech est-elle une entité essentielle ou importante au sens de la loi de transposition de NIS2 ?"
+                },
+                {
+                  "id": "transfert",
+                  "label": "Les transferts de données vers la filiale sénégalaise reposent-ils sur un mécanisme valable ?"
+                },
+                {
+                  "id": "mfa",
+                  "label": "Le MFA est-il activé sur la console d'administration du cloud ?"
+                },
+                {
+                  "id": "restauration",
+                  "label": "Le dernier test de restauration a-t-il réussi ?"
+                }
+              ],
+              "correctOptionIds": [
+                "assujettissement",
+                "transfert"
+              ],
+              "hints": [
+                "Les deux autres questions se vérifient par des preuves techniques."
+              ],
+              "explanation": "L'assujettissement et la licéité des transferts relèvent du juridique ; l'auditeur vérifie que l'analyse existe et est appliquée (chapitre 6)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Relier un contrôle aux exigences",
+        "description": "Objectif : utiliser un même contrôle pour plusieurs référentiels. À faire : le contrôle CTL-IAM-03 impose le MFA sur tout accès distant et tout accès administrateur ; sélectionne les exigences qu'il contribue à satisfaire. À observer : un seul propriétaire, une seule collecte de preuves.",
+        "tags": [
+          "matrice-controles"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les trois exigences couvertes par ce contrôle.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "mfa-mapping",
+              "prompt": "À quelles exigences relier CTL-IAM-03 ?",
+              "selection": "multiple",
+              "tags": [
+                "matrice-controles",
+                "pci-dss",
+                "nis2"
+              ],
+              "options": [
+                {
+                  "id": "pci-84",
+                  "label": "PCI DSS v4.0.1, exigence 8.4 (authentification multifacteur)"
+                },
+                {
+                  "id": "iso-85",
+                  "label": "ISO/IEC 27001:2022, Annexe A 8.5 (authentification sécurisée)"
+                },
+                {
+                  "id": "nis2-21j",
+                  "label": "NIS2, article 21.2.j (authentification multifacteur)"
+                },
+                {
+                  "id": "iso-813",
+                  "label": "ISO/IEC 27001:2022, Annexe A 8.13 (sauvegarde des informations)"
+                }
+              ],
+              "correctOptionIds": [
+                "pci-84",
+                "iso-85",
+                "nis2-21j"
+              ],
+              "hints": [
+                "La sauvegarde n'a rien à voir avec l'authentification."
+              ],
+              "explanation": "Le MFA répond à PCI DSS 8.4, à la mesure 8.5 de l'Annexe A et à l'article 21.2.j de NIS2 (chapitre 6)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Repérer une correspondance partielle",
+        "description": "Objectif : ne pas présumer qu'une correspondance est exacte. À faire : la politique interne fixe 30 jours pour corriger les vulnérabilités « hautes » ; le scanner ne couvre pas un serveur de l'environnement des données de carte. À observer : une matrice peut afficher une couverture qui n'existe pas.",
+        "tags": [
+          "matrice-controles",
+          "pci-dss"
+        ],
+        "exercise": {
+          "instructions": "Choisis la conclusion d'auditeur la plus juste.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "partielle",
+              "prompt": "Le contrôle CTL-VUL-02 couvre-t-il l'exigence PCI DSS 6.3.3 ?",
+              "selection": "single",
+              "tags": [
+                "matrice-controles",
+                "pci-dss"
+              ],
+              "options": [
+                {
+                  "id": "total",
+                  "label": "Oui, totalement : le délai de 30 jours est conforme"
+                },
+                {
+                  "id": "partiel",
+                  "label": "Partiellement : il faut vérifier que la classification « critique » interne correspond à celle de PCI DSS et que le périmètre couvre tout l'environnement des données de carte"
+                },
+                {
+                  "id": "aucun",
+                  "label": "Non : PCI DSS n'a aucune exigence sur les correctifs"
+                },
+                {
+                  "id": "juriste",
+                  "label": "La question relève du juriste"
+                }
+              ],
+              "correctOptionIds": [
+                "partiel"
+              ],
+              "hints": [
+                "Regarde à la fois la définition de la criticité et le périmètre couvert."
+              ],
+              "explanation": "Une correspondance se teste : délai, classification et périmètre doivent tous coïncider (chapitre 6)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Planifier la conformité continue",
+        "description": "Objectif : construire le calendrier de conformité. À faire : relie chaque activité à sa fréquence minimale. À observer : ces échéances alimentent le calendrier et les indicateurs du chapitre 7.",
+        "tags": [
+          "pci-dss",
+          "dora"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque activité à sa fréquence minimale.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "calendrier",
+              "prompt": "Quelle est la fréquence minimale de chaque activité ?",
+              "selection": "matching",
+              "tags": [
+                "pci-dss",
+                "dora"
+              ],
+              "prompts": [
+                {
+                  "id": "c-asv",
+                  "label": "Scan externe de vulnérabilités par un ASV (PCI DSS)"
+                },
+                {
+                  "id": "c-perimetre",
+                  "label": "Confirmation du périmètre PCI DSS par un commerçant"
+                },
+                {
+                  "id": "c-tlpt",
+                  "label": "TLPT pour une entité financière désignée (DORA)"
+                }
+              ],
+              "options": [
+                {
+                  "id": "trimestriel",
+                  "label": "Trimestrielle"
+                },
+                {
+                  "id": "annuel",
+                  "label": "Annuelle"
+                },
+                {
+                  "id": "triennal",
+                  "label": "Tous les trois ans"
+                }
+              ],
+              "correctOptionIds": [
+                "trimestriel",
+                "annuel",
+                "triennal"
+              ],
+              "hints": [
+                "Le TLPT est l'activité la plus lourde, donc la moins fréquente."
+              ],
+              "explanation": "Scans ASV trimestriels, confirmation du périmètre au moins annuelle (exigence 12.5.2), TLPT au moins tous les trois ans pour les entités désignées (chapitre 6)."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

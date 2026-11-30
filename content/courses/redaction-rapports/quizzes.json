@@ -192,20 +192,20 @@
         ]
       },
       {
-        "id": "q4",
-        "question": "Pourquoi le chapitre recommande-t-il d'écrire la synthèse exécutive en dernier ?",
+        "id": "q9",
+        "question": "Selon le chapitre 2, quelle formulation convient à la synthèse exécutive pour le constat « IDOR sur l'API des factures » ?",
         "options": [
-          "Parce que la direction ne la lit jamais avant la fin de la mission",
-          "Parce que le client l'exige contractuellement",
-          "Parce que c'est la section la plus facile à rédiger",
-          "Pour garantir qu'elle reflète fidèlement tous les findings, y compris ceux découverts tardivement"
+          "« Contrôle d'accès défaillant de type IDOR sur /api/factures, CWE-639 »",
+          "« Un client connecté peut consulter les factures des autres clients »",
+          "« Problème mineur de droits, sans conséquence pour l'activité »",
+          "« L'API est vulnérable, voir annexe »"
         ],
-        "correct": 3,
-        "explanation": "Le TipCallout explique que c'est la seule façon de garantir que la synthèse reflète fidèlement l'ensemble des findings, même ceux découverts tard dans la mission.",
+        "correct": 1,
+        "explanation": "Le tableau « Formulation technique / Formulation pour la direction » traduit chaque constat en conséquence métier, sans changer sa gravité : un client connecté peut consulter les factures des autres.",
         "difficulty": "medium",
         "tags": [
           "synthese-executive",
-          "redaction"
+          "dirigeant"
         ]
       },
       {
@@ -226,20 +226,20 @@
         ]
       },
       {
-        "id": "q6",
-        "question": "Selon le tableau comparatif du chapitre, où doit-on placer la sortie brute complète de sqlmap ?",
+        "id": "q10",
+        "question": "Pourquoi le chapitre 2 recommande-t-il d'indiquer l'adresse source du testeur dans le périmètre ?",
         "options": [
-          "Dans le corps du rapport, juste après le titre",
-          "Dans la synthèse exécutive",
-          "En annexe technique",
-          "Nulle part, elle doit être supprimée"
+          "Pour que le client puisse facturer la bande passante utilisée",
+          "Parce que la loi impose de publier cette adresse",
+          "Pour permettre au client de distinguer dans ses journaux les actions du testeur de celles d'un éventuel attaquant réel",
+          "Pour que le pare-feu bloque le testeur après la mission"
         ],
         "correct": 2,
-        "explanation": "Le CompareTable indique explicitement que la sortie brute complète de sqlmap/burp/nmap va en annexe technique, pas dans le corps du rapport.",
+        "explanation": "Le chapitre explique que l'adresse source permet au client de distinguer, dans ses journaux, les actions du pentester de celles d'un attaquant réel agissant pendant la même période.",
         "difficulty": "medium",
         "tags": [
-          "annexes",
-          "corps-du-rapport"
+          "perimetre",
+          "methodologie"
         ]
       },
       {
@@ -279,7 +279,7 @@
     ]
   },
   "3": {
-    "title": "Quiz — Preuves de concept et CVSS",
+    "title": "Quiz — Preuves de concept et CVSS 4.0",
     "questions": [
       {
         "id": "q1",
@@ -314,23 +314,6 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Que doit obligatoirement contenir une preuve de concept (PoC) pour être considérée reproductible ?",
-        "options": [
-          "Une description générale du mécanisme de la faille",
-          "La requête ou commande exacte permettant de reproduire la faille, avec la réponse observée",
-          "Le nom de l'outil utilisé, sans détail de la commande",
-          "Le score CVSS uniquement"
-        ],
-        "correct": 1,
-        "explanation": "Le WarningCallout insiste : une PoC doit être copiable-collable telle quelle, avec la requête/commande exacte et la réponse observée.",
-        "difficulty": "easy",
-        "tags": [
-          "poc",
-          "reproductibilite"
-        ]
-      },
-      {
         "id": "q4",
         "question": "Que mesure la métrique CVSS « PR » (Privileges Required) ?",
         "options": [
@@ -340,46 +323,11 @@
           "L'impact sur la disponibilité du système"
         ],
         "correct": 2,
-        "explanation": "Le tableau des métriques CVSS indique que PR répond à la question : faut-il déjà un compte pour exploiter la faille ?",
+        "explanation": "Le tableau des onze métriques de base indique que PR répond à la question : faut-il déjà un compte, et avec quels droits, pour exploiter la faille ? La métrique existe en CVSS 3.1 comme en 4.0.",
         "difficulty": "medium",
         "tags": [
           "cvss",
           "metriques"
-        ]
-      },
-      {
-        "id": "q5",
-        "question": "Pourquoi le chapitre déconseille-t-il de calculer un score CVSS « à l'instinct » ?",
-        "options": [
-          "Parce que le calcul à l'instinct est illégal",
-          "Parce que seul le client a le droit de fixer le score",
-          "Parce que le score CVSS n'a aucune utilité dans un rapport",
-          "Parce qu'il faut toujours partir du vecteur explicite, généré par un calculateur officiel, pour rester vérifiable"
-        ],
-        "correct": 3,
-        "explanation": "Le TipCallout recommande d'utiliser un calculateur officiel (first.org) et d'inclure le vecteur exact dans le rapport pour justifier le chiffre.",
-        "difficulty": "medium",
-        "tags": [
-          "cvss",
-          "vecteur"
-        ]
-      },
-      {
-        "id": "q6",
-        "question": "Quel vecteur/score CVSS correspond, selon l'exemple du chapitre, à une injection SQL exploitable sans authentification, à distance, sans interaction utilisateur, et donnant accès complet à la base ?",
-        "options": [
-          "AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:H, environ 9.8",
-          "AV:L/AC:H/PR:H/UI:R/C:L/I:L/A:L, environ 2.1",
-          "AV:N/AC:H/PR:L/UI:R/C:H/I:N/A:N, environ 5.4",
-          "AV:P/AC:L/PR:N/UI:N/C:H/I:H/A:H, environ 7.5"
-        ],
-        "correct": 0,
-        "explanation": "Le CehCallout donne exactement ce vecteur (AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:H) pour un score proche de 9.8, niveau critique.",
-        "difficulty": "hard",
-        "tags": [
-          "cvss",
-          "vecteur",
-          "exemple"
         ]
       },
       {
@@ -392,7 +340,7 @@
           "Ne jamais inclure de score CVSS dans le rapport"
         ],
         "correct": 1,
-        "explanation": "Le chapitre liste explicitement cette confusion parmi les erreurs fréquentes : une faille « critique » sur un environnement de test isolé n'a pas le même impact métier qu'en production.",
+        "explanation": "Le chapitre 3 rappelle qu'une faille « Critique » sur un environnement de test isolé sans données réelles n'a pas le même impact qu'en production ; cela se documente avec les métriques d'environnement.",
         "difficulty": "hard",
         "tags": [
           "impact-metier",
@@ -400,20 +348,71 @@
         ]
       },
       {
-        "id": "q8",
-        "question": "Dans l'anatomie de la fiche de vulnérabilité présentée par le chapitre, quel élément vient juste après la description ?",
+        "id": "q9",
+        "question": "Quel score CVSS 4.0 obtient l'injection SQL du chapitre 3, exploitable à distance sans compte ni interaction et donnant un contrôle total de la base (vecteur CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N) ?",
         "options": [
-          "Les recommandations générales",
-          "La page de garde",
-          "La preuve de concept (PoC)",
-          "Le glossaire"
+          "9.8 Critique, comme en CVSS 3.1",
+          "9.3 Critique",
+          "10.0 Critique",
+          "8.7 Élevée"
+        ],
+        "correct": 1,
+        "explanation": "Le chapitre donne 9.3 (Critique) en CVSS-B pour ce vecteur, contre 9.8 en CVSS 3.1 : les scores ne se convertissent pas mécaniquement.",
+        "difficulty": "hard",
+        "tags": [
+          "cvss-4",
+          "vecteur"
+        ]
+      },
+      {
+        "id": "q10",
+        "question": "Par quoi la métrique Scope (S) de CVSS 3.1 est-elle remplacée en CVSS 4.0 ?",
+        "options": [
+          "Par la métrique Attack Requirements (AT)",
+          "Par la métrique de menace Exploit Maturity (E)",
+          "Par des impacts séparés sur le système vulnérable (VC, VI, VA) et sur les systèmes suivants (SC, SI, SA)",
+          "Elle est conservée sans changement"
         ],
         "correct": 2,
-        "explanation": "L'ordre donné par le chapitre est : titre, sévérité/CVSS, description, preuve de concept, impact, recommandation.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre explique que Scope disparaît : on note séparément l'impact sur le système vulnérable et sur les systèmes suivants, par exemple SC et SI pour le navigateur de la victime d'une XSS.",
+        "difficulty": "medium",
         "tags": [
-          "fiche-vulnerabilite",
-          "structure"
+          "cvss-4",
+          "correspondance-3-1"
+        ]
+      },
+      {
+        "id": "q11",
+        "question": "En CVSS 4.0, quelle est la différence entre AC (Attack Complexity) et AT (Attack Requirements) ?",
+        "options": [
+          "AC mesure les protections que l'attaquant doit contourner, AT les conditions de déploiement qu'il ne contrôle pas",
+          "AC concerne les attaques réseau, AT les attaques physiques",
+          "Ce sont deux noms de la même métrique",
+          "AT mesure le nombre d'attaquants nécessaires"
+        ],
+        "correct": 0,
+        "explanation": "Selon le chapitre, AC mesure désormais les protections actives à contourner (ASLR, chiffrement) et AT les circonstances à réunir, comme gagner une course critique.",
+        "difficulty": "hard",
+        "tags": [
+          "cvss-4",
+          "metriques"
+        ]
+      },
+      {
+        "id": "q12",
+        "question": "Que signifie la mention « CVSS-BE 7.1 » dans une fiche de vulnérabilité ?",
+        "options": [
+          "Que le score a été calculé avec CVSS 3.1 en mode étendu",
+          "Que le score combine les métriques de base et d'environnement du client",
+          "Que la faille est exploitée activement",
+          "Que le score est une estimation à l'instinct"
+        ],
+        "correct": 1,
+        "explanation": "La nomenclature CVSS 4.0 indique les groupes utilisés : B pour Base, T pour Threat, E pour Environmental. CVSS-BE signifie base et environnement.",
+        "difficulty": "medium",
+        "tags": [
+          "cvss-4",
+          "nomenclature"
         ]
       }
     ]
@@ -471,20 +470,20 @@
         ]
       },
       {
-        "id": "q4",
-        "question": "Que désigne le « containment » dans la réponse à incident ?",
+        "id": "q9",
+        "question": "Une entité importante au sens de NIS2 a connaissance d'un incident important. Quelles sont ses échéances, selon le chapitre 4 ?",
         "options": [
-          "Supprimer définitivement la cause de l'incident",
-          "Arrêter la propagation de l'incident",
-          "Corriger durablement la vulnérabilité exploitée",
-          "Notifier la CNIL et les clients concernés"
+          "Notification unique sous 72 heures",
+          "Alerte précoce sous 24 heures, notification sous 72 heures, rapport final sous un mois",
+          "Rapport final sous 24 heures uniquement",
+          "Aucune obligation si l'incident est confiné"
         ],
         "correct": 1,
-        "explanation": "Le CehCallout distingue containment (arrêter la propagation), éradication (supprimer la cause) et remédiation (corriger durablement).",
+        "explanation": "Le LegalCallout et le tableau des délais rappellent l'article 23 de NIS2 : alerte précoce sous 24 heures, notification sous 72 heures, rapport final au plus tard un mois après.",
         "difficulty": "medium",
         "tags": [
-          "containment",
-          "reponse-incident"
+          "nis2",
+          "notification"
         ]
       },
       {
@@ -522,20 +521,20 @@
         ]
       },
       {
-        "id": "q7",
-        "question": "Quelle est la différence fondamentale entre un rapport d'incident et un runbook, selon le tableau comparatif du chapitre ?",
+        "id": "q10",
+        "question": "Pourquoi écrit-on hxxps://portail-societe-fr[.]com plutôt que l'URL réelle dans un tableau d'IOC ?",
         "options": [
-          "Le rapport est un document vivant, le runbook est figé une fois validé",
-          "Le rapport est écrit après l'incident et figé, le runbook est écrit avant et mis à jour en continu",
-          "Le runbook est destiné uniquement à la direction, le rapport à l'équipe technique",
-          "Les deux documents sont interchangeables et suivent les mêmes règles"
+          "Pour respecter une norme typographique",
+          "Pour neutraliser le lien et éviter qu'on clique dessus par erreur ou qu'un logiciel le rende actif",
+          "Pour masquer l'IOC aux autres équipes",
+          "Parce que le protocole HTTPS est interdit dans un rapport"
         ],
         "correct": 1,
-        "explanation": "Le CompareTable oppose clairement : rapport écrit après l'incident et figé une fois validé, runbook écrit et maintenu avant l'incident, mis à jour en continu.",
-        "difficulty": "medium",
+        "explanation": "Le chapitre 4 décrit la neutralisation (defanging) : hxxp et crochets autour des points empêchent qu'un lien malveillant soit cliquable dans un PDF ou un courriel.",
+        "difficulty": "easy",
         "tags": [
-          "runbook",
-          "rapport-incident"
+          "ioc",
+          "defanging"
         ]
       },
       {
@@ -593,20 +592,20 @@
         ]
       },
       {
-        "id": "q3",
-        "question": "Quel est l'avantage principal de rédiger un rapport en Markdown plutôt que directement en Word, selon le chapitre ?",
+        "id": "q9",
+        "question": "À quoi sert l'option --reference-doc de Pandoc lors d'un export en Word ?",
         "options": [
-          "Il se convertit automatiquement en score CVSS",
-          "Il peut être versionné dans Git comme du code, avec un historique clair des révisions",
-          "Il empêche toute modification après livraison",
-          "Il est illisible sans outil propriétaire"
+          "À vérifier l'orthographe du rapport",
+          "À appliquer les styles d'un modèle .docx, par exemple la charte du cabinet ou du client",
+          "À chiffrer le document produit",
+          "À convertir le PDF en Markdown"
         ],
         "correct": 1,
-        "explanation": "Le TipCallout souligne cet avantage souvent sous-estimé : le versionnage Git, précieux lors des relectures avant livraison finale.",
-        "difficulty": "easy",
+        "explanation": "Le chapitre 5 montre que --reference-doc applique les styles d'un modèle .docx, généré à partir du modèle par défaut puis personnalisé.",
+        "difficulty": "medium",
         "tags": [
-          "markdown",
-          "outils"
+          "pandoc",
+          "gabarit"
         ]
       },
       {
@@ -644,20 +643,20 @@
         ]
       },
       {
-        "id": "q6",
-        "question": "Par quoi une restitution orale doit-elle commencer, selon le chapitre ?",
+        "id": "q10",
+        "question": "Pourquoi le chapitre 5 déconseille-t-il d'utiliser Serpico pour un usage réel ?",
         "options": [
-          "Le détail technique de la vulnérabilité la plus complexe",
-          "La liste complète des outils utilisés",
-          "La facture de la mission",
-          "Le niveau de risque global"
+          "Parce qu'il est payant",
+          "Parce qu'il n'est plus maintenu et ne reçoit plus de correctifs de sécurité, alors qu'il stockerait des données très sensibles",
+          "Parce qu'il ne produit que du PDF",
+          "Parce qu'il est réservé aux SOC"
         ],
-        "correct": 3,
-        "explanation": "Le chapitre recommande d'ouvrir par le niveau de risque global : l'auditoire a besoin du verdict avant les preuves.",
+        "correct": 1,
+        "explanation": "Serpico n'est plus maintenu depuis des années ; une plateforme de reporting stocke les informations les plus sensibles d'un client, il faut donc préférer des outils maintenus comme Dradis, SysReptor ou Ghostwriter.",
         "difficulty": "easy",
         "tags": [
-          "restitution-orale",
-          "presentation"
+          "outils",
+          "obsolescence"
         ]
       },
       {

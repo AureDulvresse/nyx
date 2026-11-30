@@ -1,0 +1,61 @@
+{
+  "1": [
+    {
+      "title": "NIST — The NIST Cybersecurity Framework (CSF) 2.0 (CSWP 29)",
+      "url": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "type": "pdf"
+    },
+    {
+      "title": "IIA — The IIA's Three Lines Model (2020)",
+      "url": "https://www.theiia.org/en/content/position-papers/2020/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense/",
+      "type": "article"
+    }
+  ],
+  "2": [
+    {
+      "title": "ISO — ISO/IEC 27001, présentation officielle",
+      "url": "https://www.iso.org/standard/27001",
+      "type": "link"
+    }
+  ],
+  "3": [
+    {
+      "title": "ANSSI et AMRAE — Maîtrise du risque numérique, l'atout confiance",
+      "url": "https://cyber.gouv.fr/sites/default/files/2019/11/anssi_amrae-guide-maitrise_risque_numerique-atout_confiance.pdf",
+      "type": "pdf"
+    }
+  ],
+  "4": [
+    {
+      "title": "ANSSI — Guide EBIOS Risk Manager, version 1.5 (2024)",
+      "url": "https://cyber.gouv.fr/sites/default/files/document/20240901_Guide-EBIOS-RM-V1.5.pdf",
+      "type": "pdf"
+    }
+  ],
+  "5": [
+    {
+      "title": "NIST SP 800-50 Rev. 1 — Building a Cybersecurity and Privacy Learning Program",
+      "url": "https://csrc.nist.gov/pubs/sp/800/50/r1/final",
+      "type": "pdf"
+    },
+    {
+      "title": "ANSSI — SecNumacadémie, MOOC de sensibilisation",
+      "url": "https://secnumacademie.gouv.fr/",
+      "type": "link"
+    }
+  ],
+  "6": [
+    {
+      "title": "ENISA — Good Practices for Supply Chain Cybersecurity",
+      "url": "https://www.enisa.europa.eu/publications/good-practices-for-supply-chain-cybersecurity",
+      "type": "article"
+    }
+  ],
+  "7": [
+    {
+      "title": "NIST SP 800-55 Vol. 1 — Measurement Guide for Information Security",
+      "url": "https://csrc.nist.gov/pubs/sp/800/55/v1/final",
+      "type": "pdf"
+    }
+  ]
+}

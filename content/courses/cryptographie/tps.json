@@ -10,22 +10,22 @@
     "steps": [
       {
         "title": "Chiffrer un fichier en AES-256",
-        "description": "Chiffre un fichier texte avec une clé symétrique.",
+        "description": "Objectif : protéger le contenu de `secret.txt` avec un chiffrement symétrique. À faire : vérifie d’abord que le fichier d’exercice existe et ne contient aucune donnée réelle ; OpenSSL demande une phrase secrète et écrit le résultat dans `secret.enc`. À observer : le fichier chiffré ne doit pas être lisible comme le texte source. Garde la phrase secrète séparément et ne la partage pas.",
         "code": "openssl enc -aes-256-cbc -salt -in secret.txt -out secret.enc"
       },
       {
         "title": "Déchiffrer le fichier",
-        "description": "Retrouve le contenu original avec la même clé.",
+        "description": "Objectif : vérifier qu’un fichier chiffré peut être restauré avec la même phrase secrète. À faire : déchiffre `secret.enc` vers un nouveau fichier, puis compare ce fichier au texte source. À observer : les contenus doivent être identiques ; une erreur indique souvent une phrase secrète différente ou un fichier incomplet. Ne remplace pas l’original pendant le test.",
         "code": "openssl enc -d -aes-256-cbc -in secret.enc -out secret_dechiffre.txt"
       },
       {
         "title": "Générer une paire de clés RSA",
-        "description": "Crée une clé privée puis extrait la clé publique correspondante.",
+        "description": "Objectif : produire une paire asymétrique composée d’une clé privée et d’une clé publique liée. À faire : crée les deux fichiers avec OpenSSL ; la clé privée reste secrète et la clé publique peut être distribuée. À observer : vérifie que les deux fichiers ont été créés et distingue leurs rôles ; ne publie jamais `cle_privee.pem`.",
         "code": "openssl genrsa -out cle_privee.pem 2048 && openssl rsa -in cle_privee.pem -pubout -out cle_publique.pem"
       },
       {
         "title": "Générer un certificat auto-signé",
-        "description": "Crée un certificat X.509 auto-signé valable 365 jours.",
+        "description": "Objectif : créer un certificat X.509 de démonstration signé par sa propre clé. À faire : renseigne les champs demandés et produis le certificat à partir de la clé privée créée précédemment. À observer : un certificat auto-signé permet d’étudier son contenu, mais les navigateurs et clients ne lui font pas confiance par défaut ; vérifie notamment son sujet et sa période de validité.",
         "code": "openssl req -x509 -new -key cle_privee.pem -days 365 -out certificat.pem"
       }
     ]

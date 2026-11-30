@@ -1,0 +1,302 @@
+[
+  {
+    "id": "securite-bdd-001",
+    "chapter": 1,
+    "front": "Six familles de menaces sur une base de données",
+    "back": "Exposition directe, abus de l'application (injection), identifiants valides, menace interne, vol hors ligne (disque, sauvegarde), destruction/extorsion."
+  },
+  {
+    "id": "securite-bdd-002",
+    "chapter": 1,
+    "front": "Trois niveaux de restriction réseau d'une base",
+    "back": "1) Écoute du service (listen_addresses, bind-address, bindIp) ; 2) filtrage réseau (pare-feu, groupes de sécurité) ; 3) contrôle d'accès du moteur (pg_hba.conf, comptes utilisateur@hôte)."
+  },
+  {
+    "id": "securite-bdd-003",
+    "chapter": 1,
+    "front": "pg_hba.conf : règle de lecture",
+    "back": "Lu de haut en bas, la première ligne qui correspond s'applique ; aucune correspondance = refus. En production : local et hostssl, jamais trust ni password."
+  },
+  {
+    "id": "securite-bdd-004",
+    "chapter": 1,
+    "front": "Piège Docker -p 5432:5432",
+    "back": "Publie sur toutes les interfaces et contourne souvent ufw/firewalld. Utiliser -p 127.0.0.1:5432:5432 ou un réseau Docker interne."
+  },
+  {
+    "id": "securite-bdd-005",
+    "chapter": 1,
+    "front": "Vérifier pg_hba.conf avant rechargement",
+    "back": "SELECT line_number, auth_method, error FROM pg_hba_file_rules; puis SELECT pg_reload_conf();"
+  },
+  {
+    "id": "securite-bdd-006",
+    "chapter": 1,
+    "front": "Valeur effective d'un paramètre PostgreSQL",
+    "back": "Vue pg_settings (setting, source, sourcefile) : tient compte de postgresql.auto.conf, ALTER ROLE ... SET et ligne de commande."
+  },
+  {
+    "id": "securite-bdd-007",
+    "chapter": 1,
+    "front": "Rôles PostgreSQL donnant accès à l'hôte",
+    "back": "pg_execute_server_program, pg_read_server_files, pg_write_server_files : ne les accorder à personne sans raison."
+  },
+  {
+    "id": "securite-bdd-008",
+    "chapter": 2,
+    "front": "Pourquoi md5 est abandonné dans PostgreSQL",
+    "back": "La valeur stockée équivaut au mot de passe pour le protocole md5 et MD5 est rapide/cassé. Déprécié depuis PostgreSQL 18."
+  },
+  {
+    "id": "securite-bdd-009",
+    "chapter": 2,
+    "front": "Ordre de migration md5 → SCRAM",
+    "back": "1) password_encryption = scram-sha-256 ; 2) redéfinir chaque mot de passe ; 3) remplacer md5 par scram-sha-256 dans pg_hba.conf."
+  },
+  {
+    "id": "securite-bdd-010",
+    "chapter": 2,
+    "front": "SCRAM-SHA-256 en trois propriétés",
+    "back": "Défi-réponse avec nonces (pas de rejeu), valeur stockée dérivée par PBKDF2 (non réutilisable), authentification mutuelle. -PLUS ajoute le channel binding TLS."
+  },
+  {
+    "id": "securite-bdd-011",
+    "chapter": 2,
+    "front": "cert vs clientcert=verify-full",
+    "back": "cert : le certificat seul authentifie (CN = rôle). scram-sha-256 clientcert=verify-full : certificat ET mot de passe (deux facteurs)."
+  },
+  {
+    "id": "securite-bdd-012",
+    "chapter": 2,
+    "front": "Méthode ldap de PostgreSQL : précaution",
+    "back": "Le mot de passe arrive en clair au serveur puis part vers l'annuaire : hostssl côté client et ldaps/StartTLS côté annuaire."
+  },
+  {
+    "id": "securite-bdd-013",
+    "chapter": 2,
+    "front": "Identifiants dynamiques",
+    "back": "Vault/OpenBao crée un rôle temporaire (ex. 1 h) par instance puis le supprime : plus de mot de passe permanent, attribution précise dans les journaux."
+  },
+  {
+    "id": "securite-bdd-014",
+    "chapter": 2,
+    "front": "Rotation MySQL sans interruption",
+    "back": "ALTER USER ... IDENTIFIED BY 'nouveau' RETAIN CURRENT PASSWORD ; puis ALTER USER ... DISCARD OLD PASSWORD."
+  },
+  {
+    "id": "securite-bdd-015",
+    "chapter": 3,
+    "front": "Modèle de rôles type",
+    "back": "Propriétaire NOLOGIN, migrateur (CI/CD, SET ROLE), groupe rw de l'application, groupe ro du reporting (vues), administrateurs nominatifs."
+  },
+  {
+    "id": "securite-bdd-016",
+    "chapter": 3,
+    "front": "ALTER DEFAULT PRIVILEGES",
+    "back": "Définit les droits accordés automatiquement aux futurs objets créés par un rôle dans un schéma ; GRANT ON ALL TABLES ne couvre que l'existant."
+  },
+  {
+    "id": "securite-bdd-017",
+    "chapter": 3,
+    "front": "Exceptions de la Row-Level Security",
+    "back": "Superutilisateurs, rôles BYPASSRLS, propriétaire de la table sauf FORCE ROW LEVEL SECURITY. Les contraintes d'unicité peuvent révéler des lignes invisibles."
+  },
+  {
+    "id": "securite-bdd-018",
+    "chapter": 3,
+    "front": "RLS : USING vs WITH CHECK",
+    "back": "USING filtre les lignes existantes (SELECT, UPDATE, DELETE) ; WITH CHECK valide les lignes écrites (INSERT, UPDATE)."
+  },
+  {
+    "id": "securite-bdd-019",
+    "chapter": 3,
+    "front": "security_barrier / security_invoker",
+    "back": "security_barrier : empêche une fonction utilisateur d'être évaluée avant le filtre de la vue. security_invoker (PG15+) : droits et RLS de l'appelant."
+  },
+  {
+    "id": "securite-bdd-020",
+    "chapter": 3,
+    "front": "Sécuriser une fonction SECURITY DEFINER",
+    "back": "SET search_path = pg_catalog, schema, pg_temp ; noms qualifiés ; REVOKE EXECUTE ... FROM PUBLIC ; GRANT au seul rôle prévu."
+  },
+  {
+    "id": "securite-bdd-021",
+    "chapter": 3,
+    "front": "SQL dynamique sûr en PL/pgSQL",
+    "back": "Liste blanche + format('... %I', ident) pour les identifiants ; EXECUTE ... USING pour les valeurs. Jamais de concaténation."
+  },
+  {
+    "id": "securite-bdd-022",
+    "chapter": 4,
+    "front": "Valeurs de sslmode",
+    "back": "prefer : rien de garanti ; require : chiffré sans vérifier le serveur ; verify-ca : autorité vérifiée ; verify-full : autorité + nom d'hôte (la seule contre l'homme du milieu)."
+  },
+  {
+    "id": "securite-bdd-023",
+    "chapter": 4,
+    "front": "Nouveautés TLS PostgreSQL 17/18/19",
+    "back": "17 : négociation TLS directe (sslnegotiation=direct) ; 18 : ssl_tls13_ciphers, ssl_groups (X25519) ; 19 : SNI côté serveur."
+  },
+  {
+    "id": "securite-bdd-024",
+    "chapter": 4,
+    "front": "Quatre niveaux de chiffrement au repos",
+    "back": "Volume (vol de disque), TDE (copie de fichiers/sauvegardes), colonne (même contre le DBA si clé hors base), applicatif (base jamais en clair)."
+  },
+  {
+    "id": "securite-bdd-025",
+    "chapter": 4,
+    "front": "TDE ne protège pas contre…",
+    "back": "L'injection SQL, un compte volé, un DBA malveillant : le moteur déchiffre pour quiconque a les droits."
+  },
+  {
+    "id": "securite-bdd-026",
+    "chapter": 4,
+    "front": "Chiffrement d'enveloppe",
+    "back": "Données chiffrées par une DEK ; DEK chiffrée par la KEK qui reste dans le KMS/HSM. Rotation légère, chaque usage journalisé."
+  },
+  {
+    "id": "securite-bdd-027",
+    "chapter": 4,
+    "front": "Certificat TDE SQL Server",
+    "back": "À sauvegarder (avec sa clé privée) dès l'activation, séparément : sans lui, les sauvegardes sont irrécupérables."
+  },
+  {
+    "id": "securite-bdd-028",
+    "chapter": 4,
+    "front": "Piège pgcrypto",
+    "back": "Une clé écrite dans la requête apparaît dans les journaux, pg_stat_statements et pg_stat_activity : la passer en paramètre ou chiffrer côté application."
+  },
+  {
+    "id": "securite-bdd-029",
+    "chapter": 5,
+    "front": "Journal technique vs audit vs supervision",
+    "back": "Technique : diagnostiquer (DBA). Audit : prouver qui a fait quoi (sécurité, conformité). Supervision/DAM : détecter en temps réel (SOC)."
+  },
+  {
+    "id": "securite-bdd-030",
+    "chapter": 5,
+    "front": "pgAudit : session vs objet",
+    "back": "Session : classes (READ, WRITE, ROLE, DDL...) via pgaudit.log. Objet : rôle d'audit (pgaudit.role) à qui l'on accorde les privilèges à tracer sur des tables précises."
+  },
+  {
+    "id": "securite-bdd-031",
+    "chapter": 5,
+    "front": "Audit natif par moteur",
+    "back": "PostgreSQL : pgAudit ; MySQL : Enterprise Audit (commercial) ou Percona audit_log_filter ; MariaDB : server_audit ; SQL Server : SQL Server Audit ; MongoDB : Enterprise/Atlas."
+  },
+  {
+    "id": "securite-bdd-032",
+    "chapter": 5,
+    "front": "Protéger les journaux contre le DBA",
+    "back": "Envoi immédiat hors du serveur, stockage immuable, alerte sur désactivation de l'audit et sur silence d'une source, NTP."
+  },
+  {
+    "id": "securite-bdd-033",
+    "chapter": 5,
+    "front": "Signal d'injection SQL dans les journaux",
+    "back": "Rafale d'erreurs SQLSTATE 42601 (syntaxe), 42883, 42703 ou 22P02 provenant du compte applicatif."
+  },
+  {
+    "id": "securite-bdd-034",
+    "chapter": 5,
+    "front": "Honeytoken en base",
+    "back": "Table ou ligne leurre jamais utilisée légitimement, tracée par l'audit objet : toute lecture déclenche une alerte quasi sans faux positif."
+  },
+  {
+    "id": "securite-bdd-035",
+    "chapter": 5,
+    "front": "Trois architectures DAM",
+    "back": "Agent local, capture réseau (aveugle aux connexions locales et au TLS), audit natif collecté par une plateforme externe (ex. Database Activity Streams)."
+  },
+  {
+    "id": "securite-bdd-036",
+    "chapter": 6,
+    "front": "RPO et RTO",
+    "back": "RPO : perte de données maximale acceptable (en temps). RTO : durée d'interruption maximale acceptable. Décidés par le métier."
+  },
+  {
+    "id": "securite-bdd-037",
+    "chapter": 6,
+    "front": "Réplication ≠ sauvegarde",
+    "back": "Un DROP TABLE ou un chiffrement logique se réplique immédiatement ; la réplication ne protège que contre la panne matérielle."
+  },
+  {
+    "id": "securite-bdd-038",
+    "chapter": 6,
+    "front": "PITR",
+    "back": "Sauvegarde physique + archivage continu des journaux (WAL, binlogs) : restauration à un instant précis (recovery_target_time, mysqlbinlog --stop-datetime, STOPAT)."
+  },
+  {
+    "id": "securite-bdd-039",
+    "chapter": 6,
+    "front": "Règle 3-2-1-1-0",
+    "back": "3 copies, 2 supports, 1 hors site, 1 hors ligne ou immuable, 0 erreur aux tests de restauration."
+  },
+  {
+    "id": "securite-bdd-040",
+    "chapter": 6,
+    "front": "Sauvegarde hors de portée de l'attaquant",
+    "back": "Compte en écriture seule (PutObject), modèle pull, identités séparées avec MFA, Object Lock en mode compliance, copie hors ligne."
+  },
+  {
+    "id": "securite-bdd-041",
+    "chapter": 6,
+    "front": "Quatre vérifications d'un test de restauration",
+    "back": "Lisibilité (empreinte, pg_verifybackup, RESTORE VERIFYONLY), restauration sur infra propre, intégrité (pg_amcheck, DBCC CHECKDB, comptages), respect du RTO."
+  },
+  {
+    "id": "securite-bdd-042",
+    "chapter": 6,
+    "front": "Restaurer après une compromission",
+    "back": "Dater l'intrusion grâce à l'audit externalisé, choisir une sauvegarde antérieure, puis contrôler rôles, fonctions SECURITY DEFINER, extensions et politiques."
+  },
+  {
+    "id": "securite-bdd-043",
+    "chapter": 7,
+    "front": "Durcissement MongoDB essentiel",
+    "back": "security.authorization: enabled, bindIp interne, SCRAM-SHA-256/X.509, rôles minimaux (readWrite sur une base), requireTLS, javascriptEnabled: false si inutile."
+  },
+  {
+    "id": "securite-bdd-044",
+    "chapter": 7,
+    "front": "Injection d'opérateurs NoSQL",
+    "back": "Un objet {\"$ne\": null} envoyé à la place d'une chaîne contourne un filtre. Correctif : validation de type, rejet des clés en $, sanitizeFilter ; la base limite l'impact."
+  },
+  {
+    "id": "securite-bdd-045",
+    "chapter": 7,
+    "front": "Redis : durcissement",
+    "back": "protected-mode, bind interne, ACL par application (préfixes de clés, -@dangerous), utilisateur default désactivé, TLS."
+  },
+  {
+    "id": "securite-bdd-046",
+    "chapter": 7,
+    "front": "Responsabilité partagée (base managée)",
+    "back": "Fournisseur : matériel, OS, binaires, correctifs. Client : exposition, comptes, droits, chiffrement et clés, instantanés, audit."
+  },
+  {
+    "id": "securite-bdd-047",
+    "chapter": 7,
+    "front": "Erreurs cloud classiques",
+    "back": "Instance PubliclyAccessible + groupe ouvert, instantané public, chiffrement non activé à la création, mot de passe maître partagé, Atlas 0.0.0.0/0."
+  },
+  {
+    "id": "securite-bdd-048",
+    "chapter": 7,
+    "front": "Anonymisation vs pseudonymisation",
+    "back": "Anonymisation : irréversible, hors RGPD (considérant 26). Pseudonymisation : réidentifiable avec une information conservée à part (art. 4(5)), reste une donnée personnelle."
+  },
+  {
+    "id": "securite-bdd-049",
+    "chapter": 7,
+    "front": "Pseudonymiser un e-mail",
+    "back": "HMAC-SHA256(clé secrète, email) : stable pour les jointures, non recalculable sans la clé, contrairement à un SHA-256 simple."
+  },
+  {
+    "id": "securite-bdd-050",
+    "chapter": 7,
+    "front": "Masquage dynamique : limite",
+    "back": "Masque l'affichage mais pas les filtres : un WHERE successif permet d'inférer les valeurs. Ce n'est pas une frontière de sécurité."
+  }
+]

@@ -151,7 +151,7 @@ Utiliser des nombres premiers trop petits, générés de façon prévisible, ou 
     { a: "Nombres premiers générés par un générateur aléatoire faible", b: "Les clés deviennent prévisibles et factorisables" },
     { a: "Réutilisation d'un nombre premier entre deux clés différentes", b: "Le PGCD des deux modules révèle le facteur commun, cassant les deux clés" },
     { a: "Exposant public trop petit mal utilisé (e=3 sans padding)", b: "Attaque de Håstad permettant de retrouver le message clair" },
-    { a: "Absence de padding sécurisé (ex: OAEP)", b: "Vulnérabilité à des attaques adaptatives sur le texte chiffré (Bleichenbacher, ROBOT)" },
+    { a: "Absence de padding sécurisé (ex. : OAEP)", b: "Vulnérabilité à des attaques adaptatives sur le texte chiffré (Bleichenbacher, ROBOT)" },
     { a: "Premiers générés avec une structure particulière", b: "Factorisation rapide, comme la faille ROCA (CVE-2017-15361) des puces Infineon" },
     { a: "Même nonce réutilisé pour deux signatures ECDSA", b: "La clé privée se calcule directement à partir des deux signatures" },
 ]}

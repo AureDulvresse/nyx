@@ -1,0 +1,801 @@
+{
+  "4": {
+    "title": "Défendre un budget sécurité avec un ROSI",
+    "environment": "Réflexion guidée (sans terminal) — cas Likouala Transports",
+    "requiresTerminal": false,
+    "objectives": [
+      "Construire la perte unitaire (SLE) et la perte annuelle attendue (ALE) d'un scénario",
+      "Calculer et comparer le ROSI de deux mesures, puis tester sa sensibilité",
+      "Présenter un arbitrage honnête et choisir un prestataire avec une grille pondérée"
+    ],
+    "steps": [
+      {
+        "title": "Chiffrer le coût du risque",
+        "description": "Objectif : passer d'un scénario à une perte annuelle attendue. Action : Cas Likouala Transports, transporteur routier de 180 salariés basé à Pointe-Noire. Scénario redouté : un rançongiciel bloque le suivi des camions et la facturation. Hypothèses centrales validées avec la direction financière : arrêt d'activité 250 000 EUR, réponse à incident et reconstruction 100 000 EUR, pénalités clients 30 000 EUR, juridique et communication 20 000 EUR ; taux annuel d'occurrence (ARO) 0,25. Repère ce qui entre dans le SLE, puis calcule l'ALE. Résultat attendu : un montant annuel que la direction financière peut comparer au coût des mesures.",
+        "tags": [
+          "cout-du-risque"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les coûts qui composent la perte unitaire, puis calcule la perte annuelle attendue.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "sle",
+              "prompt": "Quels éléments font partie du SLE de ce scénario ?",
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "arret",
+                  "label": "Marge perdue pendant l'arrêt des camions"
+                },
+                {
+                  "id": "reponse",
+                  "label": "Prestataire de réponse à incident et reconstruction"
+                },
+                {
+                  "id": "penalites",
+                  "label": "Pénalités versées aux clients"
+                },
+                {
+                  "id": "prime",
+                  "label": "Prime annuelle de l'assurance cyber"
+                },
+                {
+                  "id": "edr",
+                  "label": "Licence annuelle d'un EDR envisagé"
+                }
+              ],
+              "correctOptionIds": [
+                "arret",
+                "reponse",
+                "penalites"
+              ],
+              "hints": [
+                "Demande-toi : ce montant est-il dépensé parce que l'attaque a eu lieu ?"
+              ],
+              "tags": [
+                "cout-du-risque"
+              ],
+              "explanation": "Le SLE additionne ce que coûte une occurrence de l'incident. La prime d'assurance et la licence d'un outil sont des coûts de traitement du risque, pas des pertes (chapitre 4)."
+            },
+            {
+              "id": "ale",
+              "prompt": "Quelle est l'ALE du scénario ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "25 000 EUR"
+                },
+                {
+                  "id": "b",
+                  "label": "100 000 EUR"
+                },
+                {
+                  "id": "c",
+                  "label": "400 000 EUR"
+                },
+                {
+                  "id": "d",
+                  "label": "1 600 000 EUR"
+                }
+              ],
+              "correctOptionIds": [
+                "b"
+              ],
+              "hints": [
+                "Additionne d'abord les quatre postes, puis multiplie par l'ARO."
+              ],
+              "tags": [
+                "cout-du-risque"
+              ],
+              "explanation": "SLE = 250 000 + 100 000 + 30 000 + 20 000 = 400 000 EUR ; ALE = SLE × ARO = 400 000 × 0,25 = 100 000 EUR par an."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Calculer le ROSI de deux mesures",
+        "description": "Objectif : comparer deux mesures avec la formule ROSI = (ALE × taux de réduction − coût) / coût. Action : mesure A, MFA généralisée et durcissement des accès distants, 20 000 EUR par an, réduction estimée de 50 % ; mesure B, EDR managé 24/7, 60 000 EUR par an, réduction estimée de 55 %. Résultat attendu : un ROSI pour chacune, positif ou négatif.",
+        "tags": [
+          "rosi"
+        ],
+        "exercise": {
+          "instructions": "Calcule le ROSI de chaque mesure avec l'ALE de l'étape précédente (100 000 EUR).",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "rosi-a",
+              "prompt": "ROSI de la mesure A ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "50 %"
+                },
+                {
+                  "id": "b",
+                  "label": "100 %"
+                },
+                {
+                  "id": "c",
+                  "label": "150 %"
+                },
+                {
+                  "id": "d",
+                  "label": "250 %"
+                }
+              ],
+              "correctOptionIds": [
+                "c"
+              ],
+              "hints": [
+                "Perte évitée = ALE × taux de réduction."
+              ],
+              "tags": [
+                "rosi"
+              ],
+              "explanation": "Perte évitée = 100 000 × 0,50 = 50 000 EUR ; ROSI = (50 000 − 20 000) / 20 000 = 1,5, soit 150 %."
+            },
+            {
+              "id": "rosi-b",
+              "prompt": "ROSI de la mesure B ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Environ −8 %"
+                },
+                {
+                  "id": "b",
+                  "label": "Environ +8 %"
+                },
+                {
+                  "id": "c",
+                  "label": "55 %"
+                },
+                {
+                  "id": "d",
+                  "label": "−45 %"
+                }
+              ],
+              "correctOptionIds": [
+                "a"
+              ],
+              "hints": [
+                "Le coût annuel de B dépasse-t-il la perte qu'elle évite ?"
+              ],
+              "tags": [
+                "rosi"
+              ],
+              "explanation": "Perte évitée = 100 000 × 0,55 = 55 000 EUR ; ROSI = (55 000 − 60 000) / 60 000 ≈ −0,083, soit environ −8 % : sur ce seul scénario, la mesure coûte un peu plus qu'elle n'évite."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Interpréter et tester la sensibilité",
+        "description": "Objectif : présenter le ROSI comme un outil de comparaison, pas comme une preuve. Action : refais le calcul de B si la fréquence double (ARO 0,5), puis choisis les conclusions défendables devant le comité. Résultat attendu : une recommandation nuancée, avec ses hypothèses.",
+        "tags": [
+          "rosi",
+          "cout-du-risque"
+        ],
+        "exercise": {
+          "instructions": "Teste l'hypothèse haute, puis retiens les conclusions honnêtes.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "sensibilite",
+              "prompt": "Avec un ARO de 0,5, que devient le ROSI de la mesure B ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Environ −8 %, il ne dépend pas de l'ARO"
+                },
+                {
+                  "id": "b",
+                  "label": "Environ 45 %"
+                },
+                {
+                  "id": "c",
+                  "label": "Environ 83 %"
+                },
+                {
+                  "id": "d",
+                  "label": "Environ 183 %"
+                }
+              ],
+              "correctOptionIds": [
+                "c"
+              ],
+              "hints": [
+                "Recalcule l'ALE avant la perte évitée."
+              ],
+              "tags": [
+                "rosi"
+              ],
+              "explanation": "ALE = 400 000 × 0,5 = 200 000 EUR ; perte évitée = 200 000 × 0,55 = 110 000 EUR ; ROSI = (110 000 − 60 000) / 60 000 ≈ 0,83. Un doublement de la fréquence renverse la conclusion : d'où l'intérêt d'une fourchette."
+            },
+            {
+              "id": "conclusions",
+              "prompt": "Quelles conclusions peux-tu présenter au comité ?",
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "prio",
+                  "label": "La mesure A est à financer en premier : elle est rentable même avec une hypothèse prudente"
+                },
+                {
+                  "id": "autres",
+                  "label": "La mesure B peut se justifier si l'on additionne d'autres scénarios qu'elle couvre (vol de données, fraude)"
+                },
+                {
+                  "id": "fourchette",
+                  "label": "Les résultats doivent être présentés en fourchette, avec leurs sources"
+                },
+                {
+                  "id": "additif",
+                  "label": "A et B ensemble réduisent le risque de 105 %, donc le risque disparaît"
+                },
+                {
+                  "id": "preuve",
+                  "label": "Le ROSI prouve que B est inutile"
+                }
+              ],
+              "correctOptionIds": [
+                "prio",
+                "autres",
+                "fourchette"
+              ],
+              "hints": [
+                "Méfie-toi des affirmations définitives et des additions de pourcentages."
+              ],
+              "tags": [
+                "rosi"
+              ],
+              "explanation": "Le ROSI compare des options sous hypothèses. Les réductions ne s'additionnent pas (la sécurité fonctionne en couches) et un ROSI négatif sur un scénario ne prouve pas qu'une mesure est inutile (chapitre 4)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Transférer et externaliser",
+        "description": "Objectif : compléter le traitement par l'assurance et le choix d'un prestataire. Action : la direction veut une assurance cyber et confier la surveillance à un MSSP. Résultat attendu : tu connais la condition d'indemnisation en France et tu sais lire une grille pondérée.",
+        "tags": [
+          "assurance-cyber",
+          "mssp",
+          "externalisation"
+        ],
+        "exercise": {
+          "instructions": "Réponds sur l'assurance, puis calcule le score pondéré d'une offre de MSSP.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "lopmi",
+              "prompt": "En France, depuis la LOPMI (2023), à quelle condition l'assurance indemnise-t-elle les pertes d'une cyberattaque ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Le paiement préalable de la rançon"
+                },
+                {
+                  "id": "b",
+                  "label": "Un dépôt de plainte dans les 72 heures suivant la connaissance de l'atteinte"
+                },
+                {
+                  "id": "c",
+                  "label": "Une notification à la CNIL dans les 24 heures"
+                },
+                {
+                  "id": "d",
+                  "label": "Un audit ANSSI dans le mois qui suit"
+                }
+              ],
+              "correctOptionIds": [
+                "b"
+              ],
+              "hints": [],
+              "tags": [
+                "assurance-cyber"
+              ],
+              "explanation": "L'article L. 12-10-1 du Code des assurances subordonne l'indemnisation au dépôt d'une plainte dans les 72 heures. Les règles diffèrent dans les autres pays (chapitre 4)."
+            },
+            {
+              "id": "grille",
+              "prompt": "Grille : couverture des cas d'usage (50 %), capacité de réponse (30 %), réversibilité (20 %). L'offre X obtient 4, 3 et 5. Quel est son score pondéré ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "3,4"
+                },
+                {
+                  "id": "b",
+                  "label": "3,9"
+                },
+                {
+                  "id": "c",
+                  "label": "4,0"
+                },
+                {
+                  "id": "d",
+                  "label": "12"
+                }
+              ],
+              "correctOptionIds": [
+                "b"
+              ],
+              "hints": [
+                "Multiplie chaque note par son poids, puis additionne."
+              ],
+              "tags": [
+                "mssp",
+                "externalisation"
+              ],
+              "explanation": "4 × 0,5 + 3 × 0,3 + 5 × 0,2 = 2 + 0,9 + 1 = 3,9. La grille pondérée évite de choisir sur le seul prix."
+            },
+            {
+              "id": "criteres",
+              "prompt": "Quels critères doivent peser dans le choix d'un MSSP ?",
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "rev",
+                  "label": "Réversibilité et propriété des règles de détection"
+                },
+                {
+                  "id": "qualif",
+                  "label": "Qualification ou certification du prestataire"
+                },
+                {
+                  "id": "reponse",
+                  "label": "Capacité de réponse réelle (isolement, astreinte)"
+                },
+                {
+                  "id": "prix",
+                  "label": "Le prix le plus bas, seul critère objectif"
+                },
+                {
+                  "id": "logo",
+                  "label": "La notoriété de ses clients affichés"
+                }
+              ],
+              "correctOptionIds": [
+                "rev",
+                "qualif",
+                "reponse"
+              ],
+              "hints": [],
+              "tags": [
+                "mssp",
+                "achats-securite"
+              ],
+              "explanation": "Le moins cher n'est pas forcément retenu : réversibilité, qualification et capacité de réponse déterminent ce que tu obtiens vraiment (chapitre 4)."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "7": {
+    "title": "Piloter les premières heures d'une crise cyber",
+    "environment": "Exercice sur table (sans terminal) — cas PortNet",
+    "requiresTerminal": false,
+    "objectives": [
+      "Reconnaître les critères qui font basculer un incident en crise",
+      "Répartir les rôles entre cellule stratégique et cellule opérationnelle",
+      "Prendre les premières décisions et rédiger une communication sans affirmation hasardeuse",
+      "Préparer un exercice de crise et son retour d'expérience"
+    ],
+    "steps": [
+      {
+        "title": "Incident ou crise ?",
+        "description": "Objectif : appliquer des critères de déclenchement fixés à l'avance. Action : Cas PortNet, opérateur logistique portuaire de 600 salariés. Lundi 6 h 40 : le serveur de fichiers et l'outil de planification des quais sont chiffrés sur deux sites, une note de rançon donne 48 heures. Parmi les signaux de la matinée, repère ceux qui relèvent d'une crise. Résultat attendu : une décision de déclenchement argumentée.",
+        "tags": [
+          "crise-cyber"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne les signaux qui justifient de déclencher la cellule de crise.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "criteres",
+              "prompt": "Quels signaux sont des critères de crise ?",
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "quais",
+                  "label": "Les quais ne peuvent plus être planifiés : une activité essentielle est arrêtée"
+                },
+                {
+                  "id": "ad",
+                  "label": "Des traces montrent une compromission de l'annuaire"
+                },
+                {
+                  "id": "fuite",
+                  "label": "Un site d'attaquants revendique des données clients"
+                },
+                {
+                  "id": "adware",
+                  "label": "Un poste a été infecté par un logiciel publicitaire, isolé automatiquement par l'EDR"
+                },
+                {
+                  "id": "phishing",
+                  "label": "Trois courriels d'hameçonnage ont été bloqués par la passerelle"
+                }
+              ],
+              "correctOptionIds": [
+                "quais",
+                "ad",
+                "fuite"
+              ],
+              "hints": [
+                "Le dispositif habituel suffit-il à traiter ce signal ?"
+              ],
+              "tags": [
+                "crise-cyber"
+              ],
+              "explanation": "Arrêt d'une activité essentielle, compromission de l'annuaire et fuite revendiquée dépassent les moyens habituels. Les deux autres signaux se traitent comme des incidents ordinaires (chapitre 7)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Organiser la cellule",
+        "description": "Objectif : séparer la décision de l'exécution. Action : associe chaque responsabilité au bon acteur, puis choisis le canal de convocation. Résultat attendu : chacun sait qui décide, qui exécute et qui fait le lien.",
+        "tags": [
+          "cellule-crise"
+        ],
+        "exercise": {
+          "instructions": "Associe les responsabilités aux acteurs, puis choisis comment convoquer la cellule.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "roles",
+              "prompt": "Qui porte chaque responsabilité ?",
+              "selection": "matching",
+              "options": [
+                {
+                  "id": "dg",
+                  "label": "Directeur général (cellule stratégique)"
+                },
+                {
+                  "id": "rssi",
+                  "label": "RSSI"
+                },
+                {
+                  "id": "com",
+                  "label": "Directrice de la communication"
+                },
+                {
+                  "id": "jur",
+                  "label": "Directeur juridique"
+                }
+              ],
+              "correctOptionIds": [
+                "dg",
+                "rssi",
+                "com",
+                "jur"
+              ],
+              "hints": [],
+              "tags": [
+                "cellule-crise"
+              ],
+              "explanation": "La cellule stratégique arbitre ; le RSSI traduit la technique en options ; le communicant propose une posture que les dirigeants choisissent ; le juridique tient les échéances (chapitre 7).",
+              "prompts": [
+                {
+                  "id": "p1",
+                  "label": "Arbitrer l'isolement des sites et des partenaires"
+                },
+                {
+                  "id": "p2",
+                  "label": "Traduire la situation technique en impacts et en options"
+                },
+                {
+                  "id": "p3",
+                  "label": "Proposer une posture de communication"
+                },
+                {
+                  "id": "p4",
+                  "label": "Suivre les délais de plainte et de notification"
+                }
+              ]
+            },
+            {
+              "id": "canal",
+              "prompt": "Comment convoquer la première réunion ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Par la messagerie de l'entreprise, avec accusé de réception"
+                },
+                {
+                  "id": "b",
+                  "label": "Par le canal de secours prévu dans l'annuaire de crise hors ligne"
+                },
+                {
+                  "id": "c",
+                  "label": "Par une publication sur l'intranet"
+                },
+                {
+                  "id": "d",
+                  "label": "On attend que la messagerie soit rétablie"
+                }
+              ],
+              "correctOptionIds": [
+                "b"
+              ],
+              "hints": [],
+              "tags": [
+                "cellule-crise"
+              ],
+              "explanation": "La messagerie peut être compromise ou lue par l'attaquant : la convocation passe par le canal de secours, avec l'annuaire de crise imprimé (chapitre 7)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Dérouler la première réunion",
+        "description": "Objectif : structurer la crise dans le temps. Action : remets dans l'ordre les phases de gestion de crise décrites par l'ANSSI, puis l'ordre du jour de la première réunion stratégique. Résultat attendu : une réunion de 45 minutes qui débouche sur des décisions.",
+        "tags": [
+          "decisions-crise",
+          "cellule-crise"
+        ],
+        "exercise": {
+          "instructions": "Classe les éléments dans l'ordre.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "phases",
+              "prompt": "Ordonne les phases de la crise (après la préparation).",
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "relancer",
+                  "label": "Relancer les activités métiers"
+                },
+                {
+                  "id": "alerter",
+                  "label": "Alerter, mobiliser, endiguer"
+                },
+                {
+                  "id": "lecons",
+                  "label": "Tirer les leçons et capitaliser"
+                },
+                {
+                  "id": "confiance",
+                  "label": "Maintenir la confiance et comprendre l'attaque"
+                }
+              ],
+              "correctOptionIds": [
+                "alerter",
+                "confiance",
+                "relancer",
+                "lecons"
+              ],
+              "hints": [],
+              "tags": [
+                "crise-cyber"
+              ],
+              "explanation": "Le guide de l'ANSSI enchaîne alerter-mobiliser-endiguer, maintenir la confiance et comprendre, relancer les activités, puis capitaliser (chapitre 7)."
+            },
+            {
+              "id": "odj",
+              "prompt": "Ordonne l'ordre du jour de la première réunion.",
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "decisions",
+                  "label": "Décisions immédiates : isolement, mode dégradé, soutiens, échéances"
+                },
+                {
+                  "id": "technique",
+                  "label": "Point de situation technique"
+                },
+                {
+                  "id": "orga",
+                  "label": "Organisation : prochaine réunion, relèves"
+                },
+                {
+                  "id": "metiers",
+                  "label": "Impacts métiers"
+                },
+                {
+                  "id": "com",
+                  "label": "Communication : posture et message interne"
+                }
+              ],
+              "correctOptionIds": [
+                "technique",
+                "metiers",
+                "decisions",
+                "com",
+                "orga"
+              ],
+              "hints": [],
+              "tags": [
+                "decisions-crise"
+              ],
+              "explanation": "On part des faits techniques et de leurs impacts métiers pour décider, puis on communique et on organise la suite (fiche réflexe du chapitre 7)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Communiquer sans se tromper",
+        "description": "Objectif : rédiger un message interne de première heure. Action : l'attaque est visible des clients et des dockers. Choisis la posture, puis les phrases à garder. Résultat attendu : un message qui dit ce que l'on sait, ce que l'on fait et quand on reviendra vers les équipes.",
+        "tags": [
+          "communication-crise"
+        ],
+        "exercise": {
+          "instructions": "Choisis la posture, puis sélectionne les phrases acceptables dans le message interne.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "posture",
+              "prompt": "Quelle posture proposer à la direction ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Proactive : l'attaque est visible, il faut prendre la parole vite"
+                },
+                {
+                  "id": "b",
+                  "label": "Silence total jusqu'à la fin de l'investigation"
+                },
+                {
+                  "id": "c",
+                  "label": "Réactive : attendre les questions des journalistes"
+                },
+                {
+                  "id": "d",
+                  "label": "Laisser chaque manager communiquer à sa façon"
+                }
+              ],
+              "correctOptionIds": [
+                "a"
+              ],
+              "hints": [],
+              "tags": [
+                "communication-crise"
+              ],
+              "explanation": "Quand les effets sont visibles, l'information circule déjà : une posture proactive limite les rumeurs. Le communicant propose, les dirigeants décident (chapitre 7)."
+            },
+            {
+              "id": "message",
+              "prompt": "Quelles phrases garder dans le message interne ?",
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "rallumer",
+                  "label": "Ne rallumez pas et ne reconnectez pas un ordinateur éteint"
+                },
+                {
+                  "id": "donnees",
+                  "label": "Aucune donnée n'a été volée"
+                },
+                {
+                  "id": "point",
+                  "label": "Prochain point d'information : demain à 9 heures"
+                },
+                {
+                  "id": "attribution",
+                  "label": "L'attaque vient d'un groupe étranger bien connu"
+                },
+                {
+                  "id": "presse",
+                  "label": "Orientez toute question de journaliste vers la direction de la communication"
+                },
+                {
+                  "id": "delai",
+                  "label": "Tout sera rétabli d'ici 48 heures"
+                }
+              ],
+              "correctOptionIds": [
+                "rallumer",
+                "point",
+                "presse"
+              ],
+              "hints": [
+                "Écarte tout ce que l'investigation n'a pas encore établi."
+              ],
+              "tags": [
+                "communication-crise"
+              ],
+              "explanation": "Pas d'affirmation non vérifiée (vol de données, attribution) ni de promesse de délai : on donne des consignes, un contact unique et le prochain rendez-vous (chapitre 7)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Décider sur la rançon et préparer l'exercice",
+        "description": "Objectif : préparer les décisions difficiles et l'entraînement. Action : le prestataire confirme que les sauvegardes hors ligne sont intactes. Réponds sur la rançon, puis ordonne les étapes de l'exercice de crise que PortNet organisera après la crise. Résultat attendu : une décision tracée dans la main courante et un plan d'entraînement.",
+        "tags": [
+          "decisions-crise",
+          "exercice-crise"
+        ],
+        "exercise": {
+          "instructions": "Réponds à la question sur la rançon, puis ordonne les étapes de l'exercice.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "rancon",
+              "prompt": "Quelle position est conforme aux recommandations des autorités ?",
+              "selection": "single",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Payer vite pour récupérer les données avant le délai"
+                },
+                {
+                  "id": "b",
+                  "label": "Ne pas payer : la décision revient à la direction, éclairée par le juridique, et elle est consignée dans la main courante"
+                },
+                {
+                  "id": "c",
+                  "label": "Laisser le prestataire négocier et décider seul"
+                },
+                {
+                  "id": "d",
+                  "label": "Payer la moitié pour obtenir une preuve de déchiffrement"
+                }
+              ],
+              "correctOptionIds": [
+                "b"
+              ],
+              "hints": [],
+              "tags": [
+                "decisions-crise"
+              ],
+              "explanation": "Le paiement ne garantit ni le déchiffrement ni la non-publication et finance d'autres attaques. Avec des sauvegardes intactes, la restauration est la voie à prioriser (chapitre 7)."
+            },
+            {
+              "id": "exercice",
+              "prompt": "Ordonne les étapes d'un exercice de crise.",
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "jouer",
+                  "label": "Jouer l'exercice, avec un mot pour l'interrompre en cas d'incident réel"
+                },
+                {
+                  "id": "cadre",
+                  "label": "Fixer le cadre : objectifs, participants, sponsor"
+                },
+                {
+                  "id": "retex",
+                  "label": "Tirer les enseignements à chaud puis à froid"
+                },
+                {
+                  "id": "scenario",
+                  "label": "Concevoir un scénario réaliste"
+                },
+                {
+                  "id": "animation",
+                  "label": "Préparer l'animation et le chronogramme"
+                }
+              ],
+              "correctOptionIds": [
+                "cadre",
+                "scenario",
+                "animation",
+                "jouer",
+                "retex"
+              ],
+              "hints": [],
+              "tags": [
+                "exercice-crise"
+              ],
+              "explanation": "Cadre, scénario, animation, jeu puis retour d'expérience : la démarche du guide de l'ANSSI pour organiser un exercice (chapitre 7)."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "audit-conformite-001",
+    "chapter": 1,
+    "front": "Audit interne vs contrôle interne ?",
+    "back": "Le contrôle interne est l'ensemble des dispositifs de la direction pour maîtriser ses activités ; l'audit interne est la fonction indépendante qui en évalue l'efficacité et recommande des améliorations."
+  },
+  {
+    "id": "audit-conformite-002",
+    "chapter": 1,
+    "front": "Structure des Global Internal Audit Standards (IIA) ?",
+    "back": "5 domaines, 15 principes, 52 normes ; publiés le 9 janvier 2024, en vigueur depuis le 9 janvier 2025."
+  },
+  {
+    "id": "audit-conformite-003",
+    "chapter": 1,
+    "front": "Exigence thématique Cybersécurité de l'IIA ?",
+    "back": "Applicable depuis le 5 février 2026 : si l'audit interne audite la cyber, il couvre au minimum gouvernance, gestion des risques et contrôles cyber."
+  },
+  {
+    "id": "audit-conformite-004",
+    "chapter": 1,
+    "front": "Les rôles du modèle des trois lignes ?",
+    "back": "1re ligne : opérationnels qui possèdent les risques ; 2e ligne : RSSI, risques, conformité, DPO ; 3e ligne : audit interne indépendant ; plus l'organe de gouvernance et les prestataires d'assurance externes."
+  },
+  {
+    "id": "audit-conformite-005",
+    "chapter": 1,
+    "front": "Indépendance vs objectivité ?",
+    "back": "Indépendance : positionnement organisationnel de la fonction (rattachement fonctionnel au comité d'audit). Objectivité : attitude individuelle sans biais ni conflit d'intérêts."
+  },
+  {
+    "id": "audit-conformite-006",
+    "chapter": 1,
+    "front": "À quoi sert la charte d'audit interne ?",
+    "back": "Fixer mission, positionnement, pouvoirs d'accès (documents, systèmes, personnes), périmètre et responsabilités ; approuvée par le conseil."
+  },
+  {
+    "id": "audit-conformite-007",
+    "chapter": 1,
+    "front": "Étapes d'un plan d'audit fondé sur les risques ?",
+    "back": "Univers d'audit → notation selon des critères de risque → priorisation et coordination → approbation par le conseil et révision en cours d'année."
+  },
+  {
+    "id": "audit-conformite-008",
+    "chapter": 2,
+    "front": "ISO 19011 : quelle édition et quel statut ?",
+    "back": "ISO 19011:2026 (4e édition, mai 2026), lignes directrices non certifiables pour auditer tout système de management."
+  },
+  {
+    "id": "audit-conformite-009",
+    "chapter": 2,
+    "front": "Les sept principes de l'audit (ISO 19011) ?",
+    "back": "Intégrité, restitution impartiale, conscience professionnelle, confidentialité, indépendance, approche fondée sur la preuve, approche fondée sur le risque."
+  },
+  {
+    "id": "audit-conformite-010",
+    "chapter": 2,
+    "front": "Objectifs, champ, critères : différence ?",
+    "back": "Objectifs : ce que l'audit doit établir. Champ : étendue et limites (périmètre, période). Critères : références contre lesquelles on compare les preuves."
+  },
+  {
+    "id": "audit-conformite-011",
+    "chapter": 2,
+    "front": "Audit de 1re, 2e, 3e partie ?",
+    "back": "1re : l'organisation s'audite elle-même. 2e : un client audite son fournisseur. 3e : organisme indépendant (certificateur, autorité)."
+  },
+  {
+    "id": "audit-conformite-012",
+    "chapter": 2,
+    "front": "Audit combiné vs audit conjoint ?",
+    "back": "Combiné : plusieurs systèmes de management chez un même audité. Conjoint : plusieurs organismes auditeurs ensemble."
+  },
+  {
+    "id": "audit-conformite-013",
+    "chapter": 2,
+    "front": "Qu'est-ce qu'un lieu virtuel ?",
+    "back": "Un environnement en ligne où l'organisation exerce une activité (tenant cloud, SaaS, dépôt de code), audité à distance."
+  },
+  {
+    "id": "audit-conformite-014",
+    "chapter": 2,
+    "front": "Étapes de préparation d'un audit (art. 6.2-6.3) ?",
+    "back": "Déclencher (contact, faisabilité) → revue documentaire → plan d'audit → répartition du travail → documents de travail (listes de contrôle)."
+  },
+  {
+    "id": "audit-conformite-015",
+    "chapter": 3,
+    "front": "Source, preuve, constat : la chaîne ?",
+    "back": "Sources → collecte par échantillonnage → vérification → preuves → évaluation par rapport aux critères → constats → conclusions."
+  },
+  {
+    "id": "audit-conformite-016",
+    "chapter": 3,
+    "front": "Méthodes de collecte par force probante croissante ?",
+    "back": "Entretien < revue documentaire < observation < inspection d'enregistrements < réexécution ; l'analyse de 100 % évite l'échantillonnage."
+  },
+  {
+    "id": "audit-conformite-017",
+    "chapter": 3,
+    "front": "Taille d'échantillon usuelle selon la fréquence du contrôle ?",
+    "back": "Annuel 1, trimestriel 2, mensuel 2-5, hebdomadaire 5-15, quotidien 20-40, plusieurs fois par jour 25-60 (pratique courante, non normative)."
+  },
+  {
+    "id": "audit-conformite-018",
+    "chapter": 3,
+    "front": "Les trois qualités d'une preuve ?",
+    "back": "Pertinente, fiable, suffisante."
+  },
+  {
+    "id": "audit-conformite-019",
+    "chapter": 3,
+    "front": "Les 5 C d'un constat ?",
+    "back": "Critère, condition, cause, conséquence, recommandation."
+  },
+  {
+    "id": "audit-conformite-020",
+    "chapter": 3,
+    "front": "Non-conformité majeure vs mineure ?",
+    "back": "Majeure : remet en cause la capacité du système (processus absent, défaillance systémique). Mineure : manquement ponctuel sans remise en cause d'ensemble."
+  },
+  {
+    "id": "audit-conformite-021",
+    "chapter": 3,
+    "front": "Correction, action corrective, vérification d'efficacité ?",
+    "back": "Correction : éliminer l'écart constaté. Action corrective : traiter la cause. Vérification : prouver plus tard que l'écart ne revient pas. Clôture seulement sur preuve."
+  },
+  {
+    "id": "audit-conformite-022",
+    "chapter": 4,
+    "front": "Rôle d'ISO/IEC 27007 ?",
+    "back": "Lignes directrices pour auditer un SMSI, en complément d'ISO 19011 (édition 2020, 4e édition en préparation)."
+  },
+  {
+    "id": "audit-conformite-023",
+    "chapter": 4,
+    "front": "ISO/IEC 17021-1 et 27006-1 ?",
+    "back": "Exigences pour les organismes de certification : 17021-1 pour tout système de management, 27006-1:2024 en complément pour les SMSI (temps d'audit, compétences)."
+  },
+  {
+    "id": "audit-conformite-024",
+    "chapter": 4,
+    "front": "Que demande la clause 9.2 d'ISO/IEC 27001 ?",
+    "back": "Des audits internes planifiés, un programme d'audit, des critères et un champ par audit, des auditeurs objectifs et impartiaux, des résultats remontés et des preuves conservées."
+  },
+  {
+    "id": "audit-conformite-025",
+    "chapter": 4,
+    "front": "Étape 1 vs étape 2 de la certification ?",
+    "back": "Étape 1 : documentation et état de préparation. Étape 2 : mise en œuvre et efficacité sur le terrain."
+  },
+  {
+    "id": "audit-conformite-026",
+    "chapter": 4,
+    "front": "Cycle de certification ISO/IEC 27001 ?",
+    "back": "Certificat valable 3 ans, surveillance au moins une fois par année civile, puis renouvellement avant échéance."
+  },
+  {
+    "id": "audit-conformite-027",
+    "chapter": 4,
+    "front": "Qu'est-ce qu'une piste d'audit SMSI ?",
+    "back": "Le fil risque → plan de traitement → déclaration d'applicabilité → procédure → preuves → indicateur → revue de direction, parcouru dans les deux sens."
+  },
+  {
+    "id": "audit-conformite-028",
+    "chapter": 4,
+    "front": "Fin de la transition vers ISO/IEC 27001:2022 ?",
+    "back": "31 octobre 2025."
+  },
+  {
+    "id": "audit-conformite-029",
+    "chapter": 5,
+    "front": "Les trois familles d'audit de sécurité ?",
+    "back": "Audit organisationnel (processus), audit technique de conformité (architecture, configuration, code), test d'intrusion (exposition réelle)."
+  },
+  {
+    "id": "audit-conformite-030",
+    "chapter": 5,
+    "front": "Les cinq activités PASSI ?",
+    "back": "Audit d'architecture, audit de configuration, audit de code source, tests d'intrusion, audit organisationnel et physique."
+  },
+  {
+    "id": "audit-conformite-031",
+    "chapter": 5,
+    "front": "Version du référentiel PASSI en vigueur ?",
+    "back": "Version 2.2, publiée par l'ANSSI fin 2024."
+  },
+  {
+    "id": "audit-conformite-032",
+    "chapter": 5,
+    "front": "Contenu minimal d'une convention d'audit ?",
+    "back": "Périmètre et exclusions, activités autorisées et interdites, fenêtre, comptes, contacts d'urgence, conduite en cas de découverte critique, gestion des données, accord des tiers, signataire habilité."
+  },
+  {
+    "id": "audit-conformite-033",
+    "chapter": 5,
+    "front": "Méthodes d'ISO/IEC TS 27008 ?",
+    "back": "Examen, entretien, test : évaluation technique de l'efficacité des mesures."
+  },
+  {
+    "id": "audit-conformite-034",
+    "chapter": 5,
+    "front": "Audit d'un fournisseur cloud qui refuse l'audit ?",
+    "back": "Exploiter ses rapports de tiers (ISO/IEC 27001, SOC 2 type II, SecNumCloud) : périmètre, période, exceptions, et tester chez le client les contrôles complémentaires à sa charge."
+  },
+  {
+    "id": "audit-conformite-035",
+    "chapter": 5,
+    "front": "Pourquoi remonter à la cause organisationnelle ?",
+    "back": "Une vulnérabilité corrigée sans traiter sa cause (inventaire, propriétaire, périmètre de scan) réapparaît ailleurs."
+  },
+  {
+    "id": "audit-conformite-036",
+    "chapter": 6,
+    "front": "Trois sources d'exigences de conformité ?",
+    "back": "Obligations légales (RGPD, NIS2, DORA), engagements contractuels (PCI DSS, clauses clients), engagements volontaires (ISO/IEC 27001, politique interne)."
+  },
+  {
+    "id": "audit-conformite-037",
+    "chapter": 6,
+    "front": "Matrice de contrôles commune ?",
+    "back": "Un référentiel de contrôles interne unique, chaque contrôle relié aux exigences de plusieurs référentiels ; une collecte de preuves, plusieurs usages. Vérifier chaque correspondance."
+  },
+  {
+    "id": "audit-conformite-038",
+    "chapter": 6,
+    "front": "NIS2 : audits pour les entités essentielles ?",
+    "back": "Article 32 : supervision proactive, dont audits de sécurité réguliers et ciblés par un organisme indépendant, inspections et scans."
+  },
+  {
+    "id": "audit-conformite-039",
+    "chapter": 6,
+    "front": "Qu'est-ce que le ReCyF ?",
+    "back": "Référentiel Cyber France de l'ANSSI (mars 2026), document de travail déclinant les objectifs NIS2 en mesures, avec correspondance vers ISO/IEC 27001."
+  },
+  {
+    "id": "audit-conformite-040",
+    "chapter": 6,
+    "front": "DORA et l'audit interne ?",
+    "back": "Le cadre de gestion du risque lié aux TIC doit faire l'objet d'un audit interne régulier par des auditeurs compétents, avec suivi formel des constats."
+  },
+  {
+    "id": "audit-conformite-041",
+    "chapter": 6,
+    "front": "RGPD : articles qui fondent l'audit sécurité ?",
+    "back": "Art. 5.2 (responsabilité), 32.1.d (tester et évaluer régulièrement les mesures), 28.3.h (audits du sous-traitant)."
+  },
+  {
+    "id": "audit-conformite-042",
+    "chapter": 6,
+    "front": "PCI DSS v4.0.1 : validation et approches ?",
+    "back": "ROC (QSA ou ISA) ou SAQ, toujours avec une AOC ; approche définie ou personnalisée (analyse de risques ciblée)."
+  },
+  {
+    "id": "audit-conformite-043",
+    "chapter": 7,
+    "front": "Les cinq composantes du COSO 2013 ?",
+    "back": "Environnement de contrôle, évaluation des risques, activités de contrôle, information et communication, activités de pilotage (17 principes)."
+  },
+  {
+    "id": "audit-conformite-044",
+    "chapter": 7,
+    "front": "Les quatre domaines des ITGC ?",
+    "back": "Gestion des accès, gestion des changements, exploitation, acquisition et développement."
+  },
+  {
+    "id": "audit-conformite-045",
+    "chapter": 7,
+    "front": "Test de conception vs test d'efficacité ?",
+    "back": "Conception : le contrôle réduirait-il le risque s'il fonctionnait comme décrit (cheminement) ? Efficacité : a-t-il fonctionné sur toute la période (échantillon) ?"
+  },
+  {
+    "id": "audit-conformite-046",
+    "chapter": 7,
+    "front": "KPI, KRI, KCI ?",
+    "back": "KPI : performance d'un processus. KRI : évolution du niveau de risque. KCI : fonctionnement des contrôles."
+  },
+  {
+    "id": "audit-conformite-047",
+    "chapter": 7,
+    "front": "Loi de Goodhart en audit ?",
+    "back": "Quand une mesure devient un objectif, elle cesse d'être une bonne mesure : lire les indicateurs par paires."
+  },
+  {
+    "id": "audit-conformite-048",
+    "chapter": 7,
+    "front": "Qu'est-ce qu'OSCAL ?",
+    "back": "Open Security Controls Assessment Language du NIST : formats XML/JSON/YAML pour catalogues, plans, évaluations et plans d'action, base de la conformité sous forme de code."
+  },
+  {
+    "id": "audit-conformite-049",
+    "chapter": 7,
+    "front": "Pression pour supprimer un constat fondé ?",
+    "back": "Revérifier, ajuster la formulation si besoin, maintenir le constat avec la réponse de la direction, escalader au responsable de l'audit puis au comité."
+  }
+]

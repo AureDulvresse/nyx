@@ -252,12 +252,12 @@ La quatrième erreur est d'**oublier l'astreinte et le toil**. « You build it, 
 
 Enfin, beaucoup d'organisations **traitent la sécurité comme une étape finale**, avec un audit juste avant la mise en production. C'est incompatible avec des déploiements quotidiens : soit l'audit est contourné, soit il bloque tout.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : aucun terminal requis pour ce premier chapitre — exercice d'analyse organisationnelle sur poste personnel (papier, éditeur de texte ou tableur).
 
 <Steps steps={[
-  { title: "Cartographier une boucle DevOps existante", description: "Choisis un projet logiciel que tu connais (professionnel, personnel, ou un projet open-source public) et identifie, pour chacune des huit étapes de la boucle infinie, l'outil ou le processus utilisé aujourd'hui (ex: Plan → Trello, Build → GitHub Actions)." },
+  { title: "Cartographier une boucle DevOps existante", description: "Choisis un projet logiciel que tu connais (professionnel, personnel, ou un projet open-source public) et identifie, pour chacune des huit étapes de la boucle infinie, l'outil ou le processus utilisé aujourd'hui (ex. : Plan → Trello, Build → GitHub Actions)." },
   { title: "Évaluer les cinq dimensions CALMS", description: "Pour ce même projet, note sur 5 chaque dimension CALMS (Culture, Automation, Lean, Measurement, Sharing) et identifie la dimension la plus faible." },
   { title: "Estimer tes métriques DORA", description: "Estime, même approximativement, la fréquence de déploiement, le lead time, le MTTR et le taux d'échec de changement de ce projet — et classe-le parmi les quatre catégories de performance du rapport State of DevOps." },
   { title: "Mesurer à partir de l'historique Git", description: "Si le projet est sur Git avec des tags de version, compte les releases du dernier trimestre pour estimer la fréquence de déploiement. Observe l'écart de dates entre les tags.", code: "git tag --sort=creatordate --format='%(creatordate:short) %(refname:short)' | tail -20\ngit log --since='3 months ago' --oneline | wc -l" },
@@ -279,7 +279,7 @@ Enfin, beaucoup d'organisations **traitent la sécurité comme une étape finale
 - Un postmortem sans blâme cherche des causes systémiques et se termine par des actions suivies, avec un responsable et une échéance.
 - Les sept chapitres suivants couvrent Git avancé, l'intégration continue, Docker, Kubernetes, l'infrastructure as code, l'observabilité, puis le déploiement continu et le cloud.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi le modèle en silos traditionnel Dev/Ops provoquait-il des mises en production rares et risquées ?
 2. Cite les cinq dimensions du framework CALMS et donne un exemple concret pour chacune.

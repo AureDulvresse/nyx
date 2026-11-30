@@ -5,7 +5,7 @@
   "order": 1,
   "icon": "ComputerTerminal01Icon",
   "dependsOn": [],
-  "description": "Maîtrise le système d'exploitation de référence en pentest : Kali Linux, permissions, processus, scripting Bash et durcissement réseau.",
+  "description": "Maîtrise le système d'exploitation de référence en pentest : Kali Linux, permissions, processus, scripting Bash, durcissement réseau, comptes et sudo, élévation de privilèges, journaux et audit.",
   "chapters": [
     {
       "number": 1,
@@ -26,6 +26,14 @@
     {
       "number": 5,
       "title": "Linux réseau et durcissement"
+    },
+    {
+      "number": 6,
+      "title": "Comptes, sudo, PAM et élévation de privilèges"
+    },
+    {
+      "number": 7,
+      "title": "Journaux, audit et détection"
     }
   ]
 }

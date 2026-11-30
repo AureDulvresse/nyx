@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { Breadcrumb } from '@/components/common/Breadcrumb'
 import { LockIcon } from 'hugeicons-react'
 import { resolveCourseAccess } from '@/lib/auth/course-access'
-import { courseRepo, chapterRepo, examRepo } from '@/repositories'
+import { courseRepo, chapterRepo, examRepo, mediaRepo } from '@/repositories'
 import { CourseIcon } from '@/components/common/CourseIcon'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -17,10 +17,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const course = await courseRepo.findWithChapters(slug, user.id)
   if (!course) notFound()
 
-  const [progress, exam, allCourses] = await Promise.all([
+  const [progress, exam, allCourses, mediaKinds] = await Promise.all([
     chapterRepo.getProgressByCourse(user.id, course.id),
     examRepo.findByCourse(course.id),
     courseRepo.findAll(),
+    mediaRepo.kindsByChapter(course.id),
   ])
   const prerequisites = allCourses.filter((c) => course.dependsOn.includes(c.slug))
   const access = await resolveCourseAccess(user, slug)
@@ -119,6 +120,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         courseSlug={slug}
         chapters={course.chapters}
         exam={exam ? { unlocked: progress.percentage === 100, passed: progress.examPassed } : null}
+        mediaKinds={mediaKinds}
       />
     </div>
   )

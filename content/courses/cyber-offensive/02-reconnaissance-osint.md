@@ -63,7 +63,7 @@ le nom du domaine dans un fichier de configuration.
 Le sous-domaine "dev" repéré ci-dessus est une découverte particulièrement précieuse : les environnements de développement ou de test sont statistiquement moins durcis que la production, un point d'entrée souvent privilégié pour la suite du pentest (chapitres 3-4).
 </TipCallout>
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell)
 
@@ -78,7 +78,7 @@ Le sous-domaine "dev" repéré ci-dessus est une découverte particulièrement p
 - WHOIS, DNS, réseaux sociaux, dorking et dépôts Git publics sont des sources OSINT courantes et souvent très révélatrices.
 - Même la reconnaissance passive doit rester dans le périmètre légalement autorisé, sans excès de collecte d'informations personnelles.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi commence-t-on toujours par la reconnaissance passive avant la reconnaissance active ?
 2. Donne un exemple d'information sensible qui peut être découverte via un dépôt de code source public.

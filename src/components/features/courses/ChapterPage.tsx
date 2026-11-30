@@ -4,6 +4,8 @@ import { ArrowLeft01Icon, ArrowRight01Icon, Clock01Icon, ComputerTerminal01Icon,
 import { ReadAloudButton } from './ReadAloudButton'
 import { ReadingProgressBar } from './ReadingProgressBar'
 import { ChapterTocDesktop, ChapterTocMobile } from './ChapterToc'
+import { ChapterMediaPlayer } from './ChapterMediaPlayer'
+import { AdminChapterMedia } from './AdminChapterMedia'
 import { ChapterKeyboardNav } from './ChapterKeyboardNav'
 import { ChapterQuiz } from './ChapterQuiz'
 import { ChapterNote } from './ChapterNote'
@@ -13,7 +15,7 @@ import { ResourceSection } from './ResourceSection'
 import { Breadcrumb } from '@/components/common/Breadcrumb'
 import { DIFFICULTY_LABELS } from '@/lib/constants'
 import { estimateReadingMinutes, extractHeadings } from '@/lib/utils/markdown.utils'
-import type { Chapter, ChapterFrontmatter, Course, Quiz, Resource, TP } from '@/domain'
+import type { ChapterMedia, Chapter, ChapterFrontmatter, Course, Quiz, Resource, TP } from '@/domain'
 
 // Two panes like a learning hub: the course outline on the left, the chapter on a white sheet that
 // ends on the quiz validating it — read → check → note → practice.
@@ -27,6 +29,8 @@ export function ChapterPage({
   resources,
   quiz,
   tp,
+  media,
+  canManageMedia,
 }: {
   course: Course & { chapters: Chapter[] }
   frontmatter: ChapterFrontmatter
@@ -38,6 +42,9 @@ export function ChapterPage({
   resources: Resource[]
   quiz: Quiz | null
   tp: TP | null
+  /** Videos/audios of this chapter (watch/listen alternative to reading). */
+  media: ChapterMedia[]
+  canManageMedia: boolean
 }): React.JSX.Element {
   const headings = extractHeadings(rawSource)
   const readingMinutes = estimateReadingMinutes(rawSource)
@@ -118,6 +125,12 @@ export function ChapterPage({
             )}
 
             <div className="mt-8">
+              {(media.length > 0 || canManageMedia) && (
+                <div className="mb-8 space-y-4">
+                  <ChapterMediaPlayer media={media} />
+                  {canManageMedia && <AdminChapterMedia chapterId={currentChapter.id} media={media} />}
+                </div>
+              )}
               <ChapterTocMobile headings={headings} />
               {mdxContent}
             </div>

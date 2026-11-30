@@ -62,6 +62,16 @@ NYX_ADMIN_PASSWORD="<mot-de-passe-fort>"
 
 # Optionnel — répertoire des fichiers uploadés (défaut : ./storage)
 # STORAGE_DIR="./storage"
+
+# Optionnel — médias de cours. Dans Docker, le Compose fixe MEDIA_DIR=/media et
+# TUSD_URL=http://tusd:8080 ; hors Docker, lancer tusd soi-même et pointer TUSD_URL dessus.
+# MEDIA_DIR="./storage/media"
+# TUSD_URL="http://localhost:1080"
+
+# Optionnel — médias de cours (vidéos/audios). Dans Docker, le Compose fixe MEDIA_DIR=/media et
+# TUSD_URL=http://tusd:8080 ; hors Docker, lancer tusd soi-même et pointer TUSD_URL dessus.
+# MEDIA_DIR="./storage/media"
+# TUSD_URL="http://localhost:1080"
 ```
 
 Générer le secret d'authentification avec `openssl rand -base64 32`, puis remplacer `<secret-aleatoire>`. Les valeurs PostgreSQL ci-dessus sont des valeurs locales de développement, pas des secrets de déploiement.
@@ -86,6 +96,8 @@ Le premier compte est administrateur ; il crée ensuite les autres comptes depui
 
 `db:seed` synchronise la base avec [content/](./content/) et peut être relancé à volonté : il met à jour le contenu (cours, quiz, examens, flashcards, TP, labs, mémo des commandes) **sans toucher à la progression** (chapitres validés, tentatives, état des flashcards, favoris, TP terminés, sessions de lab). Il crée le compte `NYX_ADMIN_EMAIL` seulement si la base n'a encore aucun utilisateur, et ne vide que les caches de lecture Redis. Un élément retiré de `content/` n'est pas supprimé de la base : l'import le signale.
 
+Les étapes de TP peuvent être validées par vérification serveur du journal de commandes, par exercice interactif (choix unique/multiple, associations ou classement) ou par une grille de critères pour les livrables. Les exercices proposent des indices progressifs et ne révèlent les explications qu'après correction ; les erreurs deviennent des cartes de révision personnelles. Les bilans de quiz, d'examen et d'exercices détaillent les notions évaluées à partir de leurs `tags`. La séance du jour priorise les cartes dues, la reprise du chapitre et les notions fragiles. Après chaque étape terminée, l'apprenant peut enregistrer un bref débrief privé. Dans **Gestion des comptes**, les administrateurs voient l'activité, la progression par cours, la prochaine étape des TP en cours et les lacunes collectives récurrentes, sans classement.
+
 #### Format du contenu
 
 | Fichier | Contenu |
@@ -95,12 +107,14 @@ Le premier compte est administrateur ; il crée ensuite les autres comptes depui
 | `content/courses/<slug>/quizzes.json` | Quiz par numéro de chapitre |
 | `content/courses/<slug>/exam.json` | Examen final du cours |
 | `content/courses/<slug>/flashcards.json` | Cartes (`id` stable : ne jamais le réutiliser pour une autre carte) |
-| `content/courses/<slug>/resources.json` · `tps.json` | Ressources et TP par numéro de chapitre |
+| `content/courses/<slug>/resources.json` · `tps.json` | Ressources et TP par chapitre ; exercices sans terminal (`single`, `multiple`, `matching`, `ordering`), indices progressifs, tags de notions sur les exercices/étapes, et `rubric` de critères pour les livrables |
 | `content/labs/<slug>.json` + `<slug>.md` | Métadonnées/flags du lab et son énoncé |
 | `content/cheatsheet.json` | Mémo des commandes |
 | `content/speech-lexicon.json` | Corrections de prononciation de la lecture audio (`"terme": "écriture phonétique"`) |
 
-Chaque fichier est validé (zod) avant toute écriture : un fichier invalide fait échouer l'import sans rien modifier.
+Chaque fichier est validé (zod) avant toute écriture : un fichier invalide fait échouer l'import sans rien modifier. Réutilisez les mêmes tags de notion dans les quiz, examens et étapes de TP liées pour que les bilans et recommandations restent cohérents.
+
+Pour vérifier du contenu sans toucher à la base : `npm run content:check` (tous les cours) ou `npm run content:check -- web-security linux` — chaque chapitre est compilé en MDX et chaque JSON validé.
 
 ### 5. Démarrer l'application
 
@@ -128,9 +142,11 @@ docker compose up -d --build
 | `npm run start` | Démarre le serveur Node en mode production |
 | `npm run db:push` | Synchronise le schéma Prisma avec la base |
 | `npm run db:seed` | Importe/met à jour le contenu de `content/` sans toucher à la progression |
+| `npm run content:check` | Vérifie le contenu (MDX compilable, JSON conformes) sans écrire en base |
 | `npm run db:studio` | Ouvre Prisma Studio |
 | `npm run docker:build-kali` | Construit l'image `nyx/kali-tools:latest` |
 | `npm run docker:build-labs` | Construit les images de labs personnalisées déclarées dans les scripts |
+| `npm run docker:cleanup-tp -- <email>` | Arrête et supprime uniquement les sessions TP Docker du compte indiqué |
 
 `db:push` convient au développement, mais ne remplace pas un processus de migrations contrôlé pour une base de production.
 
@@ -170,11 +186,16 @@ Le Compose préproduction remplace les URL internes de PostgreSQL et Redis par l
 
 La configuration fournie n'est pas un déploiement de production prêt à l'emploi : Nginx écoute en HTTP, certains services et ports sont publiés sur l'hôte, et le conteneur app reçoit le socket Docker. Avant une exposition publique, il faut notamment configurer TLS et les domaines/URL externes, remplacer tous les secrets et identifiants par défaut, restreindre les ports et l'accès au socket Docker, protéger les services de stockage et de données, et mettre en place sauvegardes, mises à jour et supervision. Ne publiez pas le socket Docker ni les interfaces d'administration sur Internet.
 
+## Vidéos et audios des cours
+
+Un administrateur ajoute les médias depuis la page d'un chapitre (encadré « Médias du chapitre (admin) ») : vidéo MP4 (H.264/AAC) ou WebM jusqu'à 4 Go, audio MP3/M4A/OGG/WebM/WAV jusqu'à 500 Mo. L'upload passe par le service `tusd` du Compose (protocole tus, libre et hors ligne) : il est découpé en morceaux et reprend là où il s'est arrêté après une coupure. Les apprenants voient alors, en haut du chapitre, des onglets Vidéo / Audio avec choix de la vitesse et reprise de la lecture. Aucun transcodage n'est fait : exporter les vidéos dans un format lisible par les navigateurs.
+
 ## Dépannage
 
 - **Prisma ne se connecte pas** : vérifiez que PostgreSQL est démarré (`docker compose ps`) et que `DATABASE_URL` utilise `localhost` depuis l'hôte ou `postgres` depuis un conteneur.
 - **Erreur pendant `db:seed`** : le message indique le fichier de `content/` invalide et le champ fautif ; pour Redis, vérifiez `REDIS_URL` et que Redis est démarré.
 - **Dépendance manquante dans le conteneur `app`** : son `node_modules` est un volume séparé ; après un changement de `package.json`, lancez `docker compose exec app npm install`.
+- **Upload de vidéo impossible** : vérifiez que le service `tusd` tourne (`docker compose ps tusd`) et que l'app le joint (`TUSD_URL`) ; seuls les admins peuvent téléverser.
 - **Upload impossible** : vérifiez que le répertoire `STORAGE_DIR` (défaut `./storage`) est accessible en écriture par le processus Node.
 - **Terminal/labs indisponibles** : vérifiez l'accès au moteur Docker, la présence de l'image Kali (`npm run docker:build-kali`) et les images cibles requises par le lab.
 - **L'application conteneurisée ne joint pas un service** : dans les URL utilisées par le conteneur, `localhost` désigne le conteneur lui-même ; utilisez le nom du service Compose.

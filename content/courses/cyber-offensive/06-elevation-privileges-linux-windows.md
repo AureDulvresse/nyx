@@ -56,7 +56,7 @@ dans les fichiers de configuration courants.
 Comme pour LinPEAS, l'énumération automatisée par WinPEAS produit un volume important de résultats potentiels, dont une partie sont des faux positifs ou des vecteurs déjà atténués par d'autres contrôles — une analyse manuelle des résultats reste indispensable, rappel direct du principe déjà vu au TP privesc Linux.
 </WarningCallout>
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Kali Linux (terminal Nyx Shell) — lab linux-001
 
@@ -71,7 +71,7 @@ Comme pour LinPEAS, l'énumération automatisée par WinPEAS produit un volume i
 - L'exploitation de jetons de privilèges comme SeImpersonatePrivilege est l'un des vecteurs Windows les plus documentés en environnement d'entreprise.
 - L'énumération automatisée (LinPEAS/WinPEAS) accélère la recherche mais nécessite toujours une analyse manuelle des résultats.
 
-## Questions de Révision
+## Questions de révision
 
 1. Quel est l'équivalent Windows du principe de recherche des binaires SUID sur Linux ?
 2. Qu'est-ce que le paramètre AlwaysInstallElevated, et pourquoi est-il dangereux s'il est mal configuré ?

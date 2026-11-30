@@ -1,4 +1,5 @@
 import type { MistakeCard, QuizQuestion } from '@/domain'
+import type { TPStepExerciseDefinition } from '@/lib/schemas/tp-exercise.schemas'
 
 function correctIndices(question: QuizQuestion): number[] {
   return Array.isArray(question.correct) ? question.correct : [question.correct]
@@ -29,5 +30,28 @@ export function mistakesToCards(
         back: q.explanation ? `${answer}\n\n${q.explanation}` : answer,
       },
     ]
+  })
+}
+
+export function tpExerciseMistakesToCards(
+  userId: string,
+  tpId: string,
+  stepIndex: number,
+  exercise: TPStepExerciseDefinition,
+  incorrectQuestionIds: string[]
+): MistakeCard[] {
+  const incorrect = new Set(incorrectQuestionIds)
+  return exercise.questions.flatMap((question) => {
+    if (!incorrect.has(question.id)) return []
+    const answers = question.correctOptionIds
+      .map((id) => question.options.find((option) => option.id === id)?.label)
+      .filter((label): label is string => label !== undefined)
+      .join(' · ')
+
+    return [{
+      contentKey: `mistake:${userId}:tp:${tpId}:${stepIndex}:${question.id}`,
+      front: question.prompt,
+      back: `${answers}\n\n${question.explanation}`,
+    }]
   })
 }

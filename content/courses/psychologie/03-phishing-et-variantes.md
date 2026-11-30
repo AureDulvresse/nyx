@@ -73,7 +73,7 @@ Ce scénario de vishing exploite une technique redoutable : demander à la victi
   { title: "Incohérence de détail", description: "Un domaine d'expéditeur légèrement différent, une mise en forme inhabituelle par rapport aux communications habituelles de l'organisation prétendue." },
 ]} />
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Réflexion guidée (sans terminal)
 
@@ -88,7 +88,7 @@ Ce scénario de vishing exploite une technique redoutable : demander à la victi
 - Le vishing exploite la pression sociale immédiate de la voix humaine, le smishing la brièveté et l'attente réelle des SMS de services du quotidien.
 - Urgence artificielle, demande inhabituelle, canal détourné et incohérences de détail sont des signaux d'alerte communs à toutes les variantes.
 
-## Questions de Révision
+## Questions de révision
 
 1. Quelle est la différence entre spear phishing et whaling ?
 2. Pourquoi le vishing peut-il être plus efficace que le phishing par email pour une demande urgente ?

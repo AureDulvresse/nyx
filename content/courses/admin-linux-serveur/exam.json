@@ -1,0 +1,795 @@
+{
+  "title": "Examen final — Administration système et serveurs Linux",
+  "passingPercentage": 70,
+  "questions": [
+    {
+      "id": "e1",
+      "question": "Un serveur Ubuntu 24.04 LTS sans Ubuntu Pro : jusqu'à quand reçoit-il la maintenance standard ?",
+      "options": [
+        "Avril 2029",
+        "Avril 2026",
+        "Avril 2034",
+        "Indéfiniment"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 1 : cinq ans de maintenance standard (avril 2029), jusqu'à dix ans avec l'ESM d'Ubuntu Pro.",
+      "difficulty": "medium",
+      "tags": [
+        "distribution-serveur",
+        "cycle-de-support"
+      ]
+    },
+    {
+      "id": "e2",
+      "question": "Quelle exigence matérielle de RHEL 10 peut empêcher son installation sur une machine ancienne ?",
+      "options": [
+        "Un disque NVMe obligatoire",
+        "Un TPM 2.0",
+        "Un processeur x86-64-v3",
+        "16 Go de RAM minimum"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 1 : RHEL 10 exige x86-64-v3 ; AlmaLinux propose une variante x86-64-v2.",
+      "difficulty": "medium",
+      "tags": [
+        "distribution-serveur"
+      ]
+    },
+    {
+      "id": "e3",
+      "question": "Quelles étapes font partie du décommissionnement d'un serveur ? (deux réponses)",
+      "options": [
+        "Effacer les données ou détruire les disques, y compris volumes cloud et instantanés",
+        "Laisser le serveur allumé au cas où",
+        "Désactiver seulement le compte root",
+        "Retirer le serveur de la supervision, des sauvegardes, du DNS et de l'inventaire"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Chapitre 1 : un serveur oublié mais allumé (zombie) est une porte d'entrée ; les données doivent être effacées.",
+      "difficulty": "medium",
+      "tags": [
+        "cycle-de-vie-serveur"
+      ]
+    },
+    {
+      "id": "e4",
+      "question": "Quelle différence y a-t-il entre apt upgrade et apt full-upgrade ?",
+      "options": [
+        "Aucune",
+        "full-upgrade ignore le dépôt security",
+        "upgrade met aussi à jour la version majeure",
+        "full-upgrade peut installer ou supprimer des paquets pour résoudre les dépendances"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 1 : upgrade n'installe ni ne supprime aucun paquet, full-upgrade le peut.",
+      "difficulty": "easy",
+      "tags": [
+        "apt"
+      ]
+    },
+    {
+      "id": "e5",
+      "question": "Quelle commande vérifie que les fichiers installés d'un paquet RPM n'ont pas été modifiés ?",
+      "options": [
+        "rpm -qf",
+        "dnf check-update",
+        "dnf history info",
+        "rpm -V openssh-server"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 1 : rpm -V (et dpkg --verify sur Debian) compare les fichiers aux sommes de contrôle du paquet.",
+      "difficulty": "medium",
+      "tags": [
+        "integrite-paquets"
+      ]
+    },
+    {
+      "id": "e6",
+      "question": "Pourquoi faut-il superviser des mises à jour pourtant automatiques ?",
+      "options": [
+        "Parce qu'elles redémarrent toujours le serveur",
+        "Parce qu'elles peuvent échouer silencieusement (disque plein, dépôt injoignable, conflit)",
+        "Parce qu'elles désactivent le pare-feu",
+        "Ce n'est pas nécessaire"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 1 : automatique ne veut pas dire sans surveillance.",
+      "difficulty": "easy",
+      "tags": [
+        "correctifs"
+      ]
+    },
+    {
+      "id": "e7",
+      "question": "Que garantit Wants=network-online.target combiné à After=network-online.target ?",
+      "options": [
+        "Que le réseau est configuré avec une adresse avant le démarrage du service",
+        "Que la pile réseau du noyau est chargée seulement",
+        "Que le pare-feu est actif",
+        "Que le DNS est joignable depuis Internet"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 2 : network.target signifie seulement que la pile est initialisée ; network-online.target attend une configuration effective.",
+      "difficulty": "medium",
+      "tags": [
+        "systemd-dependances"
+      ]
+    },
+    {
+      "id": "e8",
+      "question": "Pourquoi ne faut-il pas mettre un mot de passe dans une directive Environment= d'une unité ?",
+      "options": [
+        "systemctl show et systemctl cat sont lisibles par tous les utilisateurs",
+        "Il serait ignoré",
+        "systemd chiffre la valeur",
+        "Il bloquerait le démarrage"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 2 : on utilise EnvironmentFile= avec des droits restreints.",
+      "difficulty": "medium",
+      "tags": [
+        "systemd-unites"
+      ]
+    },
+    {
+      "id": "e9",
+      "question": "Quelles options relèvent du confinement d'un service systemd ? (deux réponses)",
+      "options": [
+        "NoNewPrivileges=yes",
+        "WantedBy=multi-user.target",
+        "Restart=on-failure",
+        "ProtectSystem=strict"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Chapitre 2 : ProtectSystem, PrivateTmp, NoNewPrivileges… confinent ; Restart et WantedBy n'ont rien à voir.",
+      "difficulty": "medium",
+      "tags": [
+        "sandboxing"
+      ]
+    },
+    {
+      "id": "e10",
+      "question": "Quelle commande attribue une note d'exposition aux services ?",
+      "options": [
+        "systemd-analyze blame",
+        "systemd-delta",
+        "systemctl --failed",
+        "systemd-analyze security"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 2 : systemd-analyze security note de 0 (confiné) à 10.",
+      "difficulty": "easy",
+      "tags": [
+        "sandboxing"
+      ]
+    },
+    {
+      "id": "e11",
+      "question": "On active purge-exports.service au lieu de purge-exports.timer. Que se passe-t-il ?",
+      "options": [
+        "Rien n'est planifié",
+        "La tâche est planifiée normalement",
+        "Le timer est activé automatiquement",
+        "Le service tourne en boucle"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 2 : c'est le timer qu'on active ; activer le service ne planifie rien.",
+      "difficulty": "medium",
+      "tags": [
+        "timers"
+      ]
+    },
+    {
+      "id": "e12",
+      "question": "Un serveur ne démarre plus à cause d'une erreur de configuration. Quel mode systemd sert de dernier recours via la console ?",
+      "options": [
+        "graphical.target",
+        "timers.target",
+        "network-online.target",
+        "emergency.target"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 2 : rescue.target et emergency.target sont les modes de secours.",
+      "difficulty": "easy",
+      "tags": [
+        "demarrage"
+      ]
+    },
+    {
+      "id": "e13",
+      "question": "Quelles règles s'appliquent à un compte de service ? (deux réponses)",
+      "options": [
+        "Mot de passe partagé avec l'équipe",
+        "Membre du groupe sudo",
+        "Créé avec --system",
+        "Shell /usr/sbin/nologin, sans connexion interactive"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Chapitre 3 : comptes de service système, sans shell ni mot de passe utilisable.",
+      "difficulty": "easy",
+      "tags": [
+        "comptes-de-service"
+      ]
+    },
+    {
+      "id": "e14",
+      "question": "Pourquoi attribuer les droits sudo à des groupes de rôle plutôt qu'à des personnes ?",
+      "options": [
+        "sudo ne gère pas les utilisateurs",
+        "Les groupes sont plus rapides",
+        "Ajouter ou retirer une personne d'un groupe suffit, y compris via un annuaire sur tout le parc",
+        "C'est imposé par PAM"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 3 : les groupes de rôle, idéalement dans l'annuaire, agissent sur tous les serveurs à la fois.",
+      "difficulty": "medium",
+      "tags": [
+        "sudoers"
+      ]
+    },
+    {
+      "id": "e15",
+      "question": "Quelle règle sudo est la plus sûre pour une équipe qui doit seulement recharger nginx ?",
+      "options": [
+        "%adm-web ALL=(ALL) ALL",
+        "%adm-web ALL=(root) /usr/bin/vim /etc/nginx/*",
+        "%adm-web ALL=(root) /usr/bin/systemctl reload nginx",
+        "%adm-web ALL=(root) NOPASSWD: /bin/bash"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 3 : on autorise des commandes complètes avec leurs arguments, jamais un programme qui peut en lancer d'autres.",
+      "difficulty": "medium",
+      "tags": [
+        "sudoers"
+      ]
+    },
+    {
+      "id": "e16",
+      "question": "Quel changement concerne sudo sur Ubuntu 26.04 LTS ?",
+      "options": [
+        "sudo est supprimé",
+        "sudo ne lit plus /etc/sudoers.d",
+        "sudo-rs, réécrit en Rust, est l'implémentation par défaut",
+        "sudo est remplacé par doas"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 3 : sudo-rs est par défaut depuis Ubuntu 25.10 ; le sudo historique reste installable.",
+      "difficulty": "medium",
+      "tags": [
+        "sudoers"
+      ]
+    },
+    {
+      "id": "e17",
+      "question": "Sur Debian et Ubuntu, quel outil génère les fichiers common-* de PAM ?",
+      "options": [
+        "authselect",
+        "realm",
+        "visudo",
+        "pam-auth-update"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 3 : pam-auth-update sur Debian/Ubuntu, authselect sur RHEL.",
+      "difficulty": "easy",
+      "tags": [
+        "pam"
+      ]
+    },
+    {
+      "id": "e18",
+      "question": "Pourquoi garder un compte d'urgence local quand les serveurs utilisent un annuaire central ?",
+      "options": [
+        "Pour accéder aux serveurs si l'annuaire est indisponible ou compromis",
+        "Pour les sauvegardes",
+        "Pour éviter SSSD",
+        "Pour les comptes de service"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 3 : l'annuaire est un point de défaillance ; un compte break-glass, dans un coffre-fort, reste nécessaire.",
+      "difficulty": "medium",
+      "tags": [
+        "annuaire"
+      ]
+    },
+    {
+      "id": "e19",
+      "question": "Quel ensemble de répertoires les guides de durcissement recommandent-ils de placer sur des volumes séparés ?",
+      "options": [
+        "/usr/bin, /sbin et /etc",
+        "/boot uniquement",
+        "/tmp, /var, /var/log, /var/log/audit, /var/tmp et /home",
+        "/proc et /sys"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 4 : /tmp, /var, /var/log, /var/log/audit, /var/tmp et /home, avec des options de montage restrictives.",
+      "difficulty": "medium",
+      "tags": [
+        "partitionnement"
+      ]
+    },
+    {
+      "id": "e20",
+      "question": "Le groupe de volumes vg_data n'a plus d'espace libre. Que faire pour agrandir un LV ?",
+      "options": [
+        "Ajouter un disque : pvcreate puis vgextend vg_data",
+        "Formater le LV",
+        "Supprimer la table GPT",
+        "Utiliser xfs_growfs seul"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 4 : on ajoute un PV au VG, ou on agrandit le disque virtuel puis growpart et pvresize.",
+      "difficulty": "medium",
+      "tags": [
+        "lvm"
+      ]
+    },
+    {
+      "id": "e21",
+      "question": "Quel système de fichiers est utilisé par défaut sur RHEL ?",
+      "options": [
+        "ext4",
+        "Btrfs",
+        "XFS",
+        "ZFS"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 4 : XFS sur RHEL, ext4 sur Debian et Ubuntu.",
+      "difficulty": "easy",
+      "tags": [
+        "systemes-de-fichiers"
+      ]
+    },
+    {
+      "id": "e22",
+      "question": "Quel risque présente une ligne erronée dans /etc/fstab ?",
+      "options": [
+        "Aucun, systemd l'ignore",
+        "Le disque est formaté",
+        "Le serveur peut démarrer en mode urgence, accessible seulement par la console",
+        "Les quotas sont désactivés"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 4 : tester avec findmnt --verify et mount -a avant de redémarrer.",
+      "difficulty": "easy",
+      "tags": [
+        "fstab"
+      ]
+    },
+    {
+      "id": "e23",
+      "question": "Quelle commande pose un quota sur un système de fichiers XFS ?",
+      "options": [
+        "setquota -x",
+        "tune2fs -O quota",
+        "quotacheck -cug",
+        "xfs_quota -x -c 'limit bsoft=5g bhard=6g andiaye' /home"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 4 : XFS gère ses quotas avec xfs_quota ; tune2fs et setquota concernent ext4.",
+      "difficulty": "medium",
+      "tags": [
+        "quotas"
+      ]
+    },
+    {
+      "id": "e24",
+      "question": "Le RAID 1 protège-t-il contre un rançongiciel ?",
+      "options": [
+        "Oui, les données sont en double",
+        "Non, il protège seulement contre la panne d'un disque ; la suppression ou le chiffrement est répliqué",
+        "Oui, s'il est matériel",
+        "Oui, avec LVM"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 4 : le RAID ne remplace jamais la sauvegarde.",
+      "difficulty": "easy",
+      "tags": [
+        "raid"
+      ]
+    },
+    {
+      "id": "e25",
+      "question": "Pourquoi ne faut-il pas laisser deux gestionnaires réseau piloter la même interface ?",
+      "options": [
+        "Cela double le débit",
+        "C'est impossible techniquement",
+        "Le comportement devient imprévisible : adresses qui disparaissent, routes en double, DNS écrasé",
+        "Cela désactive IPv6"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 5 : un seul gestionnaire par interface.",
+      "difficulty": "easy",
+      "tags": [
+        "config-reseau"
+      ]
+    },
+    {
+      "id": "e26",
+      "question": "Quelles précautions prendre avant de modifier le pare-feu d'un serveur distant ? (deux réponses)",
+      "options": [
+        "Désactiver le pare-feu d'abord",
+        "Fermer toutes les sessions SSH",
+        "Programmer un retour arrière automatique et tester une nouvelle connexion",
+        "Disposer d'une console hors bande"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Chapitre 5 : console de secours, session gardée ouverte, retour arrière programmé, test par une nouvelle connexion.",
+      "difficulty": "medium",
+      "tags": [
+        "changement-a-distance"
+      ]
+    },
+    {
+      "id": "e27",
+      "question": "Pourquoi charger les règles nftables avec nft -f depuis un fichier ?",
+      "options": [
+        "C'est la seule méthode possible",
+        "Cela désactive le suivi de connexion",
+        "Le chargement est atomique : en cas d'erreur, rien n'est changé",
+        "Cela convertit les règles en iptables"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 5 : un fichier commenté, versionné, vérifié par nft -c et chargé atomiquement.",
+      "difficulty": "medium",
+      "tags": [
+        "nftables"
+      ]
+    },
+    {
+      "id": "e28",
+      "question": "Sur Ubuntu 24.04, pourquoi changer seulement la directive Port de sshd peut-il ne pas suffire ?",
+      "options": [
+        "Ubuntu interdit de changer le port",
+        "Il faut recompiler OpenSSH",
+        "Le port est fixé par le pare-feu",
+        "sshd est démarré à la demande par ssh.socket, qui définit le port d'écoute"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 5 : le port se change via un drop-in sur ssh.socket.",
+      "difficulty": "hard",
+      "tags": [
+        "sshd-config"
+      ]
+    },
+    {
+      "id": "e29",
+      "question": "Dans un certificat SSH utilisateur, qu'est-ce qu'un principal ?",
+      "options": [
+        "L'adresse IP du serveur",
+        "La durée de validité",
+        "La clé privée de la CA",
+        "Un nom (souvent de rôle) que le serveur compare à la liste autorisée pour le compte"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 5 : ssh-keygen -n définit les principaux, vérifiés via AuthorizedPrincipalsFile.",
+      "difficulty": "medium",
+      "tags": [
+        "certificats-ssh"
+      ]
+    },
+    {
+      "id": "e30",
+      "question": "Quel est le rôle d'un bastion ?",
+      "options": [
+        "Être le seul point d'entrée SSH vers les serveurs internes, durci et surveillé",
+        "Héberger les sauvegardes",
+        "Remplacer le pare-feu",
+        "Servir de serveur DNS"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 5 : les serveurs n'acceptent SSH que depuis le bastion.",
+      "difficulty": "easy",
+      "tags": [
+        "bastion"
+      ]
+    },
+    {
+      "id": "e31",
+      "question": "Sur Debian, comment active-t-on un site nginx ?",
+      "options": [
+        "En le copiant dans conf.d/",
+        "En l'ajoutant à nginx.conf",
+        "Avec a2ensite",
+        "Par un lien symbolique de sites-available vers sites-enabled"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 6 : sur RHEL, les fichiers de conf.d/*.conf sont actifs dès qu'ils existent.",
+      "difficulty": "easy",
+      "tags": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "e32",
+      "question": "Pourquoi l'application derrière nginx doit-elle écouter sur 127.0.0.1 ?",
+      "options": [
+        "Pour être plus rapide",
+        "Pour activer HTTP/2",
+        "Parce que nginx l'exige",
+        "Pour ne pas être exposée directement : seul le reverse proxy est joignable de l'extérieur"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 6 : exposer l'application en plus du proxy est une erreur fréquente.",
+      "difficulty": "easy",
+      "tags": [
+        "reverse-proxy"
+      ]
+    },
+    {
+      "id": "e33",
+      "question": "Quels risques présentent les en-têtes X-Forwarded-For ? (deux réponses)",
+      "options": [
+        "Ils empêchent la compression",
+        "Sans eux, l'application journalise toutes les requêtes comme venant de 127.0.0.1",
+        "Ils désactivent TLS",
+        "Un client peut forger l'en-tête pour usurper une adresse IP si l'application lui fait confiance sans condition"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Chapitre 6 : il faut les transmettre, et ne les croire que s'ils viennent du proxy (trusted proxies).",
+      "difficulty": "hard",
+      "tags": [
+        "reverse-proxy"
+      ]
+    },
+    {
+      "id": "e34",
+      "question": "Pourquoi un renouvellement de certificat à intervalle fixe de 60 jours deviendra-t-il insuffisant ?",
+      "options": [
+        "Let's Encrypt interdit les renouvellements fréquents",
+        "Les navigateurs refusent les certificats renouvelés",
+        "Certbot ne supporte pas les timers",
+        "Avec des certificats de 45 jours, il laisserait le certificat expirer ; il faut renouveler aux deux tiers ou suivre ARI"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 6 : les durées raccourcissent ; ARI indique le bon moment pour renouveler.",
+      "difficulty": "medium",
+      "tags": [
+        "duree-certificats"
+      ]
+    },
+    {
+      "id": "e35",
+      "question": "Sur Ubuntu 24.04 (nginx 1.24), comment activer HTTP/2 ?",
+      "options": [
+        "http2 on;",
+        "ssl_http2 on;",
+        "listen 443 ssl http2;",
+        "HTTP/2 est impossible"
+      ],
+      "correct": 2,
+      "explanation": "Chapitre 6 : la directive http2 on; n'existe qu'à partir de nginx 1.25.1 (Debian 13, RHEL 10).",
+      "difficulty": "hard",
+      "tags": [
+        "nginx",
+        "tls"
+      ]
+    },
+    {
+      "id": "e36",
+      "question": "Pourquoi un add_header placé dans une location peut-il affaiblir la sécurité ?",
+      "options": [
+        "Il désactive TLS",
+        "Il bloque le reverse proxy",
+        "Il expose la version de nginx",
+        "Il annule les en-têtes hérités du bloc server, dont HSTS et nosniff"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 6 : il faut répéter les en-têtes ou les regrouper dans un fragment inclus partout.",
+      "difficulty": "hard",
+      "tags": [
+        "hsts"
+      ]
+    },
+    {
+      "id": "e37",
+      "question": "Où conserver le mot de passe d'un dépôt restic ?",
+      "options": [
+        "Uniquement sur le serveur sauvegardé",
+        "Nulle part, restic n'en a pas besoin",
+        "Dans le nom du dépôt",
+        "Hors du serveur, dans le coffre-fort de mots de passe de l'équipe, en plus d'un fichier 0600 local"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 7 : sans ce mot de passe, les sauvegardes chiffrées sont irrécupérables.",
+      "difficulty": "medium",
+      "tags": [
+        "restic"
+      ]
+    },
+    {
+      "id": "e38",
+      "question": "Que fait restic forget --keep-daily 7 --keep-weekly 4 --prune ?",
+      "options": [
+        "Applique une politique de rétention et libère l'espace des données non référencées",
+        "Supprime toutes les sauvegardes",
+        "Vérifie l'intégrité du dépôt",
+        "Restaure les 7 dernières sauvegardes"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 7 : forget applique la rétention, --prune libère l'espace.",
+      "difficulty": "easy",
+      "tags": [
+        "restic"
+      ]
+    },
+    {
+      "id": "e39",
+      "question": "Qu'est-ce qui rend un test de restauration probant ?",
+      "options": [
+        "Vérifier que les fichiers de sauvegarde existent",
+        "Restaurer réellement, vérifier le contenu, mesurer la durée par rapport au RTO et documenter",
+        "Lancer restic snapshots",
+        "Compter les sauvegardes"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 7 : une sauvegarde n'existe que si sa restauration a été testée, mesurée et documentée.",
+      "difficulty": "medium",
+      "tags": [
+        "test-restauration"
+      ]
+    },
+    {
+      "id": "e40",
+      "question": "Comment superviser la date de la dernière sauvegarde réussie avec node_exporter ?",
+      "options": [
+        "C'est impossible",
+        "Publier une métrique dans un fichier .prom lu par le textfile collector",
+        "Lire journalctl depuis Prometheus",
+        "Installer Grafana sur le serveur"
+      ],
+      "correct": 1,
+      "explanation": "Chapitre 7 : le textfile collector ajoute des métriques maison, puis une règle d'alerte sur l'âge de la sauvegarde.",
+      "difficulty": "medium",
+      "tags": [
+        "prometheus"
+      ]
+    },
+    {
+      "id": "e41",
+      "question": "Pourquoi la plupart des règles d'alerte Prometheus ont-elles une clause for ?",
+      "options": [
+        "Pour ne déclencher qu'après une durée minimale et éviter d'alerter sur un pic bref",
+        "Pour réduire la consommation mémoire",
+        "Pour répéter l'alerte",
+        "Pour l'envoyer à plusieurs destinataires"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 7 : une bonne alerte demande une action humaine et évite la fatigue d'alerte.",
+      "difficulty": "medium",
+      "tags": [
+        "alertes"
+      ]
+    },
+    {
+      "id": "e42",
+      "question": "Une application ne sait pas rouvrir ses journaux. Quelle option logrotate utiliser ?",
+      "options": [
+        "copytruncate",
+        "delaycompress",
+        "missingok",
+        "notifempty"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 7 : copytruncate copie puis vide le fichier, au prix de quelques lignes perdues possibles.",
+      "difficulty": "medium",
+      "tags": [
+        "logrotate"
+      ]
+    },
+    {
+      "id": "e43",
+      "question": "Comment écrire un fichier de configuration de façon atomique dans un script ?",
+      "options": [
+        "Avec echo >> directement dans le fichier",
+        "Arrêter le service avant d'écrire",
+        "Utiliser cp en boucle",
+        "Écrire dans un fichier temporaire du même système de fichiers, le valider, puis mv"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 8 : mv est atomique ; aucun service ne lit un fichier incomplet.",
+      "difficulty": "medium",
+      "tags": [
+        "idempotence"
+      ]
+    },
+    {
+      "id": "e44",
+      "question": "Que prouve une seconde exécution d'un playbook Ansible qui affiche changed=0 ?",
+      "options": [
+        "Que le playbook n'a rien fait de la première fois",
+        "Que les handlers ont échoué",
+        "Qu'Ansible est en mode --check",
+        "Que la configuration est idempotente et que le parc est conforme à la description"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 8 : c'est la preuve de conformité et d'idempotence.",
+      "difficulty": "easy",
+      "tags": [
+        "ansible"
+      ]
+    },
+    {
+      "id": "e45",
+      "question": "Quelles pratiques protègent un dépôt Ansible qui configure tout le parc ? (deux réponses)",
+      "options": [
+        "Secrets chiffrés avec Ansible Vault ou un gestionnaire de secrets",
+        "Revue des modifications avant application en production",
+        "Modifications manuelles fréquentes sur les serveurs",
+        "Mots de passe en clair pour faciliter la maintenance"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Chapitre 8 : le dépôt équivaut à un accès root à tous les serveurs.",
+      "difficulty": "medium",
+      "tags": [
+        "ansible"
+      ]
+    },
+    {
+      "id": "e46",
+      "question": "Quel niveau de durcissement est un bon point de départ pour la plupart des serveurs ?",
+      "options": [
+        "CIS Level 1 Server ou ANSSI intermédiaire, les niveaux supérieurs étant réservés aux systèmes sensibles",
+        "ANSSI élevé partout",
+        "Aucun durcissement",
+        "CIS Level 2 Workstation"
+      ],
+      "correct": 0,
+      "explanation": "Chapitre 8 : on adapte le niveau à la sensibilité, par mesure, correction testée et exceptions documentées.",
+      "difficulty": "medium",
+      "tags": [
+        "cis-benchmarks",
+        "anssi-bp-028"
+      ]
+    },
+    {
+      "id": "e47",
+      "question": "Pourquoi relire le playbook de correction généré par OpenSCAP avant de l'appliquer ?",
+      "options": [
+        "Il est toujours vide",
+        "Il désactive SELinux",
+        "Il ne fonctionne que sur Debian",
+        "Certaines règles peuvent casser un service en production"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 8 : c'est un point de départ, jamais à appliquer sans relecture.",
+      "difficulty": "easy",
+      "tags": [
+        "openscap"
+      ]
+    },
+    {
+      "id": "e48",
+      "question": "Quelle commande rend durable l'étiquette SELinux d'un nouveau répertoire web ?",
+      "options": [
+        "chcon -t httpd_sys_content_t seulement",
+        "aa-enforce /srv/www",
+        "setenforce 0",
+        "semanage fcontext -a -t httpd_sys_content_t '/srv/www(/.*)?' puis restorecon -Rv /srv/www"
+      ],
+      "correct": 3,
+      "explanation": "Chapitre 8 : semanage fcontext enregistre la règle, restorecon l'applique ; chcon seul est perdu au réétiquetage.",
+      "difficulty": "hard",
+      "tags": [
+        "selinux"
+      ]
+    }
+  ]
+}

@@ -320,7 +320,7 @@ On voit aussi des **pipelines qui ne tournent que sur `main`**, après le merge 
 
 Côté sécurité, l'erreur fréquente est de **laisser au jeton du pipeline des droits en écriture** dont il n'a pas besoin, ou de référencer des actions tierces par un tag mobile comme `@main`. Enfin, beaucoup d'équipes **construisent l'artefact plusieurs fois** (une fois pour les tests, une autre pour la production) : il faut au contraire construire une fois et promouvoir le même artefact d'environnement en environnement, comme le détaillera le chapitre 8.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : Terminal Nyx Shell — dépôt Git local avec un projet Node.js minimal
 
@@ -346,7 +346,7 @@ Côté sécurité, l'erreur fréquente est de **laisser au jeton du pipeline des
 - Un pipeline moderne restreint les permissions de son jeton, annule les runs obsolètes avec `concurrency` et fixe un `timeout-minutes`.
 - Le scan de secrets et le SAST, non couverts ici, seront approfondis dans le cours DevSecOps Avancé.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi place-t-on le stage lint avant le stage test dans un pipeline CI ?
 2. À quoi sert l'instruction `needs:` dans un fichier GitHub Actions, et que se passe-t-il si elle est omise ?

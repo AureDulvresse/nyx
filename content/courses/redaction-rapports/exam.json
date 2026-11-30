@@ -198,13 +198,13 @@
       "correct": 2,
       "options": [
         "Titre, date, auteur, client, prix, signature",
-        "CVE, CVSS, CWE, CPE, vecteur CVSS, exploit public",
-        "Titre, sévérité/CVSS, description, PoC, impact, recommandation",
+        "CVE, CWE, CPE et lien vers un exploit public uniquement",
+        "Identifiant et titre, sévérité avec score et vecteur, composant, description, PoC, impact, recommandation, références et statut",
         "Résumé, timeline, cause racine, impact, actions, leçons apprises"
       ],
-      "question": "Quels sont les six éléments d'une fiche de vulnérabilité complète, selon le chapitre 3 ?",
+      "question": "Quels éléments composent une fiche de vulnérabilité complète, selon le chapitre 3 ?",
       "difficulty": "easy",
-      "explanation": "L'anatomie de la fiche de vulnérabilité du chapitre 3 comprend ces six éléments dans cet ordre."
+      "explanation": "L'anatomie de la fiche du chapitre 3 comprend ces huit blocs ; la dernière option décrit un rapport d'incident (chapitre 4)."
     },
     {
       "id": "e13",
@@ -229,16 +229,16 @@
         "cvss",
         "chapitre-3"
       ],
-      "correct": 3,
+      "correct": 2,
       "options": [
-        "3",
-        "10",
-        "4",
-        "8"
+        "8",
+        "6",
+        "11",
+        "4"
       ],
-      "question": "Combien de métriques de base compose le score CVSS v3.1 ?",
+      "question": "Combien de métriques de base compte CVSS 4.0 ?",
       "difficulty": "easy",
-      "explanation": "CVSS v3.1 compte huit métriques de base : AV, AC, PR, UI, S (Scope) et les trois impacts C, I, A. (CVSS 4.0 en compte onze.)"
+      "explanation": "CVSS 4.0 compte onze métriques de base : AV, AC, AT, PR, UI, VC, VI, VA, SC, SI, SA. CVSS 3.1 en comptait huit, dont Scope."
     },
     {
       "id": "e15",
@@ -250,13 +250,13 @@
       "correct": 1,
       "options": [
         "Si un compte est nécessaire pour exploiter la faille",
-        "D'où l'attaque est lançable (réseau, local, physique)",
+        "D'où l'attaque peut être lancée (réseau, réseau adjacent, local, physique)",
         "L'impact sur la confidentialité",
         "Si une victime doit cliquer ou agir"
       ],
       "question": "Que mesure la métrique AV (Attack Vector) du CVSS ?",
       "difficulty": "medium",
-      "explanation": "Le tableau des métriques CVSS du chapitre 3 associe AV à la question : d'où l'attaque est-elle lançable ?"
+      "explanation": "Le tableau des métriques de base du chapitre 3 associe AV à la question : d'où l'attaque peut-elle être lancée ? Ses valeurs sont N, A, L et P, en 3.1 comme en 4.0."
     },
     {
       "id": "e16",
@@ -649,15 +649,15 @@
     },
     {
       "id": "e38",
-      "question": "Que mesure la métrique UI (User Interaction) du CVSS, selon le chapitre 3 ?",
+      "question": "En CVSS 4.0, quelle distinction la métrique UI (User Interaction) introduit-elle par rapport à CVSS 3.1 ?",
       "options": [
-        "S'il faut des conditions particulières pour réussir l'attaque",
-        "S'il faut qu'une victime clique ou agisse pour que l'attaque réussisse",
-        "Le niveau de privilège nécessaire avant exploitation",
-        "L'impact sur la confidentialité des données"
+        "Elle distingue les utilisateurs internes et externes",
+        "Elle distingue une interaction passive (simple visite d'une page piégée) d'une interaction active (clic, import de fichier)",
+        "Elle est fusionnée avec PR",
+        "Elle disparaît au profit de AT"
       ],
       "correct": 1,
-      "explanation": "UI répond à la question « Faut-il qu'une victime clique/agisse ? », par opposition à AC qui porte sur les conditions particulières de réussite.",
+      "explanation": "Le chapitre 3 explique que la valeur Required de CVSS 3.1 devient Passive (P) ou Active (A) en CVSS 4.0.",
       "difficulty": "medium",
       "tags": [
         "redaction",
@@ -667,15 +667,15 @@
     },
     {
       "id": "e39",
-      "question": "Selon l'exemple du chapitre 3, quel score CVSS approximatif obtient une injection SQL exploitable à distance, sans authentification, sans interaction utilisateur, donnant un accès complet à la base de données ?",
+      "question": "Selon le chapitre 3, quels scores obtient une injection SQL exploitable à distance, sans compte ni interaction, donnant un contrôle total de la base, en CVSS 3.1 puis en CVSS 4.0 ?",
       "options": [
-        "Environ 4.3 (moyen)",
-        "Environ 9.8 (critique)",
-        "Environ 6.5 (élevé)",
-        "Environ 2.1 (faible)"
+        "6.5 puis 7.1",
+        "9.8 puis 9.3, Critique dans les deux cas",
+        "9.8 dans les deux versions",
+        "10.0 puis 8.7"
       ],
       "correct": 1,
-      "explanation": "Le vecteur AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:H donné en exemple correspond à un score proche de 9.8, niveau Critique.",
+      "explanation": "Le vecteur 3.1 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H vaut 9.8 ; son équivalent 4.0 AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N vaut 9.3. Les deux restent Critique.",
       "difficulty": "hard",
       "tags": [
         "redaction",
@@ -849,6 +849,79 @@
         "redaction",
         "outils",
         "presentation"
+      ]
+    },
+    {
+      "id": "e49",
+      "question": "Selon le chapitre 3, quel élément aide à prioriser la correction d'une CVE au-delà de son score CVSS ?",
+      "options": [
+        "Le nombre de pages du rapport",
+        "La présence de la CVE dans le catalogue KEV de la CISA ou sa probabilité d'exploitation EPSS",
+        "La couleur utilisée dans la charte graphique",
+        "La date de création du compte du testeur"
+      ],
+      "correct": 1,
+      "explanation": "Le chapitre 3 distingue sévérité et priorité : EPSS estime la probabilité d'exploitation dans les trente jours et le catalogue KEV liste les CVE exploitées réellement.",
+      "difficulty": "medium",
+      "tags": [
+        "priorisation",
+        "epss",
+        "kev",
+        "chapitre-3"
+      ]
+    },
+    {
+      "id": "e50",
+      "question": "Pourquoi le chapitre 3 recommande-t-il d'indiquer la version de CVSS, voire les deux vecteurs, pendant une transition de 3.1 vers 4.0 ?",
+      "options": [
+        "Parce que l'échelle qualitative a changé entre les deux versions",
+        "Parce qu'une même faille peut changer de niveau (6.5 Moyenne en 3.1, 7.1 Élevée en 4.0) sans que la situation ait évolué",
+        "Parce que CVSS 4.0 n'est pas encore publié",
+        "Parce que la version 3.1 est interdite dans les rapports"
+      ],
+      "correct": 1,
+      "explanation": "L'exemple CVE-2023-30545 passe de 6.5 à 7.1 : un client qui compare un ancien rapport en 3.1 à un nouveau en 4.0 pourrait croire à une aggravation. L'échelle qualitative, elle, est inchangée.",
+      "difficulty": "hard",
+      "tags": [
+        "cvss-4",
+        "correspondance-3-1",
+        "chapitre-3"
+      ]
+    },
+    {
+      "id": "e51",
+      "question": "Selon le chapitre 2, quelle règle s'applique quand on reformule un constat technique pour la direction ?",
+      "options": [
+        "On peut baisser la sévérité pour ne pas inquiéter",
+        "On simplifie le vocabulaire et on décrit la conséquence métier, sans changer le niveau de gravité",
+        "On retire les constats trop techniques de la synthèse",
+        "On recopie le titre technique tel quel"
+      ],
+      "correct": 1,
+      "explanation": "La section « Écrire pour un dirigeant » le précise : on simplifie le vocabulaire, jamais la gravité.",
+      "difficulty": "medium",
+      "tags": [
+        "dirigeant",
+        "synthese-executive",
+        "chapitre-2"
+      ]
+    },
+    {
+      "id": "e52",
+      "question": "Sous DORA, dans quel délai une entité financière doit-elle adresser la notification initiale d'un incident TIC majeur, selon le chapitre 4 ?",
+      "options": [
+        "72 heures après sa connaissance",
+        "Sous 4 heures après sa classification comme majeur, et au plus tard 24 heures après en avoir eu connaissance",
+        "Un mois après l'incident",
+        "Aucun délai n'est fixé"
+      ],
+      "correct": 1,
+      "explanation": "Le tableau du chapitre 4 reprend le règlement délégué (UE) 2025/301 : 4 heures après la classification, 24 heures au plus tard après la prise de connaissance, puis rapport intermédiaire sous 72 heures et rapport final sous un mois.",
+      "difficulty": "hard",
+      "tags": [
+        "dora",
+        "notification",
+        "chapitre-4"
       ]
     }
   ],

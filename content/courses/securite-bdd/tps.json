@@ -1,0 +1,507 @@
+{
+  "1": {
+    "title": "Auditer et durcir la configuration d'un serveur PostgreSQL",
+    "environment": "Réflexion guidée (sans terminal) — à refaire ensuite avec Docker grâce au lab du chapitre 1",
+    "requiresTerminal": false,
+    "objectives": [
+      "Lire un pg_hba.conf et repérer les lignes dangereuses",
+      "Identifier les réglages de postgresql.conf qui exposent la base",
+      "Ordonner un plan de durcissement réaliste",
+      "Relier chaque menace à la mesure qui la traite"
+    ],
+    "steps": [
+      {
+        "title": "Lire un pg_hba.conf",
+        "description": "Objectif : appliquer la règle « première ligne qui correspond ». Contexte : un serveur de production contient, dans l'ordre : (1) `local all postgres peer` ; (2) `host all all 0.0.0.0/0 md5` ; (3) `hostssl boutique app_web 10.20.1.0/24 scram-sha-256` ; (4) `host all all 0.0.0.0/0 reject`. À observer : la position d'une ligne compte autant que son contenu.",
+        "tags": [
+          "pg-hba"
+        ],
+        "exercise": {
+          "instructions": "Réponds aux deux questions à partir des quatre lignes de la description.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "ligne-appliquee",
+              "prompt": "app_web se connecte depuis 10.20.1.5 sans TLS. Quelle ligne s'applique ?",
+              "tags": [
+                "pg-hba"
+              ],
+              "selection": "single",
+              "options": [
+                {
+                  "id": "l1",
+                  "label": "Ligne 1"
+                },
+                {
+                  "id": "l2",
+                  "label": "Ligne 2"
+                },
+                {
+                  "id": "l3",
+                  "label": "Ligne 3"
+                },
+                {
+                  "id": "l4",
+                  "label": "Ligne 4"
+                }
+              ],
+              "correctOptionIds": [
+                "l2"
+              ],
+              "hints": [
+                "Lis les lignes de haut en bas et arrête-toi à la première qui correspond."
+              ],
+              "explanation": "La ligne 2 correspond (TCP, toute base, tout utilisateur, toute adresse) avant la ligne 3 : la connexion est acceptée en clair avec md5. La ligne 2 annule tout le reste du fichier."
+            },
+            {
+              "id": "lignes-fautives",
+              "prompt": "Quelles corrections faut-il apporter ? (plusieurs réponses)",
+              "tags": [
+                "pg-hba",
+                "scram-sha-256"
+              ],
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "suppr2",
+                  "label": "Supprimer la ligne 2"
+                },
+                {
+                  "id": "peer",
+                  "label": "Remplacer peer par trust sur la ligne 1"
+                },
+                {
+                  "id": "md5",
+                  "label": "Ne plus utiliser md5 nulle part"
+                },
+                {
+                  "id": "reject",
+                  "label": "Supprimer la ligne 4 qui ne sert à rien"
+                }
+              ],
+              "correctOptionIds": [
+                "suppr2",
+                "md5"
+              ],
+              "hints": [
+                "Une ligne reject finale n'est pas nuisible."
+              ],
+              "explanation": "La ligne 2 ouvre le serveur au monde entier avec une méthode dépréciée ; la ligne 4 documente l'intention et doit rester ; trust supprimerait toute authentification (chapitre 1)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Repérer les réglages d'exposition",
+        "description": "Objectif : distinguer ce qui expose la base de ce qui la protège. À faire : examine les extraits de configuration proposés. À observer : un même paramètre peut être sûr ou dangereux selon sa valeur.",
+        "tags": [
+          "exposition-reseau",
+          "audit-configuration"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne tous les réglages qui augmentent l'exposition ou le risque.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "reglages",
+              "prompt": "Quels réglages sont à corriger sur un serveur de production ?",
+              "tags": [
+                "exposition-reseau",
+                "fonctionnalites-dangereuses"
+              ],
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "la",
+                  "label": "listen_addresses = '*' sans pare-feu vérifié"
+                },
+                {
+                  "id": "docker",
+                  "label": "docker run -p 5432:5432 postgres:18"
+                },
+                {
+                  "id": "ssl",
+                  "label": "ssl = on et lignes hostssl"
+                },
+                {
+                  "id": "prog",
+                  "label": "GRANT pg_execute_server_program TO app_web"
+                },
+                {
+                  "id": "pe",
+                  "label": "password_encryption = 'scram-sha-256'"
+                }
+              ],
+              "correctOptionIds": [
+                "la",
+                "docker",
+                "prog"
+              ],
+              "hints": [
+                "Docker peut contourner ufw."
+              ],
+              "explanation": "Écoute sur toutes les interfaces, publication Docker sur toutes les interfaces et rôle permettant COPY ... PROGRAM sont des risques ; TLS et SCRAM sont les bonnes pratiques (chapitre 1)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Ordonner le plan de durcissement",
+        "description": "Objectif : construire un plan qui ne casse pas la production. À faire : classe les actions. À observer : on vérifie avant de recharger, et on mesure depuis l'extérieur à la fin.",
+        "tags": [
+          "durcissement"
+        ],
+        "exercise": {
+          "instructions": "Classe les actions dans l'ordre le plus sûr.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "ordre",
+              "prompt": "Classe ces étapes de durcissement.",
+              "tags": [
+                "durcissement",
+                "pg-hba"
+              ],
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "verif",
+                  "label": "Vérifier pg_hba_file_rules (colonne error vide)"
+                },
+                {
+                  "id": "inv",
+                  "label": "Inventorier versions, rôles, extensions et règles pg_hba existantes"
+                },
+                {
+                  "id": "scan",
+                  "label": "Contrôler depuis l'extérieur avec un scan de ports autorisé"
+                },
+                {
+                  "id": "ecrire",
+                  "label": "Écrire le nouveau pg_hba.conf restrictif"
+                },
+                {
+                  "id": "reload",
+                  "label": "Recharger la configuration (pg_reload_conf)"
+                }
+              ],
+              "correctOptionIds": [
+                "inv",
+                "ecrire",
+                "verif",
+                "reload",
+                "scan"
+              ],
+              "hints": [
+                "L'inventaire vient toujours en premier."
+              ],
+              "explanation": "On part de l'inventaire, on écrit, on vérifie la lecture avant de recharger, puis on contrôle le résultat depuis l'extérieur (chapitre 1)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Relier menaces et mesures",
+        "description": "Objectif : relier le modèle de menaces aux chapitres du cours. À faire : associe chaque menace à sa mesure principale.",
+        "tags": [
+          "modele-de-menaces"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque menace à la mesure qui la traite en priorité.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "menaces",
+              "prompt": "Associe chaque menace à sa mesure.",
+              "tags": [
+                "modele-de-menaces"
+              ],
+              "selection": "matching",
+              "options": [
+                {
+                  "id": "audit",
+                  "label": "Audit externalisé et séparation des tâches"
+                },
+                {
+                  "id": "reseau",
+                  "label": "Restriction réseau et comptes par défaut neutralisés"
+                },
+                {
+                  "id": "immu",
+                  "label": "Sauvegardes immuables et restauration testée"
+                },
+                {
+                  "id": "tde",
+                  "label": "Chiffrement au repos avec clé séparée"
+                }
+              ],
+              "correctOptionIds": [
+                "reseau",
+                "tde",
+                "audit",
+                "immu"
+              ],
+              "hints": [],
+              "explanation": "Chaque famille de menaces appelle sa mesure : exposition (ch. 1), vol hors ligne (ch. 4), menace interne (ch. 5), destruction (ch. 6).",
+              "prompts": [
+                {
+                  "id": "m1",
+                  "label": "Port 5432 exposé avec le compte postgres"
+                },
+                {
+                  "id": "m2",
+                  "label": "Vol d'un disque du serveur"
+                },
+                {
+                  "id": "m3",
+                  "label": "DBA qui exporte la table clients"
+                },
+                {
+                  "id": "m4",
+                  "label": "Rançongiciel qui chiffre la base"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6": {
+    "title": "Concevoir et éprouver une stratégie de sauvegarde face à un rançongiciel",
+    "environment": "Réflexion guidée (sans terminal) — à compléter par le lab du chapitre 6 avec Docker",
+    "requiresTerminal": false,
+    "objectives": [
+      "Choisir une stratégie de sauvegarde selon le RPO et le RTO",
+      "Mettre les sauvegardes hors de portée d'un attaquant administrateur",
+      "Ordonner une restauration après compromission",
+      "Choisir la bonne sauvegarde à restaurer"
+    ],
+    "steps": [
+      {
+        "title": "Associer besoins et stratégies",
+        "description": "Objectif : traduire des exigences métier en choix techniques. Contexte : une boutique en ligne avec plusieurs bases. À observer : la réplication n'apparaît pas comme protection contre l'erreur humaine.",
+        "tags": [
+          "rpo-rto",
+          "pitr"
+        ],
+        "exercise": {
+          "instructions": "Associe chaque exigence à la stratégie adaptée.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "strategies",
+              "prompt": "Associe chaque exigence à une stratégie.",
+              "tags": [
+                "rpo-rto",
+                "pitr"
+              ],
+              "selection": "matching",
+              "options": [
+                {
+                  "id": "replica",
+                  "label": "Réplica en attente (standby)"
+                },
+                {
+                  "id": "pitr",
+                  "label": "Sauvegarde physique + archivage continu des WAL (PITR)"
+                },
+                {
+                  "id": "incr",
+                  "label": "Sauvegarde complète hebdomadaire + incrémentales quotidiennes"
+                },
+                {
+                  "id": "dump",
+                  "label": "Dump logique quotidien chiffré"
+                }
+              ],
+              "correctOptionIds": [
+                "pitr",
+                "dump",
+                "replica",
+                "incr"
+              ],
+              "hints": [],
+              "explanation": "PITR pour un RPO de minutes, dump logique pour une petite base peu critique, réplica pour la panne matérielle, incrémental pour réduire la fenêtre de sauvegarde d'une grosse base (chapitre 6).",
+              "prompts": [
+                {
+                  "id": "b1",
+                  "label": "Base des commandes : perte maximale de 5 minutes"
+                },
+                {
+                  "id": "b2",
+                  "label": "Petite base de configuration, perte d'un jour acceptable"
+                },
+                {
+                  "id": "b3",
+                  "label": "Reprendre en quelques secondes après une panne de disque"
+                },
+                {
+                  "id": "b4",
+                  "label": "Base de 3 To dont la sauvegarde complète quotidienne dépasse la nuit"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Mettre les sauvegardes hors de portée",
+        "description": "Objectif : protéger disponibilité et confidentialité des sauvegardes. À faire : choisis les mesures efficaces contre un attaquant devenu administrateur du domaine.",
+        "tags": [
+          "immutabilite",
+          "chiffrement-sauvegarde"
+        ],
+        "exercise": {
+          "instructions": "Sélectionne toutes les mesures efficaces.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "mesures",
+              "prompt": "Quelles mesures protègent réellement les sauvegardes ?",
+              "tags": [
+                "immutabilite",
+                "chiffrement-sauvegarde"
+              ],
+              "selection": "multiple",
+              "options": [
+                {
+                  "id": "put",
+                  "label": "Compte de sauvegarde limité à PutObject"
+                },
+                {
+                  "id": "lock",
+                  "label": "Object Lock en mode compliance"
+                },
+                {
+                  "id": "same",
+                  "label": "Stocker les sauvegardes sur le même serveur pour aller plus vite"
+                },
+                {
+                  "id": "pub",
+                  "label": "Chiffrement asymétrique, clé privée hors ligne"
+                },
+                {
+                  "id": "cron",
+                  "label": "Phrase de passe de chiffrement écrite dans le script cron"
+                }
+              ],
+              "correctOptionIds": [
+                "put",
+                "lock",
+                "pub"
+              ],
+              "hints": [
+                "Demande-toi ce que ferait un attaquant root sur le serveur de base."
+              ],
+              "explanation": "Écriture seule, immutabilité et clé privée hors du serveur résistent à un attaquant administrateur ; une sauvegarde locale ou une phrase de passe dans le script ne résistent pas (chapitre 6)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Choisir la sauvegarde à restaurer",
+        "description": "Objectif : éviter de réintroduire l'attaquant. Contexte : l'audit externalisé montre un CREATE ROLE ... SUPERUSER suspect le 3 novembre ; la base a été chiffrée le 25 novembre.",
+        "tags": [
+          "restauration",
+          "reponse-incident"
+        ],
+        "exercise": {
+          "instructions": "Choisis la meilleure option.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "choix",
+              "prompt": "Quelle sauvegarde restaurer en priorité ?",
+              "tags": [
+                "restauration",
+                "reponse-incident"
+              ],
+              "selection": "single",
+              "options": [
+                {
+                  "id": "veille",
+                  "label": "Celle du 24 novembre, la plus récente avant le chiffrement"
+                },
+                {
+                  "id": "avant",
+                  "label": "Celle du 2 novembre, antérieure à l'intrusion, puis réintégration contrôlée des données ultérieures"
+                },
+                {
+                  "id": "replica",
+                  "label": "Le réplica, qui est à jour"
+                },
+                {
+                  "id": "aucune",
+                  "label": "Aucune, payer la rançon"
+                }
+              ],
+              "correctOptionIds": [
+                "avant"
+              ],
+              "hints": [
+                "Depuis quand l'attaquant est-il présent ?"
+              ],
+              "explanation": "La sauvegarde du 24 contient le rôle malveillant ; le réplica est chiffré lui aussi. On restaure une base saine puis on réintègre les données en contrôlant rôles et fonctions (chapitre 6)."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Ordonner la restauration",
+        "description": "Objectif : dérouler une restauration vérifiée. À faire : classe les étapes.",
+        "tags": [
+          "restauration"
+        ],
+        "exercise": {
+          "instructions": "Classe les étapes dans l'ordre.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "ordre-restauration",
+              "prompt": "Classe les étapes de la restauration.",
+              "tags": [
+                "restauration",
+                "rpo-rto"
+              ],
+              "selection": "ordering",
+              "options": [
+                {
+                  "id": "ctrl",
+                  "label": "Contrôler intégrité et contenu (pg_amcheck, comptages, rôles et fonctions)"
+                },
+                {
+                  "id": "hash",
+                  "label": "Vérifier l'empreinte et le manifeste de la sauvegarde"
+                },
+                {
+                  "id": "infra",
+                  "label": "Préparer une infrastructure propre et isolée"
+                },
+                {
+                  "id": "restore",
+                  "label": "Déchiffrer et restaurer"
+                },
+                {
+                  "id": "bascule",
+                  "label": "Basculer l'application et mesurer le RTO réel"
+                }
+              ],
+              "correctOptionIds": [
+                "hash",
+                "infra",
+                "restore",
+                "ctrl",
+                "bascule"
+              ],
+              "hints": [
+                "On ne restaure jamais une archive dont l'empreinte n'a pas été vérifiée."
+              ],
+              "explanation": "On vérifie la sauvegarde, on prépare un environnement sain, on restaure, on contrôle, puis on bascule et on mesure (chapitre 6)."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

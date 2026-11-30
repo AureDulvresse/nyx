@@ -61,4 +61,30 @@ export const LEARNING_PATHS: LearningPath[] = [
       'ia-cybersecurity',
     ],
   },
+  {
+    slug: 'gouvernance-management',
+    title: 'Gouvernance, audit & management',
+    description: "Piloter la sécurité d'une organisation : gouvernance et gestion des risques, conformité et audit, puis les métiers de RSSI et de DSI.",
+    courseSlugs: [
+      'intro-cyber',
+      'gestion-cybersecurite',
+      'droit-cybersecurite',
+      'audit-conformite',
+      'management-dsi-rssi',
+      'redaction-rapports',
+    ],
+  },
+  {
+    slug: 'administration-securisee',
+    title: 'Administration & sécurité des systèmes',
+    description: "Administrer et durcir des serveurs Linux et des bases de données en production, jusqu'à la défense en profondeur.",
+    courseSlugs: [
+      'linux',
+      'admin-linux-serveur',
+      'administration-si',
+      'fichiers-bdd',
+      'securite-bdd',
+      'cyber-defensive',
+    ],
+  },
 ]

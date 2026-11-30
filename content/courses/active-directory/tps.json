@@ -18,22 +18,22 @@
     "steps": [
       {
         "title": "Énumérer les comptes avec SPN",
-        "description": "Liste les comptes de service disposant d’un Service Principal Name.",
+        "description": "Objectif : repérer les comptes de service publiés dans l’annuaire. À faire : interroge uniquement le contrôleur et avec les identifiants fictifs fournis par le lab. À observer : chaque résultat associe un compte à un SPN ; note ce nom de service, car il sert à demander le ticket de l’étape suivante.",
         "code": "GetUserSPNs.py corp.lab/utilisateur:motdepasse -dc-ip 10.10.0.10"
       },
       {
         "title": "Obtenir un ticket de service",
-        "description": "Certaines cibles (notamment les contrôleurs de domaine Samba) rejettent la demande automatique `-request` d’impacket pour une raison d’interopérabilité Kerberos — obtiens le ticket via les outils Kerberos standards à la place.",
+        "description": "Objectif : obtenir un ticket TGS pour le SPN repéré à l’étape précédente. À faire : utilise le principal et le nom de service du lab ; `kinit` initialise le contexte Kerberos et `kvno` demande le ticket. À observer : un ticket doit être ajouté au cache local ; en cas d’échec, vérifie le realm, le compte et l’horloge du lab. Certaines cibles Samba rejettent la demande automatique d’Impacket pour des raisons d’interopérabilité, d’où cette méthode standard.",
         "code": "kinit utilisateur@CORP.LAB && kvno HTTP/svc-web.corp.lab"
       },
       {
         "title": "Extraire le hash Kerberoastable",
-        "description": "Décrit le contenu du ticket obtenu et en extrait le hash au format krb5tgs, cassable par John/Hashcat.",
+        "description": "Objectif : comprendre la structure du ticket obtenu et isoler la partie utile à l’exercice. À faire : examine le cache Kerberos créé dans l’étape précédente avec l’outil prévu par le lab. À observer : l’outil doit présenter un matériau au format attendu par l’exercice ; il s’agit d’une donnée d’authentification sensible, à garder dans l’environnement isolé et à ne pas partager.",
         "code": "describeTicket.py /tmp/krb5cc_0"
       },
       {
         "title": "Casser le hash hors ligne",
-        "description": "Utilise John the Ripper ou Hashcat avec une wordlist pour retrouver le mot de passe en clair.",
+        "description": "Objectif : mesurer, hors ligne et uniquement sur le ticket fictif du lab, si le secret associé résiste à la wordlist fournie. À faire : lance le test prévu sur le fichier extrait, sans viser d’autre compte ou système. À observer : un résultat peut révéler un secret faible ; l’absence de résultat ne prouve pas qu’il est robuste, seulement qu’il n’est pas dans cette wordlist. Ne réutilise ni ne conserve un secret découvert.",
         "code": "john --wordlist=/usr/share/wordlists/rockyou.txt --format=krb5tgs hash.txt"
       }
     ]

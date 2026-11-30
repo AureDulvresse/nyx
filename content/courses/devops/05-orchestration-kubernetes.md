@@ -37,7 +37,7 @@ Nous allons voir pourquoi orchestrer, comment un cluster Kubernetes est structur
   ]}
 />
 
-Kubernetes répond à chacun de ces besoins grâce à une **boucle de réconciliation** : on décrit l'état désiré (ex: « 3 répliques de mon API doivent tourner »), et le cluster travaille en permanence pour que la réalité corresponde à cette déclaration — si un conteneur meurt, un autre est recréé automatiquement, sans intervention humaine.
+Kubernetes répond à chacun de ces besoins grâce à une **boucle de réconciliation** : on décrit l'état désiré (ex. : « 3 répliques de mon API doivent tourner »), et le cluster travaille en permanence pour que la réalité corresponde à cette déclaration — si un conteneur meurt, un autre est recréé automatiquement, sans intervention humaine.
 
 <TipCallout>
 Kubernetes n'est pas un remplaçant des images Docker : une image construite avec `docker build` tourne telle quelle sur Kubernetes, car elle respecte le standard OCI. En revanche, depuis Kubernetes 1.24, le moteur Docker n'est plus utilisé directement sur les nœuds (le composant « dockershim » a été retiré) : le kubelet dialogue avec un runtime compatible CRI (Container Runtime Interface), le plus souvent containerd ou CRI-O. Kubernetes est la couche qui orchestre *où* et *combien* de conteneurs tournent.
@@ -71,7 +71,7 @@ flowchart TB
 - **API Server** : point d'entrée unique du cluster — toutes les commandes (y compris `kubectl`) transitent par lui.
 - **etcd** : base de données clé-valeur distribuée qui stocke l'état complet et unique de vérité du cluster (quels objets existent, leur configuration).
 - **Scheduler** : décide sur quel nœud placer chaque nouveau Pod, selon les ressources disponibles et les contraintes définies.
-- **Controller Manager** : fait tourner en continu les boucles de réconciliation (ex: si un Deployment demande 3 répliques et qu'il n'y en a que 2, il en recrée une).
+- **Controller Manager** : fait tourner en continu les boucles de réconciliation (ex. : si un Deployment demande 3 répliques et qu'il n'y en a que 2, il en recrée une).
 - **kubelet** : agent présent sur chaque node, qui reçoit les instructions du control plane et démarre/arrête réellement les conteneurs via le runtime.
 - **Container runtime** : logiciel compatible CRI (containerd, CRI-O) qui télécharge les images et crée les conteneurs à la demande du kubelet.
 - **kube-proxy** : programme sur chaque node les règles réseau (iptables, IPVS ou nftables) qui font fonctionner les Services ; certains plugins réseau comme Cilium le remplacent par eBPF.
@@ -113,7 +113,7 @@ Kubernetes ne manipule jamais directement des conteneurs Docker — tout passe p
     { a: "Pod", b: "Plus petite unité déployable — un ou plusieurs conteneurs qui partagent le même réseau et le même stockage" },
     { a: "Deployment", b: "Gère un ensemble de Pods identiques (répliques), leur mise à jour progressive et leur remplacement automatique" },
     { a: "Service", b: "Adresse réseau stable et répartition de charge vers un groupe de Pods, même quand ceux-ci sont recréés avec de nouvelles IP" },
-    { a: "Namespace", b: "Espace de noms virtuel qui isole logiquement des ressources (ex: `dev`, `staging`, `prod` dans le même cluster)" },
+    { a: "Namespace", b: "Espace de noms virtuel qui isole logiquement des ressources (ex. : `dev`, `staging`, `prod` dans le même cluster)" },
   ]}
 />
 
@@ -366,7 +366,7 @@ La première erreur est de **déployer sans requests**. Le scheduler place alors
 
 On voit aussi souvent un **selector qui ne correspond pas aux labels du template**, ce qui fait que le Service ne trouve aucun Pod : `kubectl get endpointslices -n production` montre alors une liste vide. Autre classique, **le tag `latest`** associé à `imagePullPolicy: IfNotPresent`, qui produit des nodes exécutant des versions différentes de la « même » image. Enfin, beaucoup d'équipes **commitent des Secrets encodés en base64 dans Git**, en confondant encodage et chiffrement.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : cluster Kubernetes local (minikube ou kind) accessible depuis le terminal Nyx Shell
 
@@ -394,7 +394,7 @@ On voit aussi souvent un **selector qui ne correspond pas aux labels du template
 - Les événements de `kubectl describe` et les états `Pending`, `ImagePullBackOff`, `CrashLoopBackOff` et `OOMKilled` orientent le diagnostic.
 - La sécurité approfondie de Kubernetes (RBAC, network policies, durcissement de l'API Server) fait l'objet d'un chapitre dédié du cours **DevSecOps Avancé**.
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi docker-compose devient-il insuffisant dès qu'une application doit tourner sur plusieurs machines ?
 2. Quel composant du control plane stocke l'état complet et unique de vérité du cluster ?

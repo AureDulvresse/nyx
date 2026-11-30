@@ -4,12 +4,17 @@
       "title": "CISA — Bonnes pratiques de cybersécurité",
       "url": "https://www.cisa.gov/topics/cybersecurity-best-practices",
       "type": "link"
+    },
+    {
+      "title": "Verizon — Data Breach Investigations Report (DBIR)",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "type": "article"
     }
   ],
   "2": [
     {
-      "title": "ANSSI — Agence nationale de la sécurité des SI",
-      "url": "https://www.ssi.gouv.fr/",
+      "title": "ANSSI — Agence nationale de la sécurité des systèmes d'information",
+      "url": "https://cyber.gouv.fr/",
       "type": "link"
     }
   ],
@@ -18,6 +23,11 @@
       "title": "OWASP Web Security Testing Guide",
       "url": "https://owasp.org/www-project-web-security-testing-guide/",
       "type": "article"
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/",
+      "type": "tool"
     }
   ],
   "4": [
@@ -25,12 +35,22 @@
       "title": "ISO/IEC 27001 — Présentation officielle",
       "url": "https://www.iso.org/isoiec-27001-information-security.html",
       "type": "link"
+    },
+    {
+      "title": "NIST Cybersecurity Framework 2.0",
+      "url": "https://www.nist.gov/cyberframework",
+      "type": "link"
     }
   ],
   "5": [
     {
-      "title": "CompTIA — Certifications cybersécurité",
-      "url": "https://www.comptia.org/certifications",
+      "title": "CompTIA Security+ — Page officielle (SY0-701 et SY0-801)",
+      "url": "https://www.comptia.org/en-us/certifications/security/",
+      "type": "link"
+    },
+    {
+      "title": "ISC2 — CISSP",
+      "url": "https://www.isc2.org/certifications/cissp",
       "type": "link"
     }
   ]

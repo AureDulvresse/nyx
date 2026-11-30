@@ -1,8 +1,8 @@
 // Pure: turns dashboard data into a short, ordered "Aujourd'hui" to-do list.
-import type { CourseProgress, ResumePoint, TPWithContext, WeakChapter } from '@/domain'
+import type { CourseProgress, ResumePoint, TPWithContext, WeakChapter, WeakCompetency } from '@/domain'
 import type { SessionPlan } from './flashcard.service'
 
-export type TodayTaskKind = 'flashcards' | 'resume' | 'weak' | 'explore'
+export type TodayTaskKind = 'flashcards' | 'resume' | 'competency' | 'tp' | 'weak' | 'explore'
 
 export interface TodayTask {
   kind: TodayTaskKind
@@ -11,27 +11,45 @@ export interface TodayTask {
   href: string
   /** Rough time to set aside, when it can be estimated. */
   minutes?: number
+  optional?: boolean
 }
 
 export interface TodayPlan {
   tasks: TodayTask[]
+  estimatedMinutes: number
+  additionalMinutes: number
   studiedToday: boolean
   streak: number
 }
 
+export interface TPResumePoint {
+  tpId: string
+  title: string
+  courseTitle: string
+  chapterNumber: number
+  completedSteps: number
+  totalSteps: number
+  nextStepTitle: string
+}
+
 const plural = (n: number, word: string): string => `${n} ${word}${n > 1 ? 's' : ''}`
+const FOCUSED_SESSION_LIMIT_MINUTES = 25
 
 export function buildTodayPlan({
   session,
   resume,
+  resumeTP,
   weakChapters,
+  weakCompetencies,
   activityDates,
   streak,
   now = new Date(),
 }: {
   session: SessionPlan
   resume: ResumePoint | null
+  resumeTP: TPResumePoint | null
   weakChapters: WeakChapter[]
+  weakCompetencies: WeakCompetency[]
   activityDates: Date[]
   streak: number
   now?: Date
@@ -58,7 +76,30 @@ export function buildTodayPlan({
       kind: 'resume',
       title: `${resume.kind === 'in_progress' ? 'Terminer' : 'Lire'} « ${resume.chapterTitle} »`,
       description: `${resume.courseTitle} · chapitre ${resume.chapterNumber} — validé par le quiz en fin de lecture.`,
+      minutes: 10,
       href: `/courses/${resume.courseSlug}/${resume.chapterNumber}`,
+    })
+  }
+
+  const weakestCompetency = weakCompetencies[0]
+  if (weakestCompetency) {
+    tasks.push({
+      kind: 'competency',
+      title: `Consolider « ${weakestCompetency.tag.replace(/[-_]/g, ' ')} »`,
+      description: `${weakestCompetency.percentage} % de réussite sur les dernières questions liées à cette notion.`,
+      minutes: 10,
+      href: weakestCompetency.href,
+    })
+  }
+
+  if (resumeTP) {
+    const remainingSteps = Math.max(1, resumeTP.totalSteps - resumeTP.completedSteps)
+    tasks.push({
+      kind: 'tp',
+      title: `Continuer « ${resumeTP.title} »`,
+      description: `${resumeTP.courseTitle} · ch. ${resumeTP.chapterNumber} · prochaine étape : ${resumeTP.nextStepTitle}`,
+      minutes: Math.min(20, remainingSteps * 8),
+      href: `/tp/${resumeTP.tpId}`,
     })
   }
 
@@ -84,8 +125,23 @@ export function buildTodayPlan({
 
   const today = now.toISOString().slice(0, 10)
   const studiedToday = activityDates.some((d) => new Date(d).toISOString().slice(0, 10) === today)
+  let estimatedMinutes = 0
+  const plannedTasks = tasks.map((task) => {
+    const optional = task.minutes !== undefined && estimatedMinutes + task.minutes > FOCUSED_SESSION_LIMIT_MINUTES
+    if (!optional) estimatedMinutes += task.minutes ?? 0
+    return { ...task, optional }
+  })
 
-  return { tasks, studiedToday, streak }
+  return {
+    tasks: plannedTasks,
+    estimatedMinutes,
+    additionalMinutes: plannedTasks.reduce(
+      (total, task) => total + (task.optional ? task.minutes ?? 0 : 0),
+      0
+    ),
+    studiedToday,
+    streak,
+  }
 }
 
 export type PracticeTone = 'lavender' | 'sky' | 'coral'
@@ -112,10 +168,12 @@ export function buildPracticeTasks({
   tps,
   progresses,
   weakChapters,
+  excludeTPId,
 }: {
   tps: TPWithContext[]
   progresses: CourseProgress[]
   weakChapters: WeakChapter[]
+  excludeTPId?: string
 }): PracticeTask[] {
   const exams: PracticeTask[] = progresses
     .filter((p) => p.percentage === 100 && p.hasExam && !p.examPassed)
@@ -131,7 +189,7 @@ export function buildPracticeTasks({
     }))
 
   const practicals: PracticeTask[] = tps
-    .filter((tp) => tp.chapterStatus === 'completed' && !tp.completedAt)
+    .filter((tp) => tp.id !== excludeTPId && tp.chapterStatus === 'completed' && !tp.completedAt)
     .map((tp) => ({
       key: `tp-${tp.id}`,
       category: 'Travaux pratiques',

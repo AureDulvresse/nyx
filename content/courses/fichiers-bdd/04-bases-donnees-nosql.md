@@ -70,10 +70,10 @@ Il faut nuancer : la frontière s'est estompée. MongoDB supporte les transactio
   titleA="Famille"
   titleB="Principe et exemple"
   rows={[
-    { a: "Document", b: "Stocke des documents structurés (souvent JSON), au schéma flexible d'un document à l'autre — ex : MongoDB, Couchbase" },
-    { a: "Clé-valeur", b: "Stockage et récupération ultra-rapides par clé unique — ex : Redis, déjà utilisé pour le cache de Nyx, ou son fork Valkey" },
-    { a: "Colonne large", b: "Optimisée pour d'immenses volumes de données réparties sur de nombreux serveurs — ex : Apache Cassandra, HBase" },
-    { a: "Graphe", b: "Optimisée pour les relations complexes entre entités — ex : Neo4j, le même principe que BloodHound (cours Active Directory)" },
+    { a: "Document", b: "Stocke des documents structurés (souvent JSON), au schéma flexible d'un document à l'autre — ex. : MongoDB, Couchbase" },
+    { a: "Clé-valeur", b: "Stockage et récupération ultra-rapides par clé unique — ex. : Redis, déjà utilisé pour le cache de Nyx, ou son fork Valkey" },
+    { a: "Colonne large", b: "Optimisée pour d'immenses volumes de données réparties sur de nombreux serveurs — ex. : Apache Cassandra, HBase" },
+    { a: "Graphe", b: "Optimisée pour les relations complexes entre entités — ex. : Neo4j, le même principe que BloodHound (cours Active Directory)" },
   ]}
 />
 

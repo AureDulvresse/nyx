@@ -8,7 +8,8 @@ tags: [réseaux, http, https, tls, dns, dnssec, dhcp, curl, dig]
 ceh_modules: ["Module 03 - Scanning Networks", "Module 04 - Enumeration", "Module 14 - Hacking Web Applications"]
 objectives:
   - Lire une requête et une réponse HTTP, interpréter les codes de statut et les en-têtes de sécurité
-  - Expliquer ce que TLS apporte à HTTP et vérifier un certificat avec openssl
+  - Expliquer ce que TLS 1.3 apporte à HTTP, décrire sa poignée de main et vérifier un certificat avec openssl
+  - Situer HTTP/2 et HTTP/3 (QUIC) et leurs conséquences pour l'inspection du trafic
   - Décrire une résolution DNS récursive et choisir le bon type d'enregistrement (A, AAAA, MX, NS, TXT, CNAME, PTR, SOA)
   - Expliquer DNSSEC, le transfert de zone AXFR et la façon de le restreindre
   - Décrire l'échange DHCP DORA, les options transmises et la protection par DHCP snooping
@@ -112,7 +113,26 @@ Les en-têtes HTTP de réponse (`Server`, `X-Powered-By`) révèlent souvent la 
 
 HTTP transmet tout en clair : identifiants, cookies, contenu des pages. Toute personne placée sur le chemin, par exemple sur un Wi-Fi public ou sur un segment réseau compromis, peut le lire ou le modifier. **HTTPS** est simplement HTTP transporté à l'intérieur d'une session **TLS** (Transport Layer Security), sur le port 443. TLS apporte trois garanties : la **confidentialité** grâce au chiffrement, l'**intégrité** grâce à un code d'authentification sur chaque message, et l'**authentification du serveur** grâce à un certificat X.509 signé par une autorité de certification reconnue.
 
-La version recommandée est **TLS 1.3** (RFC 8446), plus rapide et débarrassée des algorithmes faibles ; TLS 1.2 reste acceptable avec une configuration moderne. SSL 2.0, SSL 3.0, TLS 1.0 et TLS 1.1 sont officiellement obsolètes (RFC 8996) et doivent être désactivés. Lors de la poignée de main, le client indique le nom du site demandé dans l'extension **SNI** (Server Name Indication), ce qui permet d'héberger plusieurs certificats sur une même adresse IP ; ce nom circule encore en clair dans la plupart des connexions, ce qui explique que les proxys et pare-feu puissent filtrer HTTPS par nom de domaine sans déchiffrer le trafic.
+La version recommandée est **TLS 1.3** (RFC 8446), plus rapide et débarrassée des algorithmes faibles ; TLS 1.2 reste acceptable avec une configuration moderne. SSL 2.0, SSL 3.0, TLS 1.0 et TLS 1.1 sont officiellement obsolètes (RFC 8996) et doivent être désactivés.
+
+### La poignée de main TLS 1.3
+
+TLS 1.3 a profondément simplifié la négociation. Le client envoie dans son **ClientHello** les suites de chiffrement qu'il accepte et, d'emblée, une part d'échange de clés Diffie-Hellman éphémère. Le serveur répond par un **ServerHello** contenant sa propre part : les deux côtés calculent alors la même clé, et tout le reste de la poignée de main, certificat compris, est déjà chiffré. La connexion est établie en **un seul aller-retour** (1-RTT), contre deux en TLS 1.2.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Serveur
+    C->>S: ClientHello (versions, suites, part de clé, SNI)
+    S->>C: ServerHello (part de clé choisie)
+    Note over C,S: Clés de session dérivées, la suite est chiffrée
+    S->>C: Certificat, signature, Finished
+    C->>S: Finished, puis requête HTTP chiffrée
+```
+
+Ce que TLS 1.3 a retiré compte autant que ce qu'il a ajouté : plus d'échange de clés RSA statique, donc une **confidentialité persistante** (forward secrecy) systématique, où le vol ultérieur de la clé privée du serveur ne permet pas de déchiffrer les échanges passés ; plus de chiffrements faibles comme RC4, 3DES ou les modes CBC ; plus de renégociation ni de compression. Il reste cinq suites seulement, toutes en chiffrement authentifié (AES-GCM, ChaCha20-Poly1305). Le mode **0-RTT** permet à un client qui revient d'envoyer des données dès son premier message, au prix d'un risque de rejeu : il ne doit servir qu'à des requêtes sans effet de bord.
+
+Deux évolutions récentes sont à connaître. D'abord, l'**échange de clés hybride post-quantique** : les navigateurs majeurs et OpenSSL 3.5 négocient désormais par défaut `X25519MLKEM768`, qui combine l'échange classique X25519 et l'algorithme ML-KEM normalisé par le NIST (FIPS 203), afin qu'un trafic enregistré aujourd'hui ne puisse pas être déchiffré plus tard par un ordinateur quantique (« récolter maintenant, déchiffrer plus tard »). Ensuite, le **SNI** (Server Name Indication) : dans le ClientHello, le client indique le nom du site demandé, ce qui permet d'héberger plusieurs certificats sur une même adresse IP. Ce nom circule encore en clair dans la plupart des connexions, ce qui explique que les proxys et pare-feu puissent filtrer HTTPS par nom de domaine sans déchiffrer le trafic. L'extension **ECH** (Encrypted Client Hello, normalisée par la RFC 9849 en mars 2026) chiffre ce nom ; à mesure qu'elle se diffuse, notamment derrière les grands CDN, le filtrage par SNI perd en efficacité.
 
 ```bash
 # Examiner le certificat et la version TLS négociée
@@ -131,7 +151,24 @@ notBefore=Jan 15 00:00:00 2026 GMT
 notAfter=Jan 15 23:59:59 2027 GMT
 ```
 
-Les dates et l'émetteur que tu obtiendras seront différents : les certificats sont renouvelés régulièrement, et la durée de vie maximale des certificats publics est en train d'être progressivement réduite par le CA/Browser Forum, ce qui pousse à automatiser leur renouvellement avec le protocole ACME (celui de Let's Encrypt).
+Les dates et l'émetteur que tu obtiendras seront différents : les certificats sont renouvelés régulièrement. Surtout, la durée de vie maximale des certificats publics diminue par étapes, selon le calendrier adopté par le CA/Browser Forum en avril 2025 (ballot SC-081) : 398 jours jusqu'au 15 mars 2026, **200 jours** depuis cette date, 100 jours à partir du 15 mars 2027, puis 47 jours à partir du 15 mars 2029. Un renouvellement manuel devient donc intenable : il faut l'automatiser avec le protocole **ACME** (RFC 8555), celui de Let's Encrypt, et surveiller les dates d'expiration.
+
+### HTTP/3 et QUIC
+
+**HTTP/3** (RFC 9114) transporte la même sémantique HTTP sur **QUIC** (RFC 9000), le transport chiffré sur UDP présenté au chapitre 3. Un navigateur ne commence pas directement en HTTP/3 : il apprend que le serveur le prend en charge par l'en-tête de réponse `Alt-Svc: h3=":443"`, ou par l'enregistrement DNS de type **HTTPS** (RFC 9460), puis tente une connexion QUIC sur UDP 443 et se replie sur TCP si elle échoue.
+
+```bash
+# Repérer l'annonce HTTP/3 d'un site
+curl -sI https://www.cloudflare.com | grep -i alt-svc
+
+# Interroger l'enregistrement DNS HTTPS (version de BIND récente requise)
+dig cloudflare.com HTTPS +short
+
+# Forcer HTTP/3 si ta version de curl a été compilée avec la prise en charge de QUIC
+curl -sI --http3-only https://www.cloudflare.com | head -1
+```
+
+Pour la sécurité, retiens que QUIC chiffre la quasi-totalité de ses en-têtes de transport et que la poignée de main TLS y est intégrée : un équipement qui inspecte HTTPS sur TCP ne voit pas ce trafic. C'est pourquoi de nombreuses politiques d'entreprise bloquent UDP 443 en sortie pour forcer le repli sur TCP.
 
 <WarningCallout>
 Un certificat expiré, auto-signé ou émis pour un autre domaine déclenche une alerte dans le navigateur. Cela ne signifie pas que le trafic n'est pas chiffré, mais que le client ne peut plus vérifier à qui il parle. Un utilisateur qui clique sur « continuer quand même » accepte potentiellement une interception de type homme du milieu. C'est précisément ce que HSTS empêche : sur un domaine HSTS, le navigateur ne propose plus de contourner l'alerte.
@@ -343,6 +380,7 @@ Côté DHCP, on oublie souvent que le Discover et le Request sont diffusés et n
   { title: "Observer un échange HTTP complet", description: "Lance une requête verbeuse. Les lignes précédées de > sont envoyées par le client, celles précédées de < sont reçues du serveur. Repère la ligne de requête, l'en-tête Host, le code de statut et les en-têtes de réponse.", code: "curl -sv http://example.com -o /dev/null 2>&1 | grep -E '^[<>]'" },
   { title: "Auditer les en-têtes de sécurité", description: "Récupère uniquement les en-têtes d'un site en HTTPS, puis vérifie la présence de HSTS, CSP, X-Content-Type-Options et des attributs des cookies. Note ceux qui manquent et ceux qui révèlent une version logicielle.", code: "curl -sI https://example.com | grep -iE 'strict-transport|content-security|x-content-type|x-frame|set-cookie|server|x-powered-by'" },
   { title: "Vérifier un certificat TLS", description: "Affiche la version de TLS négociée, l'émetteur et les dates de validité. Vérifie que la version est TLS 1.2 ou 1.3 et que le nom du certificat correspond au site.", code: "echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | grep -E 'Protocol|Cipher'\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -subject -issuer -dates" },
+  { title: "Observer TLS 1.3 et HTTP/3", description: "Force une connexion TLS 1.3 et repère le groupe d'échange de clés négocié (X25519MLKEM768 avec un OpenSSL 3.5 ou plus récent, sinon X25519). Puis vérifie si le site annonce HTTP/3 dans l'en-tête Alt-Svc.", code: "echo | openssl s_client -connect www.cloudflare.com:443 -servername www.cloudflare.com -tls1_3 2>/dev/null | grep -iE 'protocol|group|temp key'\ncurl -sI https://www.cloudflare.com | grep -i alt-svc" },
   { title: "Suivre une résolution DNS de bout en bout", description: "Rejoue la résolution depuis la racine. Tu dois voir trois étapes de référence : les serveurs racine, ceux du TLD, puis les serveurs faisant autorité qui donnent la réponse finale.", code: "dig +trace www.example.com A | grep -E 'IN\\s+(NS|A)\\s'" },
   { title: "Interroger plusieurs types d'enregistrements", description: "Récupère les enregistrements A, AAAA, MX, NS, SOA et le TXT DMARC. Pour chacun, explique en une phrase à quoi il sert et ce qu'un défenseur doit vérifier.", code: "for t in A AAAA MX NS SOA; do echo \"== $t\"; dig example.com $t +short; done\ndig _dmarc.example.com TXT +short" },
   { title: "Contrôler DNSSEC", description: "Valide la chaîne de confiance avec delv, puis repère le drapeau ad dans l'en-tête de dig. Compare avec un domaine non signé : delv indique alors une réponse non signée.", code: "delv example.com A\ndig +dnssec example.com A | grep -E 'flags|RRSIG'" },
@@ -368,7 +406,8 @@ Voici un extrait de la sortie attendue à l'étape 1.
 
 - HTTP est un protocole requête-réponse sans état ; les sessions reposent sur des cookies qu'il faut protéger avec les attributs Secure, HttpOnly et SameSite.
 - Les codes de statut se lisent par centaine : 2xx succès, 3xx redirection (301 permanente), 4xx erreur client (401 non authentifié, 403 accès refusé, 404 introuvable), 5xx erreur serveur.
-- HTTPS ajoute TLS, idéalement en version 1.3 : confidentialité, intégrité et authentification du serveur, mais aucune protection contre les failles applicatives.
+- HTTPS ajoute TLS, idéalement en version 1.3 (poignée de main en un aller-retour, confidentialité persistante, échange de clés hybride post-quantique) : confidentialité, intégrité et authentification du serveur, mais aucune protection contre les failles applicatives. Les certificats publics durent au plus 200 jours depuis mars 2026 : le renouvellement doit être automatisé (ACME).
+- HTTP/3 transporte HTTP sur QUIC (UDP 443), annoncé par l'en-tête Alt-Svc ou l'enregistrement DNS HTTPS ; ECH chiffre le SNI.
 - DNS est une base distribuée : le résolveur récursif interroge la racine, le TLD puis le serveur faisant autorité, et met la réponse en cache selon le TTL.
 - Les types A, AAAA, CNAME, MX, NS, SOA, PTR et TXT sont à connaître par cœur ; SPF, DKIM et DMARC protègent le domaine contre l'usurpation d'e-mail.
 - Un transfert de zone AXFR ouvert révèle toute la zone ; DNSSEC signe les réponses mais ne les chiffre pas, DoT et DoH chiffrent le trajet.
@@ -379,8 +418,10 @@ Voici un extrait de la sortie attendue à l'étape 1.
 1. Que signifie le code HTTP 403, et en quoi diffère-t-il du code 401 ?
 2. Quelle est la différence entre une redirection 301 et une redirection 302, et pourquoi la 301 est-elle plus difficile à annuler ?
 3. Cite trois en-têtes de réponse HTTP qui renforcent la sécurité et explique ce que chacun empêche.
-4. Décris les étapes d'une résolution DNS de `www.example.com` en distinguant requête récursive et requêtes itératives.
-5. Quel type d'enregistrement DNS indique le serveur de messagerie d'un domaine, et lequel crée un alias vers un autre nom ?
-6. Pourquoi un transfert de zone AXFR non restreint est-il critique, et comment le corrige-t-on ?
-7. Qu'apporte DNSSEC par rapport au DNS classique, et que n'apporte-t-il pas ?
-8. Quelles sont les quatre étapes de l'échange DHCP, et pourquoi un serveur DHCP non autorisé peut-il détourner le trafic de tout un segment ?
+4. Qu'est-ce que TLS 1.3 a supprimé par rapport à TLS 1.2, et pourquoi la confidentialité persistante est-elle importante ?
+5. Comment un navigateur découvre-t-il qu'un site prend en charge HTTP/3, et pourquoi certaines entreprises bloquent-elles UDP 443 en sortie ?
+6. Décris les étapes d'une résolution DNS de `www.example.com` en distinguant requête récursive et requêtes itératives.
+7. Quel type d'enregistrement DNS indique le serveur de messagerie d'un domaine, et lequel crée un alias vers un autre nom ?
+8. Pourquoi un transfert de zone AXFR non restreint est-il critique, et comment le corrige-t-on ?
+9. Qu'apporte DNSSEC par rapport au DNS classique, et que n'apporte-t-il pas ?
+10. Quelles sont les quatre étapes de l'échange DHCP, et pourquoi un serveur DHCP non autorisé peut-il détourner le trafic de tout un segment ?

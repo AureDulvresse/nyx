@@ -91,6 +91,38 @@ chmod 600 ~/.ssh/id_ed25519
 sudo chown www-data:www-data /var/www/html/index.php
 ```
 
+### umask : les permissions par défaut
+
+Quand un programme crée un fichier, il ne choisit pas seul ses permissions : le noyau retire celles indiquées par le **umask** du processus. Le point de départ est 666 pour un fichier et 777 pour un répertoire ; avec le umask courant `022`, on obtient 644 et 755. Un umask `077` rend tout nouveau fichier privé (600) : c'est un réglage sain pour un compte qui manipule des données sensibles, comme les résultats d'un audit.
+
+```bash
+# Afficher le umask courant (numérique, puis symbolique)
+umask
+umask -S
+
+# Le temps de la session, créer des fichiers privés par défaut
+umask 077
+touch resultats.txt && ls -l resultats.txt
+```
+
+### Inodes, liens physiques et liens symboliques
+
+Sur le disque, un fichier est décrit par un **inode** : une structure qui stocke ses métadonnées (propriétaire, permissions, dates, emplacement des données) mais pas son nom. Le nom n'est qu'une entrée de répertoire pointant vers un inode. Cette distinction explique deux types de liens :
+
+- un **lien physique** (`ln cible lien`) est un second nom pour le même inode. Les deux noms sont indiscernables, et les données ne disparaissent que lorsque le dernier nom est supprimé ;
+- un **lien symbolique** (`ln -s cible lien`) est un petit fichier qui contient un chemin. Il peut pointer vers un autre système de fichiers, vers un répertoire… ou vers rien du tout si la cible a été supprimée.
+
+```bash
+# Afficher le numéro d'inode (-i) et le nombre de liens physiques (2e colonne)
+ls -li /etc/passwd
+
+# Créer un lien symbolique et observer la flèche dans ls -l
+ln -s /etc/hostname mon_lien
+ls -l mon_lien
+```
+
+Les liens symboliques ont une histoire chargée en sécurité. Si un programme privilégié écrit dans un fichier au nom prévisible d'un répertoire partagé (par exemple `/tmp/rapport.log`), un utilisateur malveillant peut y placer à l'avance un lien symbolique vers `/etc/passwd` : le programme écrase alors un fichier sensible avec les droits de root. C'est la famille des attaques par **liens symboliques** et des « conditions de course » (TOCTOU, time-of-check to time-of-use). Le noyau Linux limite ce risque avec le réglage `fs.protected_symlinks=1`, activé par défaut, qui empêche de suivre un lien symbolique appartenant à un autre utilisateur dans un répertoire à sticky bit comme `/tmp`. Côté développeur, la parade est d'utiliser `mktemp`, qui crée un nom imprévisible (voir chapitre 4).
+
 ## Les bits spéciaux
 
 Au-delà des neuf permissions classiques, trois **bits spéciaux** modifient le comportement d'un fichier ou d'un répertoire. Ils sont au cœur de nombreux scénarios d'élévation de privilèges.
@@ -186,12 +218,54 @@ Attention : une capability mal choisie est tout aussi dangereuse qu'un SUID. Un 
 Remplacer un bit SUID par une capability précise (par exemple `CAP_NET_RAW` pour `ping`) applique le principe du moindre privilège au niveau du binaire. L'inventaire et la justification des droits d'accès à privilèges relèvent, dans la norme ISO/IEC 27001:2022, des contrôles A.8.2 (droits d'accès à privilèges) et A.8.18 (utilisation de programmes utilitaires à privilèges).
 </AuditCallout>
 
+## Attributs étendus et options de montage
+
+Deux mécanismes supplémentaires agissent au-dessus des permissions et passent souvent inaperçus lors d'un audit rapide.
+
+### chattr : l'attribut immuable
+
+Les systèmes de fichiers ext4 (et quelques autres) supportent des **attributs** propres, gérés avec `chattr` et lus avec `lsattr`. Le plus connu est l'attribut **immuable** (`+i`) : un fichier immuable ne peut être ni modifié, ni supprimé, ni renommé, **même par root**, tant que l'attribut n'a pas été retiré. L'attribut `+a` (append-only) n'autorise que l'ajout en fin de fichier, ce qui convient bien à un journal.
+
+```bash
+# Rendre un fichier immuable, puis constater que même root ne peut pas le modifier
+sudo chattr +i config_critique.conf
+sudo rm config_critique.conf   # échoue : Operation not permitted
+
+# Lister les attributs, puis retirer l'attribut
+lsattr config_critique.conf
+sudo chattr -i config_critique.conf
+```
+
+C'est une arme à double tranchant. Un défenseur l'utilise pour verrouiller un fichier de configuration ; un attaquant l'utilise pour empêcher la suppression de sa porte dérobée (une clé SSH ajoutée, une tâche planifiée) et dérouter l'administrateur qui ne comprend pas pourquoi `rm` échoue en root. En réponse à incident, un `Operation not permitted` inexpliqué sous root doit faire penser à `lsattr`.
+
+### Options de montage : noexec, nosuid, nodev
+
+Chaque système de fichiers est **monté** à un endroit de l'arborescence, avec des options qui s'appliquent à tout son contenu. Trois options sont des classiques du durcissement pour les répertoires inscriptibles par tous comme `/tmp`, `/var/tmp` ou `/dev/shm` :
+
+- `noexec` interdit l'exécution directe de binaires ;
+- `nosuid` fait ignorer les bits SUID et SGID ;
+- `nodev` interdit les fichiers de périphérique.
+
+```bash
+# Voir comment /tmp et /dev/shm sont montés, avec leurs options
+findmnt /tmp
+findmnt /dev/shm
+```
+
+Depuis Debian 13 (trixie), `/tmp` est par défaut un **tmpfs** : un système de fichiers en mémoire vive, vidé à chaque redémarrage. Kali, qui suit la branche de test de Debian, hérite de ce comportement sur une installation récente. Pour un enquêteur, c'est une information importante : un outil déposé dans `/tmp` par un attaquant disparaît à l'extinction de la machine, d'où l'intérêt de collecter les preuves avant de redémarrer.
+
+<WarningCallout>
+`noexec` n'est pas une barrière absolue : un script peut toujours être lancé en le passant à son interpréteur (`bash /tmp/script.sh`, `python3 /tmp/outil.py`). C'est une couche de défense en profondeur qui bloque les attaques automatisées les plus simples, pas une garantie.
+</WarningCallout>
+
 ## Erreurs fréquentes
 
 - **Confondre `chmod 777` et « ça marche »** : donner tous les droits à tous résout un problème de permission en en créant un bien plus grave. Cible le besoin réel.
 - **Oublier `2>/dev/null`** dans les recherches `find`, et se noyer sous les erreurs « permission denied » au point de rater les vrais résultats.
 - **Ignorer le `+` de `ls -l`** et conclure à tort qu'un fichier est bien protégé alors qu'une ACL accorde un accès caché.
 - **Croire que SUID sur un script shell fonctionne** : sur Linux moderne, le noyau ignore le bit SUID sur les scripts interprétés, pour des raisons de sécurité. Il ne s'applique qu'aux binaires compilés.
+- **Oublier les attributs `chattr`** : un fichier immuable résiste à root ; sans `lsattr`, on cherche longtemps pourquoi.
+- **Se croire protégé par `noexec`** alors qu'un script reste exécutable via son interpréteur.
 - **Mettre une clé SSH privée en 644** : SSH refusera de l'utiliser. Une clé privée doit être en 600.
 
 ## Angle offensif et défensif
@@ -211,7 +285,10 @@ Côté défenseur, la parade tient en trois mouvements : réduire l'inventaire d
   { title: "Inventorier les capabilities", description: "Liste les binaires dotés de capabilities. Une capability comme cap_setuid sur un interpréteur est un signal d'alerte.", code: "getcap -r / 2>/dev/null" },
   { title: "Observer le sticky bit", description: "Vérifie les permissions de /tmp. Le t final confirme que seul le propriétaire d'un fichier peut l'y supprimer.", code: "ls -ld /tmp" },
   { title: "Manipuler une ACL", description: "Crée un fichier, accorde un accès en lecture à un utilisateur précis via une ACL, puis repère le + dans ls -l.", code: "touch /tmp/secret.txt\nsetfacl -m u:nobody:r /tmp/secret.txt\nls -l /tmp/secret.txt\ngetfacl /tmp/secret.txt" },
-  { title: "Trouver les fichiers inscriptibles par tous", description: "Recherche les fichiers modifiables par n'importe quel utilisateur, un vecteur classique de persistance ou d'élévation.", code: "find /etc -xdev -type f -perm -0002 2>/dev/null" }
+  { title: "Trouver les fichiers inscriptibles par tous", description: "Recherche les fichiers modifiables par n'importe quel utilisateur, un vecteur classique de persistance ou d'élévation.", code: "find /etc -xdev -type f -perm -0002 2>/dev/null" },
+  { title: "Observer l'effet du umask", description: "Compare les permissions d'un fichier créé avec le umask par défaut puis avec un umask 077.", code: "cd /tmp\numask\ntouch avant.txt\n(umask 077; touch apres.txt)\nls -l avant.txt apres.txt" },
+  { title: "Comparer lien physique et lien symbolique", description: "Crée les deux types de liens, compare leurs inodes, puis supprime la cible et observe le lien symbolique cassé.", code: "cd /tmp\necho test > cible.txt\nln cible.txt physique.txt\nln -s cible.txt symbolique.txt\nls -li cible.txt physique.txt symbolique.txt\nrm cible.txt\ncat physique.txt\ncat symbolique.txt" },
+  { title: "Inspecter les options de montage", description: "Vérifie comment sont montés /tmp et /dev/shm, et repère la présence ou l'absence de noexec, nosuid et nodev.", code: "findmnt /tmp\nfindmnt /dev/shm" }
 ]} />
 
 ## À retenir
@@ -222,6 +299,10 @@ Côté défenseur, la parade tient en trois mouvements : réduire l'inventaire d
 - SUID exécute un programme avec les droits de son propriétaire, SGID avec ceux de son groupe, le sticky bit protège les fichiers dans un répertoire partagé comme `/tmp`.
 - L'énumération SUID (`find / -perm -4000`) et capabilities (`getcap -r /`) est un réflexe systématique de post-exploitation, à croiser avec GTFOBins.
 - Les ACL ajoutent des droits par utilisateur et laissent un `+` visible dans `ls -l` ; les capabilities découpent finement les privilèges de root.
+- Le umask retire des permissions à la création (022 donne 644/755, 077 donne 600/700).
+- Un lien physique est un second nom du même inode ; un lien symbolique contient un chemin et peut être détourné dans un répertoire partagé.
+- L'attribut immuable (`chattr +i`) bloque même root : penser à `lsattr` face à un « Operation not permitted » inexpliqué.
+- Les options de montage `noexec`, `nosuid`, `nodev` durcissent les répertoires inscriptibles ; depuis Debian 13, `/tmp` est un tmpfs vidé au redémarrage.
 - Côté conformité, la gestion des droits à privilèges relève d'ISO/IEC 27001:2022 (A.8.2 et A.8.18).
 
 ## Questions de révision
@@ -234,3 +315,6 @@ Côté défenseur, la parade tient en trois mouvements : réduire l'inventaire d
 6. Que signale la présence d'un `+` à la fin d'une ligne de `ls -l` ?
 7. À quoi sert GTFOBins une fois un binaire SUID identifié ?
 8. En quoi une capability comme `cap_setuid` sur un interpréteur peut-elle être aussi dangereuse qu'un bit SUID root ?
+9. Avec un umask de `077`, quelles permissions obtient un fichier nouvellement créé ?
+10. Pourquoi root peut-il échouer à supprimer un fichier, et quelle commande permet de le vérifier ?
+11. Que garantissent les options de montage `noexec` et `nosuid`, et quelle est la limite de `noexec` ?

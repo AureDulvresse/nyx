@@ -121,7 +121,7 @@ PromQL, le langage de requête de Prometheus, permet d'agréger et de transforme
 sum(rate(http_requests_total{status=~"5.."}[5m])) by (route)
 ```
 
-Cette requête calcule, pour chaque route, le taux de requêtes en erreur serveur par seconde — la fonction `rate()` gère automatiquement les compteurs qui redémarrent (ex: après un redéploiement), ce qu'un simple calcul de différence ne ferait pas correctement.
+Cette requête calcule, pour chaque route, le taux de requêtes en erreur serveur par seconde — la fonction `rate()` gère automatiquement les compteurs qui redémarrent (ex. : après un redéploiement), ce qu'un simple calcul de différence ne ferait pas correctement.
 
 Pour la latence, on ne regarde jamais la moyenne, qui masque les utilisateurs les plus pénalisés, mais un **percentile** calculé à partir d'un histogramme :
 
@@ -214,7 +214,7 @@ Error budget = 100% - 99.9% = 0.1%
 Si une panne de 20 minutes survient en semaine 1, il reste 23,2 minutes d'error budget pour le reste du mois : ce chiffre objective la conversation entre équipes produit (qui veulent livrer vite) et équipes ops (qui veulent la stabilité), sans dépendre du ressenti de chacun.
 
 <AuditCallout>
-Un SLO n'a de sens que s'il est mesuré automatiquement via les métriques Prometheus (ex: `sum(rate(http_requests_total{status!~"5.."}[30d])) / sum(rate(http_requests_total[30d]))`) et revu périodiquement — un SLO jamais consulté est un SLO mort.
+Un SLO n'a de sens que s'il est mesuré automatiquement via les métriques Prometheus (ex. : `sum(rate(http_requests_total{status!~"5.."}[30d])) / sum(rate(http_requests_total[30d]))`) et revu périodiquement — un SLO jamais consulté est un SLO mort.
 </AuditCallout>
 
 Le schéma ci-dessous résume la logique de pilotage par l'error budget : tant qu'il reste du budget, l'équipe livre normalement ; quand il est épuisé, la priorité bascule vers la fiabilité.
@@ -235,7 +235,7 @@ Les seuils de 25 % sont un exemple : chaque organisation définit sa propre **po
 Une alerte doit toujours être **actionnable** : si elle ne déclenche aucune action possible côté humain, elle ne devrait pas exister en tant que page (elle peut rester un simple indicateur sur un dashboard). Un service qui envoie 200 notifications par jour, dont 195 sans conséquence réelle, produit de l'*alert fatigue* : les opérateurs finissent par ignorer ou couper les notifications, y compris la 200ᵉ qui, elle, annonçait un incident critique. C'est exactement le même phénomène observé côté SOC (cours SOC Analysis) avec la saturation d'alertes de sécurité peu pertinentes, qui masque les véritables intrusions.
 
 <AttackDefenseTable rows={[
-  { phase: "Symptôme", attack: "Alertes basées sur des seuils bruts et instantanés (ex: CPU > 80% pendant 1 seconde)", defense: "Alerter sur des tendances soutenues (`for: 10m`) et sur l'impact utilisateur (taux d'erreur, latence perçue), pas sur des métriques internes volatiles" },
+  { phase: "Symptôme", attack: "Alertes basées sur des seuils bruts et instantanés (ex. : CPU > 80% pendant 1 seconde)", defense: "Alerter sur des tendances soutenues (`for: 10m`) et sur l'impact utilisateur (taux d'erreur, latence perçue), pas sur des métriques internes volatiles" },
   { phase: "Volume", attack: "Une alerte par métrique et par instance, sans agrégation", defense: "Grouper les alertes par service et par cause probable (regroupement Alertmanager), avec une seule notification consolidée" },
   { phase: "Priorisation", attack: "Toutes les alertes ont la même sévérité et le même canal de notification", defense: "Distinguer page (réveille quelqu'un la nuit, lié à l'error budget) et notification (email/ticket, non urgent)" },
 ]} />
@@ -279,7 +279,7 @@ L'erreur la plus coûteuse est l'**explosion de cardinalité** : ajouter un labe
 
 La deuxième erreur est de **surveiller des moyennes** au lieu de percentiles, ce qui cache les pires expériences utilisateur. La troisième est d'**alerter sur les causes plutôt que sur les symptômes** : un CPU à 90 % n'est pas un problème si les utilisateurs sont servis rapidement, alors qu'un taux d'erreur de 5 % en est un, quelle qu'en soit la cause. On voit aussi des **logs non structurés**, impossibles à filtrer, et des **données personnelles dans les logs**, ce qui pose un problème de conformité au RGPD en plus du risque de sécurité. Enfin, beaucoup d'équipes **n'ont aucun runbook** : l'astreinte reçoit une alerte à trois heures du matin sans savoir par où commencer.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : conteneurs Docker (Prometheus, Grafana, un exporter d'exemple) — terminal Nyx Shell
 
@@ -312,16 +312,16 @@ services:
 ## À retenir
 
 - Les trois piliers de l'observabilité — logs, métriques, traces — permettent de répondre à des questions imprévues, contrairement au monitoring traditionnel basé sur des seuils fixes connus à l'avance.
-- Prometheus collecte des métriques en mode **pull** via un endpoint `/metrics`, interrogé à intervalle régulier ; PromQL permet d'agréger ces séries temporelles (ex: `rate()`, `sum() by()`).
+- Prometheus collecte des métriques en mode **pull** via un endpoint `/metrics`, interrogé à intervalle régulier ; PromQL permet d'agréger ces séries temporelles (ex. : `rate()`, `sum() by()`).
 - Grafana visualise ces métriques en dashboards corrélés et permet de définir des règles d'alerte directement sur les panels.
 - La stack ELK/EFK centralise les logs structurés (JSON) de tous les conteneurs pour une recherche full-text rapide, à protéger des données sensibles en clair.
-- Un SLO chiffré (ex: 99.9 % de disponibilité) définit un error budget concret — ex. 43,2 minutes tolérées sur 30 jours — qui objective les décisions entre vitesse de livraison et fiabilité.
+- Un SLO chiffré (ex. : 99.9 % de disponibilité) définit un error budget concret — ex. 43,2 minutes tolérées sur 30 jours — qui objective les décisions entre vitesse de livraison et fiabilité.
 - OpenTelemetry standardise l'instrumentation des trois signaux (SDK, protocole OTLP, Collector) et rend l'équipe indépendante du backend choisi.
 - On mesure la latence en percentiles via des histogrammes, on évite les labels à cardinalité illimitée, et on applique RED aux services et USE aux ressources.
 - Les alertes de type page reposent idéalement sur le burn rate de l'error budget, sur deux fenêtres, avec un runbook associé.
 - Un alerting bien calibré n'alerte que sur des signaux actionnables et soutenus dans le temps ; sinon, l'alert fatigue fait ignorer l'alerte qui comptait vraiment — un risque partagé avec la saturation d'alertes en SOC.
 
-## Questions de Révision
+## Questions de révision
 
 1. En quoi l'observabilité diffère-t-elle du monitoring traditionnel basé sur des seuils fixes ?
 2. Pourquoi Prometheus utilise-t-il un modèle pull plutôt qu'un modèle push, et quel est le rôle du `scrape_interval` ?

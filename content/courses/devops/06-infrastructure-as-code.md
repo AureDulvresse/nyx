@@ -310,7 +310,7 @@ La première erreur est de **modifier l'infrastructure à la main** « juste cet
 
 On voit aussi des **secrets écrits dans des fichiers `.tfvars` commités**, ou des valeurs sensibles exposées en output sans l'attribut `sensitive = true`. Autre classique, l'abus de `-target` pour appliquer une seule ressource, qui laisse le reste du state incohérent et doit rester un outil de dépannage. Côté versions, **ne pas épingler les providers** expose à une mise à jour majeure qui change le comportement d'une ressource : la contrainte `~> 6.0` autorise les versions 6.x mais pas 7.0, et le fichier `.terraform.lock.hcl`, lui, doit être commité. Enfin, côté Ansible, l'erreur classique reste la tâche `shell` qui casse l'idempotence.
 
-## Lab — Mise en Pratique
+## Lab — Mise en pratique
 
 **Environnement** : terminal Nyx Shell (Terraform + Ansible installés)
 
@@ -335,7 +335,7 @@ On voit aussi des **secrets écrits dans des fichiers `.tfvars` commités**, ou 
 - Le state doit être verrouillé (verrou natif S3 depuis Terraform 1.10, DynamoDB désormais déprécié) ; `plan -detailed-exitcode` détecte la dérive.
 - Terraform et Ansible se combinent naturellement : Terraform provisionne les ressources, Ansible les configure — les mauvaises configurations IaC (bucket public, règles trop permissives) seront approfondies dans "DevSecOps Avancé".
 
-## Questions de Révision
+## Questions de révision
 
 1. Pourquoi la revue de code d'un changement d'infrastructure est-elle possible avec l'IaC mais pas avec une configuration manuelle en SSH ?
 2. Quelle est la différence fondamentale entre l'approche déclarative de Terraform et l'approche impérative d'Ansible ?

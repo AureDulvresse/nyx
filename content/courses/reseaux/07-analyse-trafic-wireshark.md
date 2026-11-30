@@ -12,13 +12,14 @@ objectives:
   - "Analyser une capture avec Wireshark et tshark : suivi de flux, statistiques, extraction de champs"
   - Reconnaître dans une capture les motifs d'un balayage, d'un trafic en clair, d'une anomalie ARP ou DNS et d'un beaconing
   - Situer l'analyse de paquets par rapport aux journaux de flux et aux outils de détection (Zeek, Suricata)
+  - Mesurer les limites de visibilité imposées par TLS 1.3, QUIC et ECH
 ---
 
 ## Introduction
 
 Les journaux d'une application disent ce que l'application a voulu raconter. Une **capture réseau** montre ce qui a réellement circulé sur le fil. C'est pour cela que l'analyse de paquets est une compétence transversale : l'analyste SOC l'utilise pour confirmer ou infirmer une alerte, l'investigateur DFIR pour reconstituer une exfiltration, l'administrateur pour comprendre pourquoi une connexion échoue, et le pentester, dans un cadre autorisé, pour comprendre un protocole ou vérifier qu'une donnée sensible ne passe pas en clair.
 
-Deux outils dominent. **tcpdump** est un capteur en ligne de commande, présent sur presque tous les systèmes Unix, idéal sur un serveur distant. **Wireshark** est un analyseur graphique qui décode plusieurs milliers de protocoles ; sa version en ligne de commande, **tshark**, permet d'automatiser les mêmes analyses. Les deux partagent le format de fichier **pcap** (et son successeur pcapng), si bien que l'on capture souvent avec l'un et que l'on analyse avec l'autre.
+Deux outils dominent. **tcpdump** est un capteur en ligne de commande, présent sur presque tous les systèmes Unix, idéal sur un serveur distant. **Wireshark** (branche stable 4.6, publiée en octobre 2025) est un analyseur graphique qui décode plusieurs milliers de protocoles ; sa version en ligne de commande, **tshark**, permet d'automatiser les mêmes analyses. Les deux partagent le format de fichier **pcap** (et son successeur pcapng), si bien que l'on capture souvent avec l'un et que l'on analyse avec l'autre.
 
 À la fin de ce chapitre, tu sauras où et comment capturer, filtrer efficacement avant et après la capture, naviguer dans une capture volumineuse grâce aux statistiques, reconstituer une conversation, extraire des champs pour les analyser en script et reconnaître les motifs de trafic suspects les plus courants.
 
@@ -146,10 +147,13 @@ Les **filtres d'affichage** utilisent une syntaxe propre à Wireshark, fondée s
     { a: "arp.duplicate-address-detected", b: "Une même adresse IP annoncée par deux adresses MAC différentes" },
     { a: "tls.handshake.extensions_server_name contains \"example\"", b: "Connexions TLS dont le SNI contient ce texte" },
     { a: "tcp.analysis.retransmission", b: "Retransmissions TCP, signe de perte ou de congestion" },
+    { a: "quic", b: "Trafic QUIC (HTTP/3 sur UDP 443), chiffré sauf déchiffrement par fichier de clés" },
+    { a: "ip.addr in {10.10.0.10 10.10.0.20}", b: "Appartenance à un ensemble de valeurs, plus lisible qu'une suite de ||" },
+    { a: "len(dns.qry.name) > 50", b: "Fonction de filtre : noms DNS anormalement longs, typiques d'un tunnel" },
   ]}
 />
 
-Les opérateurs `==`, `!=`, `contains`, `matches` (expression régulière), `&&`, `||` et `!` se combinent librement. La barre de filtre devient verte quand la syntaxe est valide et rouge sinon.
+Les opérateurs `==`, `!=`, `contains`, `matches` (expression régulière), `&&`, `||` et `!` se combinent librement. La barre de filtre devient verte quand la syntaxe est valide et rouge sinon. Depuis la branche 4.0, le langage s'est enrichi : ensembles de valeurs avec `in`, fonctions comme `len()`, `lower()` ou `upper()`, arithmétique sur les champs et tranches d'octets. Attention à un piège sur les champs présents plusieurs fois dans un paquet, comme `ip.addr` qui vaut à la fois la source et la destination : `ip.addr != 10.10.0.10` signifie désormais « aucune des deux adresses ne vaut 10.10.0.10 », ce qui équivaut à `!(ip.addr == 10.10.0.10)`, alors que l'opérateur `~=` signifie « au moins une valeur est différente ».
 
 ### Filtres de capture et filtres d'affichage : ne pas confondre
 
@@ -183,7 +187,7 @@ Face à une capture de plusieurs milliers de paquets, ne commence jamais par le 
 
 ### Déchiffrer TLS dans un environnement que tu contrôles
 
-La quasi-totalité du trafic web étant chiffrée, une capture n'en montre que les métadonnées : adresses, SNI, certificats, tailles et horaires. Pour analyser le contenu d'une application que tu développes ou que tu testes, les navigateurs basés sur Chromium et Firefox, ainsi que curl, savent écrire les clés de session dans le fichier désigné par la variable d'environnement **SSLKEYLOGFILE**. Il suffit ensuite d'indiquer ce fichier dans les préférences TLS de Wireshark, champ « (Pre)-Master-Secret log filename ». Ce fichier permet de déchiffrer toutes les sessions qu'il couvre : traite-le comme un secret.
+La quasi-totalité du trafic web étant chiffrée, une capture n'en montre que les métadonnées : adresses, SNI, certificats, tailles et horaires. Pour analyser le contenu d'une application que tu développes ou que tu testes, les navigateurs basés sur Chromium et Firefox, ainsi que curl, savent écrire les clés de session dans le fichier désigné par la variable d'environnement **SSLKEYLOGFILE**. Il suffit ensuite d'indiquer ce fichier dans les préférences TLS de Wireshark, champ « (Pre)-Master-Secret log filename ». Ce fichier permet de déchiffrer toutes les sessions qu'il couvre : traite-le comme un secret. Le même fichier de clés déchiffre aussi le trafic **QUIC** et donc HTTP/3, que Wireshark sait décoder. Sans ces clés, une capture QUIC est encore plus opaque qu'une capture TLS sur TCP, car même les numéros de paquets et les accusés de réception sont chiffrés. Enfin, avec **ECH** (Encrypted Client Hello), le champ SNI visible ne contient plus le vrai site demandé mais le nom public du fournisseur, souvent un CDN : le filtre sur `tls.handshake.extensions_server_name` perd alors sa valeur.
 
 ## tshark : la même analyse, en script
 
@@ -272,6 +276,7 @@ user=demo&password=Test123
 - Le filtre `tcp.flags.syn == 1 && tcp.flags.ack == 0` isole les débuts de connexion, `dns` isole le trafic DNS, `http.request` les requêtes HTTP.
 - Follow TCP Stream reconstitue une conversation ; le menu Statistics (Protocol Hierarchy, Conversations, I/O Graphs) donne la vue d'ensemble à consulter en premier.
 - tshark automatise l'analyse : `-Y` pour filtrer, `-T fields -e` pour extraire des champs, `-z` pour les statistiques.
+- Le chiffrement limite la visibilité : TLS 1.3 et surtout QUIC ne laissent voir que des métadonnées, et ECH masque le SNI ; seul un fichier SSLKEYLOGFILE, dans un environnement maîtrisé, permet de déchiffrer.
 - Balayage, identifiants en clair, anomalies ARP, exfiltration, DGA et beaconing laissent des motifs reconnaissables ; en production, on combine journaux de flux, Zeek, Suricata et capture ciblée.
 
 ## Questions de révision
