@@ -1,0 +1,21 @@
+{
+  "title": "Management, DSI et RSSI",
+  "description": "Piloter le système d'information et sa sécurité : métiers et positionnement, gouvernance du SI, feuille de route et reporting, budget, équipe, communication, crise cyber et responsabilité des dirigeants.",
+  "category": "Transversal",
+  "icon": "Briefcase01Icon",
+  "color": "#be185d",
+  "order": 30,
+  "dependsOn": [
+    "gestion-cybersecurite"
+  ],
+  "chapters": [
+    { "number": 1, "title": "Les métiers du pilotage — DSI, RSSI, CISO et DPO" },
+    { "number": 2, "title": "Gouvernance du SI — alignement stratégique, COBIT, ITIL et schéma directeur" },
+    { "number": 3, "title": "Piloter la sécurité — feuille de route, priorisation et reporting à la direction" },
+    { "number": 4, "title": "Budget et arbitrages — coût du risque, ROSI, achats et externalisation" },
+    { "number": 5, "title": "Manager une équipe sécurité et développer la culture" },
+    { "number": 6, "title": "Communiquer et influencer — dirigeants, métiers et conduite du changement" },
+    { "number": 7, "title": "Gérer une crise cyber — cellule, décisions, communication et exercices" },
+    { "number": 8, "title": "Responsabilité des dirigeants et carrière vers RSSI ou DSI" }
+  ]
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "management-dsi-rssi-001",
+    "chapter": 1,
+    "front": "Quelles sont les deux grandes missions d'un DSI ?",
+    "back": "Faire tourner le système d'information (run) et le transformer au service de la stratégie (build ou change)."
+  },
+  {
+    "id": "management-dsi-rssi-002",
+    "chapter": 1,
+    "front": "CISO et RSSI : quelle différence dans un grand groupe ?",
+    "back": "CISO traduit RSSI, mais désigne souvent un dirigeant au niveau du groupe qui fixe la stratégie ; les RSSI de filiales ou de pays la déclinent localement."
+  },
+  {
+    "id": "management-dsi-rssi-003",
+    "chapter": 1,
+    "front": "Qu'est-ce qu'un BISO ?",
+    "back": "Un Business Information Security Officer : un RSSI placé auprès d'une direction métier pour traduire ses besoins et ses risques."
+  },
+  {
+    "id": "management-dsi-rssi-004",
+    "chapter": 1,
+    "front": "Que garantit l'article 38 du RGPD au DPO ?",
+    "back": "Aucune instruction pour l'exercice de ses missions, pas de sanction pour les avoir exercées, des ressources suffisantes et un rapport direct au plus haut niveau de la direction."
+  },
+  {
+    "id": "management-dsi-rssi-005",
+    "chapter": 1,
+    "front": "Que retenir de l'arrêt CJUE X-FAB Dresden (C-453/21, 2023) ?",
+    "back": "Un DPO ne peut exercer des fonctions qui le conduisent à déterminer les finalités et moyens de traitements : conflit d'intérêts apprécié au cas par cas."
+  },
+  {
+    "id": "management-dsi-rssi-006",
+    "chapter": 1,
+    "front": "Qu'est-ce qui protège le mieux l'indépendance d'un RSSI ?",
+    "back": "Un droit d'alerte direct vers la direction générale ou le comité d'audit, inscrit dans sa lettre de mission, quel que soit son rattachement hiérarchique."
+  },
+  {
+    "id": "management-dsi-rssi-007",
+    "chapter": 1,
+    "front": "Quels référentiels décrivent les métiers de la cybersécurité ?",
+    "back": "Le Panorama des métiers de la cybersécurité de l'ANSSI, la nomenclature des profils métiers du SI du Cigref et l'ECSF de l'ENISA (douze profils)."
+  },
+  {
+    "id": "management-dsi-rssi-008",
+    "chapter": 2,
+    "front": "Quel modèle de gouvernance propose ISO/IEC 38500 (édition 2024) ?",
+    "back": "La direction évalue, oriente et surveille l'usage du numérique ; le management planifie et exécute."
+  },
+  {
+    "id": "management-dsi-rssi-009",
+    "chapter": 2,
+    "front": "Quels sont les cinq domaines de COBIT 2019 ?",
+    "back": "EDM (gouvernance) ; APO, BAI, DSS et MEA (management), soit 40 objectifs."
+  },
+  {
+    "id": "management-dsi-rssi-010",
+    "chapter": 2,
+    "front": "Quels objectifs COBIT 2019 concernent directement le RSSI ?",
+    "back": "EDM03 Optimisation des risques, APO12 Risque géré, APO13 Sécurité gérée, DSS04 Continuité gérée, DSS05 Services de sécurité gérés."
+  },
+  {
+    "id": "management-dsi-rssi-011",
+    "chapter": 2,
+    "front": "Qu'apporte COBIT 7 (ISACA, octobre 2026) ?",
+    "back": "Une plateforme numérique à accès de base gratuit, deux nouveaux facteurs de conception, des scénarios de risque liés à l'IA et trois niveaux d'évaluation ; COBIT 2019 reste disponible jusqu'à fin 2027."
+  },
+  {
+    "id": "management-dsi-rssi-012",
+    "chapter": 2,
+    "front": "Quelles sont les six activités de la chaîne de valeur d'ITIL 4 ?",
+    "back": "Planifier, améliorer, engager, concevoir et effectuer la transition, obtenir ou construire, livrer et soutenir."
+  },
+  {
+    "id": "management-dsi-rssi-013",
+    "chapter": 2,
+    "front": "Quelles sont les quatre étapes d'un schéma directeur ?",
+    "back": "Diagnostic de l'existant, expression des besoins, scénarios et cible, plan de transformation."
+  },
+  {
+    "id": "management-dsi-rssi-014",
+    "chapter": 2,
+    "front": "Où la sécurité doit-elle apparaître dans un schéma directeur ?",
+    "back": "Dans le diagnostic, dans les principes d'architecture de la cible et dans chaque projet, en plus de quelques projets propres."
+  },
+  {
+    "id": "management-dsi-rssi-015",
+    "chapter": 3,
+    "front": "À quelles trois questions répond une stratégie de sécurité ?",
+    "back": "Où en sommes-nous, où voulons-nous être, comment y aller."
+  },
+  {
+    "id": "management-dsi-rssi-016",
+    "chapter": 3,
+    "front": "Quels trois horizons dans une feuille de route ?",
+    "back": "Gains rapides (3 à 6 mois), chantiers structurants (1 à 2 ans), chantiers de fond (au-delà)."
+  },
+  {
+    "id": "management-dsi-rssi-017",
+    "chapter": 3,
+    "front": "Quel est le premier facteur d'échec d'une feuille de route ?",
+    "back": "La surestimation de la capacité des équipes : mieux vaut six projets terminés que vingt à moitié faits."
+  },
+  {
+    "id": "management-dsi-rssi-018",
+    "chapter": 3,
+    "front": "KPI ou KRI ?",
+    "back": "Le KPI mesure l'avancement ou l'efficacité de ce que l'on fait ; le KRI suit l'évolution d'une exposition et déclenche une alerte au-delà d'un seuil."
+  },
+  {
+    "id": "management-dsi-rssi-019",
+    "chapter": 3,
+    "front": "Quelle est la structure d'un point sécurité au comité de direction ?",
+    "back": "Message clé, situation face à l'appétence au risque, faits marquants, avancement de la feuille de route, décisions demandées avec options chiffrées."
+  },
+  {
+    "id": "management-dsi-rssi-020",
+    "chapter": 3,
+    "front": "Que veut savoir un conseil d'administration sur la cyber ?",
+    "back": "Si la direction maîtrise le risque : identifié, porté par quelqu'un, moyens proportionnés, capacité de réaction en cas d'attaque majeure."
+  },
+  {
+    "id": "management-dsi-rssi-021",
+    "chapter": 3,
+    "front": "Quels sont les trois pièges du reporting aux dirigeants ?",
+    "back": "Le tableau de chiffres techniques, la carte de chaleur rouge sans décision proposée, le discours de la peur."
+  },
+  {
+    "id": "management-dsi-rssi-022",
+    "chapter": 4,
+    "front": "Comment calcule-t-on l'ALE ?",
+    "back": "ALE = SLE × ARO : perte unitaire attendue multipliée par le taux annuel d'occurrence."
+  },
+  {
+    "id": "management-dsi-rssi-023",
+    "chapter": 4,
+    "front": "Quelle est la formule du ROSI (ENISA) ?",
+    "back": "ROSI = (ALE × taux de réduction du risque − coût annualisé de la mesure) / coût annualisé de la mesure."
+  },
+  {
+    "id": "management-dsi-rssi-024",
+    "chapter": 4,
+    "front": "Quelles sont les limites du ROSI ?",
+    "back": "Incertitude héritée de l'ALE, raisonnement mesure par mesure qui ignore la superposition des couches, bénéfices indirects ignorés. C'est un outil de comparaison."
+  },
+  {
+    "id": "management-dsi-rssi-025",
+    "chapter": 4,
+    "front": "Qu'est-ce que FAIR ?",
+    "back": "Factor Analysis of Information Risk, méthode de quantification du risque normalisée par l'Open Group, fondée sur la fréquence et l'ampleur des pertes avec des distributions de probabilité."
+  },
+  {
+    "id": "management-dsi-rssi-026",
+    "chapter": 4,
+    "front": "Que conditionne l'article L. 12-10-1 du Code des assurances (France) ?",
+    "back": "L'indemnisation des pertes liées à une cyberattaque au dépôt d'une plainte dans les 72 heures suivant la connaissance de l'atteinte."
+  },
+  {
+    "id": "management-dsi-rssi-027",
+    "chapter": 4,
+    "front": "Sur quoi choisir une solution de sécurité ?",
+    "back": "Sur le coût total de possession sur trois à cinq ans, après une preuve de concept aux critères définis à l'avance, en tenant compte des ressources d'exploitation."
+  },
+  {
+    "id": "management-dsi-rssi-028",
+    "chapter": 4,
+    "front": "Quelles clauses dans un contrat de MSSP ?",
+    "back": "Périmètre, niveaux de service mesurables, rôles en cas d'incident, reporting, réversibilité, sécurité du prestataire (plan d'assurance sécurité)."
+  },
+  {
+    "id": "management-dsi-rssi-029",
+    "chapter": 5,
+    "front": "Quelles familles d'activités couvre une équipe sécurité ?",
+    "back": "GRC, sécurité des projets et architecture, opérations de sécurité, réponse aux incidents, évaluation et tests, sensibilisation."
+  },
+  {
+    "id": "management-dsi-rssi-030",
+    "chapter": 5,
+    "front": "Comment rédiger une fiche de poste efficace ?",
+    "back": "Distinguer les compétences indispensables à l'embauche de celles acquérables en six mois ; éviter les listes excessives de certifications."
+  },
+  {
+    "id": "management-dsi-rssi-031",
+    "chapter": 5,
+    "front": "Qu'est-ce que le NICE Framework ?",
+    "back": "Le cadre du NIST (SP 800-181 rév. 1) qui décrit les rôles de travail en cybersécurité par des énoncés de tâches, connaissances et compétences."
+  },
+  {
+    "id": "management-dsi-rssi-032",
+    "chapter": 5,
+    "front": "À quoi sert une matrice de compétences ?",
+    "back": "À visualiser les niveaux de chacun et à repérer les compétences critiques sans suppléant, pour planifier la montée en compétence."
+  },
+  {
+    "id": "management-dsi-rssi-033",
+    "chapter": 5,
+    "front": "Quels leviers contre l'épuisement d'une équipe sécurité ?",
+    "back": "Astreinte dimensionnée et compensée, filtre des urgences, visibilité du travail, sens, relèves en crise, perspectives d'évolution."
+  },
+  {
+    "id": "management-dsi-rssi-034",
+    "chapter": 5,
+    "front": "Qu'est-ce que la culture juste ?",
+    "back": "Distinguer erreur humaine (soutien), comportement à risque (accompagnement) et violation délibérée (seule sanctionnée), pour encourager le signalement."
+  },
+  {
+    "id": "management-dsi-rssi-035",
+    "chapter": 5,
+    "front": "Comment mesurer une culture de sécurité ?",
+    "back": "Par des comportements : taux et délai de signalement, demandes d'avis spontanées des projets, dérogations demandées plutôt que contournements, enquêtes de perception."
+  },
+  {
+    "id": "management-dsi-rssi-036",
+    "chapter": 6,
+    "front": "Quatre règles pour parler à des dirigeants ?",
+    "back": "Parler d'impact métier, parler de risque et pas de peur, arriver avec une décision à prendre, être bref."
+  },
+  {
+    "id": "management-dsi-rssi-037",
+    "chapter": 6,
+    "front": "Qu'est-ce que le principe de la pyramide (Minto) ?",
+    "back": "Commencer par le message clé, puis les arguments qui le soutiennent, puis les détails pour qui les demande."
+  },
+  {
+    "id": "management-dsi-rssi-038",
+    "chapter": 6,
+    "front": "Comment traiter les parties prenantes selon la grille pouvoir et intérêt ?",
+    "back": "Pouvoir et intérêt forts : gérer de près ; pouvoir fort, intérêt faible : satisfaire ; pouvoir faible, intérêt fort : tenir informé ; les deux faibles : surveiller."
+  },
+  {
+    "id": "management-dsi-rssi-039",
+    "chapter": 6,
+    "front": "Les trois piliers de l'influence sans autorité ?",
+    "back": "Crédibilité, relations, réciprocité."
+  },
+  {
+    "id": "management-dsi-rssi-040",
+    "chapter": 6,
+    "front": "Que faire d'un désaccord persistant sur un risque ?",
+    "back": "Le documenter, proposer des options et faire remonter la décision au propriétaire du risque ou à la direction, qui l'assume par écrit."
+  },
+  {
+    "id": "management-dsi-rssi-041",
+    "chapter": 6,
+    "front": "Les huit étapes de Kotter ?",
+    "back": "Urgence, coalition, vision, communication de la vision, lever les obstacles, victoires rapides, consolider, ancrer dans la culture."
+  },
+  {
+    "id": "management-dsi-rssi-042",
+    "chapter": 6,
+    "front": "Que signifie ADKAR ?",
+    "back": "Awareness (conscience), Desire (désir), Knowledge (connaissance), Ability (capacité), Reinforcement (renforcement) : les étapes du changement individuel."
+  },
+  {
+    "id": "management-dsi-rssi-043",
+    "chapter": 7,
+    "front": "Incident ou crise ?",
+    "back": "Une crise dépasse les capacités habituelles et menace les activités essentielles, exigeant une organisation et des décisions exceptionnelles ; les critères se fixent à l'avance."
+  },
+  {
+    "id": "management-dsi-rssi-044",
+    "chapter": 7,
+    "front": "Les quatre temps de la crise selon le guide de l'ANSSI ?",
+    "back": "Alerter, mobiliser, endiguer ; maintenir la confiance et comprendre l'attaque ; relancer les activités métiers ; tirer les leçons et capitaliser."
+  },
+  {
+    "id": "management-dsi-rssi-045",
+    "chapter": 7,
+    "front": "Cellule stratégique ou opérationnelle ?",
+    "back": "La stratégique, présidée par la direction, décide (priorités, communication, notifications, rançon) ; l'opérationnelle, pilotée par le RSSI ou le DSI, exécute et informe."
+  },
+  {
+    "id": "management-dsi-rssi-046",
+    "chapter": 7,
+    "front": "Que contient un annuaire de crise ?",
+    "back": "Membres de la cellule et suppléants, numéros personnels, prestataire de réponse, assureur, avocat, autorités, clients et fournisseurs clés ; imprimé et hors ligne."
+  },
+  {
+    "id": "management-dsi-rssi-047",
+    "chapter": 7,
+    "front": "Pourquoi ne pas payer une rançon ?",
+    "back": "Aucune garantie de déchiffrement ni de non-publication, financement de nouvelles attaques, risques juridiques ; position constante des autorités."
+  },
+  {
+    "id": "management-dsi-rssi-048",
+    "chapter": 7,
+    "front": "Posture de communication de crise selon l'ANSSI ?",
+    "back": "Proactive si l'attaque ou ses effets sont visibles ; proactive ou réactive si l'attaque est discrète. Le communicant propose, les dirigeants choisissent."
+  },
+  {
+    "id": "management-dsi-rssi-049",
+    "chapter": 7,
+    "front": "Les étapes d'un exercice de crise ?",
+    "back": "Fixer le cadre, concevoir le scénario, préparer l'animation (chronogramme, stimuli), jouer, retour d'expérience à chaud puis à froid avec rapport et plan d'action."
+  },
+  {
+    "id": "management-dsi-rssi-050",
+    "chapter": 8,
+    "front": "Article 20 de NIS2 : que doivent faire les organes de direction ?",
+    "back": "Approuver les mesures de gestion des risques cyber, superviser leur mise en œuvre, suivre une formation ; ils peuvent en être tenus responsables."
+  },
+  {
+    "id": "management-dsi-rssi-051",
+    "chapter": 8,
+    "front": "Article 32 de NIS2 : quelle mesure contre les dirigeants ?",
+    "back": "Pour les entités essentielles, l'interdiction temporaire d'exercer des fonctions de direction si les mesures exigées ne sont pas prises dans le délai fixé."
+  },
+  {
+    "id": "management-dsi-rssi-052",
+    "chapter": 8,
+    "front": "Amendes maximales minimales prévues par NIS2 ?",
+    "back": "Au moins 10 millions d'euros ou 2 % du CA mondial pour les entités essentielles ; 7 millions ou 1,4 % pour les entités importantes."
+  },
+  {
+    "id": "management-dsi-rssi-053",
+    "chapter": 8,
+    "front": "Article 5 de DORA ?",
+    "back": "L'organe de direction porte la responsabilité ultime de la gestion du risque lié aux TIC et doit maintenir ses connaissances."
+  },
+  {
+    "id": "management-dsi-rssi-054",
+    "chapter": 8,
+    "front": "Transposition de NIS2 en France fin 2026 ?",
+    "back": "Non achevée : projet de loi résilience en fin de procédure parlementaire, saisine de la CJUE par la Commission en 2026, ReCyF publié en version de travail par l'ANSSI."
+  },
+  {
+    "id": "management-dsi-rssi-055",
+    "chapter": 8,
+    "front": "Conditions d'une délégation de pouvoirs valable (jurisprudence française) ?",
+    "back": "Compétence, autorité et moyens nécessaires chez le délégataire."
+  },
+  {
+    "id": "management-dsi-rssi-056",
+    "chapter": 8,
+    "front": "Plan de prise de poste d'un RSSI ?",
+    "back": "J1-30 écouter et comprendre, vérifier les fondamentaux, note d'étonnement ; J31-60 diagnostic et gains rapides ; J61-90 stratégie, feuille de route et gouvernance validées."
+  }
+]
