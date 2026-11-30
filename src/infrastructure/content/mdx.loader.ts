@@ -40,6 +40,11 @@ export const MDXLoader = {
     return lexiconCache
   },
 
+  /** content/courses/<slug>/presentation.md — optional overview shown on the course page. */
+  async getCoursePresentation(slug: string): Promise<string | null> {
+    return readFile(path.join(CONTENT_ROOT, 'courses', slug, 'presentation.md'), 'utf-8').catch(() => null)
+  },
+
   async getChapter(slug: string, chapterNumber: number): Promise<ChapterContent | null> {
     const filePath = await findChapterFile(slug, chapterNumber)
     if (!filePath) return null

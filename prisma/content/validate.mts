@@ -1,5 +1,5 @@
 // npm run content:check [-- <slug> ...]  — sans argument : tous les cours.
-// 1) every chapter compiles as MDX (same plugins as the app); 2) content/ loads with the zod schemas.
+// 1) every chapter and presentation compiles as MDX (same plugins as the app); 2) content/ loads with the zod schemas.
 import { compile } from '@mdx-js/mdx'
 import remarkGfm from 'remark-gfm'
 import matter from 'gray-matter'
@@ -11,7 +11,8 @@ const slugs = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync
 let failures = 0
 for (const slug of slugs) {
   const dir = path.join(process.cwd(), 'content/courses', slug)
-  for (const file of readdirSync(dir).filter((f) => /^\d{2}-.*\.md$/.test(f))) {
+  // presentation.md (optional) is the course's overview, rendered on the course page.
+  for (const file of readdirSync(dir).filter((f) => /^\d{2}-.*\.md$/.test(f) || f === 'presentation.md')) {
     const { content } = matter(readFileSync(path.join(dir, file), 'utf-8'))
     try {
       await compile(content, { remarkPlugins: [remarkGfm] })

@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import { z } from 'zod'
-import { chapterRepo, mediaRepo, userRepo } from '@/repositories'
+import { chapterRepo, courseRepo, mediaRepo, userRepo } from '@/repositories'
 import { mediaStorage } from '@/infrastructure/media'
 import { MEDIA_RULES } from '@/lib/media'
-import type { MediaKind } from '@/domain'
+import type { MediaKind, MediaTarget } from '@/domain'
 
 // tusd HTTP hooks (pre-create, post-finish). tusd forwards the browser's Cookie header, so the
 // caller is authenticated exactly like the page that started the upload. /api routes bypass the
@@ -36,13 +36,24 @@ async function adminFromCookie(request: Request): Promise<string | null> {
   return user && !user.disabledAt && user.role === 'admin' ? user.id : null
 }
 
+// A media belongs to one chapter or to the whole course, never both.
+function targetOf(meta: Record<string, string>): MediaTarget | null {
+  if (meta.chapterId && !meta.courseId) return { chapterId: meta.chapterId }
+  if (meta.courseId && !meta.chapterId) return { courseId: meta.courseId }
+  return null
+}
+
+async function targetExists(target: MediaTarget): Promise<boolean> {
+  return 'chapterId' in target ? (await chapterRepo.findById(target.chapterId)) !== null : (await courseRepo.findById(target.courseId)) !== null
+}
+
 function checkMetadata(meta: Record<string, string>, size: number | null | undefined): string | null {
   const kind = meta.kind as MediaKind
   const rules = MEDIA_RULES[kind]
   if (!rules) return 'Type de média inconnu.'
   if (!rules.types.includes(meta.filetype ?? '')) return `Format non pris en charge : ${rules.label}.`
   if (!size || size > rules.maxBytes) return `Fichier trop volumineux : ${rules.label}.`
-  if (!meta.chapterId) return 'Chapitre manquant.'
+  if (!targetOf(meta)) return 'Indique soit un chapitre, soit un cours.'
   if (!meta.title?.trim() || meta.title.length > 150) return 'Titre manquant ou trop long.'
   return null
 }
@@ -58,7 +69,8 @@ export async function POST(request: Request): Promise<Response> {
     if (Event.Upload.SizeIsDeferred) return reject(400, 'Taille du fichier inconnue.')
     const problem = checkMetadata(Event.Upload.MetaData, Event.Upload.Size)
     if (problem) return reject(400, problem)
-    if (!(await chapterRepo.findById(Event.Upload.MetaData.chapterId))) return reject(404, 'Chapitre introuvable.')
+    const target = targetOf(Event.Upload.MetaData)
+    if (!target || !(await targetExists(target))) return reject(404, 'Chapitre ou cours introuvable.')
     return NextResponse.json({})
   }
 
@@ -70,9 +82,9 @@ export async function POST(request: Request): Promise<Response> {
     // actual size on disk matching the declared size.
     const [info, sizeOnDisk] = await Promise.all([mediaStorage.readInfo(uploadId), mediaStorage.size(uploadId)])
     if (!info || sizeOnDisk !== info.Size || checkMetadata(info.MetaData, info.Size)) return NextResponse.json({})
-    if (!(await chapterRepo.findById(info.MetaData.chapterId))) return NextResponse.json({})
-    await mediaRepo.createFromUpload({
-      chapterId: info.MetaData.chapterId,
+    const target = targetOf(info.MetaData)
+    if (!target || !(await targetExists(target))) return NextResponse.json({})
+    await mediaRepo.createFromUpload(target, {
       kind: info.MetaData.kind as MediaKind,
       title: info.MetaData.title.trim(),
       uploadId,

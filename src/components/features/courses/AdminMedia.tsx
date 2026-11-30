@@ -8,10 +8,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { deleteChapterMedia } from '@/actions'
+import { deleteMedia } from '@/actions'
 import { useToast } from '@/hooks/useToast'
 import { MEDIA_RULES, MEDIA_UPLOAD_PATH, mediaKindOf } from '@/lib/media'
-import type { ChapterMedia } from '@/domain'
+import type { Media, MediaTarget } from '@/domain'
 
 // 32 MB chunks: small enough for the nginx body limit and to lose little on a flaky connection.
 const CHUNK_SIZE = 32 * 1024 * 1024
@@ -22,18 +22,20 @@ function formatSize(bytes: number): string {
 
 type UploadState = { status: 'idle' } | { status: 'uploading' | 'paused'; percent: number } | { status: 'error'; message: string }
 
-/** Admin-only: upload (resumable, via tusd) and delete the videos/audios of a chapter. */
-export function AdminChapterMedia({ chapterId, media }: { chapterId: string; media: ChapterMedia[] }): React.JSX.Element {
+/** Admin-only: upload (resumable, via tusd) and delete the videos/audios of a chapter or a course. */
+export function AdminMedia({ target, media }: { target: MediaTarget; media: Media[] }): React.JSX.Element {
   const router = useRouter()
   const toast = useToast()
   const [file, setFile] = useState<File | null>(null)
   const [title, setTitle] = useState('')
   const [state, setState] = useState<UploadState>({ status: 'idle' })
-  const [toDelete, setToDelete] = useState<ChapterMedia | null>(null)
+  const [toDelete, setToDelete] = useState<Media | null>(null)
   const [isDeleting, startDelete] = useTransition()
   const uploadRef = useRef<Upload | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
+  const targetId = 'chapterId' in target ? target.chapterId : target.courseId
+  const scope = 'chapterId' in target ? 'du chapitre' : 'de présentation du cours'
   const kind = file ? mediaKindOf(file.type) : null
   const tooBig = file && kind ? file.size > MEDIA_RULES[kind].maxBytes : false
 
@@ -49,10 +51,10 @@ export function AdminChapterMedia({ chapterId, media }: { chapterId: string; med
       endpoint: MEDIA_UPLOAD_PATH,
       chunkSize: CHUNK_SIZE,
       retryDelays: [0, 2000, 5000, 10000, 20000],
-      // Same file + same chapter → resume where the previous attempt stopped.
-      fingerprint: async (f) => `nyx-media:${chapterId}:${f.name}:${f.size}:${f.lastModified}`,
+      // Same file + same chapter or course → resume where the previous attempt stopped.
+      fingerprint: async (f) => `nyx-media:${targetId}:${f.name}:${f.size}:${f.lastModified}`,
       removeFingerprintOnSuccess: true,
-      metadata: { chapterId, kind, title: title.trim(), filename: file.name, filetype: file.type },
+      metadata: { ...target, kind, title: title.trim(), filename: file.name, filetype: file.type },
       onProgress: (sent, total) => setState({ status: 'uploading', percent: Math.round((sent / total) * 100) }),
       onError: (error) => {
         const body = (error as { originalResponse?: { getBody: () => string } }).originalResponse?.getBody()
@@ -69,7 +71,7 @@ export function AdminChapterMedia({ chapterId, media }: { chapterId: string; med
         setFile(null)
         setTitle('')
         if (inputRef.current) inputRef.current.value = ''
-        toast.success('Média ajouté au chapitre.')
+        toast.success('Média ajouté.')
         router.refresh()
       },
     })
@@ -94,8 +96,8 @@ export function AdminChapterMedia({ chapterId, media }: { chapterId: string; med
   const busy = state.status === 'uploading' || state.status === 'paused'
 
   return (
-    <section className="rounded-2xl border border-dashed border-border-strong p-4 md:p-5" aria-label="Gestion des médias du chapitre">
-      <p className="font-display text-sm">Médias du chapitre (admin)</p>
+    <section className="rounded-2xl border border-dashed border-border-strong p-4 md:p-5" aria-label={`Gestion des médias ${scope}`}>
+      <p className="font-display text-sm">Médias {scope} (admin)</p>
       <p className="mt-1 text-xs text-text-muted">
         Vidéo : {MEDIA_RULES.video.label}. Audio : {MEDIA_RULES.audio.label}. Upload reprenable en cas de coupure.
       </p>
@@ -175,7 +177,7 @@ export function AdminChapterMedia({ chapterId, media }: { chapterId: string; med
                 disabled={isDeleting}
                 onClick={() =>
                   startDelete(async () => {
-                    const res = await deleteChapterMedia({ mediaId: toDelete.id })
+                    const res = await deleteMedia({ mediaId: toDelete.id })
                     setToDelete(null)
                     if (!res.success) toast.error(res.error)
                     else {

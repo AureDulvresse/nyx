@@ -33,7 +33,7 @@ Règles de la boucle (ne pas casser) :
 - Gamification limitée à la **série de jours** et à la **maîtrise** (chapitres validés, examens) : pas de points, crédits ni niveaux.
 - **Prérequis** : un cours s'ouvre quand tous les cours de son `dependsOn` sont terminés (chapitres + examen). Exceptions : un cours déjà entamé reste ouvert, les admins voient tout. Vérifié côté serveur (`resolveCourseAccess`) sur chapitre, examen, quiz et ouverture de chapitre.
 - **Résultat d'examen** : annoncé dans une modale (correction → score qui monte vers le seuil → verdict) qui ne se ferme que sur un geste explicite de l'apprenant ; le détail reste sur la page et l'annonce peut être rejouée. `prefers-reduced-motion` saute le suspense.
-- **Médias de chapitre** : un admin téléverse vidéos et audios depuis la page chapitre (upload reprenable tus → service `tusd`) ; l'apprenant peut lire, regarder ou écouter le chapitre (onglets Vidéo/Audio, vitesse, reprise de la position). Formats lisibles par le navigateur uniquement (MP4/WebM, MP3/M4A/OGG/WAV), sans transcodage.
+- **Médias de chapitre et de cours** : un admin téléverse vidéos et audios depuis la page chapitre, ou une présentation depuis la page du cours (upload reprenable tus → service `tusd`) ; l'apprenant peut lire, regarder ou écouter le chapitre (onglets Vidéo/Audio, vitesse, reprise de la position). La présentation d'un cours reste lisible quand il est verrouillé ; les médias de chapitre suivent le verrou. Formats lisibles par le navigateur uniquement (MP4/WebM, MP3/M4A/OGG/WAV), sans transcodage.
 - **Lecture audio** : le texte lu est préparé par `stripMarkdownForSpeech` (composants `Steps`/tableaux lus, encadrés annoncés, code remplacé par un repère) ; prononciations corrigées dans `content/speech-lexicon.json` ; lecteur flottant toujours visible (Espace = pause, Échap = arrêt).
 
 ### Comptes
@@ -66,7 +66,7 @@ Objectif : une application légère — **PostgreSQL + Redis** (+ **Piper** pour
 - **Validation** : zod · **Notifications** : Sonner (`components/ui/sonner.tsx`, hook `useToast`), en haut à droite sous l'en-tête (le bas est occupé par le lecteur audio et la barre mobile)
 - **Synthèse vocale** : Piper (`infra/piper`, FastAPI) appelé par `src/app/api/tts/route.ts` (auth + rate-limit), audio mis en cache sur disque (bucket `tts`), lecture continue côté client via Web Audio API (`useTextToSpeech`)
 - **Fichiers uploadés** : disque local (`STORAGE_DIR`, défaut `./storage`), servis par `src/app/uploads/[...path]/route.ts`
-- **Médias de cours** : service `tusd` (upload reprenable, protocole tus, libre et hors ligne). Le navigateur envoie vers `/media-upload/` (relayé par `server.ts`, même origine) ; tusd demande l'autorisation à `/api/media/hook` en transmettant le cookie (admin requis, type/taille/chapitre vérifiés), puis l'app enregistre `ChapterMedia` après relecture du `.info` sur disque. Lecture par `src/app/media/[id]/route.ts` (HTTP Range, mêmes droits que le chapitre). Fichiers dans `MEDIA_DIR` (volume `media_data` partagé app/tusd).
+- **Médias de cours** : service `tusd` (upload reprenable, protocole tus, libre et hors ligne). Le navigateur envoie vers `/media-upload/` (relayé par `server.ts`, même origine) ; tusd demande l'autorisation à `/api/media/hook` en transmettant le cookie (admin requis, type/taille vérifiés, cible = un chapitre **ou** un cours, jamais les deux), puis l'app enregistre `ChapterMedia` (`chapterId` ou `courseId`) après relecture du `.info` sur disque. Lecture par `src/app/media/[id]/route.ts` (HTTP Range ; verrou du cours appliqué aux médias de chapitre). Fichiers dans `MEDIA_DIR` (volume `media_data` partagé app/tusd).
 
 ---
 
@@ -230,6 +230,7 @@ contenu sans jamais toucher à l'état de l'apprenant. Ne jamais remettre de con
 
 - Cours : `content/courses/<slug>/` — `course.json` (métadonnées + chapitres), `NN-titre.md`,
   `quizzes.json`, `exam.json`, `flashcards.json` (`id` stables), `resources.json`, `tps.json`.
+- `presentation.md` (facultatif) : présentation du cours affichée sur sa page, sans frontmatter ni H1, sections « Pour qui », « Ce que tu sauras faire », « Prérequis », « Le parcours », « Comment travailler ce cours » (300 à 450 mots). Lue sur disque comme les chapitres, compilée par `content:check` ; ouverte tant que le cours n'est pas commencé, repliée ensuite. Elle sert aussi de source à la vidéo de présentation.
 - Dans `tps.json`, `requiresTerminal` vaut `true` par défaut. Pour un TP sans shell, mettre `false` et définir `exercise` sur chaque étape : consigne, questions à choix unique/multiple, options, identifiants des réponses correctes, explication et seuil `passingScore` (pourcentage).
 - Labs : `content/labs/<slug>.json` (métadonnées, cibles, flags) + `content/labs/<slug>.md` (énoncé).
 - Mémo des commandes : `content/cheatsheet.json`.
