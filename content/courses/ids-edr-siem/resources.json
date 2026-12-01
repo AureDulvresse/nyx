@@ -1,0 +1,37 @@
+{
+  "1": [
+    { "title": "NIST — Guide to Intrusion Detection and Prevention Systems", "url": "https://csrc.nist.gov/pubs/sp/800/94/final", "type": "pdf" },
+    { "title": "MITRE ATT&CK — Techniques de détection", "url": "https://attack.mitre.org/", "type": "link" }
+  ],
+  "2": [
+    { "title": "Suricata — Documentation des règles", "url": "https://docs.suricata.io/en/latest/rules/", "type": "tool" },
+    { "title": "Snort — Documentation officielle", "url": "https://www.snort.org/documents", "type": "tool" }
+  ],
+  "3": [
+    { "title": "Suricata — Architecture d'installation", "url": "https://docs.suricata.io/en/latest/install.html", "type": "tool" }
+  ],
+  "4": [
+    { "title": "Elastic Common Schema", "url": "https://www.elastic.co/guide/en/ecs/current/index.html", "type": "tool" },
+    { "title": "OCSF — Open Cybersecurity Schema Framework", "url": "https://schema.ocsf.io/", "type": "tool" }
+  ],
+  "5": [
+    { "title": "Wazuh — Documentation", "url": "https://documentation.wazuh.com/", "type": "tool" },
+    { "title": "Wazuh — Règles et décodage", "url": "https://documentation.wazuh.com/current/user-manual/ruleset/index.html", "type": "tool" }
+  ],
+  "6": [
+    { "title": "Microsoft Sentinel — Documentation", "url": "https://learn.microsoft.com/azure/sentinel/", "type": "tool" },
+    { "title": "KQL — Référence", "url": "https://learn.microsoft.com/azure/data-explorer/kusto/query/", "type": "tool" }
+  ],
+  "7": [
+    { "title": "Sigma — Documentation officielle", "url": "https://sigmahq.io/docs/", "type": "tool" },
+    { "title": "SigmaHQ — Règles publiques", "url": "https://github.com/SigmaHQ/sigma", "type": "link" },
+    { "title": "Elastic Security — Vue d'ensemble SIEM et EDR", "url": "https://www.elastic.co/docs/solutions/security", "type": "tool" },
+    { "title": "Elastic Security — Détection et alertes", "url": "https://www.elastic.co/docs/solutions/security/detect-and-alert", "type": "tool" },
+    { "title": "Elastic — Référence ES|QL", "url": "https://www.elastic.co/docs/reference/query-languages/esql", "type": "tool" },
+    { "title": "Elastic — Elastic Agent et intégrations", "url": "https://www.elastic.co/docs/reference/fleet/manage-integrations", "type": "tool" }
+  ],
+  "8": [
+    { "title": "NIST — Guide de réponse aux incidents", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "type": "pdf" },
+    { "title": "MITRE D3FEND", "url": "https://d3fend.mitre.org/", "type": "tool" }
+  ]
+}

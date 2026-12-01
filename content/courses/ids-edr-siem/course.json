@@ -1,0 +1,19 @@
+{
+  "title": "IDS, EDR et SIEM",
+  "category": "Défensif",
+  "color": "#ef4444",
+  "order": 14,
+  "icon": "ShieldIcon",
+  "dependsOn": ["reseaux", "linux"],
+  "description": "Détecter, protéger les endpoints, corréler les événements et investiguer les incidents avec Suricata, Snort, Elastic Defend, Wazuh, Microsoft Sentinel et Elastic Security.",
+  "chapters": [
+    { "number": 1, "title": "Fondamentaux IDS, EDR et détection réseau" },
+    { "number": 2, "title": "Règles, signatures et faux positifs" },
+    { "number": 3, "title": "Architecture et modes de déploiement" },
+    { "number": 4, "title": "Journalisation et collecte d'événements" },
+    { "number": 5, "title": "Wazuh : HIDS, FIM et SIEM open source" },
+    { "number": 6, "title": "Microsoft Sentinel : collecte cloud et analytique KQL" },
+    { "number": 7, "title": "Elastic Security : SIEM, ES|QL, règles et EDR" },
+    { "number": 8, "title": "Investigation, réponse et cas complet" }
+  ]
+}

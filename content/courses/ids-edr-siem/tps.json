@@ -1,0 +1,383 @@
+{
+  "2": {
+    "title": "Lire et classer des règles IDS",
+    "environment": "Exercice guidé sans terminal — cas réseau d'une PME",
+    "requiresTerminal": false,
+    "objectives": [
+      "Identifier les éléments d'une règle Suricata",
+      "Choisir les règles adaptées à un contexte",
+      "Limiter les faux positifs"
+    ],
+    "steps": [
+      {
+        "title": "Analyser une règle",
+        "description": "Objectif : comprendre la portée d'une règle. À faire : associe chaque élément à sa fonction. À observer : les mots-clés limitent autant la détection que l'action.",
+        "tags": ["suricata", "signature"],
+        "exercise": {
+          "instructions": "Associe chaque élément à sa fonction.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "elements",
+              "prompt": "Associe chaque élément à sa fonction.",
+              "selection": "matching",
+              "tags": ["suricata"],
+              "prompts": [
+                { "id": "p-action", "label": "alert" },
+                { "id": "p-direction", "label": "$EXTERNAL_NET any -> $HOME_NET any" },
+                { "id": "p-field", "label": "http.uri" },
+                { "id": "p-identity", "label": "sid:1000001" }
+              ],
+              "options": [
+                { "id": "action", "label": "Action produisant une alerte" },
+                { "id": "direction", "label": "Direction source-vers-destination" },
+                { "id": "field", "label": "Champ HTTP normalisé" },
+                { "id": "identity", "label": "Identifiant de signature" }
+              ],
+              "correctOptionIds": ["action", "direction", "field", "identity"],
+              "hints": ["Commence par le verbe de la règle, puis suis sa portée réseau."],
+              "explanation": "Chaque élément limite ou décrit une partie du comportement détecté."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Choisir une détection",
+        "description": "Objectif : distinguer signature exacte et corrélation. À faire : sélectionne les contrôles appropriés pour trois menaces.",
+        "tags": ["signature", "correlation"],
+        "exercise": {
+          "instructions": "Sélectionne les réponses les plus adaptées.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "choices",
+              "prompt": "Quel contrôle convient le mieux à une chaîne HTTP connue déjà observée sans variante ?",
+              "selection": "single",
+              "tags": ["signature"],
+              "options": [
+                { "id": "signature", "label": "Signature HTTP précise" },
+                { "id": "block-all", "label": "Blocage de tout le trafic HTTP" },
+                { "id": "ueba-only", "label": "UEBA seulement" }
+              ],
+              "correctOptionIds": ["signature"],
+              "hints": ["Une variante connue peut être reconnue précisément sans bloquer tout le protocole."],
+              "explanation": "Une signature HTTP ciblée convient quand le motif est fiable et normalisé."
+            },
+            {
+              "id": "bruteforce",
+              "prompt": "Quel contrôle convient à plusieurs échecs puis un succès sur le même compte ?",
+              "selection": "single",
+              "tags": ["correlation"],
+              "options": [
+                { "id": "simple-content", "label": "Un seul mot-clé HTTP" },
+                { "id": "correlation", "label": "Corrélation temporelle multi-événements" },
+                { "id": "fim-only", "label": "FIM uniquement" }
+              ],
+              "correctOptionIds": ["correlation"],
+              "hints": ["Un seul événement isolé est insuffisant pour cette séquence."],
+              "explanation": "La séquence temporelle sur plusieurs événements fournit une meilleure preuve contextuelle."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "5": {
+    "title": "Analyser un diagnostic Wazuh",
+    "environment": "Exercice guidé sans terminal — journaux Wazuh simplifiés",
+    "requiresTerminal": false,
+    "objectives": ["Corréler FIM, processus et réseau", "Identifier les angles morts", "Distinguer piste et verdict"],
+    "steps": [
+      {
+        "title": "Corréler les sources",
+        "description": "Objectif : construire une hypothèse à partir des événements. À faire : associe chaque source à l'information qu'elle apporte.",
+        "tags": ["wazuh", "correlation"],
+        "exercise": {
+          "instructions": "Associe chaque source Wazuh à son rôle.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "wazuh-matching",
+              "prompt": "Quelle information apporte chaque source ?",
+              "selection": "matching",
+              "tags": ["wazuh"],
+              "prompts": [
+                { "id": "p-fim", "label": "FIM" },
+                { "id": "p-syslog", "label": "Syslog Linux" },
+                { "id": "p-sca", "label": "SCA" },
+                { "id": "p-heartbeat", "label": "Heartbeat agent" }
+              ],
+              "options": [
+                { "id": "fim", "label": "Modification de fichiers et hachages" },
+                { "id": "syslog", "label": "Authentification, sudo et services Linux" },
+                { "id": "sca", "label": "Écart de configuration" },
+                { "id": "heartbeat", "label": "Santé et présence de l'agent" }
+              ],
+              "correctOptionIds": ["fim", "syslog", "sca", "heartbeat"],
+              "hints": ["Sépare la donnée système, l'intégrité, la configuration et la santé de l'agent."],
+              "explanation": "Ces quatre sources répondent à des questions différentes dans une investigation."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Décider du verdict",
+        "description": "Objectif : distinguer une modification bénigne d'une piste d'incident. À faire : réponds selon le contexte fourni.",
+        "tags": ["fim", "evidence"],
+        "exercise": {
+          "instructions": "Choisis le verdict le plus prudent.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "fim-verdict",
+              "prompt": "Une modification FIM est observée pendant une maintenance approuvée au moment exact indiqué dans le ticket.",
+              "selection": "single",
+              "tags": ["fim"],
+              "options": [
+                { "id": "malicious", "label": "Malveillante sans autre vérification" },
+                { "id": "benign", "label": "Probablement bénigne, mais à confirmer par le ticket et le hash" },
+                { "id": "delete-evidence", "label": "À traiter en effaçant les journaux" }
+              ],
+              "correctOptionIds": ["benign"],
+              "hints": ["Le contexte peut expliquer un changement, mais doit être vérifié."],
+              "explanation": "Une modification documentée reste une preuve à contrôler, pas un verdict automatique."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6": {
+    "title": "Construire une analytique Microsoft Sentinel",
+    "environment": "Exercice guidé sans terminal — données Log Analytics simplifiées",
+    "requiresTerminal": false,
+    "objectives": ["Lire une requête KQL", "Définir les entités", "Comprendre la valeur et le coût"],
+    "steps": [
+      {
+        "title": "Lire une requête",
+        "description": "Objectif : identifier les conditions d'une règle Sentinel. À faire : associe chaque opérateur KQL à son effet.",
+        "tags": ["sentinel", "kql"],
+        "exercise": {
+          "instructions": "Associe chaque élément KQL à sa fonction.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "kql-elements",
+              "prompt": "Associe les constructions KQL.",
+              "selection": "matching",
+              "tags": ["kql"],
+              "prompts": [
+                { "id": "p-where", "label": "where" },
+                { "id": "p-summarize", "label": "summarize" },
+                { "id": "p-bin", "label": "bin(TimeGenerated, 5m)" },
+                { "id": "p-countif", "label": "countif(EventID == 4625)" }
+              ],
+              "options": [
+                { "id": "where", "label": "Filtrer les lignes" },
+                { "id": "summarize", "label": "Agréger les événements" },
+                { "id": "bin", "label": "Créer des tranches de cinq minutes" },
+                { "id": "countif", "label": "Compter uniquement les échecs" }
+              ],
+              "correctOptionIds": ["where", "summarize", "bin", "countif"],
+              "hints": ["Chaque opérateur transforme les lignes, puis les agrège."],
+              "explanation": "Ces opérations produisent une corrélation par compte, adresse et intervalle."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Choisir les entités",
+        "description": "Objectif : définir les objets à relier dans l'incident. À faire : réponds aux questions.",
+        "tags": ["sentinel", "entities"],
+        "exercise": {
+          "instructions": "Sélectionne les entités pertinentes.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "entities",
+              "prompt": "Quelles entités sont utiles pour une alerte de brute force réussie ?",
+              "selection": "multiple",
+              "tags": ["sentinel", "entities"],
+              "options": [
+                { "id": "account", "label": "Compte cible" },
+                { "id": "ip", "label": "Adresse IP source" },
+                { "id": "wall-color", "label": "Couleur du mur du SOC" },
+                { "id": "host", "label": "Hôte ou système cible" }
+              ],
+              "correctOptionIds": ["account", "ip", "host"],
+              "hints": ["Une entité doit permettre une recherche, une relation ou une action."],
+              "explanation": "Compte, adresse source et hôte permettent de corréler l'identité, l'origine et la machine."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "7": {
+    "title": "Investiguer une alerte avec Elastic Security",
+    "environment": "Exercice guidé sans terminal — données Elastic Security simplifiées",
+    "requiresTerminal": false,
+    "objectives": [
+      "Identifier les composants Elastic Security",
+      "Lire une requête ES|QL",
+      "Construire une investigation prudente"
+    ],
+    "steps": [
+      {
+        "title": "Choisir les composants Elastic",
+        "description": "Objectif : comprendre le rôle d'Elastic Agent, Elastic Defend, Elasticsearch et Timeline. À faire : associe chaque composant à sa fonction.",
+        "tags": ["elastic-security", "elastic-agent", "elastic-defend"],
+        "exercise": {
+          "instructions": "Associe chaque composant Elastic à sa fonction.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "elastic-components",
+              "prompt": "Quelle fonction correspond à chaque composant ?",
+              "selection": "matching",
+              "tags": ["elastic-security"],
+              "prompts": [
+                { "id": "p-agent", "label": "Elastic Agent" },
+                { "id": "p-defend", "label": "Elastic Defend" },
+                { "id": "p-es", "label": "Elasticsearch" },
+                { "id": "p-timeline", "label": "Timeline" }
+              ],
+              "options": [
+                { "id": "agent", "label": "Collecter les données via Fleet et les intégrations" },
+                { "id": "defend", "label": "Fournir télémétrie, détection et réponses endpoint" },
+                { "id": "es", "label": "Indexer, rechercher et agréger les événements" },
+                { "id": "timeline", "label": "Assembler une chronologie d'investigation" }
+              ],
+              "correctOptionIds": ["agent", "defend", "es", "timeline"],
+              "hints": ["Sépare la collecte, la protection endpoint, le stockage/recherche et la chronologie."],
+              "explanation": "Ces composants réalisent des fonctions complémentaires dans Elastic Security."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lire une requête ES|QL",
+        "description": "Objectif : interpréter les opérations d'une recherche Elastic. À faire : associe chaque commande à son effet.",
+        "tags": ["elastic-security", "esql"],
+        "exercise": {
+          "instructions": "Associe les commandes ES|QL.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "esql-commands",
+              "prompt": "Quel effet produit chaque commande ES|QL ?",
+              "selection": "matching",
+              "tags": ["esql"],
+              "prompts": [
+                { "id": "p-from", "label": "FROM logs-endpoint.events.process-* " },
+                { "id": "p-where", "label": "WHERE process.name == \"powershell.exe\"" },
+                { "id": "p-stats", "label": "STATS executions = COUNT(*) BY host.name" },
+                { "id": "p-sort", "label": "SORT executions DESC" }
+              ],
+              "options": [
+                { "id": "from", "label": "Choisir les flux ou index de données" },
+                { "id": "where", "label": "Filtrer les événements PowerShell" },
+                { "id": "stats", "label": "Compter les exécutions par hôte" },
+                { "id": "sort", "label": "Ranger les résultats du plus fréquent au moins fréquent" }
+              ],
+              "correctOptionIds": ["from", "where", "stats", "sort"],
+              "hints": ["Chaque commande du pipeline reçoit le résultat de la précédente."],
+              "explanation": "ES|QL construit une recherche par étapes avec des pipelines séparés par |."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Décider une action endpoint",
+        "description": "Objectif : choisir une réponse proportionnée à une alerte Elastic Defend. À faire : vérifie le contexte avant toute isolation.",
+        "tags": ["elastic-defend", "edr", "containment"],
+        "exercise": {
+          "instructions": "Sélectionne la conduite la plus prudente.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "elastic-containment",
+              "prompt": "Elastic Defend alerte sur un processus sur un serveur de production critique. L'acteur et la charge utile sont encore indéterminés.",
+              "selection": "single",
+              "tags": ["edr", "containment"],
+              "options": [
+                { "id": "isolate-immediate", "label": "Isoler immédiatement sans vérifier les responsabilités" },
+                { "id": "investigate-first", "label": "Examiner processus, parent, réseau, horodatage et impact, puis décider de l'isolation" },
+                { "id": "ignore", "label": "Fermer l'alerte sans corrélation" },
+                { "id": "disable-edr", "label": "Désactiver Elastic Defend sur l'endpoint" }
+              ],
+              "correctOptionIds": ["investigate-first"],
+              "hints": ["Une réponse forte peut interrompre un service et doit rester proportionnée."],
+              "explanation": "L'investigation conserve les preuves et permet de décider une isolation avec l'autorité appropriée."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "8": {
+    "title": "Triage d'une alerte hybride",
+    "environment": "Exercice guidé sans terminal — cas IDS, EDR, Wazuh, Sentinel et Elastic Security",
+    "requiresTerminal": false,
+    "objectives": ["Prioriser l'alerte", "Construire une chronologie", "Choisir une réponse"],
+    "steps": [
+      {
+        "title": "Prioriser",
+        "description": "Objectif : appliquer criticité et confiance. À faire : choisis la priorité la plus défendable.",
+        "tags": ["triage", "priorisation"],
+        "exercise": {
+          "instructions": "Sélectionne une priorité justifiée.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "priority",
+              "prompt": "Serveur de production critique : cinq échecs puis succès depuis une adresse VPN inconnue, suivis d'une tâche planifiée.",
+              "selection": "single",
+              "tags": ["triage"],
+              "options": [
+                { "id": "low", "label": "Faible : seulement une alerte courante" },
+                { "id": "high", "label": "Élevée : activité potentiellement malveillante sur un actif critique" },
+                { "id": "close", "label": "Clôturer immédiatement comme faux positif" }
+              ],
+              "correctOptionIds": ["high"],
+              "hints": ["La criticité de l'actif augmente même si une conclusion définitive reste à obtenir."],
+              "explanation": "La séquence, l'adresse inconnue et l'actif critique justifient un triage rapide."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Conclure",
+        "description": "Objectif : rédiger une conclusion structurée. À faire : classe les éléments selon leur place dans le rapport.",
+        "tags": ["reporting", "evidence"],
+        "exercise": {
+          "instructions": "Associe chaque élément à sa section.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "conclusion",
+              "prompt": "Associe les éléments au rapport.",
+              "selection": "matching",
+              "tags": ["reporting"],
+              "prompts": [
+                { "id": "p-facts", "label": "Horodatage des échecs et du succès" },
+                { "id": "p-hypothesis", "label": "Le compte a probablement été compromis" },
+                { "id": "p-action", "label": "Compte désactivé temporairement" },
+                { "id": "p-recommendation", "label": "Ajouter une corrélation VPN + FIM" }
+              ],
+              "options": [
+                { "id": "facts", "label": "Faits vérifiés" },
+                { "id": "hypothesis", "label": "Hypothèse" },
+                { "id": "action", "label": "Actions prises" },
+                { "id": "recommendation", "label": "Recommandation" }
+              ],
+              "correctOptionIds": ["facts", "hypothesis", "action", "recommendation"],
+              "hints": ["Ne confonds pas les observations avec une conclusion ou une recommandation."],
+              "explanation": "Une conclusion complète sépare les preuves, l'interprétation, les mesures et les améliorations."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

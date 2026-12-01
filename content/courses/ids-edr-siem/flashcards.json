@@ -1,0 +1,23 @@
+[
+  { "id": "ids-edr-siem-001", "chapter": 1, "front": "Quelle est la différence entre IDS et EDR ?", "back": "Un IDS observe les flux réseau et alerte ; un EDR collecte les activités des endpoints, détecte des comportements et peut isoler ou contenir un hôte." },
+  { "id": "ids-edr-siem-002", "chapter": 1, "front": "NIDS et HIDS ?", "back": "Le NIDS analyse le réseau ; le HIDS analyse les données locales d'un endpoint." },
+  { "id": "ids-edr-siem-003", "chapter": 1, "front": "Faux positif ?", "back": "Une alerte déclenchée pour un événement bénin ou légitime mal interprété." },
+  { "id": "ids-edr-siem-004", "chapter": 2, "front": "À quoi servent SID et REV ?", "back": "SID identifie une règle ; REV indique sa révision." },
+  { "id": "ids-edr-siem-005", "chapter": 2, "front": "Pourquoi utiliser flow:established ?", "back": "Pour restreindre la règle à une session déjà établie et réduire certaines correspondances parasites." },
+  { "id": "ids-edr-siem-006", "chapter": 3, "front": "SPAN et TAP ?", "back": "SPAN copie des flux via le switch ; TAP copie physiquement le signal et offre généralement une meilleure visibilité d'un lien critique." },
+  { "id": "ids-edr-siem-007", "chapter": 3, "front": "Pourquoi placer un IDS à plusieurs points ?", "back": "Chaque segment a ses propres risques et angles morts ; plusieurs points fournissent davantage de contexte réseau." },
+  { "id": "ids-edr-siem-008", "chapter": 4, "front": "Quels standards normalisent les journaux ?", "back": "ECS, CIM et OCSF proposent des champs communs pour rendre la collecte et les règles cohérentes." },
+  { "id": "ids-edr-siem-009", "chapter": 4, "front": "Que signifie heartbeat ?", "back": "Un signal périodique indiquant qu'une source de collecte reste active." },
+  { "id": "ids-edr-siem-010", "chapter": 5, "front": "Que fait FIM dans Wazuh ?", "back": "Il surveille les modifications, hachages et métadonnées de fichiers ou répertoires." },
+  { "id": "ids-edr-siem-011", "chapter": 5, "front": "Que fait SCA dans Wazuh ?", "back": "Security Configuration Assessment compare une configuration à des profils de dureté." },
+  { "id": "ids-edr-siem-012", "chapter": 6, "front": "Quel langage utilise Sentinel ?", "back": "KQL, pour interroger les tables Log Analytics et construire les requêtes analytiques." },
+  { "id": "ids-edr-siem-013", "chapter": 6, "front": "Quelle table Microsoft contient les connexions Entra ID ?", "back": "SigninLogs." },
+  { "id": "ids-edr-siem-014", "chapter": 7, "front": "À quoi sert Sigma ?", "back": "Décrire une règle de détection indépendante du moteur SIEM, puis la convertir en SPL, KQL ou requête native." },
+  { "id": "ids-edr-siem-015", "chapter": 7, "front": "UEBA ?", "back": "Analyse comportementale qui apprend les profils des utilisateurs ou entités et signale les écarts." },
+  { "id": "ids-edr-siem-016", "chapter": 8, "front": "Que doit distinguer une conclusion SOC ?", "back": "Les faits vérifiés, les hypothèses, les inconnues, les actions prises et les recommandations." },
+  { "id": "ids-edr-siem-017", "chapter": 8, "front": "Pourquoi une alerte n'est-elle pas une preuve ?", "back": "Elle résulte d'une correspondance ou d'une anomalie qui peut provenir d'une activité légitime ou d'un faux positif." },
+  { "id": "ids-edr-siem-018", "chapter": 8, "front": "Quel contenu doit avoir une chronologie ?", "back": "Heure, acte, acteur, actif, source de preuve, confiance et ordre des événements." },
+  { "id": "ids-edr-siem-019", "chapter": 7, "front": "Elastic Security ?", "back": "Solution Elastic combinant SIEM, recherche Elasticsearch, détection, Timeline, Cases et EDR Elastic Defend." },
+  { "id": "ids-edr-siem-020", "chapter": 7, "front": "À quoi sert Elastic Agent ?", "back": "Collecter les données via Fleet avec les intégrations ECS, notamment Elastic Defend." },
+  { "id": "ids-edr-siem-021", "chapter": 7, "front": "ES|QL ?", "back": "Langage Elasticsearch basé sur des pipelines séparés par | pour filtrer, transformer, agréger et rechercher." }
+]
