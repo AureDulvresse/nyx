@@ -1,0 +1,15 @@
+{
+  "1": [
+    { "title": "AWS — Modèle de responsabilité partagée", "url": "https://aws.amazon.com/compliance/shared-responsibility-model/", "type": "article" },
+    { "title": "Microsoft Azure — Modèle de responsabilité partagée", "url": "https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility", "type": "article" }
+  ],
+  "2": [
+    { "title": "Google Cloud — Régions et zones", "url": "https://cloud.google.com/compute/docs/regions-zones", "type": "article" }
+  ],
+  "3": [
+    { "title": "AWS — Types de stockage cloud", "url": "https://aws.amazon.com/types-of-cloud-computing/", "type": "article" }
+  ],
+  "4": [
+    { "title": "FinOps Foundation — Framework", "url": "https://www.finops.org/framework/", "type": "link" }
+  ]
+}

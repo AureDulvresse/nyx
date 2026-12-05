@@ -37,5 +37,93 @@
         "code": "john --wordlist=/usr/share/wordlists/rockyou.txt --format=krb5tgs hash.txt"
       }
     ]
+  },
+  "8": {
+    "title": "Valider un plan de durcissement Active Directory",
+    "environment": "Étude de cas défensive (sans terminal)",
+    "requiresTerminal": false,
+    "objectives": [
+      "Distinguer contrôles locaux et contrôles des identités de domaine",
+      "Associer les mesures à des preuves vérifiables",
+      "Préparer une réponse défensive priorisée"
+    ],
+    "steps": [
+      {
+        "title": "Choisir le contrôle adapté",
+        "description": "Un audit indique que plusieurs postes partagent le même mot de passe administrateur local. Identifie la mesure qui réduit directement ce risque, sans lui attribuer une portée qu'elle n'a pas.",
+        "tags": ["laps", "durcissement"],
+        "exercise": {
+          "instructions": "Choisis le contrôle adapté au partage de mots de passe locaux.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "local-password-control",
+              "prompt": "Quelle mesure réduit directement le risque lié au partage du mot de passe administrateur local ?",
+              "selection": "single",
+              "options": [
+                { "id": "laps", "label": "Déployer Windows LAPS avec rotation et accès de lecture restreints" },
+                { "id": "domain-tiering-only", "label": "Déployer uniquement le tiering, sans changer les mots de passe locaux" },
+                { "id": "disable-logs", "label": "Désactiver les journaux d'authentification" }
+              ],
+              "correctOptionIds": ["laps"],
+              "hints": ["La mesure doit rendre les secrets locaux distincts et limiter leur consultation."],
+              "tags": ["laps"],
+              "explanation": "LAPS réduit la réutilisation des mots de passe locaux ; il ne remplace pas les protections des comptes de domaine."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Définir une preuve de correction",
+        "description": "L'équipe déclare que les comptes à privilèges sont séparés par niveau. Choisis la preuve la plus utile avant de clôturer le constat.",
+        "tags": ["tiering", "validation"],
+        "exercise": {
+          "instructions": "Sélectionne les vérifications qui montrent que le contrôle fonctionne réellement.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "tiering-evidence",
+              "prompt": "Quelles preuves étayent le mieux l'application du tiering ?",
+              "selection": "multiple",
+              "options": [
+                { "id": "separate-accounts", "label": "Comptes privilégiés distincts et attribués à un niveau" },
+                { "id": "connection-controls", "label": "Restrictions de connexion et revue des événements correspondants" },
+                { "id": "owner-signoff", "label": "Propriétaire responsable et revue documentée" },
+                { "id": "policy-name", "label": "Le nom de la stratégie contient le mot « tiering »" }
+              ],
+              "correctOptionIds": ["separate-accounts", "connection-controls", "owner-signoff"],
+              "hints": ["Cherche des preuves d'application, d'observation et de responsabilité."],
+              "tags": ["tiering", "audit"],
+              "explanation": "Une preuve utile combine configuration appliquée, événements vérifiables et responsabilité de revue."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Prioriser la réponse",
+        "description": "Un compte de domaine privilégié a été utilisé depuis un poste utilisateur. Détermine la réaction qui protège les preuves et permet de contenir l'incident.",
+        "tags": ["incident", "identites"],
+        "exercise": {
+          "instructions": "Choisis une réponse coordonnée plutôt qu'une action isolée qui pourrait détruire des preuves.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "privileged-account-incident",
+              "prompt": "Quelle est la meilleure première démarche ?",
+              "selection": "single",
+              "options": [
+                { "id": "contain-investigate", "label": "Alerter l'équipe responsable, préserver les journaux, évaluer le compte et contenir selon le plan d'incident" },
+                { "id": "wipe-now", "label": "Effacer immédiatement le poste sans collecter de preuves ni coordonner" },
+                { "id": "ignore-event", "label": "Ne rien faire tant que l'utilisateur n'a pas signalé un problème" }
+              ],
+              "correctOptionIds": ["contain-investigate"],
+              "hints": ["Il faut réduire le risque tout en gardant les éléments nécessaires à l'enquête."],
+              "tags": ["incident", "journalisation"],
+              "explanation": "La réponse coordonnée préserve les preuves, évalue l'identité concernée et contient le risque selon le plan défini."
+            }
+          ]
+        }
+      }
+    ]
   }
 }

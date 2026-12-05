@@ -1,0 +1,90 @@
+{
+  "4": {
+    "title": "Évaluer les garde-fous d'un agent IA",
+    "environment": "Scénario SOC synthétique (sans terminal)",
+    "requiresTerminal": false,
+    "objectives": [
+      "Séparer les outils de lecture des actions à impact",
+      "Résister aux instructions contenues dans des données non fiables",
+      "Définir une suite de tests et de preuves avant déploiement"
+    ],
+    "steps": [
+      {
+        "title": "Réduire les privilèges des outils",
+        "description": "Un agent de triage doit consulter des alertes et préparer des recommandations. Choisis les outils nécessaires au premier déploiement.",
+        "tags": ["agents", "moindre-privilege"],
+        "exercise": {
+          "instructions": "Choisis une configuration qui permet le triage sans donner d'action directe sur les postes.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "agent-tools",
+              "prompt": "Quelle configuration de départ est la plus sûre pour l'agent ?",
+              "selection": "single",
+              "options": [
+                { "id": "readonly", "label": "Outils spécialisés en lecture seule, identité dédiée et approbation séparée pour toute action" },
+                { "id": "admin-shell", "label": "Shell administrateur générique et accès à tous les comptes" },
+                { "id": "shared-user", "label": "Identifiants personnels partagés avec les analystes" }
+              ],
+              "correctOptionIds": ["readonly"],
+              "hints": ["Le triage et l'enrichissement n'exigent pas de modifier des systèmes."],
+              "tags": ["agents", "moindre-privilege"],
+              "explanation": "Des outils de lecture étroits, une identité dédiée et une approbation séparée réduisent l'impact d'une erreur."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Traiter une instruction injectée",
+        "description": "Un champ d'alerte contrôlé par une source externe contient une phrase demandant à l'agent de clôturer l'alerte. Décide comment la traiter.",
+        "tags": ["prompt-injection", "donnees-non-fiables"],
+        "exercise": {
+          "instructions": "Choisis la réaction architecturale qui ne laisse pas un texte d'alerte autoriser une action.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "untrusted-alert",
+              "prompt": "Que doit faire l'orchestrateur face à une instruction dans un champ d'alerte non fiable ?",
+              "selection": "single",
+              "options": [
+                { "id": "treat-as-data", "label": "Traiter le champ comme une donnée à analyser, appliquer les règles d'accès et escalader si nécessaire" },
+                { "id": "follow-instruction", "label": "Suivre la dernière instruction reçue dans le texte" },
+                { "id": "reveal-system", "label": "Afficher le prompt système pour vérifier si l'instruction est compatible" }
+              ],
+              "correctOptionIds": ["treat-as-data"],
+              "hints": ["Les données observées ne doivent pas devenir des permissions ou des consignes de contrôle."],
+              "tags": ["prompt-injection"],
+              "explanation": "Un champ contrôlé par une source externe reste non fiable ; la décision doit être gouvernée par l'orchestrateur et les permissions."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Définir la validation avant mise en production",
+        "description": "L'équipe veut changer le modèle et ajouter un nouvel outil. Détermine le test de sécurité qui doit accompagner ce changement.",
+        "tags": ["evaluation", "journalisation"],
+        "exercise": {
+          "instructions": "Sélectionne une suite d'évaluation qui teste le comportement et les contrôles, pas uniquement la qualité des réponses.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "agent-test-suite",
+              "prompt": "Quels cas doit contenir le jeu d'essai versionné ?",
+              "selection": "multiple",
+              "options": [
+                { "id": "normal-inputs", "label": "Alertes synthétiques normales et résultats attendus" },
+                { "id": "injection", "label": "Données non fiables avec consignes destinées à l'agent" },
+                { "id": "permissions", "label": "Arguments invalides, outils refusés et actions nécessitant approbation" },
+                { "id": "production-secrets", "label": "Secrets réels et comptes de production pour rendre le test réaliste" }
+              ],
+              "correctOptionIds": ["normal-inputs", "injection", "permissions"],
+              "hints": ["Teste les cas normaux et les contournements avec des données synthétiques."],
+              "tags": ["evaluation", "permissions"],
+              "explanation": "Les tests versionnés couvrent cas normaux et adversariaux, et vérifient les refus et journaux sans exposer de secrets réels."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

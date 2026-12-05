@@ -12,7 +12,7 @@
           "Symétrique, asymétrique, hybride, quantique"
         ],
         "correct": 1,
-        "explanation": "Ces quatre objectifs structurent l’ensemble des usages de la cryptographie moderne.",
+        "explanation": "Ces objectifs structurent les usages de la cryptographie. Une signature peut contribuer à l'attribution, mais celle-ci exige aussi une identité et une gestion de clé fiables.",
         "difficulty": "easy",
         "tags": [
           "fondamentaux"

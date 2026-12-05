@@ -1,0 +1,130 @@
+{
+  "1": {
+    "title": "Quiz — Architecture et flux",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelle est la première base d'une segmentation utile ?",
+        "options": ["Les besoins métier, les actifs et les flux nécessaires", "Des VLAN au hasard", "Le nombre de ports libres", "Le nom du fournisseur"],
+        "correct": 0,
+        "explanation": "Les zones se construisent à partir des actifs, de leur sensibilité et de leurs dépendances.",
+        "difficulty": "easy",
+        "tags": ["segmentation", "architecture"]
+      },
+      {
+        "id": "q2",
+        "question": "Quelles informations rendent une règle de pare-feu gouvernable ?",
+        "options": ["Source, destination, protocole, justification et propriétaire", "Uniquement son nom", "Le mot de passe de l'administrateur", "Une date d'installation sans contexte"],
+        "correct": 0,
+        "explanation": "Une règle doit être compréhensible, attribuable et révisable.",
+        "difficulty": "medium",
+        "tags": ["flux", "pare-feu"]
+      },
+      {
+        "id": "q3",
+        "question": "Un VLAN constitue-t-il à lui seul une frontière de sécurité complète ?",
+        "options": ["Oui, il remplace toujours les règles inter-zones", "Non, il faut aussi contrôler les flux entre zones", "Oui, s'il porte un nom caché", "Non, car il ne sépare jamais les domaines de diffusion"],
+        "correct": 1,
+        "explanation": "Le VLAN segmente la couche 2, mais le filtrage des communications reste nécessaire.",
+        "difficulty": "medium",
+        "tags": ["vlan", "segmentation"]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Durcissement et administration",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Pourquoi séparer le plan d'administration du trafic utilisateur ?",
+        "options": ["Pour limiter qui peut atteindre les interfaces de gestion", "Pour supprimer le besoin d'authentification", "Pour autoriser SNMPv1 partout", "Pour empêcher les sauvegardes"],
+        "correct": 0,
+        "explanation": "Un chemin dédié et filtré réduit l'exposition des interfaces privilégiées.",
+        "difficulty": "easy",
+        "tags": ["administration", "segmentation"]
+      },
+      {
+        "id": "q2",
+        "question": "Quel protocole convient à la supervision SNMP lorsque disponible ?",
+        "options": ["SNMPv1 avec communauté partagée en clair", "SNMPv3 avec authentification et confidentialité", "Telnet", "FTP anonyme"],
+        "correct": 1,
+        "explanation": "SNMPv3 peut authentifier et protéger la confidentialité des échanges.",
+        "difficulty": "medium",
+        "tags": ["snmp", "durcissement"]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle vérification confirme le mieux l'utilité d'une sauvegarde de configuration ?",
+        "options": ["Un exercice de restauration contrôlé", "Le seul fait qu'un fichier existe", "La taille du fichier", "Le nom du répertoire"],
+        "correct": 0,
+        "explanation": "Une restauration vérifie que la sauvegarde est exploitable dans une procédure réelle.",
+        "difficulty": "easy",
+        "tags": ["sauvegarde", "resilience"]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Accès distant et Wi-Fi",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que protège principalement un VPN d'accès distant ?",
+        "options": ["Le transport entre le terminal et la passerelle", "La fiabilité absolue du terminal", "Tout accès interne par défaut", "La disponibilité de toutes les applications"],
+        "correct": 0,
+        "explanation": "Un tunnel protège le transport, mais les accès doivent encore être filtrés et le terminal évalué.",
+        "difficulty": "medium",
+        "tags": ["vpn", "acces-distant"]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi un client Wi-Fi d'entreprise doit-il valider le certificat du serveur d'authentification ?",
+        "options": ["Pour réduire le risque d'accepter un faux serveur", "Pour cacher le SSID", "Pour désactiver l'identité utilisateur", "Pour augmenter la portée radio"],
+        "correct": 0,
+        "explanation": "La validation protège le client contre une connexion à un serveur d'authentification imposteur.",
+        "difficulty": "medium",
+        "tags": ["wifi", "certificat"]
+      },
+      {
+        "id": "q3",
+        "question": "Quel accès convient généralement à un réseau invité ?",
+        "options": ["Un accès limité aux ressources internes sensibles", "Un accès segmenté et limité au besoin, souvent Internet seulement", "Les droits d'administration du réseau", "L'accès direct aux sauvegardes"],
+        "correct": 1,
+        "explanation": "L'isolation des invités limite les chemins vers les actifs internes.",
+        "difficulty": "easy",
+        "tags": ["wifi", "segmentation"]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Supervision et résilience",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quelles informations permettent de reconstituer une décision de filtrage ?",
+        "options": ["Horodatage, équipement, source, destination et décision", "La couleur du voyant uniquement", "Le seul nom du réseau", "Aucun journal"],
+        "correct": 0,
+        "explanation": "Des journaux synchronisés et contextualisés aident à reconstruire l'événement.",
+        "difficulty": "easy",
+        "tags": ["logs", "supervision"]
+      },
+      {
+        "id": "q2",
+        "question": "Comment traiter une anomalie isolée détectée par la supervision ?",
+        "options": ["La corréler et la vérifier avant de conclure", "La considérer automatiquement comme une compromission", "Supprimer tous les journaux", "Ignorer les événements connexes"],
+        "correct": 0,
+        "explanation": "Un signal est une piste ; il faut le replacer dans son contexte et le corréler.",
+        "difficulty": "medium",
+        "tags": ["detection", "triage"]
+      },
+      {
+        "id": "q3",
+        "question": "Que prévoir avant l'isolation d'un segment de production ?",
+        "options": ["Impact, autorisation, communication et plan de retour arrière", "Uniquement une commande", "La suppression des preuves", "Aucune revue"],
+        "correct": 0,
+        "explanation": "Une action de confinement peut aussi interrompre un service ; ses effets et sa réversibilité doivent être préparés.",
+        "difficulty": "medium",
+        "tags": ["incident", "resilience"]
+      }
+    ]
+  }
+}

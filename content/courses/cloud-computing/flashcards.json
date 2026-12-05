@@ -1,0 +1,10 @@
+[
+  { "id": "cloud-computing-001", "chapter": 1, "front": "IaaS", "back": "Le fournisseur opère l'infrastructure de base ; le client gère généralement l'OS invité et ses applications." },
+  { "id": "cloud-computing-002", "chapter": 1, "front": "Responsabilité partagée", "back": "La responsabilité du fournisseur et du client varie selon les couches et le service consommé." },
+  { "id": "cloud-computing-003", "chapter": 2, "front": "Différence région / zone", "back": "Une région est une aire géographique ; une zone est un domaine d'infrastructure isolé dans une région." },
+  { "id": "cloud-computing-004", "chapter": 2, "front": "Un endpoint privé garantit-il l'autorisation ?", "back": "Non. Il réduit l'exposition réseau ; identité et permissions restent nécessaires." },
+  { "id": "cloud-computing-005", "chapter": 3, "front": "Stockage objet", "back": "Stockage adapté aux fichiers, médias, journaux et archives." },
+  { "id": "cloud-computing-006", "chapter": 3, "front": "Pourquoi la réplication n'est-elle pas une sauvegarde ?", "back": "Une suppression ou une corruption logique peut être répliquée." },
+  { "id": "cloud-computing-007", "chapter": 4, "front": "RTO", "back": "Objectif de délai de reprise du service." },
+  { "id": "cloud-computing-008", "chapter": 4, "front": "RPO", "back": "Objectif de perte de données maximale acceptable." }
+]

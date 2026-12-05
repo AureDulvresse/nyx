@@ -427,7 +427,7 @@
       },
       {
         "id": "q2",
-        "question": "Comment LAPS neutralise-t-il le Pass-the-Hash à grande échelle ?",
+        "question": "Comment LAPS réduit-il le risque lié aux mots de passe d'administrateur local partagés ?",
         "options": [
           "En désactivant NTLM",
           "En générant un mot de passe administrateur local unique par machine",
@@ -435,7 +435,7 @@
           "En bloquant le protocole Kerberos"
         ],
         "correct": 1,
-        "explanation": "Un mot de passe unique par machine empêche la réutilisation d’un même hash sur tout le parc.",
+        "explanation": "Un mot de passe local unique par machine limite la réutilisation d'identifiants locaux ; LAPS ne protège pas à lui seul les comptes de domaine.",
         "difficulty": "medium",
         "tags": [
           "laps"

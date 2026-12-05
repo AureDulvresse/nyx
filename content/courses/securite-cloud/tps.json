@@ -1,0 +1,90 @@
+{
+  "4": {
+    "title": "Répondre à un écart de sécurité cloud",
+    "environment": "Scénario cloud fictif (sans terminal)",
+    "requiresTerminal": false,
+    "objectives": [
+      "Examiner un changement d'infrastructure avant application",
+      "Distinguer les risques IAM et exposition réseau",
+      "Organiser la réponse et la préservation des journaux"
+    ],
+    "steps": [
+      {
+        "title": "Revoir un changement proposé",
+        "description": "Un plan de déploiement contient un stockage rendu public et un rôle donnant un accès global. Choisis la revue adaptée avant application.",
+        "tags": ["iac", "exposition", "iam"],
+        "exercise": {
+          "instructions": "Sélectionne les vérifications qui permettent de corriger les risques avant de déployer.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "review-cloud-plan",
+              "prompt": "Que faut-il vérifier dans le plan avant son application ?",
+              "selection": "multiple",
+              "options": [
+                { "id": "public-storage", "label": "Retirer l'accès public non requis et valider qui doit lire les données" },
+                { "id": "broad-role", "label": "Réduire les permissions et limiter les ressources du rôle" },
+                { "id": "logs", "label": "Vérifier que les changements seront journalisés" },
+                { "id": "apply-first", "label": "Appliquer immédiatement pour observer les effets en production" }
+              ],
+              "correctOptionIds": ["public-storage", "broad-role", "logs"],
+              "hints": ["Corrige l'exposition et les privilèges avant déploiement et conserve une trace."],
+              "tags": ["iac", "iam", "logs"],
+              "explanation": "La revue doit traiter accès public, moindre privilège et traçabilité avant application."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Choisir une identité de déploiement",
+        "description": "Un pipeline déploie une application, mais n'a pas besoin de gérer les utilisateurs ni les rôles globaux. Sélectionne une identité adaptée.",
+        "tags": ["identites", "pipeline"],
+        "exercise": {
+          "instructions": "Choisis la portée de permissions correspondant au besoin du pipeline.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "pipeline-identity",
+              "prompt": "Quelle identité est préférable pour ce pipeline ?",
+              "selection": "single",
+              "options": [
+                { "id": "scoped-role", "label": "Identité de charge de travail temporaire, limitée aux ressources de l'application" },
+                { "id": "global-admin", "label": "Compte administrateur global partagé avec l'équipe" },
+                { "id": "long-lived-key", "label": "Clé permanente stockée dans le dépôt" }
+              ],
+              "correctOptionIds": ["scoped-role"],
+              "hints": ["L'identité ne doit pas obtenir de droits de gestion des identités si la tâche ne les requiert pas."],
+              "tags": ["iam", "moindre-privilege"],
+              "explanation": "Une identité dédiée et temporaire, limitée à l'application, réduit l'impact d'une compromission du pipeline."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Organiser la réponse à un incident",
+        "description": "Une identité de service semble avoir modifié une règle réseau non approuvée. Choisis les actions prioritaires qui préservent les preuves et contiennent l'incident.",
+        "tags": ["incident", "journalisation"],
+        "exercise": {
+          "instructions": "Sélectionne une réponse coordonnée et réversible, sans effacer les éléments utiles à l'enquête.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "cloud-response",
+              "prompt": "Quelle réponse initiale est la plus appropriée ?",
+              "selection": "single",
+              "options": [
+                { "id": "preserve-contain", "label": "Préserver les journaux, vérifier l'identité et le changement, puis contenir selon le plan d'incident" },
+                { "id": "delete-evidence", "label": "Supprimer les journaux et réinitialiser toutes les ressources sans analyse" },
+                { "id": "ignore", "label": "Ne rien faire tant que le fournisseur ne confirme pas une panne" }
+              ],
+              "correctOptionIds": ["preserve-contain"],
+              "hints": ["La réponse doit limiter le risque et conserver les preuves pour établir le périmètre."],
+              "tags": ["incident", "reponse"],
+              "explanation": "Préserve les traces, vérifie le changement et l'identité, puis applique un confinement proportionné et documenté."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

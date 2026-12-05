@@ -50,17 +50,17 @@ La cryptographie ne sert pas qu'à cacher. Elle poursuit quatre objectifs distin
     { a: "Confidentialité", b: "Seul le destinataire légitime peut lire le message. Primitive : chiffrement (AES, ChaCha20)." },
     { a: "Intégrité", b: "Le message n'a pas été altéré en chemin. Primitives : hachage, MAC (HMAC), chiffrement authentifié (AES-GCM)." },
     { a: "Authentification", b: "L'expéditeur est bien celui qu'il prétend être. Primitives : MAC avec clé partagée, signature numérique, certificats." },
-    { a: "Non-répudiation", b: "L'expéditeur ne peut pas nier avoir envoyé le message. Primitive : signature numérique, car lui seul détient la clé privée." },
+    { a: "Non-répudiation", b: "Propriété recherchée pour attribuer un acte à son auteur. Une signature peut y contribuer si la clé, l'identité et les procédures de preuve sont fiables." },
 ]}
 />
 
-Prenons un exemple concret. Un virement bancaire en ligne doit rester confidentiel (personne ne doit lire le montant ni le destinataire), intègre (personne ne doit pouvoir changer le montant), authentifié (la banque doit être sûre que c'est bien toi) et non répudiable (tu ne dois pas pouvoir prétendre ensuite ne jamais l'avoir ordonné). Un seul algorithme ne suffit pas : il faut combiner plusieurs primitives.
+Prenons un exemple concret. Un virement bancaire en ligne doit rester confidentiel (personne ne doit lire le montant ni le destinataire), intègre (personne ne doit pouvoir changer le montant), et authentifié (la banque doit vérifier l'origine de l'ordre). Une preuve durable de l'approbation peut aussi être nécessaire. Un seul algorithme ne suffit pas : il faut combiner plusieurs primitives et des contrôles d'identité et de conservation des clés.
 
 ### Ce qu'un MAC apporte, et ce qu'une signature apporte en plus
 
 Un **MAC** (Message Authentication Code), comme HMAC-SHA256, est une empreinte calculée avec une clé secrète partagée. Il prouve que le message vient de quelqu'un qui connaît la clé et qu'il n'a pas été modifié. Mais comme les deux parties connaissent la même clé, le destinataire pourrait lui-même fabriquer le MAC : un MAC ne permet donc pas la non-répudiation vis-à-vis d'un tiers.
 
-Une **signature numérique** utilise une clé privée que seul le signataire possède, et une clé publique que tout le monde peut utiliser pour vérifier. Elle garantit l'intégrité, l'authentification et, en plus, la non-répudiation : un juge peut vérifier la signature sans que personne d'autre que le signataire n'ait pu la produire.
+Une **signature numérique** est créée avec une clé privée et vérifiée avec la clé publique correspondante. Elle apporte une preuve vérifiable d'intégrité et que la signature a été produite par quelqu'un disposant de cette clé. Pour relier cette clé à une personne, il faut établir la confiance dans son identité et sa maîtrise exclusive de la clé. Une signature seule ne prouve ni qui a réellement utilisé la clé ni les circonstances de l'acte ; la portée juridique de la non-répudiation dépend aussi du contexte, des procédures et du droit applicable.
 
 <TipCallout>
 Le chiffrement seul ne garantit que la confidentialité : un message chiffré peut être intercepté et modifié sans que le destinataire s'en aperçoive si aucun mécanisme d'intégrité (comme une signature ou un MAC) n'est associé au chiffrement. C'est pour cela que les modes modernes dits AEAD, comme AES-GCM ou ChaCha20-Poly1305, intègrent l'intégrité directement dans le chiffrement.
@@ -217,7 +217,7 @@ Pour le chiffre de César, le message clair est un mot du domaine de la cybersé
 
 - La cryptographie poursuit quatre objectifs distincts : confidentialité, intégrité, authentification et non-répudiation, et chaque primitive n'en couvre qu'une partie.
 - Le chiffrement seul n'assure que la confidentialité ; l'intégrité demande un MAC, une signature ou un mode AEAD.
-- La signature numérique est la seule primitive courante qui apporte la non-répudiation, car seul le signataire détient la clé privée.
+- Une signature fournit une preuve d'origine liée à une clé ; l'identité du signataire, le contrôle de cette clé et la portée juridique exigent des garanties supplémentaires.
 - Le symétrique est rapide mais pose le problème de l'échange de clé ; l'asymétrique le résout mais reste lent : les protocoles réels sont hybrides.
 - Le principe de Kerckhoffs impose qu'un système reste sûr même si son fonctionnement est public : jamais de sécurité par l'obscurité, jamais d'algorithme maison.
 - Une clé n'est forte que si elle est générée par un générateur aléatoire cryptographiquement sûr.
@@ -226,7 +226,7 @@ Pour le chiffre de César, le message clair est un mot du domaine de la cybersé
 ## Questions de révision
 
 1. Quels sont les quatre objectifs fondamentaux de la cryptographie, et quelle primitive sert chacun d'eux ?
-2. Pourquoi un MAC ne permet-il pas la non-répudiation, alors qu'une signature numérique le permet ?
+2. Pourquoi un MAC ne permet-il pas l'attribution à un tiers comme une signature, et quelles garanties supplémentaires faut-il pour relier une signature à une personne ?
 3. Pourquoi HTTPS combine-t-il chiffrement asymétrique et symétrique plutôt que d'utiliser l'un ou l'autre seul ?
 4. Que signifie le principe de Kerckhoffs, et pourquoi s'oppose-t-il à la sécurité par l'obscurité ? Donne un exemple historique.
 5. Une clé RSA de 3072 bits et une clé AES de 128 bits offrent-elles le même niveau de sécurité ? Explique la différence entre taille de clé et niveau de sécurité.

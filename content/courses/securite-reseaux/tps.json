@@ -1,0 +1,90 @@
+{
+  "1": {
+    "title": "Concevoir une segmentation réseau défensive",
+    "environment": "Étude de cas interactive (sans terminal)",
+    "requiresTerminal": false,
+    "objectives": [
+      "Définir des zones réseau adaptées à des actifs fictifs",
+      "Autoriser uniquement les flux métier nécessaires",
+      "Préparer une mise en œuvre contrôlée"
+    ],
+    "steps": [
+      {
+        "title": "Choisir les flux nécessaires",
+        "description": "Une application fictive comprend un frontal web, un service applicatif, une base de données et des postes utilisateurs. Identifie un flux minimal cohérent.",
+        "tags": ["segmentation", "flux"],
+        "exercise": {
+          "instructions": "Choisis le flux inter-zone nécessaire au parcours d'une requête ; les postes n'ont pas besoin d'accéder directement à la base.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "minimum-flow",
+              "prompt": "Quel flux est nécessaire entre les zones pour traiter une requête web ?",
+              "selection": "single",
+              "options": [
+                { "id": "web-to-app", "label": "Frontal web vers service applicatif, sur le port documenté" },
+                { "id": "user-to-db", "label": "Tous les postes utilisateurs vers la base de données" },
+                { "id": "internet-to-db", "label": "Internet vers la base de données" }
+              ],
+              "correctOptionIds": ["web-to-app"],
+              "hints": ["Privilégie un flux intermédiaire contrôlé et limite l'accès direct aux données."],
+              "tags": ["flux", "moindre-privilege"],
+              "explanation": "Le frontal doit joindre le service applicatif ; les postes et Internet n'ont pas besoin d'un accès direct à la base."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Documenter une règle",
+        "description": "Une demande propose d'ouvrir un accès de l'application à la base. Choisis les éléments nécessaires à une règle qui peut être revue plus tard.",
+        "tags": ["pare-feu", "gouvernance"],
+        "exercise": {
+          "instructions": "Sélectionne les informations minimales qui rendent une règle de filtrage justifiable et attribuable.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "rule-documentation",
+              "prompt": "Quelles informations doivent accompagner la règle ?",
+              "selection": "multiple",
+              "options": [
+                { "id": "endpoints", "label": "Source, destination, protocole et port" },
+                { "id": "reason-owner", "label": "Justification métier et propriétaire responsable" },
+                { "id": "review", "label": "Date ou périodicité de révision" },
+                { "id": "password", "label": "Mot de passe administrateur copié dans la description" }
+              ],
+              "correctOptionIds": ["endpoints", "reason-owner", "review"],
+              "hints": ["La règle doit décrire son périmètre, sa raison et la personne qui peut la confirmer."],
+              "tags": ["pare-feu", "documentation"],
+              "explanation": "Le périmètre, la justification, le propriétaire et la revue permettent de maintenir la règle sans exposer de secret."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Déployer sans couper un service",
+        "description": "L'équipe veut passer à un refus par défaut. Choisis l'approche qui réduit le risque d'interruption et garde un retour arrière possible.",
+        "tags": ["changement", "resilience"],
+        "exercise": {
+          "instructions": "Sélectionne les étapes à respecter avant et pendant une modification de filtrage en production.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "safe-rollout",
+              "prompt": "Quelle démarche est la plus sûre ?",
+              "selection": "single",
+              "options": [
+                { "id": "observe-stage", "label": "Inventorier et observer les flux, tester les règles, déployer par étapes et préparer un retour arrière" },
+                { "id": "block-all", "label": "Bloquer tous les flux immédiatement sans avertir les équipes" },
+                { "id": "allow-any", "label": "Autoriser tous les flux pour éviter toute interruption" }
+              ],
+              "correctOptionIds": ["observe-stage"],
+              "hints": ["Mesure les dépendances avant le changement et prévois comment revenir à l'état stable."],
+              "tags": ["changement", "resilience"],
+              "explanation": "Observer, tester, déployer progressivement et préparer un rollback concilie réduction du risque et continuité."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

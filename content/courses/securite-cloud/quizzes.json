@@ -1,0 +1,34 @@
+{
+  "1": {
+    "title": "Quiz — Fondations cloud",
+    "questions": [
+      { "id": "q1", "question": "Que doit contenir l'inventaire cloud ?", "options": ["Ressources, propriétaires, identités et expositions", "Uniquement le coût total", "Seulement les machines virtuelles", "Les mots de passe en clair"], "correct": 0, "explanation": "Un inventaire attribué et contextualisé aide à identifier les risques et les responsabilités.", "difficulty": "easy", "tags": ["inventaire", "gouvernance"] },
+      { "id": "q2", "question": "À qui incombe souvent une règle client qui rend une ressource publique ?", "options": ["Au client qui configure le tenant ou le service", "Uniquement au fournisseur physique", "À l'opérateur DNS public", "Au fabricant de l'OS"], "correct": 0, "explanation": "La configuration des ressources et des accès relève généralement du client.", "difficulty": "medium", "tags": ["responsabilite-partagee", "exposition"] },
+      { "id": "q3", "question": "Comment traiter une alerte de posture cloud ?", "options": ["Vérifier le contexte, l'exposition et l'impact", "La considérer comme une preuve complète", "La supprimer sans analyse", "Publier les données pour confirmer"], "correct": 0, "explanation": "Une alerte signale un écart potentiel à confirmer dans son contexte.", "difficulty": "medium", "tags": ["posture", "risque"] }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Identités cloud",
+    "questions": [
+      { "id": "q1", "question": "Quelle identité convient à un service applicatif ?", "options": ["Une identité de charge de travail dédiée et limitée", "Le compte personnel d'un administrateur", "Un compte partagé avec tous les développeurs", "Un utilisateur anonyme"], "correct": 0, "explanation": "Une identité dédiée et restreinte améliore l'attribution et réduit l'impact d'une fuite.", "difficulty": "easy", "tags": ["identites", "moindre-privilege"] },
+      { "id": "q2", "question": "Pourquoi limiter les permissions de création et d'attribution de rôles ?", "options": ["Elles peuvent permettre une élévation de privilèges", "Elles désactivent la journalisation", "Elles empêchent l'authentification", "Elles sont uniquement liées à la facturation"], "correct": 0, "explanation": "Attribuer des permissions peut conférer des accès élevés à d'autres identités.", "difficulty": "medium", "tags": ["iam", "privileges"] },
+      { "id": "q3", "question": "Quel mécanisme réduit le risque lié à une clé d'accès durable ?", "options": ["Une identité fédérée ou un jeton temporaire", "La copier dans le dépôt", "La partager entre environnements", "Désactiver MFA"], "correct": 0, "explanation": "Les identifiants temporaires réduisent la durée d'exploitation possible.", "difficulty": "medium", "tags": ["federation", "secrets"] }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Réseau, données et secrets",
+    "questions": [
+      { "id": "q1", "question": "Un service sur un réseau privé est-il automatiquement autorisé à lire les données ?", "options": ["Non, l'autorisation IAM reste nécessaire", "Oui, toujours", "Oui, si le sous-réseau est grand", "Non, car il faut une adresse publique"], "correct": 0, "explanation": "La connectivité privée ne remplace pas l'identité ni les permissions.", "difficulty": "easy", "tags": ["reseau", "iam"] },
+      { "id": "q2", "question": "Où placer les secrets utilisés par une application cloud ?", "options": ["Dans un coffre de secrets avec accès restreint", "Dans le dépôt et l'image de conteneur", "Dans les journaux", "Dans une politique publique"], "correct": 0, "explanation": "Un coffre dédié et des permissions minimales limitent l'exposition.", "difficulty": "easy", "tags": ["secrets", "coffre"] },
+      { "id": "q3", "question": "Que faut-il prévoir avant de faire tourner une clé de chiffrement ?", "options": ["L'accès aux données historiques et aux sauvegardes", "La suppression de toutes les métadonnées", "L'accès public à la clé", "L'arrêt de la journalisation"], "correct": 0, "explanation": "Une rotation mal planifiée peut rendre les anciennes données impossibles à déchiffrer.", "difficulty": "medium", "tags": ["kms", "rotation"] }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Détection et réponse cloud",
+    "questions": [
+      { "id": "q1", "question": "Pourquoi protéger séparément le compte de centralisation des journaux ?", "options": ["Pour limiter la modification des preuves par les identités surveillées", "Pour accélérer le déploiement uniquement", "Pour éviter les alertes", "Pour remplacer les sauvegardes"], "correct": 0, "explanation": "Une séparation réduit le risque qu'une identité compromise altère ses propres traces.", "difficulty": "medium", "tags": ["logs", "incident"] },
+      { "id": "q2", "question": "Que vérifier avant d'appliquer un changement Infrastructure as Code ?", "options": ["Permissions, exposition, chiffrement et impact du plan", "Uniquement le formatage du fichier", "Le nombre de lignes", "La couleur du dépôt"], "correct": 0, "explanation": "La revue doit évaluer les effets de sécurité du changement avant application.", "difficulty": "medium", "tags": ["iac", "revue"] },
+      { "id": "q3", "question": "Quelle combinaison est adaptée à une réponse à incident cloud ?", "options": ["Préserver les journaux, contenir les accès et préparer la reprise", "Supprimer toutes les traces puis redémarrer", "Publier les clés pour analyse", "Désactiver les sauvegardes"], "correct": 0, "explanation": "La réponse doit contenir l'incident tout en préservant les preuves et la continuité.", "difficulty": "medium", "tags": ["incident", "reponse"] }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "1": [
+    { "title": "Google Tink — Documentation", "url": "https://developers.google.com/tink", "type": "tool" },
+    { "title": "NIST SP 800-38D — GCM", "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final", "type": "pdf" }
+  ],
+  "2": [
+    { "title": "NIST SP 800-57 — Key Management", "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final", "type": "pdf" }
+  ],
+  "3": [
+    { "title": "OWASP Secrets Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", "type": "article" }
+  ],
+  "4": [
+    { "title": "OWASP Cryptographic Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html", "type": "article" }
+  ]
+}

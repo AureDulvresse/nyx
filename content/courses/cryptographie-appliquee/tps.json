@@ -1,0 +1,89 @@
+{
+  "1": {
+    "title": "Concevoir une protection par chiffrement applicatif",
+    "environment": "Étude de cas interactive (sans terminal)",
+    "requiresTerminal": false,
+    "objectives": [
+      "Choisir la couche de protection adaptée au scénario",
+      "Décrire le chiffrement par enveloppe",
+      "Définir le comportement sûr en cas d'échec AEAD"
+    ],
+    "steps": [
+      {
+        "title": "Choisir la couche de protection",
+        "description": "Un export de base de données peut être consulté séparément du serveur applicatif. Identifie la mesure qui réduit le mieux l'exposition de champs sensibles dans cet export.",
+        "tags": ["chiffrement", "modele-de-menace"],
+        "exercise": {
+          "instructions": "Choisis la protection qui répond au scénario ; le chiffrement du transport seul ne protège pas une copie au repos.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "copy-protection",
+              "prompt": "Quel contrôle protège le mieux des champs sensibles dans une copie de base obtenue hors du serveur applicatif ?",
+              "selection": "single",
+              "options": [
+                { "id": "tls-only", "label": "Activer uniquement TLS entre le navigateur et le serveur" },
+                { "id": "app-encryption", "label": "Chiffrer les champs au niveau applicatif, avec une clé conservée séparément" },
+                { "id": "hidden-table", "label": "Renommer la table pour qu'elle soit difficile à repérer" }
+              ],
+              "correctOptionIds": ["app-encryption"],
+              "hints": ["La copie se trouve au repos et hors du chemin TLS d'origine."],
+              "tags": ["chiffrement-applicatif"],
+              "explanation": "Le chiffrement applicatif peut protéger les champs dans la copie ; TLS ne protège que le transport entre ses extrémités."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Assembler une enveloppe de clés",
+        "description": "Détermine quelles clés chiffrent les données et lesquelles protègent d'autres clés dans le stockage.",
+        "tags": ["enveloppe", "dek", "kek"],
+        "exercise": {
+          "instructions": "Identifie le rôle de la DEK et de la KEK pour chaque objet chiffré.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "key-envelope",
+              "prompt": "Quelle architecture correspond au chiffrement par enveloppe ?",
+              "selection": "single",
+              "options": [
+                { "id": "dek-data-kek-dek", "label": "La DEK chiffre les données ; la KEK protège la DEK" },
+                { "id": "kek-data-dek-public", "label": "La KEK chiffre directement chaque bloc ; la DEK est publique" },
+                { "id": "same-key", "label": "La même clé est stockée avec le contenu et chiffre les données" }
+              ],
+              "correctOptionIds": ["dek-data-kek-dek"],
+              "hints": ["La clé de données et la clé qui la protège ont des fonctions distinctes."],
+              "tags": ["dek", "kek"],
+              "explanation": "La DEK chiffre les données et la KEK, conservée séparément, protège cette DEK."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Traiter un échec d'authentification",
+        "description": "Le tag AEAD d'un objet ne correspond pas au contenu reçu. Choisis la réaction qui ne compromet pas l'intégrité des données.",
+        "tags": ["aead", "integrite"],
+        "exercise": {
+          "instructions": "Sélectionne le comportement sûr face à un contenu dont l'authenticité n'est pas vérifiée.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "invalid-tag",
+              "prompt": "Que doit faire l'application si la vérification du tag AEAD échoue ?",
+              "selection": "single",
+              "options": [
+                { "id": "reject", "label": "Rejeter le contenu et ne livrer aucun clair partiel" },
+                { "id": "ignore", "label": "Ignorer le tag et afficher quand même le contenu" },
+                { "id": "log-key", "label": "Écrire la clé et le contenu dans les journaux pour diagnostic" }
+              ],
+              "correctOptionIds": ["reject"],
+              "hints": ["Un tag invalide signifie que le contenu n'a pas été authentifié."],
+              "tags": ["aead", "integrite"],
+              "explanation": "L'application doit rejeter le contenu non authentifié et ne jamais exposer de clair partiel."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

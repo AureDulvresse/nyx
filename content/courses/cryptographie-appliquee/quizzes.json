@@ -1,0 +1,130 @@
+{
+  "1": {
+    "title": "Quiz — Chiffrement applicatif et enveloppe de clés",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Dans un chiffrement par enveloppe, quel est le rôle de la KEK ?",
+        "options": ["Chiffrer directement chaque paquet réseau", "Protéger la clé de données", "Remplacer le tag AEAD", "Fournir l'identité du destinataire"],
+        "correct": 1,
+        "explanation": "La DEK chiffre les données ; la KEK protège la DEK et est gérée séparément.",
+        "difficulty": "easy",
+        "tags": ["enveloppe", "kek"]
+      },
+      {
+        "id": "q2",
+        "question": "Pourquoi conserver le nonce et le tag AEAD avec le chiffré ?",
+        "options": ["Ils servent à déchiffrer et vérifier l'authenticité du contenu", "Ils remplacent la clé privée", "Ils rendent le contenu compressible", "Ils prouvent l'identité civile de l'auteur"],
+        "correct": 0,
+        "explanation": "Le format doit préserver les paramètres nécessaires au déchiffrement et à la vérification d'intégrité.",
+        "difficulty": "medium",
+        "tags": ["aead", "nonce"]
+      },
+      {
+        "id": "q3",
+        "question": "Que doit faire une application si la vérification du tag AEAD échoue ?",
+        "options": ["Livrer le clair avec un avertissement", "Rejeter le contenu sans traiter de clair partiel", "Ignorer le tag et retenter en ECB", "Journaliser la clé utilisée"],
+        "correct": 1,
+        "explanation": "Un tag invalide indique que le contenu ou ses paramètres ne sont pas authentifiés ; le clair doit être rejeté.",
+        "difficulty": "medium",
+        "tags": ["aead", "integrite"]
+      }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Cycle de vie des clés",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que signifie une rotation de KEK dans un schéma par enveloppe ?",
+        "options": ["Créer une nouvelle version et re-protéger les DEK selon la stratégie", "Supprimer toutes les sauvegardes", "Changer le texte clair en Base64", "Désactiver les journaux"],
+        "correct": 0,
+        "explanation": "La rotation doit être planifiée ; elle peut permettre de re-protéger les DEK sans rechiffrer tout le volume.",
+        "difficulty": "medium",
+        "tags": ["rotation", "enveloppe"]
+      },
+      {
+        "id": "q2",
+        "question": "Quelle distinction entre KMS et HSM est la plus juste ?",
+        "options": ["Un KMS gouverne clés et opérations ; un HSM protège du matériel de clé dans une frontière matérielle", "Ils sont synonymes", "Un HSM est toujours un protocole réseau", "Un KMS est uniquement un format de certificat"],
+        "correct": 0,
+        "explanation": "Un KMS gère les politiques et le cycle de vie ; il peut s'appuyer sur un HSM pour la protection matérielle.",
+        "difficulty": "easy",
+        "tags": ["kms", "hsm"]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi une clé non exportable ne suffit-elle pas contre un service compromis ?",
+        "options": ["Le service peut encore avoir le droit d'appeler l'opération de déchiffrement", "La clé est forcément publique", "L'algorithme cesse d'être déterministe", "Le certificat expire immédiatement"],
+        "correct": 0,
+        "explanation": "La capacité d'utiliser la clé reste sensible même si le matériel secret ne peut pas être extrait.",
+        "difficulty": "medium",
+        "tags": ["moindre-privilege", "hsm"]
+      }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Secrets applicatifs",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel est le meilleur premier choix pour limiter l'exposition d'un secret de service ?",
+        "options": ["Le coder dans le dépôt privé", "Limiter les identités et la durée d'accès, idéalement avec des identifiants courts", "Le cacher dans les logs", "Le réutiliser dans tous les environnements"],
+        "correct": 1,
+        "explanation": "Le moindre privilège et la réduction de durée limitent les possibilités d'exposition.",
+        "difficulty": "easy",
+        "tags": ["secrets", "moindre-privilege"]
+      },
+      {
+        "id": "q2",
+        "question": "Quand l'ancien secret peut-il être révoqué pendant une rotation ?",
+        "options": ["Dès que le nouveau secret est généré", "Quand les consommateurs sont migrés et la nouvelle valeur vérifiée", "Jamais", "Après l'avoir copié dans les logs"],
+        "correct": 1,
+        "explanation": "Il faut confirmer que les consommateurs fonctionnent avec le nouveau secret avant de révoquer l'ancien.",
+        "difficulty": "medium",
+        "tags": ["rotation", "secrets"]
+      },
+      {
+        "id": "q3",
+        "question": "Pourquoi la suppression d'un secret dans le dernier commit ne suffit-elle pas après une fuite ?",
+        "options": ["Des clones, caches et journaux peuvent en conserver une copie", "Git ne stocke jamais l'historique", "Le secret devient automatiquement chiffré", "Le dépôt doit être renommé"],
+        "correct": 0,
+        "explanation": "La valeur peut être copiée dans plusieurs systèmes ; il faut la révoquer et investiguer son usage.",
+        "difficulty": "medium",
+        "tags": ["incident", "secrets"]
+      }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Vérification et incidents",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quel énoncé constitue la meilleure exigence de sécurité ?",
+        "options": ["Les données sont modernes", "Une copie seule de la base ne révèle pas les champs sensibles et seuls les services autorisés peuvent les déchiffrer", "On utilise le chiffrement", "Le système est inviolable"],
+        "correct": 1,
+        "explanation": "Une exigence délimitant les données et les accès peut être testée, contrairement à une affirmation vague.",
+        "difficulty": "medium",
+        "tags": ["exigences", "threat-model"]
+      },
+      {
+        "id": "q2",
+        "question": "Quel test vérifie l'exploitation des sauvegardes et la disponibilité des clés historiques ?",
+        "options": ["Un test de restauration de données chiffrées", "Un test de couleur de l'interface", "Un scan de ports public", "Un changement de nom de clé"],
+        "correct": 0,
+        "explanation": "Une restauration contrôlée confirme qu'on peut récupérer les données avec les versions de clés conservées.",
+        "difficulty": "easy",
+        "tags": ["restauration", "disponibilite"]
+      },
+      {
+        "id": "q3",
+        "question": "Quelle action est adaptée à une clé réellement compromise ?",
+        "options": ["La révoquer, analyser les usages et planifier remplacement et reprise", "Attendre la rotation annuelle sans investigation", "La publier pour prévenir les utilisateurs", "Désactiver tous les journaux"],
+        "correct": 0,
+        "explanation": "Une compromission demande confinement, investigation et renouvellement coordonné des dépendances.",
+        "difficulty": "medium",
+        "tags": ["incident", "compromission"]
+      }
+    ]
+  }
+}

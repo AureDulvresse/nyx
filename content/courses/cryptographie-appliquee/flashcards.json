@@ -1,0 +1,10 @@
+[
+  { "id": "crypto-app-001", "chapter": 1, "front": "Rôle d'une DEK", "back": "Clé de données utilisée pour chiffrer le contenu." },
+  { "id": "crypto-app-002", "chapter": 1, "front": "Rôle d'une KEK", "back": "Clé qui protège une ou plusieurs clés de données." },
+  { "id": "crypto-app-003", "chapter": 1, "front": "Que fournit AAD en AEAD ?", "back": "Authentifie des métadonnées associées au contexte sans nécessairement les chiffrer." },
+  { "id": "crypto-app-004", "chapter": 2, "front": "KMS", "back": "Service de gestion de clés, politiques, versions et opérations cryptographiques." },
+  { "id": "crypto-app-005", "chapter": 2, "front": "HSM", "back": "Module matériel conçu pour protéger les clés et réaliser des opérations dans une frontière contrôlée." },
+  { "id": "crypto-app-006", "chapter": 3, "front": "Rotation d'un secret", "back": "Créer, déployer et vérifier la nouvelle valeur, puis révoquer l'ancienne." },
+  { "id": "crypto-app-007", "chapter": 3, "front": "Pourquoi séparer les secrets par environnement ?", "back": "Pour limiter l'impact d'une fuite et éviter qu'un accès de test donne accès à la production." },
+  { "id": "crypto-app-008", "chapter": 4, "front": "Première mesure après une fuite de secret", "back": "Révoquer ou désactiver la valeur exposée, puis analyser ses usages et ses copies potentielles." }
+]

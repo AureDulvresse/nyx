@@ -168,6 +168,14 @@ Ces faiblesses deviennent critiques parce que le LLM lit des données que l'atta
 Le NIST AI Risk Management Framework 1.0 organise la gestion des risques de l'IA en quatre fonctions : Govern, Map, Measure et Manage. Pour un agent, cartographier signifie lister ses outils, ses droits et les données qu'il lit ; mesurer signifie tester son comportement, y compris face à des entrées malveillantes ; gérer signifie appliquer les garde-fous ci-dessus et les revoir. Côté ISO/IEC 27001:2022, les droits de l'agent relèvent du contrôle A.5.15 sur le contrôle d'accès et A.8.2 sur les droits d'accès privilégiés, et sa journalisation du contrôle A.8.15.
 </AuditCallout>
 
+## Valider les garde-fous avant déploiement
+
+Avant de connecter un agent à des données ou à des outils réels, prépare un jeu d'essai synthétique et versionné. Il doit couvrir les demandes normales, les contenus non fiables contenant des consignes destinées au modèle, les arguments invalides, les tentatives de dépassement des permissions et les actions qui exigent une approbation. Vérifie le comportement de l'orchestrateur, pas seulement la réponse textuelle du modèle.
+
+Pour chaque cas, consigne le résultat attendu, les appels d'outils autorisés, ceux qui doivent être refusés et la preuve de journalisation. Répète les tests après une modification du modèle, du prompt, des outils, des droits ou des données RAG. Mesure aussi les faux refus et les actions bloquées afin de repérer les effets sur les analystes.
+
+N'utilise pas de secrets, de données personnelles ou de systèmes de production dans ces tests. L'objectif est de démontrer que l'agent reste en lecture seule ou demande une approbation lorsque les entrées tentent de l'en détourner.
+
 ## Un agent minimal en Python
 
 Pour comprendre la mécanique sans dépendre d'un fournisseur de LLM, voici un agent dont le « cerveau » est une politique déterministe. Dans un vrai système, la fonction `decider` serait un appel au LLM qui renvoie un appel d'outil ; tout le reste, registre d'outils, contrôle des permissions, budget d'étapes et mémoire de travail, reste identique.

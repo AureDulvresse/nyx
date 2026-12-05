@@ -1,0 +1,15 @@
+{
+  "title": "Fondamentaux du cloud computing",
+  "category": "Fondamentaux",
+  "color": "#5596e6",
+  "order": 34,
+  "icon": "AiCloud01Icon",
+  "dependsOn": [],
+  "description": "Comprendre les modèles de service, les régions, les réseaux, le calcul, le stockage et les arbitrages de coût et de disponibilité des plateformes cloud.",
+  "chapters": [
+    { "number": 1, "title": "Modèles cloud et responsabilités" },
+    { "number": 2, "title": "Régions, réseau et connectivité" },
+    { "number": 3, "title": "Calcul, stockage et services managés" },
+    { "number": 4, "title": "Identités, coûts et fiabilité" }
+  ]
+}

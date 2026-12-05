@@ -1,0 +1,15 @@
+{
+  "title": "Sécurité du cloud et architectures cloud-native",
+  "category": "Défensif",
+  "color": "#35a58b",
+  "order": 35,
+  "icon": "Shield01Icon",
+  "dependsOn": ["cloud-computing"],
+  "description": "Sécuriser les identités, réseaux, données et charges cloud, puis détecter les écarts et préparer une réponse aux incidents.",
+  "chapters": [
+    { "number": 1, "title": "Modèle de menace et fondations de sécurité cloud" },
+    { "number": 2, "title": "Identités, rôles et privilèges" },
+    { "number": 3, "title": "Réseau, données et secrets" },
+    { "number": 4, "title": "Configuration as code, détection et réponse" }
+  ]
+}

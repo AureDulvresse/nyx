@@ -31,9 +31,9 @@
         "La disponibilité",
         "L'anonymat"
       ],
-      "question": "En plus de l'authentification, quel autre objectif cryptographique une signature numérique garantit-elle habituellement ?",
+      "question": "En plus de l'intégrité, à quel objectif une signature numérique peut-elle contribuer si l'identité et la gestion de clé sont fiables ?",
       "difficulty": "medium",
-      "explanation": "Une signature numérique garantit que le signataire ne peut pas nier avoir signé le document."
+      "explanation": "La signature prouve que la clé privée correspondante a été utilisée. Relier cette clé à une personne et établir la portée juridique exige des garanties d'identité, de conservation de clé et de procédure."
     },
     {
       "id": "e3",

@@ -1,0 +1,16 @@
+{
+  "1": [
+    { "title": "AWS — Security Pillar, Well-Architected", "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html", "type": "article" },
+    { "title": "Google Cloud — Security foundations", "url": "https://cloud.google.com/architecture/security-foundations", "type": "article" }
+  ],
+  "2": [
+    { "title": "Microsoft Azure — Identity management best practices", "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices", "type": "article" }
+  ],
+  "3": [
+    { "title": "AWS — Security best practices for Amazon S3", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html", "type": "article" },
+    { "title": "OWASP — Secrets Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", "type": "article" }
+  ],
+  "4": [
+    { "title": "NIST SP 800-190 — Application Container Security Guide", "url": "https://csrc.nist.gov/pubs/sp/800/190/final", "type": "pdf" }
+  ]
+}

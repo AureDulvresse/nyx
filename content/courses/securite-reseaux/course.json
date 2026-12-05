@@ -1,0 +1,15 @@
+{
+  "title": "Sécurité des réseaux d'entreprise",
+  "category": "Défensif",
+  "color": "#55b8a6",
+  "order": 33,
+  "icon": "SecuredNetworkIcon",
+  "dependsOn": ["reseaux"],
+  "description": "Concevoir, durcir et superviser une infrastructure réseau : segmentation, plan d'administration, accès distant, détection et réponse.",
+  "chapters": [
+    { "number": 1, "title": "Architecture, zones et flux de confiance" },
+    { "number": 2, "title": "Durcissement et administration du réseau" },
+    { "number": 3, "title": "Accès distant et réseaux sans fil" },
+    { "number": 4, "title": "Supervision, réponse et résilience" }
+  ]
+}

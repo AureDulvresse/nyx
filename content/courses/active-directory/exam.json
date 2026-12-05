@@ -206,7 +206,7 @@
         "Windows Defender",
         "Group Policy Editor"
       ],
-      "question": "Quel outil Microsoft neutralise le Pass-the-Hash à grande échelle en garantissant un mot de passe administrateur local unique par machine ?",
+      "question": "Quel outil Microsoft aide à réduire la réutilisation des mots de passe d'administrateur local ?",
       "difficulty": "easy",
       "explanation": "LAPS (Local Administrator Password Solution) génère un mot de passe administrateur local unique et aléatoire par machine."
     },

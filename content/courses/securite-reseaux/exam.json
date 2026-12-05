@@ -1,0 +1,78 @@
+{
+  "title": "Examen final — Sécurité des réseaux d'entreprise",
+  "passingPercentage": 70,
+  "questions": [
+    {
+      "id": "e1",
+      "question": "Sur quelle base définir des zones réseau ?",
+      "options": ["Actifs, sensibilité et flux métier nécessaires", "Couleur des câbles", "Nombre de ports uniquement", "Découpage aléatoire"],
+      "correct": 0,
+      "explanation": "La segmentation doit représenter les besoins et niveaux de confiance des actifs.",
+      "difficulty": "easy",
+      "tags": ["architecture", "segmentation"]
+    },
+    {
+      "id": "e2",
+      "question": "Qu'est-ce qui distingue une règle de filtrage bien gouvernée ?",
+      "options": ["Une justification et un propriétaire associés à ses paramètres de flux", "Un nom cryptique", "Une durée illimitée", "Une source inconnue"],
+      "correct": 0,
+      "explanation": "Justification, propriétaire et paramètres permettent de réviser la règle.",
+      "difficulty": "medium",
+      "tags": ["flux", "pare-feu"]
+    },
+    {
+      "id": "e3",
+      "question": "Que ne garantit pas un VLAN ?",
+      "options": ["Le filtrage nécessaire de toutes les communications entre zones", "La séparation de domaines de diffusion", "Une segmentation logique de couche 2", "L'identification d'un réseau logique"],
+      "correct": 0,
+      "explanation": "Les communications inter-zones doivent être contrôlées par une politique adaptée.",
+      "difficulty": "medium",
+      "tags": ["vlan", "segmentation"]
+    },
+    {
+      "id": "e4",
+      "question": "Quelle mesure protège le mieux l'administration des équipements ?",
+      "options": ["Chemin séparé et filtré, comptes individuels et authentification forte", "Interfaces ouvertes au réseau utilisateur", "Compte partagé sans journal", "Telnet depuis Internet"],
+      "correct": 0,
+      "explanation": "L'isolation du plan de gestion et l'attribution des actions réduisent l'exposition.",
+      "difficulty": "easy",
+      "tags": ["administration", "moindre-privilege"]
+    },
+    {
+      "id": "e5",
+      "question": "Pourquoi associer un accès d'urgence aux journaux et à des tests périodiques ?",
+      "options": ["Pour garantir qu'il fonctionne tout en gardant une attribution et un contrôle", "Pour le rendre permanent et partagé", "Pour éviter les sauvegardes", "Pour désactiver le MFA"],
+      "correct": 0,
+      "explanation": "L'accès de secours doit être exploitable en incident mais reste strictement gouverné.",
+      "difficulty": "medium",
+      "tags": ["aaa", "administration"]
+    },
+    {
+      "id": "e6",
+      "question": "Quelle précaution limite le risque d'un VPN trop permissif ?",
+      "options": ["Limiter routes et ressources selon le rôle et vérifier le terminal", "Donner tout le réseau à chaque compte", "Désactiver les journaux", "Réutiliser un compte partagé"],
+      "correct": 0,
+      "explanation": "Le tunnel chiffre le transport, mais ses accès doivent rester limités.",
+      "difficulty": "medium",
+      "tags": ["vpn", "acces-distant"]
+    },
+    {
+      "id": "e7",
+      "question": "Quel signal renforce une détection réseau ?",
+      "options": ["Une anomalie corrélée avec des journaux et un changement de configuration", "Un événement isolé sans contexte", "Un voyant non documenté", "Un journal sans horodatage"],
+      "correct": 0,
+      "explanation": "La corrélation des sources et du contexte réduit les conclusions hâtives.",
+      "difficulty": "medium",
+      "tags": ["detection", "logs"]
+    },
+    {
+      "id": "e8",
+      "question": "Quelle procédure rend une mesure de confinement plus sûre pour la production ?",
+      "options": ["Évaluer l'impact, autoriser l'action et définir un retour arrière", "Agir sans communiquer", "Effacer les journaux avant l'action", "Isoler tous les segments sans analyse"],
+      "correct": 0,
+      "explanation": "Le confinement doit équilibrer réduction du risque, continuité et préservation des preuves.",
+      "difficulty": "medium",
+      "tags": ["incident", "resilience"]
+    }
+  ]
+}

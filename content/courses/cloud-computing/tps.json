@@ -1,0 +1,114 @@
+{
+  "1": {
+    "title": "Choisir une architecture cloud adaptée",
+    "environment": "Étude de cas interactive (sans terminal)",
+    "requiresTerminal": false,
+    "objectives": [
+      "Choisir un modèle de service selon les responsabilités requises",
+      "Définir une topologie réseau et des flux minimaux",
+      "Associer stockage et objectifs de reprise aux besoins métier"
+    ],
+    "steps": [
+      {
+        "title": "Choisir un modèle de service",
+        "description": "Une petite équipe veut héberger une application web sans administrer les systèmes d'exploitation. Elle garde la responsabilité du code, des identités et des données.",
+        "tags": ["cloud", "paas", "responsabilite-partagee"],
+        "exercise": {
+          "instructions": "Choisis le modèle qui réduit l'administration du système tout en laissant l'équipe gérer son application.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "service-model",
+              "prompt": "Quel modèle correspond le mieux à ce besoin ?",
+              "selection": "single",
+              "options": [
+                { "id": "paas", "label": "PaaS : plateforme managée, code et données gérés par l'équipe" },
+                { "id": "iaas", "label": "IaaS : l'équipe administre aussi les systèmes invités" },
+                { "id": "on-prem", "label": "Serveur physique entièrement exploité par l'équipe" }
+              ],
+              "correctOptionIds": ["paas"],
+              "hints": ["L'équipe souhaite déléguer l'exploitation du système d'exploitation, pas la gouvernance de son application."],
+              "tags": ["paas"],
+              "explanation": "PaaS réduit la gestion des couches d'infrastructure et de système ; l'équipe conserve la responsabilité du code, des identités et des données."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Définir les zones et les flux",
+        "description": "Le service comprend un frontal public, un composant applicatif et une base. Détermine comment limiter leur exposition.",
+        "tags": ["cloud", "reseau", "segmentation"],
+        "exercise": {
+          "instructions": "Choisis l'architecture qui n'expose que le point d'entrée nécessaire.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "cloud-network",
+              "prompt": "Quelle topologie est la plus appropriée ?",
+              "selection": "single",
+              "options": [
+                { "id": "private-data", "label": "Frontal accessible, application et base sur des chemins privés avec flux explicitement autorisés" },
+                { "id": "all-public", "label": "Frontal, application et base directement accessibles depuis Internet" },
+                { "id": "allow-all", "label": "Toutes les ressources dans un seul segment avec tout le trafic autorisé" }
+              ],
+              "correctOptionIds": ["private-data"],
+              "hints": ["Une base de données n'a généralement pas besoin d'une adresse publique pour servir l'application."],
+              "tags": ["segmentation", "moindre-privilege"],
+              "explanation": "Exposer le point d'entrée requis et limiter les flux internes réduit la surface d'exposition."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Choisir un stockage et une reprise",
+        "description": "L'équipe conserve des documents et doit pouvoir restaurer une version supprimée accidentellement. Choisis une solution cohérente.",
+        "tags": ["cloud", "stockage", "sauvegarde"],
+        "exercise": {
+          "instructions": "Choisis le type de stockage et le contrôle de reprise adaptés aux documents.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "storage-recovery",
+              "prompt": "Quelle combinaison répond le mieux au besoin ?",
+              "selection": "single",
+              "options": [
+                { "id": "object-versioned", "label": "Stockage objet avec contrôle d'accès, versionnement ou sauvegarde, et restauration testée" },
+                { "id": "replica-only", "label": "Stockage objet répliqué sans versions ni restauration" },
+                { "id": "public-share", "label": "Partage public afin que la copie soit toujours accessible" }
+              ],
+              "correctOptionIds": ["object-versioned"],
+              "hints": ["Une suppression accidentelle peut aussi être répliquée ; prévois une version restaurable."],
+              "tags": ["stockage-objet", "restauration"],
+              "explanation": "Le stockage objet convient aux documents ; versionnement ou sauvegarde et test de restauration protègent contre les erreurs logiques."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Traduire les objectifs métier",
+        "description": "Le service doit revenir en ligne en moins de deux heures et tolère au plus quinze minutes de données perdues. Relie chaque besoin au bon objectif.",
+        "tags": ["cloud", "rto", "rpo", "resilience"],
+        "exercise": {
+          "instructions": "Associe le délai de reprise et la perte de données tolérée au bon indicateur.",
+          "passingScore": 100,
+          "questions": [
+            {
+              "id": "recovery-objectives",
+              "prompt": "Quel énoncé décrit correctement les objectifs ?",
+              "selection": "single",
+              "options": [
+                { "id": "rto-rpo", "label": "RTO inférieur ou égal à deux heures ; RPO inférieur ou égal à quinze minutes" },
+                { "id": "rpo-rto", "label": "RPO de deux heures ; RTO de quinze minutes" },
+                { "id": "no-objectives", "label": "Aucun objectif n'est nécessaire si le service utilise plusieurs zones" }
+              ],
+              "correctOptionIds": ["rto-rpo"],
+              "hints": ["Le RTO concerne le temps de reprise ; le RPO concerne la perte de données acceptable."],
+              "tags": ["rto", "rpo"],
+              "explanation": "Le RTO définit le délai cible de rétablissement ; le RPO définit la perte de données maximale acceptable."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

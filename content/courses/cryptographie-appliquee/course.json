@@ -1,0 +1,15 @@
+{
+  "title": "Cryptographie appliquée et gestion des clés",
+  "category": "Défensif",
+  "color": "#8f7cf6",
+  "order": 32,
+  "icon": "LockIcon",
+  "dependsOn": ["cryptographie"],
+  "description": "Concevoir et exploiter des protections cryptographiques dans les applications : enveloppe, cycle de vie des clés, secrets et réponse à une compromission.",
+  "chapters": [
+    { "number": 1, "title": "Chiffrement applicatif et enveloppe de clés" },
+    { "number": 2, "title": "Cycle de vie des clés et services de gestion" },
+    { "number": 3, "title": "Secrets applicatifs et rotation" },
+    { "number": 4, "title": "Conception, vérification et réponse à incident" }
+  ]
+}

@@ -10,7 +10,7 @@ objectives:
   - Structurer une méthodologie d'audit Active Directory complète
   - Comprendre et appliquer le modèle de tiering (Tier 0/1/2) et son évolution, l'Enterprise Access Model
   - Utiliser les outils d'audit défensif (PingCastle, BloodHound CE, points de contrôle ANSSI)
-  - Prioriser les mesures de durcissement selon leur impact réel et leur coût
+  - Prioriser les mesures de durcissement et vérifier leur efficacité avec des preuves
 ---
 
 ## Introduction
@@ -104,7 +104,7 @@ Le tiering s'appuie sur des mécanismes concrets : des comptes d'administration 
 
 <Steps steps={[
   { title: "Éliminer les délégations non contraintes", description: "Impact maximal pour un effort de configuration généralement faible : quelques comptes ou machines à reconfigurer (chapitre 6)." },
-  { title: "Déployer Windows LAPS sur l'ensemble du parc", description: "Neutralise le Pass-the-Hash à grande échelle via les mots de passe locaux partagés (chapitre 4)." },
+  { title: "Déployer Windows LAPS sur l'ensemble du parc", description: "Réduit le risque lié à la réutilisation des mots de passe d'administrateur local ; ne protège pas à lui seul les identifiants de domaine (chapitre 4)." },
   { title: "Renforcer les comptes de service", description: "Mots de passe longs, chiffrement AES et migration vers des gMSA neutralisent le Kerberoasting (chapitre 3)." },
   { title: "Nettoyer les ACL et les droits de réplication", description: "Retirer les droits excessifs révélés par BloodHound CE et tout droit de réplication illégitime (chapitres 6 et 7)." },
   { title: "Appliquer strictement le modèle de tiering", description: "Le changement le plus structurant, mais aussi le plus coûteux organisationnellement : souvent un projet à part entière." },
@@ -113,7 +113,7 @@ Le tiering s'appuie sur des mécanismes concrets : des comptes d'administration 
 <AttackDefenseTable rows={[
   { phase: "Énumération", attack: "Cartographier les chemins vers Tier 0", defense: "BloodHound CE et PingCastle en continu pour couper les chemins" },
   { phase: "Accès aux identifiants", attack: "Kerberoasting et extraction d'empreintes", defense: "gMSA, AES, Credential Guard, Protected Users" },
-  { phase: "Mouvement latéral", attack: "Pass-the-Hash avec mot de passe local partagé", defense: "Windows LAPS et tiering" },
+  { phase: "Mouvement latéral", attack: "Réutilisation d'identifiants locaux ou de domaine", defense: "Windows LAPS pour l'unicité locale, tiering et protection des identifiants de domaine" },
   { phase: "Persistance", attack: "Golden Ticket et DCSync", defense: "Rotation krbtgt, audit des droits de réplication, surveillance 4662" },
 ]} />
 
@@ -124,6 +124,22 @@ Le modèle de tiering, bien que la mesure la plus structurante contre le mouveme
 <AuditCallout>
 Le modèle de tiering met en œuvre les contrôles A.8.2 (droits d'accès privilégiés), A.8.22 (cloisonnement des réseaux) et A.5.15 (contrôle d'accès) de la norme ISO/IEC 27001:2022. Il s'inscrit aussi dans la fonction Protect du NIST CSF 2.0, tandis que la fonction Govern couvre la définition des rôles et responsabilités d'administration.
 </AuditCallout>
+
+## Vérifier les contrôles défensifs
+
+Une recommandation n'est pas validée parce qu'un paramètre semble activé. Associe chaque mesure à une preuve et à un propriétaire :
+
+| Mesure | Preuve de validation |
+| --- | --- |
+| Windows LAPS | Mots de passe locaux distincts, rotation effective et accès de lecture limité aux personnes autorisées |
+| Comptes de service | Comptes inventoriés, secrets gérés, gMSA utilisé lorsqu'il convient et droits réduits |
+| Tiering et PAW | Comptes privilégiés séparés et connexions conformes aux restrictions de niveau |
+| Contrôleurs de domaine | Journaux centralisés, alertes sur les modifications sensibles et procédure de restauration testée |
+| Réplication et délégations | Droits vérifiés contre une référence approuvée, écarts documentés et corrigés |
+
+Une rotation du secret `krbtgt` doit suivre la procédure Microsoft et tenir compte de la réplication entre contrôleurs de domaine ; ne la déclenche pas comme une action isolée sans vérifier l'état du domaine et le plan de retour.
+
+Windows LAPS réduit le risque de réutilisation d'un même mot de passe local sur plusieurs machines. Il ne neutralise pas tous les scénarios Pass-the-Hash : un identifiant de domaine compromis, un compte trop privilégié ou une session d'administration sur un poste exposé nécessite des contrôles distincts.
 
 ## Erreurs fréquentes
 
@@ -138,8 +154,9 @@ On produit un rapport qui liste des dizaines de constats sans les prioriser, ce 
   { title: "Croiser avec BloodHound CE", description: "À partir des données fournies, liste les chemins menant aux comptes Tier 0 et rattache chacun à un chapitre du cours." },
   { title: "Identifier une violation de tiering", description: "Un administrateur Tier 1 se connecte régulièrement avec son compte à privilèges sur des postes utilisateurs pour du support. Indique la règle violée et le risque concret qui en découle." },
   { title: "Classer les actifs par niveau", description: "Range les éléments suivants dans le bon tier : contrôleur de domaine, serveur de fichiers, poste de comptabilité, serveur ADCS, serveur web interne." },
-  { title: "Prioriser un plan de durcissement", description: "Pour un audit ayant révélé une délégation non contrainte, des mots de passe de service faibles et l'absence de LAPS, propose un ordre de correction et justifie chaque mesure en une phrase." },
+  { title: "Prioriser un plan de durcissement", description: "Pour un audit ayant révélé une délégation non contrainte, des mots de passe de service faibles et l'absence de LAPS, propose un ordre de correction, distingue les risques liés aux comptes locaux et de domaine, et justifie chaque mesure." },
   { title: "Rédiger un constat de rapport", description: "Rédige un constat complet pour l'absence de LAPS : description, impact, criticité et remédiation." },
+  { title: "Définir une preuve de correction", description: "Pour LAPS, le tiering et la centralisation des journaux, indique une preuve vérifiable et la personne qui doit la fournir avant de clôturer le constat." },
 ]} />
 
 ## À retenir
@@ -149,7 +166,8 @@ On produit un rapport qui liste des dizaines de constats sans les prioriser, ce 
 - Le modèle de tiering (Tier 0, 1, 2) segmente comptes et systèmes pour empêcher qu'une compromission remonte vers le niveau le plus critique.
 - La règle d'or : un compte à privilèges ne se connecte jamais à une machine d'un niveau inférieur.
 - Le Tier 0 contient les contrôleurs de domaine et les comptes Domain et Enterprise Admins ; le Tier 2 est le plus exposé et doit être le plus isolé.
-- La priorisation équilibre les mesures rapides et rentables (délégations non contraintes, LAPS, comptes de service) et les chantiers structurants mais coûteux comme le tiering complet.
+- LAPS réduit la réutilisation des mots de passe locaux ; il ne remplace ni la protection des comptes de domaine ni le tiering.
+- Chaque mesure de durcissement doit avoir une preuve de validation, un propriétaire et un suivi des écarts.
 
 ## Questions de révision
 

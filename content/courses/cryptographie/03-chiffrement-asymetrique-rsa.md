@@ -65,7 +65,7 @@ L'attaquant connaît n et e. Pour trouver d, il lui faut phi(n), donc p et q, do
 
 ### Signer avec RSA
 
-La signature utilise les clés dans l'autre sens : le signataire calcule l'empreinte du document, puis l'élève à la puissance d modulo n avec sa clé privée. N'importe qui peut vérifier en élevant la signature à la puissance e avec la clé publique et en comparant le résultat à l'empreinte. Seul le détenteur de d a pu produire cette valeur : c'est la base de la non-répudiation.
+La signature n'est pas un chiffrement « dans l'autre sens ». Un schéma normalisé comme RSA-PSS signe un message (en pratique son empreinte) avec la clé privée et permet de vérifier la signature avec la clé publique. Cela apporte une preuve d'intégrité et d'origine liée à cette clé. L'identité de son détenteur doit être établie séparément, et la signature ne prouve pas à elle seule qui a utilisé la clé ni les circonstances de l'acte.
 
 ### Le RSA réel a besoin d'un remplissage
 

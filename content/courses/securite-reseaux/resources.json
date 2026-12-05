@@ -1,0 +1,14 @@
+{
+  "1": [
+    { "title": "NIST SP 800-207 — Zero Trust Architecture", "url": "https://csrc.nist.gov/pubs/sp/800/207/final", "type": "pdf" }
+  ],
+  "2": [
+    { "title": "CIS Benchmarks", "url": "https://www.cisecurity.org/cis-benchmarks", "type": "link" }
+  ],
+  "3": [
+    { "title": "NIST SP 800-153 — Wireless LAN Security", "url": "https://csrc.nist.gov/pubs/sp/800/153/final", "type": "pdf" }
+  ],
+  "4": [
+    { "title": "NIST SP 800-61 Rev. 3 — Incident Response", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "type": "pdf" }
+  ]
+}

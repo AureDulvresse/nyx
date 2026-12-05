@@ -1,0 +1,78 @@
+{
+  "title": "Examen final — Cryptographie appliquée et gestion des clés",
+  "passingPercentage": 70,
+  "questions": [
+    {
+      "id": "e1",
+      "question": "Quel élément chiffre normalement les données dans une enveloppe de clés ?",
+      "options": ["La clé de données (DEK)", "Le certificat de la CA", "La clé de journalisation", "Le nonce"],
+      "correct": 0,
+      "explanation": "La DEK chiffre les données ; une KEK distincte protège cette clé.",
+      "difficulty": "easy",
+      "tags": ["enveloppe", "dek"]
+    },
+    {
+      "id": "e2",
+      "question": "À quoi servent des métadonnées authentifiées supplémentaires en AEAD ?",
+      "options": ["À lier le chiffré à son contexte sans chiffrer ces métadonnées", "À remplacer la clé", "À autoriser tout utilisateur", "À prouver la non-répudiation"],
+      "correct": 0,
+      "explanation": "L'AAD permet d'authentifier des champs de contexte, comme un identifiant, sans les rendre secrets.",
+      "difficulty": "medium",
+      "tags": ["aead", "integrite"]
+    },
+    {
+      "id": "e3",
+      "question": "Quelle est la mission principale d'un KMS ?",
+      "options": ["Gérer politiques, versions et opérations liées aux clés", "Compresser les bases de données", "Remplacer TLS", "Éviter de tester les restaurations"],
+      "correct": 0,
+      "explanation": "Le KMS centralise le cycle de vie, les accès et les opérations de clés.",
+      "difficulty": "easy",
+      "tags": ["kms"]
+    },
+    {
+      "id": "e4",
+      "question": "Que garantit une clé non exportable ?",
+      "options": ["Elle réduit l'extraction, mais ne bloque pas les opérations autorisées d'un service compromis", "Elle empêche toute attaque applicative", "Elle garantit l'identité de l'utilisateur", "Elle remplace le contrôle d'accès"],
+      "correct": 0,
+      "explanation": "Un service disposant du droit d'usage peut toujours invoquer les opérations autorisées.",
+      "difficulty": "medium",
+      "tags": ["hsm", "moindre-privilege"]
+    },
+    {
+      "id": "e5",
+      "question": "Quelle pratique de gestion des secrets est la plus sûre ?",
+      "options": ["Utiliser des identités et secrets distincts par environnement", "Partager le jeton de production avec les tests", "Masquer le jeton dans le code", "Désactiver l'expiration"],
+      "correct": 0,
+      "explanation": "Séparer les environnements limite l'impact d'une exposition et clarifie les autorisations.",
+      "difficulty": "easy",
+      "tags": ["secrets", "environnements"]
+    },
+    {
+      "id": "e6",
+      "question": "Quelle preuve permet de révoquer l'ancien secret lors d'une rotation sans interruption ?",
+      "options": ["Les consommateurs ont été migrés et validés avec la nouvelle valeur", "La nouvelle valeur a été créée", "Le ticket a été ouvert", "Le secret est masqué dans l'interface"],
+      "correct": 0,
+      "explanation": "La rotation n'est complète qu'après validation des consommateurs et révocation effective de l'ancienne valeur.",
+      "difficulty": "medium",
+      "tags": ["rotation", "secrets"]
+    },
+    {
+      "id": "e7",
+      "question": "Après l'exposition d'un secret dans un dépôt, quelle mesure est prioritaire ?",
+      "options": ["Révoquer la valeur exposée puis enquêter sur ses usages", "Supprimer uniquement le dernier commit", "Attendre le prochain audit", "Copier le secret dans un coffre partagé"],
+      "correct": 0,
+      "explanation": "L'historique et ses copies peuvent subsister ; la valeur exposée doit être révoquée.",
+      "difficulty": "medium",
+      "tags": ["incident", "compromission"]
+    },
+    {
+      "id": "e8",
+      "question": "Quel test couvre la disponibilité de données chiffrées après rotation de clés ?",
+      "options": ["Restaurer une sauvegarde représentative avec les versions prévues", "Vérifier uniquement que la clé existe", "Compter les journaux", "Tester l'affichage du formulaire"],
+      "correct": 0,
+      "explanation": "Une restauration réelle vérifie le chemin de récupération, pas uniquement la présence d'une clé.",
+      "difficulty": "medium",
+      "tags": ["restauration", "disponibilite"]
+    }
+  ]
+}

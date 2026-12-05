@@ -1,0 +1,10 @@
+[
+  { "id": "securite-reseaux-001", "chapter": 1, "front": "À quoi sert une matrice de flux ?", "back": "À justifier et gouverner les communications permises entre zones." },
+  { "id": "securite-reseaux-002", "chapter": 1, "front": "Un VLAN est-il un pare-feu ?", "back": "Non. Il segmente la couche 2 ; les flux inter-zones doivent aussi être contrôlés." },
+  { "id": "securite-reseaux-003", "chapter": 2, "front": "Pourquoi isoler le plan d'administration ?", "back": "Pour limiter l'accès aux interfaces et fonctions privilégiées des équipements." },
+  { "id": "securite-reseaux-004", "chapter": 2, "front": "SNMPv3", "back": "Version de SNMP pouvant fournir authentification et confidentialité." },
+  { "id": "securite-reseaux-005", "chapter": 3, "front": "Limite principale d'un VPN", "back": "Il protège le transport, mais ne garantit ni la fiabilité du terminal ni un accès interne minimal." },
+  { "id": "securite-reseaux-006", "chapter": 3, "front": "Mesure Wi-Fi d'entreprise", "back": "Authentification individuelle et validation du certificat du serveur d'authentification." },
+  { "id": "securite-reseaux-007", "chapter": 4, "front": "Pourquoi corréler les alertes réseau ?", "back": "Un signal isolé est une piste ; le contexte d'autres sources aide à confirmer et délimiter l'événement." },
+  { "id": "securite-reseaux-008", "chapter": 4, "front": "Que préparer avant une isolation réseau ?", "back": "Évaluer l'impact, obtenir l'autorisation nécessaire, préserver les preuves et préparer un retour arrière." }
+]

@@ -1,0 +1,10 @@
+[
+  { "id": "securite-cloud-001", "chapter": 1, "front": "À quoi sert une exception de sécurité gouvernée ?", "back": "Elle documente justification, propriétaire, durée et validation." },
+  { "id": "securite-cloud-002", "chapter": 1, "front": "Alerte de posture cloud", "back": "Signal à confirmer dans son contexte, pas preuve complète à elle seule." },
+  { "id": "securite-cloud-003", "chapter": 2, "front": "Identité de charge de travail", "back": "Identité dédiée à une application ou un pipeline, limitée à ses besoins." },
+  { "id": "securite-cloud-004", "chapter": 2, "front": "Pourquoi limiter l'attribution des rôles ?", "back": "Cette permission peut permettre de donner des privilèges élevés à une autre identité." },
+  { "id": "securite-cloud-005", "chapter": 3, "front": "Un réseau privé remplace-t-il IAM ?", "back": "Non. Le chemin privé réduit l'exposition réseau ; les permissions restent nécessaires." },
+  { "id": "securite-cloud-006", "chapter": 3, "front": "Première mesure après fuite d'un secret", "back": "Révoquer ou désactiver la valeur exposée, puis enquêter et la remplacer." },
+  { "id": "securite-cloud-007", "chapter": 4, "front": "Pourquoi isoler les journaux ?", "back": "Pour réduire la possibilité qu'une identité compromise modifie les traces de ses propres actions." },
+  { "id": "securite-cloud-008", "chapter": 4, "front": "Revue d'un plan IaC", "back": "Vérifier permissions, ressources publiques, chiffrement, impact et possibilité de retour arrière." }
+]

@@ -1,0 +1,34 @@
+{
+  "1": {
+    "title": "Quiz — Modèles cloud",
+    "questions": [
+      { "id": "q1", "question": "Dans quel modèle le client gère généralement le système d'exploitation invité ?", "options": ["IaaS", "SaaS", "Application bureautique locale", "Fonction serverless uniquement"], "correct": 0, "explanation": "En IaaS, le fournisseur opère la couche physique et de virtualisation ; le client gère généralement le système invité.", "difficulty": "easy", "tags": ["iaas", "responsabilite-partagee"] },
+      { "id": "q2", "question": "Dans une offre SaaS, qui reste responsable de configurer les utilisateurs et les droits du tenant ?", "options": ["Le client", "Le fournisseur seul", "Le fabricant du processeur", "Le registrar DNS"], "correct": 0, "explanation": "Le fournisseur opère l'application, mais l'organisation cliente gouverne ses identités, données et paramètres.", "difficulty": "medium", "tags": ["saas", "identites"] },
+      { "id": "q3", "question": "Que signifie le modèle de responsabilité partagée ?", "options": ["Les responsabilités varient selon les couches et le service consommé", "Le fournisseur prend toujours toute la responsabilité", "Le client n'a aucune responsabilité en PaaS", "Les deux parties font nécessairement chaque tâche ensemble"], "correct": 0, "explanation": "La répartition dépend du service ; le client garde notamment la gouvernance de ses accès et données.", "difficulty": "medium", "tags": ["responsabilite-partagee"] }
+    ]
+  },
+  "2": {
+    "title": "Quiz — Régions et réseau",
+    "questions": [
+      { "id": "q1", "question": "Une zone de disponibilité est généralement :", "options": ["Un domaine d'infrastructure isolé à l'intérieur d'une région", "Un autre nom pour un compte utilisateur", "Un type de stockage objet", "Un point d'accès Wi-Fi"], "correct": 0, "explanation": "Les zones se trouvent dans une région et peuvent réduire certains domaines de panne.", "difficulty": "easy", "tags": ["regions", "zones"] },
+      { "id": "q2", "question": "Quel contrôle reste nécessaire même lorsqu'un service est joignable par une adresse privée ?", "options": ["Contrôle d'identité et règles d'accès", "Désactivation des journaux", "Adresse publique obligatoire", "Compte partagé"], "correct": 0, "explanation": "La connectivité privée réduit l'exposition, mais ne prouve pas qu'un appelant est autorisé.", "difficulty": "medium", "tags": ["reseau", "moindre-privilege"] },
+      { "id": "q3", "question": "Qu'est-ce qui rend réellement une architecture multi-zone plus résiliente ?", "options": ["Une application conçue pour tolérer la panne et basculer ses dépendances", "Le seul fait de choisir deux zones", "Une adresse publique par machine", "Un seul serveur sans sauvegarde"], "correct": 0, "explanation": "La topologie doit être soutenue par la conception de l'application, des données et de la bascule.", "difficulty": "medium", "tags": ["zones", "resilience"] }
+    ]
+  },
+  "3": {
+    "title": "Quiz — Calcul et stockage",
+    "questions": [
+      { "id": "q1", "question": "Quel type de stockage convient couramment aux fichiers et médias archivés ?", "options": ["Stockage objet", "Stockage bloc uniquement", "Registre DNS", "Mémoire CPU"], "correct": 0, "explanation": "Le stockage objet est adapté à des objets tels que fichiers, médias et archives.", "difficulty": "easy", "tags": ["stockage-objet"] },
+      { "id": "q2", "question": "Quelle affirmation sur le serverless est correcte ?", "options": ["Le fournisseur gère l'allocation de calcul, mais le client configure code, identité et limites", "Il n'y a pas de serveur physique", "Il n'y a jamais de coût", "Les déclencheurs ne peuvent pas être abusés"], "correct": 0, "explanation": "Serverless abstrait l'allocation d'infrastructure, sans supprimer les responsabilités applicatives.", "difficulty": "medium", "tags": ["serverless", "responsabilite-partagee"] },
+      { "id": "q3", "question": "Pourquoi la réplication ne remplace-t-elle pas une sauvegarde ?", "options": ["Une suppression ou corruption logique peut aussi être répliquée", "La réplication désactive les permissions", "Les sauvegardes ne stockent que du texte", "Les données répliquées ne peuvent pas être restaurées"], "correct": 0, "explanation": "Une sauvegarde versionnée et restaurable protège contre certaines erreurs logiques que la réplication reproduit.", "difficulty": "medium", "tags": ["sauvegarde", "stockage"] }
+    ]
+  },
+  "4": {
+    "title": "Quiz — Identités, coûts et fiabilité",
+    "questions": [
+      { "id": "q1", "question": "Que représente le RTO ?", "options": ["Le temps cible de reprise d'un service", "La perte de données maximale acceptable", "Le prix d'une zone", "La durée d'un jeton"], "correct": 0, "explanation": "Le RTO définit le délai cible pour rétablir un service après interruption.", "difficulty": "easy", "tags": ["rto", "resilience"] },
+      { "id": "q2", "question": "Quelle pratique réduit l'impact d'une fuite d'identifiants d'application ?", "options": ["Identité dédiée avec permissions minimales", "Réutiliser le compte administrateur humain", "Partager le secret entre environnements", "Désactiver l'authentification"], "correct": 0, "explanation": "Une identité de service restreinte limite les actions accessibles en cas de compromission.", "difficulty": "medium", "tags": ["identites", "moindre-privilege"] },
+      { "id": "q3", "question": "À quoi sert principalement un budget cloud avec alertes ?", "options": ["Attribuer et signaler une dérive de dépense", "Garantir que la dépense ne dépassera jamais un seuil", "Remplacer les métriques applicatives", "Chiffrer les ressources"], "correct": 0, "explanation": "Un budget signale une tendance mais ne bloque pas nécessairement la consommation.", "difficulty": "medium", "tags": ["cout", "gouvernance"] }
+    ]
+  }
+}
